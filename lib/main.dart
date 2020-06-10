@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/syncfusion_license.dart';
+import 'package:syncfusion_flutter_core/core.dart';
 
 void main() {
+  SyncfusionLicense.registerLicense(syncfusionLicenseKey);
+
   runApp(MyApp());
 }
 
