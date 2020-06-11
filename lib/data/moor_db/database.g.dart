@@ -333,7 +333,7 @@ class $BriefingsTable extends Briefings
 
 class Slide extends DataClass implements Insertable<Slide> {
   final int id;
-  final int project;
+  final int briefing;
   final SlideType type;
   final String name;
   final String content;
@@ -342,7 +342,7 @@ class Slide extends DataClass implements Insertable<Slide> {
   final int sortPosition;
   Slide(
       {@required this.id,
-      @required this.project,
+      @required this.briefing,
       @required this.type,
       @required this.name,
       this.content,
@@ -357,8 +357,8 @@ class Slide extends DataClass implements Insertable<Slide> {
     final dateTimeType = db.typeSystem.forDartType<DateTime>();
     return Slide(
       id: intType.mapFromDatabaseResponse(data['${effectivePrefix}id']),
-      project:
-          intType.mapFromDatabaseResponse(data['${effectivePrefix}project']),
+      briefing:
+          intType.mapFromDatabaseResponse(data['${effectivePrefix}briefing']),
       type: $SlidesTable.$converter0.mapToDart(
           intType.mapFromDatabaseResponse(data['${effectivePrefix}type'])),
       name: stringType.mapFromDatabaseResponse(data['${effectivePrefix}name']),
@@ -378,8 +378,8 @@ class Slide extends DataClass implements Insertable<Slide> {
     if (!nullToAbsent || id != null) {
       map['id'] = Variable<int>(id);
     }
-    if (!nullToAbsent || project != null) {
-      map['project'] = Variable<int>(project);
+    if (!nullToAbsent || briefing != null) {
+      map['briefing'] = Variable<int>(briefing);
     }
     if (!nullToAbsent || type != null) {
       final converter = $SlidesTable.$converter0;
@@ -407,9 +407,9 @@ class Slide extends DataClass implements Insertable<Slide> {
   SlidesCompanion toCompanion(bool nullToAbsent) {
     return SlidesCompanion(
       id: id == null && nullToAbsent ? const Value.absent() : Value(id),
-      project: project == null && nullToAbsent
+      briefing: briefing == null && nullToAbsent
           ? const Value.absent()
-          : Value(project),
+          : Value(briefing),
       type: type == null && nullToAbsent ? const Value.absent() : Value(type),
       name: name == null && nullToAbsent ? const Value.absent() : Value(name),
       content: content == null && nullToAbsent
@@ -430,7 +430,7 @@ class Slide extends DataClass implements Insertable<Slide> {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return Slide(
       id: serializer.fromJson<int>(json['id']),
-      project: serializer.fromJson<int>(json['project']),
+      briefing: serializer.fromJson<int>(json['briefing']),
       type: serializer.fromJson<SlideType>(json['type']),
       name: serializer.fromJson<String>(json['name']),
       content: serializer.fromJson<String>(json['content']),
@@ -444,7 +444,7 @@ class Slide extends DataClass implements Insertable<Slide> {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
-      'project': serializer.toJson<int>(project),
+      'briefing': serializer.toJson<int>(briefing),
       'type': serializer.toJson<SlideType>(type),
       'name': serializer.toJson<String>(name),
       'content': serializer.toJson<String>(content),
@@ -456,7 +456,7 @@ class Slide extends DataClass implements Insertable<Slide> {
 
   Slide copyWith(
           {int id,
-          int project,
+          int briefing,
           SlideType type,
           String name,
           String content,
@@ -465,7 +465,7 @@ class Slide extends DataClass implements Insertable<Slide> {
           int sortPosition}) =>
       Slide(
         id: id ?? this.id,
-        project: project ?? this.project,
+        briefing: briefing ?? this.briefing,
         type: type ?? this.type,
         name: name ?? this.name,
         content: content ?? this.content,
@@ -477,7 +477,7 @@ class Slide extends DataClass implements Insertable<Slide> {
   String toString() {
     return (StringBuffer('Slide(')
           ..write('id: $id, ')
-          ..write('project: $project, ')
+          ..write('briefing: $briefing, ')
           ..write('type: $type, ')
           ..write('name: $name, ')
           ..write('content: $content, ')
@@ -492,7 +492,7 @@ class Slide extends DataClass implements Insertable<Slide> {
   int get hashCode => $mrjf($mrjc(
       id.hashCode,
       $mrjc(
-          project.hashCode,
+          briefing.hashCode,
           $mrjc(
               type.hashCode,
               $mrjc(
@@ -508,7 +508,7 @@ class Slide extends DataClass implements Insertable<Slide> {
       identical(this, other) ||
       (other is Slide &&
           other.id == this.id &&
-          other.project == this.project &&
+          other.briefing == this.briefing &&
           other.type == this.type &&
           other.name == this.name &&
           other.content == this.content &&
@@ -519,7 +519,7 @@ class Slide extends DataClass implements Insertable<Slide> {
 
 class SlidesCompanion extends UpdateCompanion<Slide> {
   final Value<int> id;
-  final Value<int> project;
+  final Value<int> briefing;
   final Value<SlideType> type;
   final Value<String> name;
   final Value<String> content;
@@ -528,7 +528,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   final Value<int> sortPosition;
   const SlidesCompanion({
     this.id = const Value.absent(),
-    this.project = const Value.absent(),
+    this.briefing = const Value.absent(),
     this.type = const Value.absent(),
     this.name = const Value.absent(),
     this.content = const Value.absent(),
@@ -538,20 +538,20 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   });
   SlidesCompanion.insert({
     this.id = const Value.absent(),
-    @required int project,
+    @required int briefing,
     @required SlideType type,
     @required String name,
     this.content = const Value.absent(),
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
     @required int sortPosition,
-  })  : project = Value(project),
+  })  : briefing = Value(briefing),
         type = Value(type),
         name = Value(name),
         sortPosition = Value(sortPosition);
   static Insertable<Slide> custom({
     Expression<int> id,
-    Expression<int> project,
+    Expression<int> briefing,
     Expression<int> type,
     Expression<String> name,
     Expression<String> content,
@@ -561,7 +561,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (project != null) 'project': project,
+      if (briefing != null) 'briefing': briefing,
       if (type != null) 'type': type,
       if (name != null) 'name': name,
       if (content != null) 'content': content,
@@ -573,7 +573,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
 
   SlidesCompanion copyWith(
       {Value<int> id,
-      Value<int> project,
+      Value<int> briefing,
       Value<SlideType> type,
       Value<String> name,
       Value<String> content,
@@ -582,7 +582,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
       Value<int> sortPosition}) {
     return SlidesCompanion(
       id: id ?? this.id,
-      project: project ?? this.project,
+      briefing: briefing ?? this.briefing,
       type: type ?? this.type,
       name: name ?? this.name,
       content: content ?? this.content,
@@ -598,8 +598,8 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
-    if (project.present) {
-      map['project'] = Variable<int>(project.value);
+    if (briefing.present) {
+      map['briefing'] = Variable<int>(briefing.value);
     }
     if (type.present) {
       final converter = $SlidesTable.$converter0;
@@ -638,12 +638,12 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
         hasAutoIncrement: true, declaredAsPrimaryKey: true);
   }
 
-  final VerificationMeta _projectMeta = const VerificationMeta('project');
-  GeneratedIntColumn _project;
+  final VerificationMeta _briefingMeta = const VerificationMeta('briefing');
+  GeneratedIntColumn _briefing;
   @override
-  GeneratedIntColumn get project => _project ??= _constructProject();
-  GeneratedIntColumn _constructProject() {
-    return GeneratedIntColumn('project', $tableName, false,
+  GeneratedIntColumn get briefing => _briefing ??= _constructBriefing();
+  GeneratedIntColumn _constructBriefing() {
+    return GeneratedIntColumn('briefing', $tableName, false,
         $customConstraints: 'REFERENCES briefings(id) ON DELETE CASCADE');
   }
 
@@ -723,7 +723,7 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
 
   @override
   List<GeneratedColumn> get $columns =>
-      [id, project, type, name, content, data, lastEdit, sortPosition];
+      [id, briefing, type, name, content, data, lastEdit, sortPosition];
   @override
   $SlidesTable get asDslTable => this;
   @override
@@ -738,11 +738,11 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id'], _idMeta));
     }
-    if (data.containsKey('project')) {
-      context.handle(_projectMeta,
-          project.isAcceptableOrUnknown(data['project'], _projectMeta));
+    if (data.containsKey('briefing')) {
+      context.handle(_briefingMeta,
+          briefing.isAcceptableOrUnknown(data['briefing'], _briefingMeta));
     } else if (isInserting) {
-      context.missing(_projectMeta);
+      context.missing(_briefingMeta);
     }
     context.handle(_typeMeta, const VerificationResult.success());
     if (data.containsKey('name')) {

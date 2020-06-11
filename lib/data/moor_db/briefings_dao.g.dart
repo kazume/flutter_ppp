@@ -8,4 +8,5 @@ part of 'briefings_dao.dart';
 
 mixin _$BriefingsDaoMixin on DatabaseAccessor<Database> {
   $BriefingsTable get briefings => attachedDatabase.briefings;
+  $SlidesTable get slides => attachedDatabase.slides;
 }

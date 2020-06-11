@@ -1,8 +1,36 @@
 import 'package:ppp/data/model/briefing.dart';
+import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
-Briefing fromDatabase(db.Briefing briefing) {
-  if (briefing == null) return null;
-  return Briefing(
-      id: briefing.id, name: briefing.name, starred: briefing.starred);
+Briefing fromDatabase(dynamic briefing) {
+  if (briefing != null) {
+    if (briefing is db.Briefing) return fromDatabaseBriefing(briefing);
+    if (briefing is db.BriefingWithStats)
+      return fromDatabaseBriefingWithStats(briefing);
+  }
+
+  return null;
+}
+
+Briefing fromDatabaseBriefing(db.Briefing briefing) {
+  var b =
+      Briefing(id: briefing.id, name: briefing.name, starred: briefing.starred);
+
+  b.lastEdit = briefing.created;
+
+  return b;
+}
+
+Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefing) {
+  var b = fromDatabaseBriefing(briefing.briefing);
+
+  b.lastEdit = briefing.lastEdit ?? b.lastEdit;
+  b.numberOfSlides = briefing.slidesCount;
+
+  return b;
+}
+
+Slide slideFromDatabase(db.Slide slide) {
+  var s = Slide(id: slide.id, name: slide.name, type: slide.type);
+  return s;
 }

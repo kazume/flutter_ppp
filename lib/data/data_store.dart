@@ -43,7 +43,7 @@ class DataStore {
 
   // Briefings
   Stream<List<Briefing>> watchAllBriefings() {
-    final dbBriefings = _db.briefingsDao.watchAll();
+    final dbBriefings = _db.briefingsDao.watchAllWithStats();
     final mapped =
         dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
     return mapped;
@@ -69,6 +69,10 @@ class DataStore {
 
   // Slides
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
-          {String content}) =>
-      null;
+      {String content}) async {
+    final insertId =
+        await _db.slidesDao.create(briefingId, type, name, content: content);
+    final dbSlide = await _db.slidesDao.get(insertId);
+    return slideFromDatabase(dbSlide);
+  }
 }

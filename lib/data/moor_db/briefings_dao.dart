@@ -3,7 +3,7 @@ import 'package:ppp/data/moor_db/database.dart';
 
 part 'briefings_dao.g.dart';
 
-@UseDao(tables: [Briefings])
+@UseDao(tables: [Briefings, Slides])
 class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
   BriefingsDao(Database db) : super(db);
 
@@ -45,6 +45,33 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
           ..where((briefing) => briefing.id.equals(id)))
         .go();
     return numberDeleted == 1;
+  }
+
+  Stream<List<BriefingWithStats>> watchAllWithStats() {
+    final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
+    final countSlides = slides.id.count();
+    final query = select(briefings).join([
+      leftOuterJoin(
+        slides,
+        slides.briefing.equalsExp(briefings.id),
+      ),
+    ]);
+
+    query
+      ..addColumns([maxLastEdit, countSlides])
+      ..groupBy([briefings.id]);
+
+    return query.watch().map((rows) {
+      return rows.map((row) {
+        final briefing = row.readTable(briefings);
+        final count = row.read(countSlides);
+        final lastEdit = row.read(maxLastEdit);
+        final lastEditDateTime = (lastEdit != null)
+            ? DateTime.fromMillisecondsSinceEpoch(lastEdit * 1000)
+            : null;
+        return BriefingWithStats(briefing, lastEditDateTime, count);
+      }).toList();
+    });
   }
 
   Future<int> insertDummy() async => into(briefings)

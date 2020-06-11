@@ -18,7 +18,7 @@ class Briefings extends Table {
 
 class Slides extends Table {
   IntColumn get id => integer().autoIncrement()();
-  IntColumn get project => integer()
+  IntColumn get briefing => integer()
       .customConstraint('REFERENCES briefings(id) ON DELETE CASCADE')();
   IntColumn get type => intEnum<SlideType>()();
   TextColumn get name => text()();
@@ -28,6 +28,14 @@ class Slides extends Table {
       dateTime().clientDefault(() => DateTime.now())();
 
   IntColumn get sortPosition => integer()();
+}
+
+class BriefingWithStats {
+  final Briefing briefing;
+  final DateTime lastEdit;
+  final int slidesCount;
+
+  BriefingWithStats(this.briefing, this.lastEdit, this.slidesCount);
 }
 
 @UseMoor(tables: [Briefings, Slides], daos: [BriefingsDao, SlidesDao])
