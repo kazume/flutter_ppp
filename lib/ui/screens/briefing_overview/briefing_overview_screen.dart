@@ -6,21 +6,27 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/base/base_screen.dart';
-import 'package:ppp/ui/screens/briefing_overview/overview_bloc.dart';
+import 'package:ppp/ui/screens/briefing_overview/briefung_overview_bloc.dart';
 import 'package:provider/provider.dart';
 
-class BriefingOverview extends StatefulWidget {
+class BriefingOverviewScreen extends StatefulWidget {
   @override
-  _BriefingOverviewState createState() => _BriefingOverviewState();
+  _BriefingOverviewScreenState createState() => _BriefingOverviewScreenState();
 }
 
-class _BriefingOverviewState extends State<BriefingOverview> {
-  OverviewBloc _overviewBloc;
+class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
+  BriefingOverviewBloc _overviewBloc;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _overviewBloc = OverviewBloc(Provider.of<Repository>(context));
+    _overviewBloc = BriefingOverviewBloc(Provider.of<Repository>(context));
+  }
+
+  @override
+  void dispose() {
+    _overviewBloc.dispose();
+    super.dispose();
   }
 
   @override

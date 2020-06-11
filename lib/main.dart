@@ -3,7 +3,7 @@ import 'package:ppp/app/syncfusion_license.dart';
 import 'package:ppp/data/data_store.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/screens/briefing_overview/overview_screen.dart';
+import 'package:ppp/ui/screens/briefing_overview/briefing_overview_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
@@ -29,7 +29,7 @@ class AppProviders extends StatelessWidget {
           scaffoldBackgroundColor: ColorPalette.scaffoldBackgroundColor,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: BriefingOverview(),
+        home: BriefingOverviewScreen(),
       ),
     );
   }
