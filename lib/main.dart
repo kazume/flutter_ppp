@@ -8,18 +8,31 @@ import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
-  runApp(AppProviders());
+  final dataStore = DataStore.inMemory();
+
+  // futures to wait for during splash
+  final minimumSplashDelay = Future.delayed(Duration(milliseconds: 1500));
+
+  Future.wait([
+    minimumSplashDelay,
+  ]).then(
+    (results) => runApp(AppProviders(dataStore: dataStore)),
+  );
 }
 
 class AppProviders extends StatelessWidget {
-  // This widget is the root of your application.
+  final DataStore dataStore;
+
+  AppProviders({@required this.dataStore});
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider<Repository>(
-          create: (_) => Repository(dataStore: DataStore.inMemory()),
+          create: (_) => Repository(dataStore: dataStore),
         ),
       ],
       child: BaseApp(),
