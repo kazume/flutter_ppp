@@ -24,7 +24,7 @@ void main() {
 
     final brief1 = repository.createBriefing('People');
     final slide1 = await repository.addTextSlideForBriefing((await brief1).id);
-    print('${slide1.content}');
+    print('slide1.content = ${slide1.content}');
     final slidesId = slide1.id;
     final brief2 = repository.createBriefing('Propose');
     final brief3 = repository.createBriefing('Problems');

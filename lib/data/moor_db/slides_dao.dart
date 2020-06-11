@@ -10,8 +10,11 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<int> create(int briefingId, SlideType type, String name,
       {String content}) async {
-    final insertCompanion = SlidesCompanion.insert(
+    var insertCompanion = SlidesCompanion.insert(
         briefing: briefingId, type: type, name: name, sortPosition: 0);
+    if (content != null) {
+      insertCompanion = insertCompanion.copyWith(content: Value(content));
+    }
     return into(slides).insert(insertCompanion);
   }
 
