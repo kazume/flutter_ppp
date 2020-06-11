@@ -5,6 +5,7 @@ class ColorPalette {
   static final primaryColor = Colors.white;
   static final scaffoldBackgroundColor = Color(0xFFF1F0EE);
   static final primaryTextColor = Color(0xFF2E2B2C);
+  static final accentColor = Color(0xFFD95B23);
 
   // bottom bar colors
   static final primaryBottomBarColor = Color(0xFFFFFFFF);
