@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:pdf/widgets.dart';
 import 'package:ppp/data/data_store.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -8,11 +9,13 @@ import 'package:rxdart/rxdart.dart';
 
 class Repository {
   final DataStore dataStore;
+  List<StreamSubscription> _streamSubscriptions = List();
 
   Repository({@required this.dataStore});
 
   // Briefings
   Future<List<Briefing>> allBriefings() => dataStore.getAllBriefings();
+
   ValueStream<List<Briefing>> watchAllBriefings() {
     final stream = dataStore.watchAllBriefings();
     final valueStream = ValueConnectableStream(stream);
@@ -22,13 +25,19 @@ class Repository {
 
   Future<Briefing> createBriefing(String name) =>
       dataStore.createBriefing(name);
+
   Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
+
   Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
 
   // Slides
   ValueStream<List<Slide>> getAllSlidesForBriefing(int id) => null;
 
-  List<StreamSubscription> _streamSubscriptions = List();
+  Future<Slide> addTextSlideForBriefing(int id) =>
+      dataStore.createSlide(id, 'Text Slide', SlideType.Text,
+          content: Lorem().toString());
+  Future<Slide> addChartSlideForBriefing(int id) =>
+      dataStore.createSlide(id, 'Chart Slide', SlideType.Chart);
 
   // cleanup
   void dispose() {

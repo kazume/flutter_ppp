@@ -7,8 +7,12 @@ part 'briefings_dao.g.dart';
 class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
   BriefingsDao(Database db) : super(db);
 
-  Future<List<Briefing>> getAll() => select(briefings).get();
-  Stream<List<Briefing>> watchAll() => select(briefings).watch();
+  Future<List<Briefing>> getAll() => (select(briefings)
+        ..orderBy([(b) => OrderingTerm.asc(briefings.sortPosition)]))
+      .get();
+  Stream<List<Briefing>> watchAll() => (select(briefings)
+        ..orderBy([(b) => OrderingTerm.asc(briefings.sortPosition)]))
+      .watch();
 
   // helpers
   Future<int> _maxSortPosition() async {

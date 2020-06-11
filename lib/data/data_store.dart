@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/converters.dart';
 import 'package:ppp/data/model/briefing.dart';
+import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
 class DataStore {
@@ -14,13 +15,12 @@ class DataStore {
 
   db.Database _db;
 
-  DataStore.inMemory() {
-    print('in memory DB');
-
-    _db = db.Database(VmDatabase.memory(logStatements: true));
-    _db.briefingsDao.watchAll().listen((event) {
-      print('we have now ${event.length} briefings.');
-    });
+  DataStore.inMemory({bool logSql = false}) {
+//    print('in memory DB');
+    _db = db.Database(VmDatabase.memory(logStatements: logSql));
+//    _db.briefingsDao.watchAll().listen((event) {
+//      print('we have now ${event.length} briefings.');
+//    });
   }
 
   LazyDatabase _openConnection(String fileName) {
@@ -66,4 +66,9 @@ class DataStore {
   }
 
   Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
+
+  // Slides
+  Future<Slide> createSlide(int briefingId, String name, SlideType type,
+          {String content}) =>
+      null;
 }

@@ -331,15 +331,478 @@ class $BriefingsTable extends Briefings
   }
 }
 
+class Slide extends DataClass implements Insertable<Slide> {
+  final int id;
+  final int project;
+  final SlideType type;
+  final String name;
+  final String content;
+  final SlideData data;
+  final DateTime lastEdit;
+  final int sortPosition;
+  Slide(
+      {@required this.id,
+      @required this.project,
+      @required this.type,
+      @required this.name,
+      this.content,
+      this.data,
+      @required this.lastEdit,
+      @required this.sortPosition});
+  factory Slide.fromData(Map<String, dynamic> data, GeneratedDatabase db,
+      {String prefix}) {
+    final effectivePrefix = prefix ?? '';
+    final intType = db.typeSystem.forDartType<int>();
+    final stringType = db.typeSystem.forDartType<String>();
+    final dateTimeType = db.typeSystem.forDartType<DateTime>();
+    return Slide(
+      id: intType.mapFromDatabaseResponse(data['${effectivePrefix}id']),
+      project:
+          intType.mapFromDatabaseResponse(data['${effectivePrefix}project']),
+      type: $SlidesTable.$converter0.mapToDart(
+          intType.mapFromDatabaseResponse(data['${effectivePrefix}type'])),
+      name: stringType.mapFromDatabaseResponse(data['${effectivePrefix}name']),
+      content:
+          stringType.mapFromDatabaseResponse(data['${effectivePrefix}content']),
+      data: $SlidesTable.$converter1.mapToDart(
+          stringType.mapFromDatabaseResponse(data['${effectivePrefix}data'])),
+      lastEdit: dateTimeType
+          .mapFromDatabaseResponse(data['${effectivePrefix}last_edit']),
+      sortPosition: intType
+          .mapFromDatabaseResponse(data['${effectivePrefix}sort_position']),
+    );
+  }
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (!nullToAbsent || id != null) {
+      map['id'] = Variable<int>(id);
+    }
+    if (!nullToAbsent || project != null) {
+      map['project'] = Variable<int>(project);
+    }
+    if (!nullToAbsent || type != null) {
+      final converter = $SlidesTable.$converter0;
+      map['type'] = Variable<int>(converter.mapToSql(type));
+    }
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || content != null) {
+      map['content'] = Variable<String>(content);
+    }
+    if (!nullToAbsent || data != null) {
+      final converter = $SlidesTable.$converter1;
+      map['data'] = Variable<String>(converter.mapToSql(data));
+    }
+    if (!nullToAbsent || lastEdit != null) {
+      map['last_edit'] = Variable<DateTime>(lastEdit);
+    }
+    if (!nullToAbsent || sortPosition != null) {
+      map['sort_position'] = Variable<int>(sortPosition);
+    }
+    return map;
+  }
+
+  SlidesCompanion toCompanion(bool nullToAbsent) {
+    return SlidesCompanion(
+      id: id == null && nullToAbsent ? const Value.absent() : Value(id),
+      project: project == null && nullToAbsent
+          ? const Value.absent()
+          : Value(project),
+      type: type == null && nullToAbsent ? const Value.absent() : Value(type),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      content: content == null && nullToAbsent
+          ? const Value.absent()
+          : Value(content),
+      data: data == null && nullToAbsent ? const Value.absent() : Value(data),
+      lastEdit: lastEdit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastEdit),
+      sortPosition: sortPosition == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sortPosition),
+    );
+  }
+
+  factory Slide.fromJson(Map<String, dynamic> json,
+      {ValueSerializer serializer}) {
+    serializer ??= moorRuntimeOptions.defaultSerializer;
+    return Slide(
+      id: serializer.fromJson<int>(json['id']),
+      project: serializer.fromJson<int>(json['project']),
+      type: serializer.fromJson<SlideType>(json['type']),
+      name: serializer.fromJson<String>(json['name']),
+      content: serializer.fromJson<String>(json['content']),
+      data: serializer.fromJson<SlideData>(json['data']),
+      lastEdit: serializer.fromJson<DateTime>(json['lastEdit']),
+      sortPosition: serializer.fromJson<int>(json['sortPosition']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer serializer}) {
+    serializer ??= moorRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'project': serializer.toJson<int>(project),
+      'type': serializer.toJson<SlideType>(type),
+      'name': serializer.toJson<String>(name),
+      'content': serializer.toJson<String>(content),
+      'data': serializer.toJson<SlideData>(data),
+      'lastEdit': serializer.toJson<DateTime>(lastEdit),
+      'sortPosition': serializer.toJson<int>(sortPosition),
+    };
+  }
+
+  Slide copyWith(
+          {int id,
+          int project,
+          SlideType type,
+          String name,
+          String content,
+          SlideData data,
+          DateTime lastEdit,
+          int sortPosition}) =>
+      Slide(
+        id: id ?? this.id,
+        project: project ?? this.project,
+        type: type ?? this.type,
+        name: name ?? this.name,
+        content: content ?? this.content,
+        data: data ?? this.data,
+        lastEdit: lastEdit ?? this.lastEdit,
+        sortPosition: sortPosition ?? this.sortPosition,
+      );
+  @override
+  String toString() {
+    return (StringBuffer('Slide(')
+          ..write('id: $id, ')
+          ..write('project: $project, ')
+          ..write('type: $type, ')
+          ..write('name: $name, ')
+          ..write('content: $content, ')
+          ..write('data: $data, ')
+          ..write('lastEdit: $lastEdit, ')
+          ..write('sortPosition: $sortPosition')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => $mrjf($mrjc(
+      id.hashCode,
+      $mrjc(
+          project.hashCode,
+          $mrjc(
+              type.hashCode,
+              $mrjc(
+                  name.hashCode,
+                  $mrjc(
+                      content.hashCode,
+                      $mrjc(
+                          data.hashCode,
+                          $mrjc(
+                              lastEdit.hashCode, sortPosition.hashCode))))))));
+  @override
+  bool operator ==(dynamic other) =>
+      identical(this, other) ||
+      (other is Slide &&
+          other.id == this.id &&
+          other.project == this.project &&
+          other.type == this.type &&
+          other.name == this.name &&
+          other.content == this.content &&
+          other.data == this.data &&
+          other.lastEdit == this.lastEdit &&
+          other.sortPosition == this.sortPosition);
+}
+
+class SlidesCompanion extends UpdateCompanion<Slide> {
+  final Value<int> id;
+  final Value<int> project;
+  final Value<SlideType> type;
+  final Value<String> name;
+  final Value<String> content;
+  final Value<SlideData> data;
+  final Value<DateTime> lastEdit;
+  final Value<int> sortPosition;
+  const SlidesCompanion({
+    this.id = const Value.absent(),
+    this.project = const Value.absent(),
+    this.type = const Value.absent(),
+    this.name = const Value.absent(),
+    this.content = const Value.absent(),
+    this.data = const Value.absent(),
+    this.lastEdit = const Value.absent(),
+    this.sortPosition = const Value.absent(),
+  });
+  SlidesCompanion.insert({
+    this.id = const Value.absent(),
+    @required int project,
+    @required SlideType type,
+    @required String name,
+    this.content = const Value.absent(),
+    this.data = const Value.absent(),
+    this.lastEdit = const Value.absent(),
+    @required int sortPosition,
+  })  : project = Value(project),
+        type = Value(type),
+        name = Value(name),
+        sortPosition = Value(sortPosition);
+  static Insertable<Slide> custom({
+    Expression<int> id,
+    Expression<int> project,
+    Expression<int> type,
+    Expression<String> name,
+    Expression<String> content,
+    Expression<String> data,
+    Expression<DateTime> lastEdit,
+    Expression<int> sortPosition,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (project != null) 'project': project,
+      if (type != null) 'type': type,
+      if (name != null) 'name': name,
+      if (content != null) 'content': content,
+      if (data != null) 'data': data,
+      if (lastEdit != null) 'last_edit': lastEdit,
+      if (sortPosition != null) 'sort_position': sortPosition,
+    });
+  }
+
+  SlidesCompanion copyWith(
+      {Value<int> id,
+      Value<int> project,
+      Value<SlideType> type,
+      Value<String> name,
+      Value<String> content,
+      Value<SlideData> data,
+      Value<DateTime> lastEdit,
+      Value<int> sortPosition}) {
+    return SlidesCompanion(
+      id: id ?? this.id,
+      project: project ?? this.project,
+      type: type ?? this.type,
+      name: name ?? this.name,
+      content: content ?? this.content,
+      data: data ?? this.data,
+      lastEdit: lastEdit ?? this.lastEdit,
+      sortPosition: sortPosition ?? this.sortPosition,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (project.present) {
+      map['project'] = Variable<int>(project.value);
+    }
+    if (type.present) {
+      final converter = $SlidesTable.$converter0;
+      map['type'] = Variable<int>(converter.mapToSql(type.value));
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (content.present) {
+      map['content'] = Variable<String>(content.value);
+    }
+    if (data.present) {
+      final converter = $SlidesTable.$converter1;
+      map['data'] = Variable<String>(converter.mapToSql(data.value));
+    }
+    if (lastEdit.present) {
+      map['last_edit'] = Variable<DateTime>(lastEdit.value);
+    }
+    if (sortPosition.present) {
+      map['sort_position'] = Variable<int>(sortPosition.value);
+    }
+    return map;
+  }
+}
+
+class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
+  final GeneratedDatabase _db;
+  final String _alias;
+  $SlidesTable(this._db, [this._alias]);
+  final VerificationMeta _idMeta = const VerificationMeta('id');
+  GeneratedIntColumn _id;
+  @override
+  GeneratedIntColumn get id => _id ??= _constructId();
+  GeneratedIntColumn _constructId() {
+    return GeneratedIntColumn('id', $tableName, false,
+        hasAutoIncrement: true, declaredAsPrimaryKey: true);
+  }
+
+  final VerificationMeta _projectMeta = const VerificationMeta('project');
+  GeneratedIntColumn _project;
+  @override
+  GeneratedIntColumn get project => _project ??= _constructProject();
+  GeneratedIntColumn _constructProject() {
+    return GeneratedIntColumn('project', $tableName, false,
+        $customConstraints: 'REFERENCES briefings(id) ON DELETE CASCADE');
+  }
+
+  final VerificationMeta _typeMeta = const VerificationMeta('type');
+  GeneratedIntColumn _type;
+  @override
+  GeneratedIntColumn get type => _type ??= _constructType();
+  GeneratedIntColumn _constructType() {
+    return GeneratedIntColumn(
+      'type',
+      $tableName,
+      false,
+    );
+  }
+
+  final VerificationMeta _nameMeta = const VerificationMeta('name');
+  GeneratedTextColumn _name;
+  @override
+  GeneratedTextColumn get name => _name ??= _constructName();
+  GeneratedTextColumn _constructName() {
+    return GeneratedTextColumn(
+      'name',
+      $tableName,
+      false,
+    );
+  }
+
+  final VerificationMeta _contentMeta = const VerificationMeta('content');
+  GeneratedTextColumn _content;
+  @override
+  GeneratedTextColumn get content => _content ??= _constructContent();
+  GeneratedTextColumn _constructContent() {
+    return GeneratedTextColumn(
+      'content',
+      $tableName,
+      true,
+    );
+  }
+
+  final VerificationMeta _dataMeta = const VerificationMeta('data');
+  GeneratedTextColumn _data;
+  @override
+  GeneratedTextColumn get data => _data ??= _constructData();
+  GeneratedTextColumn _constructData() {
+    return GeneratedTextColumn(
+      'data',
+      $tableName,
+      true,
+    );
+  }
+
+  final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
+  GeneratedDateTimeColumn _lastEdit;
+  @override
+  GeneratedDateTimeColumn get lastEdit => _lastEdit ??= _constructLastEdit();
+  GeneratedDateTimeColumn _constructLastEdit() {
+    return GeneratedDateTimeColumn(
+      'last_edit',
+      $tableName,
+      false,
+    )..clientDefault = () => DateTime.now();
+  }
+
+  final VerificationMeta _sortPositionMeta =
+      const VerificationMeta('sortPosition');
+  GeneratedIntColumn _sortPosition;
+  @override
+  GeneratedIntColumn get sortPosition =>
+      _sortPosition ??= _constructSortPosition();
+  GeneratedIntColumn _constructSortPosition() {
+    return GeneratedIntColumn(
+      'sort_position',
+      $tableName,
+      false,
+    );
+  }
+
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, project, type, name, content, data, lastEdit, sortPosition];
+  @override
+  $SlidesTable get asDslTable => this;
+  @override
+  String get $tableName => _alias ?? 'slides';
+  @override
+  final String actualTableName = 'slides';
+  @override
+  VerificationContext validateIntegrity(Insertable<Slide> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id'], _idMeta));
+    }
+    if (data.containsKey('project')) {
+      context.handle(_projectMeta,
+          project.isAcceptableOrUnknown(data['project'], _projectMeta));
+    } else if (isInserting) {
+      context.missing(_projectMeta);
+    }
+    context.handle(_typeMeta, const VerificationResult.success());
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name'], _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('content')) {
+      context.handle(_contentMeta,
+          content.isAcceptableOrUnknown(data['content'], _contentMeta));
+    }
+    context.handle(_dataMeta, const VerificationResult.success());
+    if (data.containsKey('last_edit')) {
+      context.handle(_lastEditMeta,
+          lastEdit.isAcceptableOrUnknown(data['last_edit'], _lastEditMeta));
+    }
+    if (data.containsKey('sort_position')) {
+      context.handle(
+          _sortPositionMeta,
+          sortPosition.isAcceptableOrUnknown(
+              data['sort_position'], _sortPositionMeta));
+    } else if (isInserting) {
+      context.missing(_sortPositionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Slide map(Map<String, dynamic> data, {String tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : null;
+    return Slide.fromData(data, _db, prefix: effectivePrefix);
+  }
+
+  @override
+  $SlidesTable createAlias(String alias) {
+    return $SlidesTable(_db, alias);
+  }
+
+  static TypeConverter<SlideType, int> $converter0 =
+      const EnumIndexConverter<SlideType>(SlideType.values);
+  static TypeConverter<SlideData, String> $converter1 =
+      const SlideDataConverter();
+}
+
 abstract class _$Database extends GeneratedDatabase {
   _$Database(QueryExecutor e) : super(SqlTypeSystem.defaultInstance, e);
   $BriefingsTable _briefings;
   $BriefingsTable get briefings => _briefings ??= $BriefingsTable(this);
+  $SlidesTable _slides;
+  $SlidesTable get slides => _slides ??= $SlidesTable(this);
   BriefingsDao _briefingsDao;
   BriefingsDao get briefingsDao =>
       _briefingsDao ??= BriefingsDao(this as Database);
+  SlidesDao _slidesDao;
+  SlidesDao get slidesDao => _slidesDao ??= SlidesDao(this as Database);
   @override
   Iterable<TableInfo> get allTables => allSchemaEntities.whereType<TableInfo>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [briefings];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [briefings, slides];
 }

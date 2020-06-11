@@ -1,5 +1,8 @@
 import 'package:moor/moor.dart';
+import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/briefings_dao.dart';
+import 'package:ppp/data/moor_db/converters.dart';
+import 'package:ppp/data/moor_db/slides_dao.dart';
 
 part 'database.g.dart';
 
@@ -13,7 +16,21 @@ class Briefings extends Table {
       dateTime().clientDefault(() => DateTime.now())();
 }
 
-@UseMoor(tables: [Briefings], daos: [BriefingsDao])
+class Slides extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get project => integer()
+      .customConstraint('REFERENCES briefings(id) ON DELETE CASCADE')();
+  IntColumn get type => intEnum<SlideType>()();
+  TextColumn get name => text()();
+  TextColumn get content => text().nullable()();
+  TextColumn get data => text().map(const SlideDataConverter()).nullable()();
+  DateTimeColumn get lastEdit =>
+      dateTime().clientDefault(() => DateTime.now())();
+
+  IntColumn get sortPosition => integer()();
+}
+
+@UseMoor(tables: [Briefings, Slides], daos: [BriefingsDao, SlidesDao])
 class Database extends _$Database {
   Database(QueryExecutor e) : super(e);
 

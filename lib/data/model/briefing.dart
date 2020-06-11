@@ -6,9 +6,9 @@ class Briefing {
   int sortPosition;
 
   int get numberOfSlides => 0;
-  bool starred = false;
+  bool starred;
   DateTime get lastEdit => null;
   DateTime get createdAt => null;
 
-  Briefing({@required this.id, @required this.name});
+  Briefing({@required this.id, @required this.name, this.starred = false});
 }
