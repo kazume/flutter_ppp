@@ -60,7 +60,7 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
               },
             );
           }
-          return CircularProgressIndicator();
+          return Center(child: CircularProgressIndicator());
         },
       ),
       floatingActionButton: FloatingActionButton(

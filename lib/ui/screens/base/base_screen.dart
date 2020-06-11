@@ -41,8 +41,14 @@ class BaseScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          leftBottomBarIconButton,
-          rightBottomBarIconButton,
+          Padding(
+            padding: const EdgeInsets.only(left: 2.0),
+            child: leftBottomBarIconButton,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 2.0),
+            child: rightBottomBarIconButton,
+          ),
         ],
       ),
     );
