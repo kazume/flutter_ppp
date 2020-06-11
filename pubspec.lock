@@ -290,12 +290,12 @@ packages:
     source: hosted
     version: "2.1.12"
   intl:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: intl
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "0.16.1"
+    version: "0.15.8"
   io:
     dependency: transitive
     description:
@@ -401,6 +401,13 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.1.1"
+  number_to_words_spelling:
+    dependency: "direct main"
+    description:
+      name: number_to_words_spelling
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "0.0.5"
   open_file:
     dependency: "direct main"
     description:

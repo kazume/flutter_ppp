@@ -27,10 +27,12 @@ dependencies:
   device_info: ^0.4.2+4
   flutter_mailer: ^0.5.0
   google_fonts: ^1.1.0
+  intl: ^0.15.8
   json_annotation: ^3.0.1
   keyboard_visibility: ^0.5.6
   moor: ^3.1.0
   moor_ffi: ^0.6.0
+  number_to_words_spelling: ^0.0.5
   open_file: ^3.0.1
   package_info: ">=0.4.1 <2.0.0"
   path_provider: ^1.6.10
