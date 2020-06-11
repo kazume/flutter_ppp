@@ -24,14 +24,7 @@ class BaseScreen extends StatelessWidget {
       topColor: ColorPalette.primaryColor,
       bottomColor: ColorPalette.primaryColor,
       child: Scaffold(
-        appBar: AppBar(
-          centerTitle: false,
-          title: appBarTitle,
-          elevation: 0.0,
-          actions: [
-            if (kDebugMode) _buildDebugButton(),
-          ],
-        ),
+        appBar: _buildAppBar(),
         body: content,
         floatingActionButton: floatingActionButton,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -42,6 +35,7 @@ class BaseScreen extends StatelessWidget {
 
   Widget _buildBottomAppBar() {
     return BottomAppBar(
+      elevation: 0.0,
       shape: CircularNotchedRectangle(),
       color: ColorPalette.primaryBottomBarColor,
       child: Row(
@@ -57,6 +51,17 @@ class BaseScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildAppBar() {
+    return AppBar(
+      centerTitle: false,
+      title: appBarTitle,
+      elevation: 0.0,
+      actions: [
+        if (kDebugMode) _buildDebugButton(),
+      ],
     );
   }
 
