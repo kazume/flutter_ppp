@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/widgets/colored_safe_area.dart';
 
 class BaseScreen extends StatelessWidget {
   final Widget content;
@@ -18,19 +20,23 @@ class BaseScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        title: appBarTitle,
-        elevation: 0.0,
-        actions: [
-          _buildDebugButton(),
-        ],
+    return ColoredSafeArea(
+      topColor: ColorPalette.primaryColor,
+      bottomColor: ColorPalette.primaryColor,
+      child: Scaffold(
+        appBar: AppBar(
+          centerTitle: false,
+          title: appBarTitle,
+          elevation: 0.0,
+          actions: [
+            if (kDebugMode) _buildDebugButton(),
+          ],
+        ),
+        body: content,
+        floatingActionButton: floatingActionButton,
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        bottomNavigationBar: _buildBottomAppBar(),
       ),
-      body: content,
-      floatingActionButton: floatingActionButton,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      bottomNavigationBar: _buildBottomAppBar(),
     );
   }
 

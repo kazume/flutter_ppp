@@ -190,6 +190,7 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
             ),
           ),
           content: TextField(
+            textCapitalization: TextCapitalization.characters,
             style: GoogleFonts.oswald(
               textStyle: TextStyle(
                 fontSize: 16.0,
