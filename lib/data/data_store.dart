@@ -1,1 +1,69 @@
-class DataStore {}
+import 'dart:io';
+
+import 'package:moor/moor.dart';
+import 'package:moor_ffi/moor_ffi.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:ppp/data/converters.dart';
+import 'package:ppp/data/model/briefing.dart';
+import 'package:ppp/data/moor_db/database.dart' as db;
+
+class DataStore {
+  // ignore: unused_element
+  DataStore._();
+
+  db.Database _db;
+
+  DataStore.inMemory() {
+    print('in memory DB');
+
+    _db = db.Database(VmDatabase.memory(logStatements: true));
+    _db.briefingsDao.watchAll().listen((event) {
+      print('we have now ${event.length} briefings.');
+    });
+  }
+
+  LazyDatabase _openConnection(String fileName) {
+    // the LazyDatabase util lets us find the right location for the file async.
+    return LazyDatabase(() async {
+      // put the database file, called db.sqlite here, into the documents folder
+      // for your app.
+      final dbFolder = await getApplicationDocumentsDirectory();
+      final file = File(p.join(dbFolder.path, fileName));
+      return VmDatabase(file);
+    });
+  }
+
+  DataStore.withFile(String fileName) {
+    print('loading DB "$fileName"');
+    _db = db.Database(_openConnection(fileName));
+  }
+
+  Future<int> insertBriefingsDummy() => _db.briefingsDao.insertDummy();
+
+  // Briefings
+  Stream<List<Briefing>> watchAllBriefings() {
+    final dbBriefings = _db.briefingsDao.watchAll();
+    final mapped =
+        dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
+    return mapped;
+  }
+
+  Future<List<Briefing>> getAllBriefings() async {
+    final dbBriefings = await _db.briefingsDao.getAll();
+    final mapped = dbBriefings.map((e) => fromDatabase(e)).toList();
+    return mapped;
+  }
+
+  Future<Briefing> createBriefing(String name) async {
+    final insertedId = await _db.briefingsDao.create(name);
+    final dbBriefing = await _db.briefingsDao.get(insertedId);
+    return fromDatabase(dbBriefing);
+  }
+
+  Future<Briefing> getBriefing(int id) async {
+    return fromDatabase(await _db.briefingsDao.get(id));
+  }
+
+  Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
+}

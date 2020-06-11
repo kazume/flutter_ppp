@@ -1,8 +1,39 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/data_store.dart';
+import 'package:ppp/data/model/briefing.dart';
+import 'package:ppp/data/model/slide.dart';
+import 'package:rxdart/rxdart.dart';
 
 class Repository {
   final DataStore dataStore;
 
   Repository({@required this.dataStore});
+
+  // Briefings
+  Future<List<Briefing>> allBriefings() => dataStore.getAllBriefings();
+  ValueStream<List<Briefing>> watchAllBriefings() {
+    final stream = dataStore.watchAllBriefings();
+    final valueStream = ValueConnectableStream(stream);
+    _streamSubscriptions.add(valueStream.connect());
+    return valueStream;
+  }
+
+  Future<Briefing> createBriefing(String name) =>
+      dataStore.createBriefing(name);
+  Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
+  Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
+
+  // Slides
+  ValueStream<List<Slide>> getAllSlidesForBriefing(int id) => null;
+
+  List<StreamSubscription> _streamSubscriptions = List();
+
+  // cleanup
+  void dispose() {
+    for (final subscription in _streamSubscriptions) {
+      subscription.cancel();
+    }
+  }
 }
