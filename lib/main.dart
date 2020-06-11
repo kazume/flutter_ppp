@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/app/syncfusion_license.dart';
 import 'package:ppp/data/data_store.dart';
@@ -26,7 +27,14 @@ class AppProviders extends StatelessWidget {
         title: 'Flutter Demo',
         theme: ThemeData(
           primaryColor: ColorPalette.primaryColor,
+          accentColor: ColorPalette.accentColor,
           scaffoldBackgroundColor: ColorPalette.scaffoldBackgroundColor,
+          //textSelectionColor: blue[300],
+          //textSelectionHandleColor: blue[700],
+          cupertinoOverrideTheme: CupertinoThemeData(
+            primaryColor: ColorPalette.accentColor,
+          ),
+          cursorColor: ColorPalette.accentColor,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
         home: BriefingOverviewScreen(),

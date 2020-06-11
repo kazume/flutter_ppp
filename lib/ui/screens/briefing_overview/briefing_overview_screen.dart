@@ -5,6 +5,7 @@ import 'package:ppp/app/extensions.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/base/base_screen.dart';
 import 'package:ppp/ui/screens/briefing_overview/briefung_overview_bloc.dart';
 import 'package:provider/provider.dart';
@@ -69,8 +70,11 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
         ),
         backgroundColor: ColorPalette.primaryFloatingActionBarColor,
         elevation: 0.0,
-        onPressed: () {
-          _overviewBloc.repository.createBriefing('name');
+        onPressed: () async {
+          final name = await _showAddDialog();
+          if (name != null) {
+            _overviewBloc.repository.createBriefing(name);
+          }
         },
       ),
       leftBottomBarIconButton: IconButton(
@@ -139,7 +143,7 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
                         Row(
                           children: <Widget>[
                             Text(
-                              'last edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
+                              'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
                                 textStyle: TextStyle(
                                   fontSize: 12.0,
@@ -149,7 +153,9 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
                             ),
                             SizedBox(width: 10.0),
                             Icon(
-                              briefing.starred == true ? Icons.star : Icons.star_border,
+                              briefing.starred == true
+                                  ? Icons.star
+                                  : Icons.star_border,
                               size: 14.0,
                               color: ColorPalette.primaryTextColor,
                             )
@@ -164,6 +170,65 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<String> _showAddDialog() async {
+    return await showDialog(
+      context: context,
+      builder: (context) {
+        final textFieldController = TextEditingController();
+        return AlertDialog(
+          shape: pppDialogShape,
+          title: Text(
+            'New briefing',
+            style: GoogleFonts.roboto(
+              textStyle: TextStyle(
+                fontSize: 20.0,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          content: TextField(
+            style: GoogleFonts.oswald(
+              textStyle: TextStyle(
+                fontSize: 16.0,
+              ),
+            ),
+            controller: textFieldController,
+            autofocus: true,
+          ),
+          actions: [
+            FlatButton(
+              child: Text(
+                'CANCEL',
+                style: GoogleFonts.roboto(
+                  textStyle: TextStyle(
+                    color: ColorPalette.primaryTextColor,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            FlatButton(
+              child: Text(
+                'CREATE',
+                style: GoogleFonts.roboto(
+                  textStyle: TextStyle(
+                    color: ColorPalette.accentColor,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              onPressed: () =>
+                  Navigator.of(context).pop(textFieldController.text),
+            ),
+          ],
+        );
+      },
     );
   }
 }
