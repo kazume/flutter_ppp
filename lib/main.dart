@@ -9,6 +9,8 @@ import 'package:syncfusion_flutter_core/core.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  //debugPaintSizeEnabled = true;
+  //debugPaintLayerBordersEnabled = true;
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
   final dataStore = DataStore.inMemory();
 

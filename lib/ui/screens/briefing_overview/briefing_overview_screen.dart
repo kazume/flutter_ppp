@@ -7,7 +7,9 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/base/base_screen.dart';
+import 'package:ppp/ui/screens/briefing/briefing_screen.dart';
 import 'package:ppp/ui/screens/briefing_overview/briefung_overview_bloc.dart';
+import 'package:ppp/ui/screens/slide_add/add_slide_screen.dart';
 import 'package:provider/provider.dart';
 
 class BriefingOverviewScreen extends StatefulWidget {
@@ -103,70 +105,87 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
     return Dismissible(
       onDismissed: (_) => _overviewBloc.repository.deleteBriefing(briefing.id),
       key: Key(briefing.id.toString()),
-      child: Container(
-        height: 192,
-        color: backgroundColor,
-        child: Padding(
-          padding: const EdgeInsets.only(left: 16.0),
-          child: Stack(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 36),
-                child: Text(
-                  briefing.name.toUpperCase(),
-                  style: GoogleFonts.oswald(
-                    textStyle: TextStyle(
-                      fontSize: 30.0,
-                      fontWeight: FontWeight.w300,
+      child: GestureDetector(
+        onTap: () async {
+          if (briefing.numberOfSlides == 0) {
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (BuildContext context) {
+              return AddSlideScreen(briefingId: briefing.id);
+            }));
+          } else {
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (BuildContext context) {
+              return BriefingScreen(briefingId: briefing.id);
+            }));
+          }
+        },
+        child: Container(
+          height: 210,
+          color: backgroundColor,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 36),
+                  child: Text(
+                    briefing.name.toUpperCase(),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                    style: GoogleFonts.oswald(
+                      textStyle: TextStyle(
+                        fontSize: 30.0,
+                        fontWeight: FontWeight.w300,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 27.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '${briefing.numberOfSlides} $slidesWord',
-                          style: GoogleFonts.oswald(
-                            textStyle: TextStyle(
-                              fontSize: 16.0,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Row(
-                          children: <Widget>[
-                            Text(
-                              'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
-                              style: GoogleFonts.roboto(
-                                textStyle: TextStyle(
-                                  fontSize: 12.0,
-                                  //fontWeight: FontWeight.w300,
-                                ),
+                Positioned(
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 27.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${briefing.numberOfSlides} $slidesWord',
+                            style: GoogleFonts.oswald(
+                              textStyle: TextStyle(
+                                fontSize: 16.0,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
-                            SizedBox(width: 10.0),
-                            Icon(
-                              briefing.starred == true
-                                  ? Icons.star
-                                  : Icons.star_border,
-                              size: 14.0,
-                              color: ColorPalette.primaryTextColor,
-                            )
-                          ],
-                        ),
-                      ],
+                          ),
+                          Row(
+                            children: <Widget>[
+                              Text(
+                                'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
+                                style: GoogleFonts.roboto(
+                                  textStyle: TextStyle(
+                                    fontSize: 12.0,
+                                    //fontWeight: FontWeight.w300,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 10.0),
+                              Icon(
+                                briefing.starred == true
+                                    ? Icons.star
+                                    : Icons.star_border,
+                                size: 14.0,
+                                color: ColorPalette.primaryTextColor,
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
