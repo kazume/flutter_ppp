@@ -47,6 +47,33 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     return numberDeleted == 1;
   }
 
+  Stream<BriefingWithStats> watchWithStats(int id) {
+    final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
+    final countSlides = slides.id.count();
+
+    final query = select(briefings).join([
+      leftOuterJoin(
+        slides,
+        slides.briefing.equalsExp(briefings.id),
+      ),
+    ]);
+
+    query
+      ..addColumns([maxLastEdit, countSlides])
+      ..where(briefings.id.equals(id));
+
+    return query.watchSingle().map((row) {
+      final briefing = row.readTable(briefings);
+      final count = row.read(countSlides);
+      final lastEdit = row.read(maxLastEdit);
+      final lastEditDateTime = (lastEdit != null)
+          ? DateTime.fromMillisecondsSinceEpoch(lastEdit * 1000)
+          : null;
+
+      return BriefingWithStats(briefing, lastEditDateTime, count);
+    });
+  }
+
   Stream<List<BriefingWithStats>> watchAllWithStats() {
     final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
     final countSlides = slides.id.count();

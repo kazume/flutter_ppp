@@ -40,6 +40,7 @@ class Repository {
   Future<Slide> addTextSlideForBriefing(int id) => dataStore.createSlide(
       id, 'Text Slide', SlideType.Text,
       content: '${LoremText().paragraph(20)}\n${LoremText().paragraph(30)}');
+
   Future<Slide> addChartSlideForBriefing(int id) =>
       dataStore.createSlide(id, 'Chart Slide', SlideType.Chart);
 

@@ -50,6 +50,10 @@ class DataStore {
     return mapped;
   }
 
+  Stream<Briefing> watchBriefing(int id) {
+    return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
+  }
+
   Future<List<Briefing>> getAllBriefings() async {
     final dbBriefings = await _db.briefingsDao.getAll();
     final mapped = dbBriefings.map((e) => fromDatabase(e)).toList();
