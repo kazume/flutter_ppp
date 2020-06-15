@@ -74,6 +74,12 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     });
   }
 
+  Future<bool> rename(int id, String to) async {
+    return 1 ==
+        await (update(briefings)..where((briefing) => briefing.id.equals(id)))
+            .write(BriefingsCompanion(name: Value(to)));
+  }
+
   Future<int> insertDummy() async => into(briefings)
       .insert(BriefingsCompanion.insert(name: 'Dummy', sortPosition: 0));
 }

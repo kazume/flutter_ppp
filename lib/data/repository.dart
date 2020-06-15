@@ -30,8 +30,12 @@ class Repository {
 
   Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
 
+  Future<bool> renameBriefing(int id, String newName) =>
+      dataStore.renameBriefing(id, newName);
+
   // Slides
-  ValueStream<List<Slide>> getAllSlidesForBriefing(int id) => null;
+  Stream<List<Slide>> getAllSlidesForBriefing(int id) =>
+      dataStore.watchAllSlidesForBriefing(id);
 
   Future<Slide> addTextSlideForBriefing(int id) => dataStore.createSlide(
       id, 'Text Slide', SlideType.Text,

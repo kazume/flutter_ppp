@@ -12,7 +12,7 @@ void main() {
   //debugPaintSizeEnabled = true;
   //debugPaintLayerBordersEnabled = true;
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
-  final dataStore = DataStore.inMemory();
+  final dataStore = DataStore.withFile('ppp.db');
 
   // futures to wait for during splash
   final minimumSplashDelay = Future.delayed(Duration(milliseconds: 1500));

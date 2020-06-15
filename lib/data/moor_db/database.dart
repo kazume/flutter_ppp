@@ -43,5 +43,13 @@ class Database extends _$Database {
   Database(QueryExecutor e) : super(e);
 
   @override
+  // TODO: implement migration
+  MigrationStrategy get migration => MigrationStrategy(
+        beforeOpen: (OpeningDetails details) async {
+          await customStatement('PRAGMA foreign_keys = ON;');
+        },
+      );
+
+  @override
   int get schemaVersion => 1;
 }

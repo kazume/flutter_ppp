@@ -30,6 +30,7 @@ class DataStore {
       // for your app.
       final dbFolder = await getApplicationDocumentsDirectory();
       final file = File(p.join(dbFolder.path, fileName));
+      print('DB is at ${file.path}');
       return VmDatabase(file);
     });
   }
@@ -67,6 +68,9 @@ class DataStore {
 
   Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
 
+  Future<bool> renameBriefing(int id, String newName) =>
+      _db.briefingsDao.rename(id, newName);
+
   // Slides
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
       {String content}) async {
@@ -75,4 +79,8 @@ class DataStore {
     final dbSlide = await _db.slidesDao.get(insertId);
     return slideFromDatabase(dbSlide);
   }
+
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+      _db.slidesDao.watchAllSlidesForBriefing(id).map(
+          (list) => list.map((dbSlide) => slideFromDatabase(dbSlide)).toList());
 }

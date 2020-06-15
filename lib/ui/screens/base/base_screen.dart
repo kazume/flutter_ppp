@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/screens/debug/cs_debug_screen.dart';
 import 'package:ppp/ui/widgets/colored_safe_area.dart';
 
 class BaseScreen extends StatelessWidget {
@@ -24,7 +25,7 @@ class BaseScreen extends StatelessWidget {
       topColor: ColorPalette.primaryColor,
       bottomColor: ColorPalette.primaryColor,
       child: Scaffold(
-        appBar: _buildAppBar(),
+        appBar: _buildAppBar(context),
         body: content,
         floatingActionButton: floatingActionButton,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -54,21 +55,23 @@ class BaseScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar() {
+  Widget _buildAppBar(BuildContext context) {
     return AppBar(
       centerTitle: false,
       title: appBarTitle,
       elevation: 0.0,
       actions: [
-        if (kDebugMode) _buildDebugButton(),
+        if (kDebugMode) _buildDebugButton(context),
       ],
     );
   }
 
-  Widget _buildDebugButton() {
+  Widget _buildDebugButton(BuildContext context) {
     return IconButton(
       icon: Icon(Icons.bug_report),
       onPressed: () {
+        Navigator.push(
+            context, MaterialPageRoute(builder: (_) => CsDebugScreen()));
         print('debug me');
       },
     );

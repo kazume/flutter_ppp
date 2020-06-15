@@ -20,4 +20,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<Slide> get(int id) =>
       (select(slides)..where((slide) => slide.id.equals(id))).getSingle();
+
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+      (select(slides)..where((slide) => slide.briefing.equals(id))).watch();
 }

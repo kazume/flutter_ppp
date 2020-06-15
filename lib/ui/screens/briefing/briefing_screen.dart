@@ -38,12 +38,20 @@ class _BriefingScreenState extends State<BriefingScreen> {
         body: StreamBuilder<List<Slide>>(
             stream: briefingBloc.slides,
             builder: (context, snapshot) {
+              if (!snapshot.hasData) return Container();
               return PageView(
                 controller: pageController,
                 children: snapshot.data
                     .map(
                       (slide) => Center(
-                        child: Text(slide.name),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(slide.name),
+                            SizedBox(height: 12),
+                            Text(slide.content),
+                          ],
+                        ),
                       ),
                     )
                     .toList(),
