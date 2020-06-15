@@ -36,7 +36,7 @@ class Repository {
       dataStore.renameBriefing(id, newName);
 
   // Slides
-  Stream<List<Slide>> getAllSlidesForBriefing(int id) =>
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       dataStore.watchAllSlidesForBriefing(id);
 
   Future<Slide> addTextSlideForBriefing(int id) => dataStore.createSlide(
@@ -45,6 +45,16 @@ class Repository {
 
   Future<Slide> addChartSlideForBriefing(int id) =>
       dataStore.createSlide(id, 'Chart Slide', SlideType.Chart);
+
+  Future<bool> renameSlide(int id, String to) => dataStore.renameSlide(id, to);
+
+  Future<bool> updateSlideContent(int id, String to) =>
+      dataStore.changeSlideContent(id, to);
+
+  Future<bool> updateSlideData(int id, SlideData data) =>
+      dataStore.updateSlideData(id, data);
+
+  Future<bool> deleteSlide(int id) => dataStore.deleteSlide(id);
 
   // cleanup
   void dispose() {

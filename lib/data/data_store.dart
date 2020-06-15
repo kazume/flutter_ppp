@@ -40,8 +40,6 @@ class DataStore {
     _db = db.Database(_openConnection(fileName));
   }
 
-  Future<int> insertBriefingsDummy() => _db.briefingsDao.insertDummy();
-
   // Briefings
   Stream<List<Briefing>> watchAllBriefings() {
     final dbBriefings = _db.briefingsDao.watchAllWithStats();
@@ -53,6 +51,8 @@ class DataStore {
   Stream<Briefing> watchBriefing(int id) {
     return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
   }
+
+  // TODO: update all briefing calls to include the stats!
 
   Future<List<Briefing>> getAllBriefings() async {
     final dbBriefings = await _db.briefingsDao.getAll();
@@ -84,7 +84,21 @@ class DataStore {
     return slideFromDatabase(dbSlide);
   }
 
+  Future<Slide> getSlide(int id) async =>
+      slideFromDatabase(await _db.slidesDao.get(id));
+
   Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       _db.slidesDao.watchAllSlidesForBriefing(id).map(
           (list) => list.map((dbSlide) => slideFromDatabase(dbSlide)).toList());
+
+  Future<bool> renameSlide(int id, String toName) =>
+      _db.slidesDao.rename(id, toName);
+
+  Future<bool> changeSlideContent(int id, String content) =>
+      _db.slidesDao.changeContent(id, content);
+
+  Future<bool> updateSlideData(int id, SlideData data) =>
+      _db.slidesDao.updateData(id, data);
+
+  Future<bool> deleteSlide(int id) => _db.slidesDao.remove(id);
 }

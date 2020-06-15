@@ -14,7 +14,7 @@ class BriefingBloc {
         .getBriefing(briefingId)
         .then((briefing) => _briefing.add(briefing));
     repository
-        .getAllSlidesForBriefing(briefingId)
+        .watchAllSlidesForBriefing(briefingId)
         .listen((slides) => _slides.add(slides));
   }
 

@@ -3,21 +3,6 @@ import 'package:ppp/data/data_store.dart';
 import 'package:ppp/data/repository.dart';
 
 void main() {
-  test('inMem usable', () async {
-    final dataStore = DataStore.inMemory();
-    final repository = Repository(dataStore: dataStore);
-
-    assert(repository != null);
-
-    int id = await dataStore.insertBriefingsDummy();
-    print('inserted Briefing #$id');
-
-    final firstResult = await dataStore.watchAllBriefings().first;
-    for (var b in firstResult) {
-      print('>> $b');
-    }
-  });
-
   test('briefings methods', () async {
     final dataStore = DataStore.inMemory(logSql: true);
     final repository = Repository(dataStore: dataStore);

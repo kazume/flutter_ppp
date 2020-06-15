@@ -57,4 +57,9 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       1 ==
       await (update(slides)..where((slide) => slide.id.equals(id)))
           .write(SlidesCompanion(data: Value(data)));
+
+  Future<bool> remove(int id) async =>
+      1 == await (delete(slides)..where((slide) => slide.id.equals(id))).go();
+
+  // TODO: [cs] re-ordering of slides -- check the moor api on that
 }
