@@ -28,6 +28,8 @@ class Repository {
 
   Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
 
+  Stream<Briefing> watchBriefing(int id) => dataStore.watchBriefing(id);
+
   Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
 
   Future<bool> renameBriefing(int id, String newName) =>
