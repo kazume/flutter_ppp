@@ -60,7 +60,7 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
               },
             );
           }
-          return CircularProgressIndicator();
+          return Center(child: CircularProgressIndicator());
         },
       ),
       floatingActionButton: FloatingActionButton(
@@ -190,6 +190,7 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
             ),
           ),
           content: TextField(
+            textCapitalization: TextCapitalization.characters,
             style: GoogleFonts.oswald(
               textStyle: TextStyle(
                 fontSize: 16.0,
