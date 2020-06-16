@@ -39,9 +39,12 @@ class Repository {
   Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       dataStore.watchAllSlidesForBriefing(id);
 
+  Future<List<Slide>> getAllSlidesForBriefing(int id) =>
+      dataStore.getAllSlidesForBriefing(id);
+
   Future<Slide> addTextSlideForBriefing(int id) => dataStore.createSlide(
       id, 'Text Slide', SlideType.Text,
-      content: '${LoremText().paragraph(20)}\n${LoremText().paragraph(30)}');
+      content: '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
 
   Future<Slide> addChartSlideForBriefing(int id) =>
       dataStore.createSlide(id, 'Chart Slide', SlideType.Chart);
@@ -62,4 +65,11 @@ class Repository {
       subscription.cancel();
     }
   }
+
+  Future<void> moveSlideInBriefing(
+          int briefingId, int slideId, int oldPos, int newPos) =>
+      dataStore.moveSlide(briefingId, slideId, oldPos, newPos);
+
+  //TODO: delete me once final?
+  void setSlidePosition(int id, int i) => dataStore.setSlidePosition(id, i);
 }

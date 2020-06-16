@@ -87,9 +87,9 @@ class DataStore {
   Future<Slide> getSlide(int id) async =>
       slideFromDatabase(await _db.slidesDao.get(id));
 
-  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
-      _db.slidesDao.watchAllSlidesForBriefing(id).map(
-          (list) => list.map((dbSlide) => slideFromDatabase(dbSlide)).toList());
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) => _db.slidesDao
+      .watchAllForBriefing(id)
+      .map((list) => list.map(slideFromDatabase).toList());
 
   Future<bool> renameSlide(int id, String toName) =>
       _db.slidesDao.rename(id, toName);
@@ -101,4 +101,14 @@ class DataStore {
       _db.slidesDao.updateData(id, data);
 
   Future<bool> deleteSlide(int id) => _db.slidesDao.remove(id);
+
+  Future<List<Slide>> getAllSlidesForBriefing(int id) async {
+    final dbSlides = await _db.slidesDao.getAllForBriefing(id);
+    return dbSlides.map(slideFromDatabase).toList();
+  }
+
+  Future<void> moveSlide(int briefingId, int slideId, int oldPos, int newPos) =>
+      _db.slidesDao.move(briefingId, slideId, oldPos, newPos);
+
+  setSlidePosition(int id, int i) => _db.slidesDao.setPosition(id, i);
 }

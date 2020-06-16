@@ -38,7 +38,10 @@ class BriefingWithStats {
   BriefingWithStats(this.briefing, this.lastEdit, this.slidesCount);
 }
 
-@UseMoor(tables: [Briefings, Slides], daos: [BriefingsDao, SlidesDao])
+@UseMoor(
+    include: {'queries.moor'},
+    tables: [Briefings, Slides],
+    daos: [BriefingsDao, SlidesDao])
 class Database extends _$Database {
   Database(QueryExecutor e) : super(e);
 

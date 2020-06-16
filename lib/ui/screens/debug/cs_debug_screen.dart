@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:provider/provider.dart';
 
@@ -43,9 +44,52 @@ class CsDebugScreen extends StatelessWidget {
                 RaisedButton(onPressed: () {}, child: Text('table')),
               ],
             ),
+            Text('some more debug actions...'),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: <Widget>[
+                RaisedButton(
+                    onPressed: () => _renameAt2(context),
+                    child: Text('repair #3')),
+                RaisedButton(onPressed: () {}, child: Text('')),
+                RaisedButton(onPressed: () {}, child: Text('')),
+              ],
+            ),
+            Divider(),
+            StreamBuilder<List<Slide>>(
+              stream: repository.watchAllSlidesForBriefing(3),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) return Container();
+                return Container(
+                  height: 500,
+                  child: ReorderableListView(
+                    onReorder: (oldPos, newPos) =>
+                        repository.moveSlideInBriefing(
+                            3, snapshot.data[oldPos].id, oldPos, newPos),
+                    children: snapshot.data
+                        .map((slide) => ListTile(
+                            key: ValueKey(slide.id),
+                            title: Text(slide.name),
+                            trailing: Text('${slide.sortPosition}')))
+                        .toList(),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
     );
+  }
+
+  _renameAt2(BuildContext context) {
+    final repo = Provider.of<Repository>(context, listen: false);
+    repo.getAllSlidesForBriefing(3).then((slides) {
+      print('we have ${slides.length} slides');
+      for (final i in List<int>.generate(slides.length, (index) => index)) {
+        repo.renameSlide(slides[i].id, 'slide #$i');
+        repo.setSlidePosition(slides[i].id, i);
+      }
+    });
   }
 }

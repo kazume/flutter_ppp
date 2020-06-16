@@ -1,0 +1,5 @@
+import 'database.dart';
+
+updateSlidePosition(:updateValue AS INTEGER): UPDATE slides
+    SET sort_position = sort_position + :updateValue
+    WHERE briefing = :briefing AND sort_position >= :lowerBound AND sort_position <= :upperBound;

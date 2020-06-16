@@ -801,6 +801,21 @@ abstract class _$Database extends GeneratedDatabase {
       _briefingsDao ??= BriefingsDao(this as Database);
   SlidesDao _slidesDao;
   SlidesDao get slidesDao => _slidesDao ??= SlidesDao(this as Database);
+  Future<int> updateSlidePosition(
+      int updateValue, int briefing, int lowerBound, int upperBound) {
+    return customUpdate(
+      'UPDATE slides\n    SET sort_position = sort_position + :updateValue\n    WHERE briefing = :briefing AND sort_position >= :lowerBound AND sort_position <= :upperBound',
+      variables: [
+        Variable.withInt(updateValue),
+        Variable.withInt(briefing),
+        Variable.withInt(lowerBound),
+        Variable.withInt(upperBound)
+      ],
+      updates: {slides},
+      updateKind: UpdateKind.update,
+    );
+  }
+
   @override
   Iterable<TableInfo> get allTables => allSchemaEntities.whereType<TableInfo>();
   @override
