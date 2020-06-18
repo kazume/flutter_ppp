@@ -19,6 +19,7 @@ enum SlideType {
 
 class Slide {
   int id;
+  int briefingId;
   SlideType type;
 
   String name;
@@ -27,7 +28,11 @@ class Slide {
   DateTime lastEdit;
   int sortPosition;
 
-  Slide({@required this.id, @required this.type, @required this.name});
+  Slide(
+      {@required this.id,
+      @required this.briefingId,
+      @required this.type,
+      @required this.name});
 }
 
 // Slide content
