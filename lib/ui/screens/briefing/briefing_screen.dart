@@ -68,13 +68,61 @@ class _BriefingScreenState extends State<BriefingScreen> {
   }
 
   Widget _createSomeChartFrom(Slide slide) {
+    print('slide.data.xLabels = ${slide.data.xAxisLabels}');
     return Container(
       child: Column(
         children: <Widget>[
           text(slide.briefingId),
           text(slide.type),
           text(slide.data),
+          text(slide.data.tableRows),
           _chartFrom(slide),
+          Wrap(
+            spacing: 12.0,
+            children: <Widget>[
+              OutlineButton(
+                  child: Text('try something'),
+                  onPressed: () {
+                    slide.data.addSeries('TEST');
+                    final labels = ['JAN', 'FEB', 'MAR', 'APR', 'MAY'];
+                    labels.forEach((e) => slide.data.addX(e));
+                    final values = <double>[35800, 36300, 21240, 3960, 5400];
+                    List.generate(
+                        values.length,
+                        (i) => slide.data.setYValue(
+                            slide.data.ySeriesNames.length - 1, i, values[i]));
+
+                    repository.updateSlideDataOf(slide);
+                  }),
+              OutlineButton(
+                  child: Text('remove Series'),
+                  onPressed: () {
+                    slide.data.removeSeries(0);
+                    repository.updateSlideDataOf(slide);
+                  }),
+              OutlineButton(
+                  child: Text('add X'),
+                  onPressed: () async {
+                    slide.data.addX('JUN');
+                    await repository.updateSlideDataOf(slide);
+                  }),
+              OutlineButton(
+                  child: Text('remove last X'),
+                  onPressed: () async {
+                    slide.data.removeX(slide.data.xAxisLabels.length - 1);
+                    await repository.updateSlideDataOf(slide);
+                  }),
+              OutlineButton(
+                  child: Text('add 1 val at end'),
+                  onPressed: () async {
+                    if ((slide?.data?.ySeries?.length ?? 0) > 0) {
+                      final lastPos = slide.data.ySeries[0].length;
+                      slide.data.setYValue(0, lastPos, 12345.0);
+                      await repository.updateSlideDataOf(slide);
+                    }
+                  }),
+            ],
+          ),
         ],
       ),
     );

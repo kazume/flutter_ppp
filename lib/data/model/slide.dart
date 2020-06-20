@@ -56,14 +56,53 @@ class SlideData {
   List<String> xAxisLabels;
   List<String> ySeriesNames;
   List<List<double>> ySeries;
+  SlideData.chart(this.xAxisLabels, this.ySeriesNames, this.ySeries);
+  bool get hasChart =>
+      (xAxisLabels != null && ySeriesNames != null && ySeries != null);
+  void addX(String label) {
+    xAxisLabels.add(label);
+  }
+
+  void removeX(int index) {
+    if (index < xAxisLabels.length) {
+      xAxisLabels.removeAt(index);
+      for (final y in ySeries) {
+        if (index < y.length) y.removeAt(index);
+      }
+    }
+  }
+
+  void addSeries(String name) {
+    ySeriesNames.add(name);
+    ySeries.add(<double>[]);
+  }
+
+  void removeSeries(int index) {
+    if (index < ySeriesNames.length) {
+      ySeriesNames.removeAt(index);
+      ySeries.removeAt(index);
+    }
+  }
+
+  void setYValue(int seriesIndex, int index, double value) {
+    if (seriesIndex < ySeries.length) {
+      if (index < ySeries[seriesIndex].length) {
+        ySeries[seriesIndex][index] = value;
+      } else if (index == ySeries[seriesIndex].length) {
+        ySeries[seriesIndex].add(value);
+      }
+    }
+  }
 
   // fot type table 30/70:
   List<TableRow> tableRows;
+  SlideData.table(this.tableRows);
+  bool get hasTable => (tableRows != null);
 
   // add other types here...
+
+  // one full constructor needed for JSON generation
   SlideData(this.xAxisLabels, this.ySeriesNames, this.ySeries, this.tableRows);
-  SlideData.chart(this.xAxisLabels, this.ySeriesNames, this.ySeries);
-  SlideData.table(this.tableRows);
 
   factory SlideData.fromJson(Map<String, dynamic> json) =>
       _$SlideDataFromJson(json);

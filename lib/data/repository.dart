@@ -57,6 +57,9 @@ class Repository {
   Future<bool> updateSlideData(int id, SlideData data) =>
       dataStore.updateSlideData(id, data);
 
+  Future<bool> updateSlideDataOf(Slide slide) =>
+      dataStore.updateSlideData(slide.id, slide.data);
+
   Future<bool> deleteSlide(int id) => dataStore.deleteSlide(id);
 
   Future<void> moveSlide(Slide slide, int from, int to) =>
