@@ -25,10 +25,11 @@ SlideData _$SlideDataFromJson(Map<String, dynamic> json) {
     (json['ySeries'] as List)
         ?.map((e) => (e as List)?.map((e) => (e as num)?.toDouble())?.toList())
         ?.toList(),
-  )..tableRows = (json['tableRows'] as List)
-      ?.map((e) =>
-          e == null ? null : TableRow.fromJson(e as Map<String, dynamic>))
-      ?.toList();
+    (json['tableRows'] as List)
+        ?.map((e) =>
+            e == null ? null : TableRow.fromJson(e as Map<String, dynamic>))
+        ?.toList(),
+  );
 }
 
 Map<String, dynamic> _$SlideDataToJson(SlideData instance) => <String, dynamic>{

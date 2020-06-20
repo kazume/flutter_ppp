@@ -19,7 +19,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   }
 
   Future<int> create(int briefingId, SlideType type, String name,
-      {String content}) async {
+      {String content, SlideData data}) async {
     final insertPosition = (await _maxSortPosition(briefingId)) ?? -1;
 
     var insertCompanion = SlidesCompanion.insert(
@@ -30,6 +30,9 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
     if (content != null) {
       insertCompanion = insertCompanion.copyWith(content: Value(content));
+    }
+    if (data != null) {
+      insertCompanion = insertCompanion.copyWith(data: Value(data));
     }
 
     return into(slides).insert(insertCompanion);

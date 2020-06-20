@@ -31,7 +31,11 @@ Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefing) {
 }
 
 Slide slideFromDatabase(db.Slide slide) {
-  var s = Slide(id: slide.id, name: slide.name, type: slide.type);
+  var s = Slide(
+      id: slide.id,
+      briefingId: slide.briefing,
+      name: slide.name,
+      type: slide.type);
   s.content = slide.content;
   s.sortPosition = slide.sortPosition;
   s.lastEdit = slide.lastEdit;

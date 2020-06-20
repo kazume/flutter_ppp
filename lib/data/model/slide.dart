@@ -61,8 +61,9 @@ class SlideData {
   List<TableRow> tableRows;
 
   // add other types here...
-
-  SlideData(this.xAxisLabels, this.ySeriesNames, this.ySeries);
+  SlideData(this.xAxisLabels, this.ySeriesNames, this.ySeries, this.tableRows);
+  SlideData.chart(this.xAxisLabels, this.ySeriesNames, this.ySeries);
+  SlideData.table(this.tableRows);
 
   factory SlideData.fromJson(Map<String, dynamic> json) =>
       _$SlideDataFromJson(json);

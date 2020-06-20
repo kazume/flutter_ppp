@@ -78,8 +78,15 @@ class DataStore {
   // Slides
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
       {String content}) async {
-    final insertId =
-        await _db.slidesDao.create(briefingId, type, name, content: content);
+    final emptySlideData = SlideData.chart([], [], []);
+
+    final insertId = await _db.slidesDao.create(
+      briefingId,
+      type,
+      name,
+      content: content,
+      data: emptySlideData,
+    );
     final dbSlide = await _db.slidesDao.get(insertId);
     return slideFromDatabase(dbSlide);
   }
@@ -109,6 +116,4 @@ class DataStore {
 
   Future<void> moveSlide(int briefingId, int slideId, int oldPos, int newPos) =>
       _db.slidesDao.move(briefingId, slideId, oldPos, newPos);
-
-  setSlidePosition(int id, int i) => _db.slidesDao.setPosition(id, i);
 }

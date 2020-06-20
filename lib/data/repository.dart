@@ -59,17 +59,13 @@ class Repository {
 
   Future<bool> deleteSlide(int id) => dataStore.deleteSlide(id);
 
+  Future<void> moveSlide(Slide slide, int from, int to) =>
+      dataStore.moveSlide(slide.briefingId, slide.id, from, to);
+
   // cleanup
   void dispose() {
     for (final subscription in _streamSubscriptions) {
       subscription.cancel();
     }
   }
-
-  Future<void> moveSlideInBriefing(
-          int briefingId, int slideId, int oldPos, int newPos) =>
-      dataStore.moveSlide(briefingId, slideId, oldPos, newPos);
-
-  //TODO: delete me once final?
-  void setSlidePosition(int id, int i) => dataStore.setSlidePosition(id, i);
 }
