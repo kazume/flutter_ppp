@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/screens/bottom_bar_screen.dart';
+import 'package:ppp/ui/widgets/bottom_bar_screen.dart';
 import 'package:ppp/ui/screens/briefing/briefing_screen_bloc.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:provider/provider.dart';

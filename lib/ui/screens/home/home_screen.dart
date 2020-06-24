@@ -7,7 +7,7 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/add_slide/add_slide_screen.dart';
-import 'package:ppp/ui/screens/bottom_bar_screen.dart';
+import 'package:ppp/ui/widgets/bottom_bar_screen.dart';
 import 'package:ppp/ui/screens/briefing/briefing_screen.dart';
 import 'package:ppp/ui/screens/home/home_screen_bloc.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
