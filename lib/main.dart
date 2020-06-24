@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:ppp/app/syncfusion_license.dart';
 import 'package:ppp/data/data_store.dart';
 import 'package:ppp/data/repository.dart';
-import 'package:ppp/ui/screens/base_app.dart';
+import 'package:ppp/ui/screens/ppp_app.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
@@ -40,7 +40,7 @@ class AppProviders extends StatelessWidget {
           create: (_) => Repository(dataStore: dataStore),
         ),
       ],
-      child: BaseApp(),
+      child: PppApp(),
     );
   }
 }

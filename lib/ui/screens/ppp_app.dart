@@ -4,12 +4,12 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/home/home_screen.dart';
 import 'package:ppp/ui/system_ui_overlay_specifications.dart';
 
-class BaseApp extends StatefulWidget {
+class PppApp extends StatefulWidget {
   @override
-  _BaseAppState createState() => _BaseAppState();
+  _PppAppState createState() => _PppAppState();
 }
 
-class _BaseAppState extends State<BaseApp> with WidgetsBindingObserver {
+class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
   SystemUIOverlaySpecifications _specs =
       SystemUIOverlaySpecifications.transparentLight().copyWith(
     systemNavigationBarColor: Colors.black,
