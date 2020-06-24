@@ -2,43 +2,28 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/debug/cs_debug_screen.dart';
-import 'package:ppp/ui/widgets/colored_safe_area.dart';
 
-class BaseScreen extends StatelessWidget {
-  final Widget content;
-  final FloatingActionButton floatingActionButton;
+class PppBottomAppBar extends StatelessWidget {
+  final Color bottomBarColor;
   final IconButton leftBottomBarIconButton;
   final IconButton rightBottomBarIconButton;
-  final Widget appBarTitle;
 
-  BaseScreen({
-    @required this.content,
-    @required this.floatingActionButton,
-    @required this.leftBottomBarIconButton,
-    @required this.rightBottomBarIconButton,
-    this.appBarTitle,
-  });
+  PppBottomAppBar.white({
+    this.leftBottomBarIconButton,
+    this.rightBottomBarIconButton,
+  }) : this.bottomBarColor = ColorPalette.primaryBottomBarColor;
+
+  PppBottomAppBar.colored({
+    this.leftBottomBarIconButton,
+    this.rightBottomBarIconButton,
+  }) : this.bottomBarColor = ColorPalette.secondaryBottomBarColor;
 
   @override
   Widget build(BuildContext context) {
-    return ColoredSafeArea(
-      topColor: ColorPalette.primaryColor,
-      bottomColor: ColorPalette.primaryColor,
-      child: Scaffold(
-        appBar: _buildAppBar(context),
-        body: content,
-        floatingActionButton: floatingActionButton,
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        bottomNavigationBar: _buildBottomAppBar(),
-      ),
-    );
-  }
-
-  Widget _buildBottomAppBar() {
     return BottomAppBar(
       elevation: 0.0,
       shape: CircularNotchedRectangle(),
-      color: ColorPalette.primaryBottomBarColor,
+      color: bottomBarColor,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -54,11 +39,30 @@ class BaseScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildAppBar(BuildContext context) {
+class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final Widget title;
+  final Icon leadingIcon;
+
+  const PppAppBar({
+    Key key,
+    this.title,
+    this.leadingIcon = const Icon(Icons.close),
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final leading = Navigator.canPop(context)
+        ? IconButton(
+            icon: leadingIcon,
+            onPressed: () => Navigator.of(context).pop(),
+          )
+        : null;
     return AppBar(
+      leading: leading,
       centerTitle: false,
-      title: appBarTitle,
+      title: title,
       elevation: 0.0,
       actions: [
         if (kDebugMode) _buildDebugButton(context),
@@ -76,4 +80,7 @@ class BaseScreen extends StatelessWidget {
       },
     );
   }
+
+  @override
+  Size get preferredSize => Size(double.infinity, kToolbarHeight);
 }

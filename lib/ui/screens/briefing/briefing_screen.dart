@@ -1,11 +1,10 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/screens/briefing/briefing_bloc.dart';
-import 'package:ppp/ui/widgets/colored_safe_area.dart';
+import 'package:ppp/ui/screens/bottom_bar_screen.dart';
+import 'package:ppp/ui/screens/briefing/briefing_screen_bloc.dart';
+import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
@@ -21,49 +20,78 @@ class BriefingScreen extends StatefulWidget {
 class _BriefingScreenState extends State<BriefingScreen> {
   final pageController = PageController();
   Repository repository;
-  BriefingBloc briefingBloc;
+  BriefingScreenBloc briefingBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    pageController.addListener(
+      () => briefingBloc.setCurrentPageIndex(pageController.page),
+    );
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
-    briefingBloc = BriefingBloc(
+    briefingBloc = BriefingScreenBloc(
       repository: repository,
       briefingId: widget.briefingId,
     );
   }
 
   @override
+  void dispose() {
+    pageController.dispose();
+    briefingBloc.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ColoredSafeArea(
-      topColor: ColorPalette.primaryColor,
-      child: Scaffold(
-        body: StreamBuilder<List<Slide>>(
-            stream: briefingBloc.slides,
-            builder: (context, snapshot) {
-              if (!snapshot.hasData) return Container();
-              return PageView(
-                controller: pageController,
-                children: snapshot.data
-                    .map(
-                      (slide) => Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Text(slide.name),
-                            SizedBox(height: 12),
-                            if (slide.type == SlideType.Text)
-                              Text(slide.content),
-                            if (slide.type == SlideType.Chart)
-                              _createSomeChartFrom(slide),
-                          ],
-                        ),
-                      ),
-                    )
-                    .toList(),
-              );
-            }),
+    return BottomBarScreen.colored(
+      appBar: PppAppBar(),
+      content: _buildContent(),
+      bottomAppBar: PppBottomAppBar.colored(
+        leftBottomBarIconButton: IconButton(
+          icon: Icon(Icons.sort),
+          onPressed: () {},
+        ),
+        rightBottomBarIconButton: IconButton(
+          icon: Icon(Icons.add),
+          onPressed: () {},
+        ),
       ),
+      fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
+      fabIcon: Icon(Icons.edit),
+    );
+  }
+
+  Widget _buildContent() {
+    return StreamBuilder<List<Slide>>(
+      stream: briefingBloc.slides,
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) return Container();
+        return PageView(
+          controller: pageController,
+          children: snapshot.data
+              .map(
+                (slide) => Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(slide.name),
+                      SizedBox(height: 12),
+                      if (slide.type == SlideType.Text) Text(slide.content),
+                      if (slide.type == SlideType.Chart)
+                        _createSomeChartFrom(slide),
+                    ],
+                  ),
+                ),
+              )
+              .toList(),
+        );
+      },
     );
   }
 

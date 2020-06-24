@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ppp/app/syncfusion_license.dart';
 import 'package:ppp/data/data_store.dart';
 import 'package:ppp/data/repository.dart';
-import 'package:ppp/ui/screens/base/base_app.dart';
+import 'package:ppp/ui/screens/base_app.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
@@ -12,6 +14,7 @@ void main() {
   //debugPaintSizeEnabled = true;
   //debugPaintLayerBordersEnabled = true;
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
+  registerGoogleFontsLicenses();
   final dataStore = DataStore.withFile('ppp.db');
 
   // futures to wait for during splash
@@ -40,4 +43,15 @@ class AppProviders extends StatelessWidget {
       child: BaseApp(),
     );
   }
+}
+
+void registerGoogleFontsLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString('assets/google_fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+  });
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString('assets/google_fonts/LICENSE.txt');
+    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+  });
 }

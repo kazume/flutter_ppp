@@ -2,11 +2,11 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:rxdart/rxdart.dart';
 
-class BriefingOverviewBloc {
+class HomeScreenBloc {
   final _briefings = BehaviorSubject<List<Briefing>>();
   final Repository repository;
 
-  BriefingOverviewBloc(this.repository) {
+  HomeScreenBloc(this.repository) {
     repository
         .watchAllBriefings()
         .listen((briefingList) => _briefings.add(briefingList));

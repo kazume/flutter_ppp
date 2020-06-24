@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/screens/briefing_overview/briefing_overview_screen.dart';
+import 'package:ppp/ui/screens/home/home_screen.dart';
 import 'package:ppp/ui/system_ui_overlay_specifications.dart';
 
 class BaseApp extends StatefulWidget {
@@ -10,7 +10,11 @@ class BaseApp extends StatefulWidget {
 }
 
 class _BaseAppState extends State<BaseApp> with WidgetsBindingObserver {
-  final _specs = SystemUIOverlaySpecifications.transparentLight();
+  SystemUIOverlaySpecifications _specs =
+      SystemUIOverlaySpecifications.transparentLight().copyWith(
+    systemNavigationBarColor: Colors.black,
+    systemNavigationBarIconBrightness: Brightness.light,
+  );
 
   @override
   void initState() {
@@ -27,7 +31,7 @@ class _BaseAppState extends State<BaseApp> with WidgetsBindingObserver {
       theme: ThemeData(
         primaryColor: ColorPalette.primaryColor,
         accentColor: ColorPalette.accentColor,
-        scaffoldBackgroundColor: ColorPalette.scaffoldBackgroundColor,
+        scaffoldBackgroundColor: ColorPalette.primaryScaffoldBackgroundColor,
         //textSelectionColor: blue[300],
         //textSelectionHandleColor: blue[700],
         cupertinoOverrideTheme: CupertinoThemeData(
@@ -36,7 +40,7 @@ class _BaseAppState extends State<BaseApp> with WidgetsBindingObserver {
         cursorColor: ColorPalette.accentColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: BriefingOverviewScreen(),
+      home: HomeScreen(),
     );
   }
 

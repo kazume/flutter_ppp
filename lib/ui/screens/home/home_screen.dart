@@ -6,24 +6,26 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/screens/base/base_screen.dart';
+import 'package:ppp/ui/screens/add_slide/add_slide_screen.dart';
+import 'package:ppp/ui/screens/bottom_bar_screen.dart';
 import 'package:ppp/ui/screens/briefing/briefing_screen.dart';
-import 'package:ppp/ui/screens/briefing_overview/briefung_overview_bloc.dart';
-import 'package:ppp/ui/screens/slide_add/add_slide_screen.dart';
+import 'package:ppp/ui/screens/home/home_screen_bloc.dart';
+import 'package:ppp/ui/widgets/ppp_app_bars.dart';
+import 'package:ppp/ui/widgets/fading_route.dart';
 import 'package:provider/provider.dart';
 
-class BriefingOverviewScreen extends StatefulWidget {
+class HomeScreen extends StatefulWidget {
   @override
-  _BriefingOverviewScreenState createState() => _BriefingOverviewScreenState();
+  _HomeScreenState createState() => _HomeScreenState();
 }
 
-class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
-  BriefingOverviewBloc _overviewBloc;
+class _HomeScreenState extends State<HomeScreen> {
+  HomeScreenBloc _overviewBloc;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _overviewBloc = BriefingOverviewBloc(Provider.of<Repository>(context));
+    _overviewBloc = HomeScreenBloc(Provider.of<Repository>(context));
   }
 
   @override
@@ -34,22 +36,24 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BaseScreen(
-      appBarTitle: StreamBuilder<int>(
-        stream: _overviewBloc.briefings.map((event) => event.length),
-        builder: (context, snapshot) {
-          final word = (snapshot.data ?? 0).asWord().toUpperCase();
-          final briefing = snapshot.data == 1 ? 'BRIEFING' : 'BRIEFINGS';
-          return Text(
-            '$word $briefing',
-            style: GoogleFonts.oswald(
-              textStyle: TextStyle(
-                fontSize: 16.0,
-                fontWeight: FontWeight.w500,
+    return BottomBarScreen.white(
+      appBar: PppAppBar(
+        title: StreamBuilder<int>(
+          stream: _overviewBloc.briefings.map((event) => event.length),
+          builder: (context, snapshot) {
+            final word = (snapshot.data ?? 0).asWord().toUpperCase();
+            final briefing = snapshot.data == 1 ? 'BRIEFING' : 'BRIEFINGS';
+            return Text(
+              '$word $briefing',
+              style: GoogleFonts.oswald(
+                textStyle: TextStyle(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
       content: StreamBuilder<List<Briefing>>(
         stream: _overviewBloc.briefings,
@@ -65,33 +69,32 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
           return Center(child: CircularProgressIndicator());
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(
-          Icons.add,
-          color: ColorPalette.primaryFloatingActionBarIconColor,
-        ),
-        backgroundColor: ColorPalette.primaryFloatingActionBarColor,
-        elevation: 0.0,
-        onPressed: () async {
-          final name = await _showAddDialog();
-          if (name != null) {
-            _overviewBloc.repository.createBriefing(name);
-          }
-        },
+      fabIcon: Icon(
+        Icons.add,
+        color: ColorPalette.primaryFloatingActionButtonIconColor,
       ),
-      leftBottomBarIconButton: IconButton(
-        icon: Icon(
-          Icons.settings,
-          color: ColorPalette.primaryBottomBarIconColor,
+      fabBackgroundColor: ColorPalette.primaryFloatingActionButtonColor,
+      fabAction: () async {
+        final name = await _showAddDialog();
+        if (name != null) {
+          _overviewBloc.repository.createBriefing(name);
+        }
+      },
+      bottomAppBar: PppBottomAppBar.white(
+        leftBottomBarIconButton: IconButton(
+          icon: Icon(
+            Icons.settings,
+            color: ColorPalette.primaryBottomBarIconColor,
+          ),
+          onPressed: () {},
         ),
-        onPressed: () {},
-      ),
-      rightBottomBarIconButton: IconButton(
-        icon: Icon(
-          Icons.help,
-          color: ColorPalette.primaryBottomBarIconColor,
+        rightBottomBarIconButton: IconButton(
+          icon: Icon(
+            Icons.help,
+            color: ColorPalette.primaryBottomBarIconColor,
+          ),
+          onPressed: () {},
         ),
-        onPressed: () {},
       ),
     );
   }
@@ -108,15 +111,11 @@ class _BriefingOverviewScreenState extends State<BriefingOverviewScreen> {
       child: GestureDetector(
         onTap: () async {
           if (briefing.numberOfSlides == 0) {
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (BuildContext context) {
-              return AddSlideScreen(briefingId: briefing.id);
-            }));
+            Navigator.of(context).push(
+                FadingRoute(widget: AddSlideScreen(briefingId: briefing.id)));
           } else {
-            Navigator.of(context)
-                .push(MaterialPageRoute(builder: (BuildContext context) {
-              return BriefingScreen(briefingId: briefing.id);
-            }));
+            Navigator.of(context).push(
+                FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
           }
         },
         child: Container(
