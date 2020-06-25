@@ -44,11 +44,13 @@ class PppBottomAppBar extends StatelessWidget {
 class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
   final Icon leadingIcon;
+  final List<Widget> actions;
 
   const PppAppBar({
     Key key,
     this.title,
     this.leadingIcon = const Icon(Icons.close),
+    this.actions,
   }) : super(key: key);
 
   @override
@@ -64,10 +66,12 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: false,
       title: title,
       elevation: 0.0,
-      actions: [
-        if (kDebugMode) _buildDebugButton(context),
-      ],
+      actions: _buildActions(context),
     );
+  }
+
+  List<Widget> _buildActions(BuildContext context) {
+    return [...?actions, if (kDebugMode) _buildDebugButton(context)];
   }
 
   Widget _buildDebugButton(BuildContext context) {
