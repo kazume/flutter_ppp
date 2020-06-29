@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
 
 class EditSlideScreen extends StatelessWidget {
-  final String briefingName;
   final Slide slide;
 
   EditSlideScreen({
-    @required this.briefingName,
     @required this.slide,
   });
 
@@ -23,7 +24,7 @@ class EditSlideScreen extends StatelessWidget {
       ),
       content: Column(
         children: <Widget>[
-          EditSlideScreenHeader(briefingName: briefingName),
+          EditSlideScreenHeader(slide: slide),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32.0),
             child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
@@ -45,23 +46,29 @@ class EditSlideScreen extends StatelessWidget {
 }
 
 class EditSlideScreenHeader extends StatelessWidget {
-  final String briefingName;
+  final Slide slide;
 
-  EditSlideScreenHeader({this.briefingName});
+  EditSlideScreenHeader({this.slide});
 
   @override
   Widget build(BuildContext context) {
+    final repo = Provider.of<Repository>(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 32.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            briefingName?.toUpperCase() ?? '',
-            style: GoogleFonts.oswald(
-              fontWeight: FontWeight.w500,
-              fontSize: 16.0,
-            ),
+          StreamBuilder<Briefing>(
+            stream: repo.watchBriefing(slide.briefingId),
+            builder: (context, snapshot) {
+              return Text(
+                snapshot.data?.name?.toUpperCase() ?? '',
+                style: GoogleFonts.oswald(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 16.0,
+                ),
+              );
+            }
           ),
           Text(
             '',

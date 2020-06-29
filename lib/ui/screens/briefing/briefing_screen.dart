@@ -77,7 +77,6 @@ class _BriefingScreenState extends State<BriefingScreen> {
         Navigator.of(context).push(
           FadingRoute(
             widget: EditSlideScreen(
-              briefingName: briefingBloc.briefing.value?.name ?? '',
               slide: slide,
             ),
           ),
