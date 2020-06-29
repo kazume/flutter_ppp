@@ -5,7 +5,8 @@ class ColorPalette {
   static const primaryColor = Colors.white;
   static const primaryScaffoldBackgroundColor = Color(0xFFF1F0EE);
   static const secondaryScaffoldBackgroundColor = Colors.white;
-  static const primaryTextColor = Color(0xFF2E2B2C);
+  static const primaryTextColor = Color(0xFF171717);
+  static const secondaryTextColor = Color(0xFF2E2B2C);
   static const accentColor = Color(0xFFD95B23);
 
   // bottom bar colors
