@@ -56,10 +56,13 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final leading = Navigator.canPop(context)
-        ? IconButton(
-            icon: leadingIcon,
-            onPressed: () => Navigator.of(context).pop(),
-          )
+        ? Padding(
+          padding: const EdgeInsets.only(left: 8.0),
+          child: IconButton(
+              icon: leadingIcon,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+        )
         : null;
     return AppBar(
       leading: leading,

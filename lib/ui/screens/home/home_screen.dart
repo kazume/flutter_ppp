@@ -7,11 +7,11 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/add_slide/add_slide_screen.dart';
-import 'package:ppp/ui/widgets/bottom_bar_screen.dart';
 import 'package:ppp/ui/screens/briefing/briefing_screen.dart';
 import 'package:ppp/ui/screens/home/home_screen_bloc.dart';
-import 'package:ppp/ui/widgets/ppp_app_bars.dart';
+import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
 import 'package:ppp/ui/widgets/fading_route.dart';
+import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BottomBarScreen.white(
+    return BottomBarFrame.white(
       appBar: PppAppBar(
         title: StreamBuilder<int>(
           stream: _overviewBloc.briefings.map((event) => event.length),
@@ -174,7 +174,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ? Icons.star
                                     : Icons.star_border,
                                 size: 14.0,
-                                color: ColorPalette.primaryTextColor,
+                                color: ColorPalette.secondaryTextColor,
                               )
                             ],
                           ),
@@ -207,15 +207,21 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          content: TextField(
-            textCapitalization: TextCapitalization.characters,
-            style: GoogleFonts.oswald(
-              textStyle: TextStyle(
-                fontSize: 16.0,
+          content: Theme(
+            data: Theme.of(context).copyWith(primaryColor: Colors.black26),
+            child: TextField(
+              decoration: InputDecoration(
+                  hintText: "MY AWESOME NAME",
               ),
+              textCapitalization: TextCapitalization.characters,
+              style: GoogleFonts.oswald(
+                textStyle: TextStyle(
+                  fontSize: 16.0,
+                ),
+              ),
+              controller: textFieldController,
+              autofocus: true,
             ),
-            controller: textFieldController,
-            autofocus: true,
           ),
           actions: [
             FlatButton(
@@ -223,7 +229,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 'CANCEL',
                 style: GoogleFonts.roboto(
                   textStyle: TextStyle(
-                    color: ColorPalette.primaryTextColor,
+                    color: ColorPalette.secondaryTextColor,
                     fontSize: 14.0,
                     fontWeight: FontWeight.w500,
                   ),

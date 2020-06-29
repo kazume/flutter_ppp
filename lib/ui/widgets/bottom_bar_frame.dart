@@ -4,7 +4,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/colored_safe_area.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 
-class BottomBarScreen extends StatelessWidget {
+class BottomBarFrame extends StatelessWidget {
   final Widget content;
   final VoidCallback fabAction;
   final Icon fabIcon;
@@ -13,7 +13,7 @@ class BottomBarScreen extends StatelessWidget {
   final PppBottomAppBar bottomAppBar;
   final Color _scaffoldBackgroundColor;
 
-  BottomBarScreen.white({
+  BottomBarFrame.white({
     @required this.content,
     this.fabAction,
     this.fabIcon,
@@ -23,7 +23,7 @@ class BottomBarScreen extends StatelessWidget {
   }) : this._scaffoldBackgroundColor =
             ColorPalette.primaryScaffoldBackgroundColor;
 
-  BottomBarScreen.colored({
+  BottomBarFrame.colored({
     this.content,
     this.fabAction,
     this.fabIcon,
