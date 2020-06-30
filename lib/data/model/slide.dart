@@ -15,6 +15,9 @@ enum SlideType {
   SwotAnalysis,
   BusinessIdeaPlan,
   MinimumViableProduct,
+  Personas,
+  Funnel,
+  Journey,
 }
 
 class Slide {

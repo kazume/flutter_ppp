@@ -53,6 +53,8 @@ class Repository {
 
   Future<bool> updateSlideContent(int id, String to) =>
       dataStore.changeSlideContent(id, to);
+  Future<bool> updateSlideContentOf(Slide slide, String to) =>
+      dataStore.changeSlideContent(slide.id, to);
 
   Future<bool> updateSlideData(int id, SlideData data) =>
       dataStore.updateSlideData(id, data);
@@ -60,10 +62,19 @@ class Repository {
   Future<bool> updateSlideDataOf(Slide slide) =>
       dataStore.updateSlideData(slide.id, slide.data);
 
-  Future<bool> deleteSlide(int id) => dataStore.deleteSlide(id);
+  Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
+  Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
 
   Future<void> moveSlide(Slide slide, int from, int to) =>
       dataStore.moveSlide(slide.briefingId, slide.id, from, to);
+
+  // possible discard (undo 'light')
+  Future<void> startEditOfSlide(Slide slide) => null;
+  Future<void> discardEditOfSlide(Slide slide) => null;
+  Future<void> commitEditOfSlide(Slide slide) => null;
+
+  // housekeeping
+  Future<void> doDatabaseHousekeeping() => null;
 
   // cleanup
   void dispose() {

@@ -790,12 +790,290 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
       const SlideDataConverter();
 }
 
+class SlideBackupData extends DataClass implements Insertable<SlideBackupData> {
+  final int slideId;
+  final String name;
+  final String content;
+  final SlideData data;
+  SlideBackupData(
+      {@required this.slideId, @required this.name, this.content, this.data});
+  factory SlideBackupData.fromData(
+      Map<String, dynamic> data, GeneratedDatabase db,
+      {String prefix}) {
+    final effectivePrefix = prefix ?? '';
+    final intType = db.typeSystem.forDartType<int>();
+    final stringType = db.typeSystem.forDartType<String>();
+    return SlideBackupData(
+      slideId:
+          intType.mapFromDatabaseResponse(data['${effectivePrefix}slide_id']),
+      name: stringType.mapFromDatabaseResponse(data['${effectivePrefix}name']),
+      content:
+          stringType.mapFromDatabaseResponse(data['${effectivePrefix}content']),
+      data: $SlideBackupTable.$converter0.mapToDart(
+          stringType.mapFromDatabaseResponse(data['${effectivePrefix}data'])),
+    );
+  }
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (!nullToAbsent || slideId != null) {
+      map['slide_id'] = Variable<int>(slideId);
+    }
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || content != null) {
+      map['content'] = Variable<String>(content);
+    }
+    if (!nullToAbsent || data != null) {
+      final converter = $SlideBackupTable.$converter0;
+      map['data'] = Variable<String>(converter.mapToSql(data));
+    }
+    return map;
+  }
+
+  SlideBackupCompanion toCompanion(bool nullToAbsent) {
+    return SlideBackupCompanion(
+      slideId: slideId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(slideId),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      content: content == null && nullToAbsent
+          ? const Value.absent()
+          : Value(content),
+      data: data == null && nullToAbsent ? const Value.absent() : Value(data),
+    );
+  }
+
+  factory SlideBackupData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer serializer}) {
+    serializer ??= moorRuntimeOptions.defaultSerializer;
+    return SlideBackupData(
+      slideId: serializer.fromJson<int>(json['slideId']),
+      name: serializer.fromJson<String>(json['name']),
+      content: serializer.fromJson<String>(json['content']),
+      data: serializer.fromJson<SlideData>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer serializer}) {
+    serializer ??= moorRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'slideId': serializer.toJson<int>(slideId),
+      'name': serializer.toJson<String>(name),
+      'content': serializer.toJson<String>(content),
+      'data': serializer.toJson<SlideData>(data),
+    };
+  }
+
+  SlideBackupData copyWith(
+          {int slideId, String name, String content, SlideData data}) =>
+      SlideBackupData(
+        slideId: slideId ?? this.slideId,
+        name: name ?? this.name,
+        content: content ?? this.content,
+        data: data ?? this.data,
+      );
+  @override
+  String toString() {
+    return (StringBuffer('SlideBackupData(')
+          ..write('slideId: $slideId, ')
+          ..write('name: $name, ')
+          ..write('content: $content, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => $mrjf($mrjc(slideId.hashCode,
+      $mrjc(name.hashCode, $mrjc(content.hashCode, data.hashCode))));
+  @override
+  bool operator ==(dynamic other) =>
+      identical(this, other) ||
+      (other is SlideBackupData &&
+          other.slideId == this.slideId &&
+          other.name == this.name &&
+          other.content == this.content &&
+          other.data == this.data);
+}
+
+class SlideBackupCompanion extends UpdateCompanion<SlideBackupData> {
+  final Value<int> slideId;
+  final Value<String> name;
+  final Value<String> content;
+  final Value<SlideData> data;
+  const SlideBackupCompanion({
+    this.slideId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.content = const Value.absent(),
+    this.data = const Value.absent(),
+  });
+  SlideBackupCompanion.insert({
+    @required int slideId,
+    @required String name,
+    this.content = const Value.absent(),
+    this.data = const Value.absent(),
+  })  : slideId = Value(slideId),
+        name = Value(name);
+  static Insertable<SlideBackupData> custom({
+    Expression<int> slideId,
+    Expression<String> name,
+    Expression<String> content,
+    Expression<String> data,
+  }) {
+    return RawValuesInsertable({
+      if (slideId != null) 'slide_id': slideId,
+      if (name != null) 'name': name,
+      if (content != null) 'content': content,
+      if (data != null) 'data': data,
+    });
+  }
+
+  SlideBackupCompanion copyWith(
+      {Value<int> slideId,
+      Value<String> name,
+      Value<String> content,
+      Value<SlideData> data}) {
+    return SlideBackupCompanion(
+      slideId: slideId ?? this.slideId,
+      name: name ?? this.name,
+      content: content ?? this.content,
+      data: data ?? this.data,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (slideId.present) {
+      map['slide_id'] = Variable<int>(slideId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (content.present) {
+      map['content'] = Variable<String>(content.value);
+    }
+    if (data.present) {
+      final converter = $SlideBackupTable.$converter0;
+      map['data'] = Variable<String>(converter.mapToSql(data.value));
+    }
+    return map;
+  }
+}
+
+class $SlideBackupTable extends SlideBackup
+    with TableInfo<$SlideBackupTable, SlideBackupData> {
+  final GeneratedDatabase _db;
+  final String _alias;
+  $SlideBackupTable(this._db, [this._alias]);
+  final VerificationMeta _slideIdMeta = const VerificationMeta('slideId');
+  GeneratedIntColumn _slideId;
+  @override
+  GeneratedIntColumn get slideId => _slideId ??= _constructSlideId();
+  GeneratedIntColumn _constructSlideId() {
+    return GeneratedIntColumn(
+      'slide_id',
+      $tableName,
+      false,
+    );
+  }
+
+  final VerificationMeta _nameMeta = const VerificationMeta('name');
+  GeneratedTextColumn _name;
+  @override
+  GeneratedTextColumn get name => _name ??= _constructName();
+  GeneratedTextColumn _constructName() {
+    return GeneratedTextColumn(
+      'name',
+      $tableName,
+      false,
+    );
+  }
+
+  final VerificationMeta _contentMeta = const VerificationMeta('content');
+  GeneratedTextColumn _content;
+  @override
+  GeneratedTextColumn get content => _content ??= _constructContent();
+  GeneratedTextColumn _constructContent() {
+    return GeneratedTextColumn(
+      'content',
+      $tableName,
+      true,
+    );
+  }
+
+  final VerificationMeta _dataMeta = const VerificationMeta('data');
+  GeneratedTextColumn _data;
+  @override
+  GeneratedTextColumn get data => _data ??= _constructData();
+  GeneratedTextColumn _constructData() {
+    return GeneratedTextColumn(
+      'data',
+      $tableName,
+      true,
+    );
+  }
+
+  @override
+  List<GeneratedColumn> get $columns => [slideId, name, content, data];
+  @override
+  $SlideBackupTable get asDslTable => this;
+  @override
+  String get $tableName => _alias ?? 'slide_backup';
+  @override
+  final String actualTableName = 'slide_backup';
+  @override
+  VerificationContext validateIntegrity(Insertable<SlideBackupData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('slide_id')) {
+      context.handle(_slideIdMeta,
+          slideId.isAcceptableOrUnknown(data['slide_id'], _slideIdMeta));
+    } else if (isInserting) {
+      context.missing(_slideIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name'], _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('content')) {
+      context.handle(_contentMeta,
+          content.isAcceptableOrUnknown(data['content'], _contentMeta));
+    }
+    context.handle(_dataMeta, const VerificationResult.success());
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => <GeneratedColumn>{};
+  @override
+  SlideBackupData map(Map<String, dynamic> data, {String tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : null;
+    return SlideBackupData.fromData(data, _db, prefix: effectivePrefix);
+  }
+
+  @override
+  $SlideBackupTable createAlias(String alias) {
+    return $SlideBackupTable(_db, alias);
+  }
+
+  static TypeConverter<SlideData, String> $converter0 =
+      const SlideDataConverter();
+}
+
 abstract class _$Database extends GeneratedDatabase {
   _$Database(QueryExecutor e) : super(SqlTypeSystem.defaultInstance, e);
   $BriefingsTable _briefings;
   $BriefingsTable get briefings => _briefings ??= $BriefingsTable(this);
   $SlidesTable _slides;
   $SlidesTable get slides => _slides ??= $SlidesTable(this);
+  $SlideBackupTable _slideBackup;
+  $SlideBackupTable get slideBackup => _slideBackup ??= $SlideBackupTable(this);
   BriefingsDao _briefingsDao;
   BriefingsDao get briefingsDao =>
       _briefingsDao ??= BriefingsDao(this as Database);
@@ -819,5 +1097,6 @@ abstract class _$Database extends GeneratedDatabase {
   @override
   Iterable<TableInfo> get allTables => allSchemaEntities.whereType<TableInfo>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [briefings, slides];
+  List<DatabaseSchemaEntity> get allSchemaEntities =>
+      [briefings, slides, slideBackup];
 }

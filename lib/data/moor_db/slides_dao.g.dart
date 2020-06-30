@@ -9,6 +9,7 @@ part of 'slides_dao.dart';
 mixin _$SlidesDaoMixin on DatabaseAccessor<Database> {
   $BriefingsTable get briefings => attachedDatabase.briefings;
   $SlidesTable get slides => attachedDatabase.slides;
+  $SlideBackupTable get slideBackup => attachedDatabase.slideBackup;
   Future<int> updateSlidePosition(
       int updateValue, int briefing, int lowerBound, int upperBound) {
     return customUpdate(
