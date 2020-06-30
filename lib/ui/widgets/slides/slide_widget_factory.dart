@@ -17,7 +17,6 @@ class SlideWidgetFactory {
     switch (type) {
       case SlideType.Text:
         return TextSlideWidgetBuilder();
-        break;
       default:
         return DefaultSlideWidgetBuilder();
     }

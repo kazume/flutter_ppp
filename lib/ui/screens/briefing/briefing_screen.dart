@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -9,6 +8,7 @@ import 'package:ppp/ui/screens/edit_slide/edit_slide_screen.dart';
 import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
 import 'package:ppp/ui/widgets/fading_route.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
+import 'package:ppp/ui/widgets/slide_screen_header.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -89,51 +89,24 @@ class _BriefingScreenState extends State<BriefingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          //decoration: BoxDecoration(border: Border.all(color: Colors.black26)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32.0),
-            child: StreamBuilder<Briefing>(
-                stream: briefingBloc.briefing,
-                builder: (context, briefingSnapshot) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        briefingSnapshot.data?.name?.toUpperCase() ?? '',
-                        style: GoogleFonts.oswald(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16.0,
-                        ),
-                      ),
-                      StreamBuilder<int>(
-                        stream: briefingBloc.currentPageIndex,
-                        builder: (context, snapshot) {
-                          final slideNumber = (snapshot.data ?? 0) + 1;
-                          final numberOfSlides =
-                              briefingSnapshot.data?.numberOfSlides ?? 1;
-                          final slidesWord =
-                              numberOfSlides == 1 ? 'SLIDE' : 'SLIDES';
-                          return Text(
-                            '$slideNumber/$numberOfSlides $slidesWord',
-                            style: GoogleFonts.oswald(
-                              fontWeight: FontWeight.w200,
-                              fontSize: 20.0,
-                            ),
-                          );
-                        },
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12.0, bottom: 24.0),
-                        child: Divider(
-                          color: ColorPalette.secondaryTextColor,
-                        ),
-                      ),
-                    ],
+        StreamBuilder<Briefing>(
+            stream: briefingBloc.briefing,
+            builder: (context, briefingSnapshot) {
+              return StreamBuilder<int>(
+                stream: briefingBloc.currentPageIndex,
+                builder: (context, pageIndexSnapshot) {
+                  final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
+                  final numberOfSlides =
+                      briefingSnapshot.data?.numberOfSlides ?? 1;
+                  final slidesWord =
+                      numberOfSlides == 1 ? 'SLIDE' : 'SLIDES';
+                  return SlideScreenHeader(
+                    briefingName: briefingSnapshot.data?.name?.toUpperCase() ?? '',
+                    subtitle: '$slideNumber/$numberOfSlides $slidesWord',
                   );
-                }),
-          ),
-        ),
+                },
+              );
+            }),
         Expanded(
           child: StreamBuilder<List<Slide>>(
             stream: briefingBloc.slides,

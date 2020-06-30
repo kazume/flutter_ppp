@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -11,6 +12,22 @@ import 'package:provider/provider.dart';
 class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildWidget(Slide slide) {
+    return TextSlideWidget(slide: slide);
+  }
+
+  @override
+  Widget buildEditWidget(Slide slide) {
+    return TextSlideEditWidget(slide: slide);
+  }
+}
+
+class TextSlideWidget extends StatelessWidget {
+  final Slide slide;
+
+  TextSlideWidget({@required this.slide});
+
+  @override
+  Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32.0),
@@ -39,11 +56,6 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
       ),
     );
   }
-
-  @override
-  Widget buildEditWidget(Slide slide) {
-    return TextSlideEditWidget(slide: slide);
-  }
 }
 
 class TextSlideEditWidget extends StatefulWidget {
@@ -59,6 +71,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
   final nameController = TextEditingController();
   final nameFocusNode = FocusNode();
   final contentController = TextEditingController();
+  final contentFocusNode = FocusNode();
   Repository repository;
 
   @override
@@ -77,39 +90,62 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        TextField(
-          textCapitalization: TextCapitalization.characters,
-          decoration: null,
-          controller: nameController,
-          focusNode: nameFocusNode,
-          style: GoogleFonts.oswald(
-            fontSize: 22.0,
-            fontWeight: FontWeight.w300,
-            color: ColorPalette.accentColor,
+    return KeyboardActions(
+      config: KeyboardActionsConfig(
+        keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
+        actions: [
+          KeyboardAction(
+            focusNode: nameFocusNode,
           ),
-          onChanged: (newText) => repository.renameSlide(
-            widget.slide.id,
-            newText,
+          KeyboardAction(
+            focusNode: contentFocusNode,
           ),
+        ],
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            TextField(
+              textCapitalization: TextCapitalization.characters,
+              decoration: null,
+              controller: nameController,
+              focusNode: nameFocusNode,
+              autocorrect: false,
+              enableSuggestions: false,
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.accentColor,
+              ),
+              onChanged: (newText) => repository.renameSlide(
+                widget.slide.id,
+                newText,
+              ),
+            ),
+            VerticalSpacer(28.0),
+            TextField(
+              decoration: null,
+              controller: contentController,
+              focusNode: contentFocusNode,
+              maxLines: null,
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
+              autocorrect: false,
+              enableSuggestions: false,
+              style: GoogleFonts.roboto(
+                fontSize: 13.0,
+                color: ColorPalette.accentColor,
+                height: 2.5,
+              ),
+              onChanged: (newText) => repository.updateSlideContent(
+                widget.slide.id,
+                newText,
+              ),
+            ),
+          ],
         ),
-        VerticalSpacer(28.0),
-        TextField(
-          decoration: null,
-          controller: contentController,
-          maxLines: null,
-          style: GoogleFonts.roboto(
-            fontSize: 13.0,
-            color: ColorPalette.accentColor,
-            height: 2.5,
-          ),
-          onChanged: (newText) => repository.updateSlideContent(
-            widget.slide.id,
-            newText,
-          ),
-        ),
-      ],
+      ),
     );
   }
 
