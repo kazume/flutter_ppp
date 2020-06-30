@@ -49,10 +49,15 @@ class Repository {
   Future<Slide> addChartSlideForBriefing(int id) =>
       dataStore.createSlide(id, 'Chart Slide', SlideType.Chart);
 
-  Future<bool> renameSlide(int id, String to) => dataStore.renameSlide(id, to);
+  Future<bool> renameSlideWithId(int id, String to) =>
+      dataStore.renameSlide(id, to);
+
+  Future<bool> renameSlide(Slide slide, String to) =>
+      dataStore.renameSlide(slide.id, to);
 
   Future<bool> updateSlideContent(int id, String to) =>
       dataStore.changeSlideContent(id, to);
+
   Future<bool> updateSlideContentOf(Slide slide, String to) =>
       dataStore.changeSlideContent(slide.id, to);
 
@@ -63,6 +68,7 @@ class Repository {
       dataStore.updateSlideData(slide.id, slide.data);
 
   Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
+
   Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
 
   Future<void> moveSlide(Slide slide, int from, int to) =>
@@ -70,7 +76,9 @@ class Repository {
 
   // possible discard (undo 'light')
   Future<void> startEditOfSlide(Slide slide) => null;
+
   Future<void> discardEditOfSlide(Slide slide) => null;
+
   Future<void> commitEditOfSlide(Slide slide) => null;
 
   // housekeeping

@@ -34,7 +34,12 @@ abstract class SlideWidgetBuilder {
 class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildWidget(Slide slide) {
-    return Placeholder();
+    return Stack(children: <Widget>[
+      Placeholder(),
+      Align(
+        child: Text('${slide.type}'),
+      )
+    ]);
   }
 
   @override

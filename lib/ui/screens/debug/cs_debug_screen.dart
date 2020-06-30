@@ -130,7 +130,7 @@ class CsDebugScreen extends StatelessWidget {
     repo.getAllSlidesForBriefing(3).then((slides) {
       print('we have ${slides.length} slides');
       for (final i in List<int>.generate(slides.length, (index) => index)) {
-        repo.renameSlide(slides[i].id, 'slide #$i');
+        repo.renameSlide(slides[i], 'slide #$i');
       }
     });
   }

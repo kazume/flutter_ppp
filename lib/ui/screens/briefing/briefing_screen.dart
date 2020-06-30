@@ -69,16 +69,15 @@ class _BriefingScreenState extends State<BriefingScreen> {
       ),
       fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
       fabIcon: Icon(Icons.edit),
-      fabAction: () {
+      fabAction: () async {
         final currentIndex = briefingBloc.currentPageIndex?.value;
         if (currentIndex == null) return;
         final slide = briefingBloc.slides?.value[currentIndex];
         if (slide == null) return;
+        await repository.startEditOfSlide(slide);
         Navigator.of(context).push(
           FadingRoute(
-            widget: EditSlideScreen(
-              slide: slide,
-            ),
+            widget: EditSlideScreen(slide: slide),
           ),
         );
       },
@@ -98,10 +97,10 @@ class _BriefingScreenState extends State<BriefingScreen> {
                   final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                   final numberOfSlides =
                       briefingSnapshot.data?.numberOfSlides ?? 1;
-                  final slidesWord =
-                      numberOfSlides == 1 ? 'SLIDE' : 'SLIDES';
+                  final slidesWord = numberOfSlides == 1 ? 'SLIDE' : 'SLIDES';
                   return SlideScreenHeader(
-                    briefingName: briefingSnapshot.data?.name?.toUpperCase() ?? '',
+                    briefingName:
+                        briefingSnapshot.data?.name?.toUpperCase() ?? '',
                     subtitle: '$slideNumber/$numberOfSlides $slidesWord',
                   );
                 },

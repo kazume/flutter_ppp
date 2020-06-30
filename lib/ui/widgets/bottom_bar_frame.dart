@@ -45,7 +45,10 @@ class BottomBarFrame extends StatelessWidget {
         child: Scaffold(
           extendBody: true,
           appBar: appBar,
-          body: content,
+          body: Padding(
+            padding: const EdgeInsets.only(bottom: kToolbarHeight * 1.5),
+            child: content,
+          ),
           floatingActionButton: _buildFab(),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,

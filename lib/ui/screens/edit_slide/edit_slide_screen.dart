@@ -19,6 +19,7 @@ class EditSlideScreen extends StatelessWidget {
     return BottomBarFrame.colored(
       appBar: PppAppBar(
         leadingIcon: Icon(Icons.arrow_back),
+        leadingAction: () => repository.discardEditOfSlide(slide),
       ),
       content: Column(
         children: <Widget>[
@@ -40,7 +41,7 @@ class EditSlideScreen extends StatelessWidget {
       ),
       fabIcon: Icon(Icons.check),
       fabAction: () async {
-        // TODO: save vs undo?
+        await repository.commitEditOfSlide(slide);
         Navigator.of(context).pop();
       },
       bottomAppBar: PppBottomAppBar.colored(

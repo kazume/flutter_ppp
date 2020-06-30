@@ -119,7 +119,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
                 color: ColorPalette.accentColor,
               ),
               onChanged: (newText) => repository.renameSlide(
-                widget.slide.id,
+                widget.slide,
                 newText,
               ),
             ),
@@ -138,8 +138,8 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
                 color: ColorPalette.accentColor,
                 height: 2.5,
               ),
-              onChanged: (newText) => repository.updateSlideContent(
-                widget.slide.id,
+              onChanged: (newText) => repository.updateSlideContentOf(
+                widget.slide,
                 newText,
               ),
             ),

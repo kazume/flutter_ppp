@@ -44,12 +44,14 @@ class PppBottomAppBar extends StatelessWidget {
 class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
   final Icon leadingIcon;
+  final VoidCallback leadingAction;
   final List<Widget> actions;
 
   const PppAppBar({
     Key key,
     this.title,
     this.leadingIcon = const Icon(Icons.close),
+    this.leadingAction,
     this.actions,
   }) : super(key: key);
 
@@ -57,12 +59,17 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final leading = Navigator.canPop(context)
         ? Padding(
-          padding: const EdgeInsets.only(left: 8.0),
-          child: IconButton(
+            padding: const EdgeInsets.only(left: 8.0),
+            child: IconButton(
               icon: leadingIcon,
-              onPressed: () => Navigator.of(context).pop(),
+              onPressed: () {
+                if (leadingAction != null) {
+                  leadingAction();
+                }
+                Navigator.of(context).pop();
+              },
             ),
-        )
+          )
         : null;
     return AppBar(
       leading: leading,
