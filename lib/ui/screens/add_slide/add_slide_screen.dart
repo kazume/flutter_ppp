@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/colored_safe_area.dart';
+import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
 class AddSlideScreen extends StatelessWidget {
@@ -11,35 +13,39 @@ class AddSlideScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repo = Provider.of<Repository>(context);
     return ColoredSafeArea(
       topColor: ColorPalette.primaryColor,
       child: Scaffold(
-        body: Column(
-          children: <Widget>[
-            Align(
-              alignment: Alignment.center,
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text('ADD SLIDE'),
-              ),
-            ),
-            GestureDetector(
-              onTap: () {
-                repo.addTextSlideForBriefing(briefingId);
-                Navigator.pop(context);
-              },
-              child: Card(
-                child: Container(
-                  height: 80,
-                  width: 60,
-                  child: Center(child: Text('TEXT')),
-                ),
-              ),
-            )
-          ],
-        ),
+        body: _buildCards(context),
       ),
+    );
+  }
+
+  Widget _buildCards(BuildContext context) {
+    final list =
+        SlideType.values.map((e) => _buildCardFor(context, e)).toList();
+    return Padding(
+      padding: const EdgeInsets.all(40.0),
+      child: GridView.count(
+        crossAxisCount: 2,
+        childAspectRatio: 0.75,
+        mainAxisSpacing: 15.0,
+        crossAxisSpacing: 25.0,
+        children: list
+            .where((e) => !((e as GestureDetector)?.child is Placeholder))
+            .toList(),
+      ),
+    );
+  }
+
+  Widget _buildCardFor(BuildContext context, SlideType type) {
+    final repo = Provider.of<Repository>(context);
+    return GestureDetector(
+      onTap: () {
+        repo.addSlideForBriefing(briefingId, type);
+        Navigator.pop(context);
+      },
+      child: SlideWidgetFactory.getSummaryWidgetFor(type: type),
     );
   }
 }
