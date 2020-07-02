@@ -5,6 +5,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/extensions.dart';
+import 'package:ppp/ui/widgets/ppp_keyboard_action.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
 import 'package:ppp/ui/widgets/spacers.dart';
 import 'package:provider/provider.dart';
@@ -94,12 +95,8 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
       config: KeyboardActionsConfig(
         keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
         actions: [
-          KeyboardAction(
-            focusNode: nameFocusNode,
-          ),
-          KeyboardAction(
-            focusNode: contentFocusNode,
-          ),
+          PppKeyboardAction(focusNode: nameFocusNode),
+          PppKeyboardAction(focusNode: contentFocusNode),
         ],
       ),
       child: SingleChildScrollView(

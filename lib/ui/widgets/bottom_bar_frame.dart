@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:keyboard_visibility/keyboard_visibility.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/colored_safe_area.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
+import 'package:rxdart/rxdart.dart';
 
-class BottomBarFrame extends StatelessWidget {
+class BottomBarFrame extends StatefulWidget {
   final Widget content;
   final VoidCallback fabAction;
   final Icon fabIcon;
@@ -34,36 +36,79 @@ class BottomBarFrame extends StatelessWidget {
             ColorPalette.secondaryScaffoldBackgroundColor;
 
   @override
+  _BottomBarFrameState createState() => _BottomBarFrameState();
+}
+
+class _BottomBarFrameState extends State<BottomBarFrame> {
+  final bloc = BottomBarFrameBloc();
+  int keyboardListenerId;
+
+  @override
+  void initState() {
+    super.initState();
+    keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
+      onChange: (bool visible) {
+        bloc.setFabVisible(!visible);
+      },
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ColoredSafeArea(
       topColor: ColorPalette.primaryColor,
-      bottomColor: bottomAppBar.bottomBarColor,
+      bottomColor: widget.bottomAppBar.bottomBarColor,
       child: Theme(
         data: Theme.of(context).copyWith(
-          scaffoldBackgroundColor: _scaffoldBackgroundColor,
+          scaffoldBackgroundColor: widget._scaffoldBackgroundColor,
         ),
         child: Scaffold(
-          extendBody: true,
-          appBar: appBar,
-          body: Padding(
-            padding: const EdgeInsets.only(bottom: kToolbarHeight * 1.5),
-            child: content,
-          ),
+          appBar: widget.appBar,
+          body: widget.content,
           floatingActionButton: _buildFab(),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
-          bottomNavigationBar: bottomAppBar,
+          bottomNavigationBar: widget.bottomAppBar,
         ),
       ),
     );
   }
 
-  FloatingActionButton _buildFab() {
-    return FloatingActionButton(
-      child: fabIcon,
-      elevation: 0.0,
-      backgroundColor: fabBackgroundColor,
-      onPressed: fabAction,
+  Widget _buildFab() {
+    return StreamBuilder<bool>(
+      stream: bloc.isFabVisible,
+      builder: (context, snapshot) {
+        return Visibility(
+          visible: snapshot.data == true,
+          child: FloatingActionButton(
+            child: widget.fabIcon,
+            elevation: 0.0,
+            backgroundColor: widget.fabBackgroundColor,
+            onPressed: widget.fabAction,
+          ),
+        );
+      },
     );
+  }
+
+  @override
+  void dispose() {
+    KeyboardVisibilityNotification().removeListener(keyboardListenerId);
+    bloc.dispose();
+    super.dispose();
+  }
+}
+
+class BottomBarFrameBloc {
+  final _fabVisibility = BehaviorSubject.seeded(true);
+
+  ValueStream<bool> get isFabVisible => _fabVisibility.stream;
+
+  void setFabVisible(bool visible) {
+    _fabVisibility.add(visible);
+  }
+
+  void dispose() {
+    _fabVisibility.close();
   }
 }

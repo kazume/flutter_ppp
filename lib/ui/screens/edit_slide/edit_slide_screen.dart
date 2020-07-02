@@ -46,7 +46,7 @@ class EditSlideScreen extends StatelessWidget {
       },
       bottomAppBar: PppBottomAppBar.colored(
         rightBottomBarIconButton: IconButton(
-          icon: Icon(Icons.new_releases),
+          icon: Icon(Icons.help),
           onPressed: () {},
         ),
       ),
