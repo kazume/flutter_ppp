@@ -20,6 +20,21 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   Widget buildEditWidget(Slide slide) {
     return TextSlideEditWidget(slide: slide);
   }
+
+  @override
+  Widget buildSummaryWidget() {
+    return Container(
+      height: 80,
+      width: 60,
+      child: Card(child: Center(child: Text('TEXT'))),
+    );
+  }
+
+  @override
+  Widget buildInfoWidget() {
+    // TODO: implement buildInfoWidget
+    throw UnimplementedError();
+  }
 }
 
 class TextSlideWidget extends StatelessWidget {
