@@ -11,11 +11,11 @@ import 'package:ppp/data/moor_db/database.dart' as db;
 
 class DataStore {
   // ignore: unused_element
-  DataStore._();
+  DataStore._() : enableDiscard = false;
 
   db.Database _db;
 
-  DataStore.inMemory({bool logSql = false}) {
+  DataStore.inMemory({bool logSql = false, this.enableDiscard}) {
 //    print('in memory DB');
     _db = db.Database(VmDatabase.memory(logStatements: logSql));
 //    _db.briefingsDao.watchAll().listen((event) {
@@ -23,7 +23,7 @@ class DataStore {
 //    });
   }
 
-  LazyDatabase _openConnection(String fileName) {
+  LazyDatabase _openConnection(String fileName, {bool logStatements = false}) {
     // the LazyDatabase util lets us find the right location for the file async.
     return LazyDatabase(() async {
       // put the database file, called db.sqlite here, into the documents folder
@@ -31,13 +31,16 @@ class DataStore {
       final dbFolder = await getApplicationDocumentsDirectory();
       final file = File(p.join(dbFolder.path, fileName));
       print('DB is at ${file.path}');
-      return VmDatabase(file);
+      return VmDatabase(file, logStatements: logStatements);
     });
   }
 
-  DataStore.withFile(String fileName) {
+  final bool enableDiscard;
+
+  DataStore.withFile(String fileName,
+      {bool logSql = false, this.enableDiscard = false}) {
     print('loading DB "$fileName"');
-    _db = db.Database(_openConnection(fileName));
+    _db = db.Database(_openConnection(fileName, logStatements: logSql));
   }
 
   // Briefings
@@ -116,4 +119,13 @@ class DataStore {
 
   Future<void> moveSlide(int briefingId, int slideId, int oldPos, int newPos) =>
       _db.slidesDao.move(briefingId, slideId, oldPos, newPos);
+
+  // simple commit/discard
+  Future<void> startEditOfSlide(int id) => _db.slidesDao.doBackup(id);
+  Future<void> discardEditOfSlide(int id) =>
+      enableDiscard ? _db.slidesDao.discardEdit(id) : null;
+  Future<void> commitEditOfSlide(int id) => null;
+
+  // housekeeping
+  Future<void> cleanUpSlideBackups() => null;
 }

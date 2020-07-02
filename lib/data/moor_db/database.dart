@@ -30,11 +30,14 @@ class Slides extends Table {
   IntColumn get sortPosition => integer()();
 }
 
-class SlideBackup extends Table {
+class SlideBackups extends Table {
   IntColumn get slideId => integer()();
   TextColumn get name => text()();
   TextColumn get content => text().nullable()();
   TextColumn get data => text().map(const SlideDataConverter()).nullable()();
+
+  @override
+  Set<Column> get primaryKey => {slideId};
 }
 
 class BriefingWithStats {
@@ -47,7 +50,7 @@ class BriefingWithStats {
 
 @UseMoor(
     include: {'queries.moor'},
-    tables: [Briefings, Slides, SlideBackup],
+    tables: [Briefings, Slides, SlideBackups],
     daos: [BriefingsDao, SlidesDao])
 class Database extends _$Database {
   Database(QueryExecutor e) : super(e);

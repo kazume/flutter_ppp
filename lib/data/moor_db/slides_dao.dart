@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:moor/moor.dart';
 import 'package:ppp/data/model/slide.dart' show SlideData, SlideType;
 import 'package:ppp/data/moor_db/database.dart';
@@ -91,4 +92,37 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   Future<void> setPosition(int id, int i) =>
       (update(slides)..where((s) => s.id.equals(id)))
           .write(SlidesCompanion(sortPosition: Value(i)));
+
+  Future<void> doBackup(int id) async {
+    Slide slide = await get(id);
+    var backup = SlideBackupsCompanion.insert(
+        slideId: Value(slide.id),
+        name: slide.name,
+        content:
+            (slide.content != null) ? Value(slide.content) : Value.absent(),
+        data: (slide.data != null) ? Value(slide.data) : Value.absent());
+    await into(slideBackups).insert(backup, mode: InsertMode.insertOrReplace);
+    debugPrint('slides_dao: made backup of Slide "${slide.name}"');
+  }
+
+  Future<void> discardEdit(int id) async {
+    transaction(() async {
+      final backup = await (select(slideBackups)
+            ..where((s) => s.slideId.equals(id)))
+          .getSingle();
+      final rowCount = await (update(slides)..where((s) => s.id.equals(id)))
+          .write(SlidesCompanion(
+        name: Value(backup.name),
+        content:
+            (backup.content != null) ? Value(backup.content) : Value.absent(),
+        data: (backup.data != null) ? Value(backup.data) : Value.absent(),
+      ));
+      if (rowCount != 1) {
+        debugPrint('something wrong with restoring backup of slide');
+      } else {
+        debugPrint('should have restored the slide...');
+      }
+      await (delete(slideBackups)..where((s) => s.slideId.equals(id))).go();
+    });
+  }
 }

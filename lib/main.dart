@@ -15,7 +15,8 @@ void main() {
   //debugPaintLayerBordersEnabled = true;
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
   registerGoogleFontsLicenses();
-  final dataStore = DataStore.withFile('ppp.db');
+  final dataStore =
+      DataStore.withFile('ppp.db', logSql: false, enableDiscard: true);
 
   // futures to wait for during splash
   final minimumSplashDelay = Future.delayed(Duration(milliseconds: 1500));
@@ -51,7 +52,8 @@ void registerGoogleFontsLicenses() {
     yield LicenseEntryWithLineBreaks(['google_fonts'], license);
   });
   LicenseRegistry.addLicense(() async* {
-    final license = await rootBundle.loadString('assets/google_fonts/LICENSE.txt');
+    final license =
+        await rootBundle.loadString('assets/google_fonts/LICENSE.txt');
     yield LicenseEntryWithLineBreaks(['google_fonts'], license);
   });
 }

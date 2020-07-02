@@ -42,6 +42,17 @@ class Repository {
   Future<List<Slide>> getAllSlidesForBriefing(int id) =>
       dataStore.getAllSlidesForBriefing(id);
 
+  Future<Slide> addSlideForBriefing(int id, SlideType type) {
+    switch (type) {
+      case SlideType.Text:
+        return addTextSlideForBriefing(id);
+      case SlideType.Chart:
+        return addChartSlideForBriefing(id);
+      default:
+        return null;
+    }
+  }
+
   Future<Slide> addTextSlideForBriefing(int id) => dataStore.createSlide(
       id, 'Text Slide', SlideType.Text,
       content: '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
@@ -75,14 +86,19 @@ class Repository {
       dataStore.moveSlide(slide.briefingId, slide.id, from, to);
 
   // possible discard (undo 'light')
-  Future<void> startEditOfSlide(Slide slide) => null;
+  Future<void> startEditOfSlide(Slide slide) =>
+      dataStore.startEditOfSlide(slide.id);
 
-  Future<void> discardEditOfSlide(Slide slide) => null;
+  Future<void> discardEditOfSlide(Slide slide) =>
+      dataStore.discardEditOfSlide(slide.id);
 
-  Future<void> commitEditOfSlide(Slide slide) => null;
+  Future<void> commitEditOfSlide(Slide slide) =>
+      dataStore.commitEditOfSlide(slide.id);
 
   // housekeeping
-  Future<void> doDatabaseHousekeeping() => null;
+  Future<void> doDatabaseHousekeeping() async {
+    await dataStore.cleanUpSlideBackups();
+  }
 
   // cleanup
   void dispose() {
