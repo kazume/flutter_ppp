@@ -23,10 +23,9 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildSummaryWidget() {
-    return Container(
-      height: 80,
-      width: 60,
-      child: Card(child: Center(child: Text('TEXT'))),
+    return SummaryWidget(
+      title: 'TEXT',
+      iconData: Icons.format_align_left,
     );
   }
 

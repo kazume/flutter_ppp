@@ -15,8 +15,11 @@ class AddSlideScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColoredSafeArea(
       topColor: ColorPalette.primaryColor,
-      child: Scaffold(
-        body: _buildCards(context),
+      child: Theme(
+        data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
+        child: Scaffold(
+          body: _buildCards(context),
+        ),
       ),
     );
   }
@@ -24,6 +27,7 @@ class AddSlideScreen extends StatelessWidget {
   Widget _buildCards(BuildContext context) {
     final list =
         SlideType.values.map((e) => _buildCardFor(context, e)).toList();
+
     return Padding(
       padding: const EdgeInsets.all(40.0),
       child: GridView.count(

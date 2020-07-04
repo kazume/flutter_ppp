@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/slides/text_slide_widget_builder.dart';
+import 'package:ppp/ui/widgets/spacers.dart';
 
 class SlideWidgetFactory {
   static Widget getSummaryWidgetFor({SlideType type}) {
@@ -90,6 +93,47 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
           child: Text('InfoWidget\n\n\n$type'),
         )
       ],
+    );
+  }
+}
+
+class SummaryWidget extends StatelessWidget {
+  final String title;
+  final IconData iconData;
+
+  SummaryWidget({
+    @required this.title,
+    @required this.iconData,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: ColorPalette.evenBackgroundColor,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 26.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(left: 8.0),
+              child: Text(
+                title?.toUpperCase() ?? 'MISSING',
+                style: GoogleFonts.oswald(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            VerticalSpacer(20.0),
+            Icon(
+              iconData,
+              color: ColorPalette.accentColor,
+              size: 58.0,
+            )
+          ],
+        ),
+      ),
     );
   }
 }
