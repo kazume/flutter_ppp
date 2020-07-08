@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/colored_safe_area.dart';
+import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/widgets/spacers.dart';
 import 'package:provider/provider.dart';
 
 class AddSlideScreen extends StatelessWidget {
@@ -18,6 +21,7 @@ class AddSlideScreen extends StatelessWidget {
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
         child: Scaffold(
+          appBar: PppAppBar(),
           body: _buildCards(context),
         ),
       ),
@@ -29,15 +33,29 @@ class AddSlideScreen extends StatelessWidget {
         SlideType.values.map((e) => _buildCardFor(context, e)).toList();
 
     return Padding(
-      padding: const EdgeInsets.all(40.0),
-      child: GridView.count(
-        crossAxisCount: 2,
-        childAspectRatio: 0.75,
-        mainAxisSpacing: 15.0,
-        crossAxisSpacing: 25.0,
-        children: list
-            .where((e) => !((e as GestureDetector)?.child is Placeholder))
-            .toList(),
+      padding: const EdgeInsets.symmetric(horizontal: 40.0),
+      child: Column(
+        children: <Widget>[
+          Text(
+            'ADD SLIDE',
+            style: GoogleFonts.oswald(
+              fontSize: 26.0,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          VerticalSpacer(18.0),
+          Expanded(
+            child: GridView.count(
+              crossAxisCount: 2,
+              childAspectRatio: 0.75,
+              mainAxisSpacing: 15.0,
+              crossAxisSpacing: 25.0,
+              children: list
+                  .where((e) => !((e as GestureDetector)?.child is Placeholder))
+                  .toList(),
+            ),
+          ),
+        ],
       ),
     );
   }

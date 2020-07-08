@@ -3,6 +3,7 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/screens/add_slide/add_slide_screen.dart';
 import 'package:ppp/ui/screens/briefing/briefing_screen_bloc.dart';
 import 'package:ppp/ui/screens/edit_slide/edit_slide_screen.dart';
 import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
@@ -64,7 +65,13 @@ class _BriefingScreenState extends State<BriefingScreen> {
         ),
         rightBottomBarIconButton: IconButton(
           icon: Icon(Icons.add),
-          onPressed: () {},
+          onPressed: () {
+            Navigator.of(context).push(
+              FadingRoute(
+                widget: AddSlideScreen(briefingId: widget.briefingId),
+              ),
+            );
+          },
         ),
       ),
       fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
