@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -22,15 +23,15 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget() {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: 'TEXT',
+      title: I18n.of(context).text,
       iconData: Icons.format_align_left,
     );
   }
 
   @override
-  Widget buildInfoWidget() {
+  Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
     throw UnimplementedError();
   }

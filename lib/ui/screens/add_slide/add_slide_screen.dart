@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -37,7 +38,7 @@ class AddSlideScreen extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Text(
-            'ADD SLIDE',
+            I18n.of(context).addSlideTitle.toUpperCase(),
             style: GoogleFonts.oswald(
               fontSize: 26.0,
               fontWeight: FontWeight.w500,

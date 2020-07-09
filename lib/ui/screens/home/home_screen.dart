@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/numbers_to_words.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -40,8 +42,11 @@ class _HomeScreenState extends State<HomeScreen> {
         title: StreamBuilder<int>(
           stream: _overviewBloc.briefings.map((event) => event.length),
           builder: (context, snapshot) {
-            final word = (snapshot.data ?? 0).toString();
-            final briefing = snapshot.data == 1 ? 'BRIEFING' : 'BRIEFINGS';
+            final word = NumbersToWords.getString(context, (snapshot.data ?? 0))
+                .toUpperCase();
+            final briefing =
+                '${I18n.of(context).briefing}${snapshot.data == 1 ? '' : 'S'}'
+                    ?.toUpperCase();
             return Text(
               '$word $briefing',
               style: GoogleFonts.oswald(
@@ -210,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
             data: Theme.of(context).copyWith(primaryColor: Colors.black26),
             child: TextField(
               decoration: InputDecoration(
-                  hintText: "MY AWESOME NAME",
+                hintText: "MY AWESOME NAME",
               ),
               textCapitalization: TextCapitalization.characters,
               style: GoogleFonts.oswald(

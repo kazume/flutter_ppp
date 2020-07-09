@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/home/home_screen.dart';
 import 'package:ppp/ui/system_ui_overlay_specifications.dart';
@@ -40,6 +42,12 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
         cursorColor: ColorPalette.accentColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
+      localizationsDelegates: [
+        I18nDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: I18nDelegate.supportedLocals,
       home: HomeScreen(),
     );
   }

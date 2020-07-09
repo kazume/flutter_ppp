@@ -6,14 +6,14 @@ import 'package:ppp/ui/widgets/slides/text_slide_widget_builder.dart';
 import 'package:ppp/ui/widgets/spacers.dart';
 
 class SlideWidgetFactory {
-  static Widget getSummaryWidgetFor({SlideType type}) {
+  static Widget getSummaryWidgetFor({BuildContext context, SlideType type}) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return slideWidgetBuilder.buildSummaryWidget();
+    return slideWidgetBuilder.buildSummaryWidget(context);
   }
 
-  static Widget getInfoWidgetFor({SlideType type}) {
+  static Widget getInfoWidgetFor({BuildContext context, SlideType type}) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return slideWidgetBuilder.buildInfoWidget();
+    return slideWidgetBuilder.buildInfoWidget(context);
   }
 
   static Widget getWidgetFor({Slide slide}) {
@@ -42,9 +42,9 @@ abstract class SlideWidgetBuilder {
 
   Widget buildEditWidget(Slide slide);
 
-  Widget buildInfoWidget();
+  Widget buildInfoWidget(BuildContext context);
 
-  Widget buildSummaryWidget();
+  Widget buildSummaryWidget(BuildContext context);
 }
 
 /// Default Strategy implementation
@@ -79,12 +79,12 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget() {
+  Widget buildSummaryWidget(BuildContext context) {
     return Placeholder();
   }
 
   @override
-  Widget buildInfoWidget() {
+  Widget buildInfoWidget(BuildContext context) {
     return Stack(
       children: <Widget>[
         Placeholder(),
