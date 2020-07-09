@@ -27,6 +27,7 @@ dependencies:
   device_info: ^0.4.2+4
   flutter_mailer: ^0.5.0
   google_fonts: ^1.1.0
+  image_picker: ^0.6.7+4
   intl: ^0.15.8
   json_annotation: ^3.0.1
   keyboard_actions: ^3.2.1+1

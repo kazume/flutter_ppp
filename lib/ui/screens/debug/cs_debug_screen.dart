@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:provider/provider.dart';
@@ -19,9 +21,18 @@ class CsDebugScreen extends StatelessWidget {
                 Navigator.push(
                     context,
                     MaterialPageRoute(
+                      builder: (context) => CsDebugScreen1(),
+                    ));
+              }),
+          IconButton(
+              icon: Icon(Icons.exposure_plus_2),
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
                       builder: (context) => CsDebugScreen2(),
                     ));
-              })
+              }),
         ],
       ),
       body: SingleChildScrollView(
@@ -47,7 +58,8 @@ class CsDebugScreen extends StatelessWidget {
                                 Random(DateTime.now().millisecondsSinceEpoch)
                                     .nextInt(briefs.length)]
                             .id;
-                        await repository.addTextSlideForBriefing(briefingId);
+                        await repository.addSlideForBriefing(
+                            briefingId, SlideType.Text);
                         Navigator.pop(context);
                       }
                     },
@@ -60,8 +72,8 @@ class CsDebugScreen extends StatelessWidget {
                                 Random(DateTime.now().millisecondsSinceEpoch)
                                     .nextInt(briefs.length)]
                             .id;
-                        Slide s = await repository
-                            .addChartSlideForBriefing(briefingId);
+                        Slide s = await repository.addSlideForBriefing(
+                            briefingId, SlideType.Chart);
 
 //                        final ySeriesNames = ['Austria'];
 //                        final xAxisLabels = [
@@ -136,39 +148,97 @@ class CsDebugScreen extends StatelessWidget {
   }
 }
 
-class CsDebugScreen2 extends StatelessWidget {
+class CsDebugScreen1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text('+1 CS Debug'),
       ),
-      body: _body(),
+      body: _body(context),
     );
   }
 
-  Widget _body() {
+  Widget _body(BuildContext context) {
+    bool isPortrait =
+        MediaQuery.of(context).orientation == Orientation.portrait;
 //    final textStyle = TextStyle(fontWeight: FontWeight.bold, fontSize: 60.0);
     return Container(
-      padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(12.0),
 //      height: 450.0,
-      child: Wrap(
-        spacing: 30.0,
-        runSpacing: 20.0,
-        children: List.generate(8, (index) => _demoBox('Widget #$index')),
-      ),
-    );
+        child: GridView.count(
+          crossAxisSpacing: 12.0,
+          mainAxisSpacing: 12.0,
+          crossAxisCount: isPortrait ? 3 : 5,
+          children: SlideType.values
+              .map((e) => _demoBox(
+                  '${e.toString().substring(e.toString().indexOf('.') + 1)}'))
+              .toList(),
+          //List.generate(7, (index) => _demoBox('Widget #$index')),
+        ));
   }
 
   Widget _demoBox(String text) => SizedBox(
         width: 100,
         height: 100,
         child: Container(
-          color: Colors.white70,
-          child: Text(
-            text,
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 60),
+          color: Colors.orange[100],
+          child: FittedBox(
+            child: Text(
+              text,
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+            ),
           ),
         ),
       );
+}
+
+class CsDebugScreen2 extends StatefulWidget {
+  @override
+  _CsDebugScreen2State createState() => _CsDebugScreen2State();
+}
+
+class _CsDebugScreen2State extends State<CsDebugScreen2> {
+  File _image;
+  final imagePicker = ImagePicker();
+
+  Future getImage() async {
+    final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+
+    setState(() {
+      _image = (pickedFile != null) ? File(pickedFile.path) : null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('+2 CS Debug'),
+      ),
+      body: Column(
+        children: <Widget>[
+          Text('test to add/import an image from somewhere'),
+          Divider(),
+          RaisedButton(
+            onPressed: () async {
+              await getImage();
+              if (_image != null) {
+                print('${_image.absolute.path}');
+              }
+              print('pressed.');
+            },
+            child: Text('add Image'),
+          ),
+          SizedBox(height: 16),
+          Expanded(
+              child: (_image == null)
+                  ? Text('no image selected')
+                  : Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Image.file(_image))),
+        ],
+      ),
+    );
+  }
 }

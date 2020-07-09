@@ -1,5 +1,7 @@
 import 'package:ppp/data/model/briefing.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
 Briefing fromDatabase(dynamic briefing) {
@@ -31,11 +33,22 @@ Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefing) {
 }
 
 Slide slideFromDatabase(db.Slide slide) {
-  var s = Slide(
-      id: slide.id,
-      briefingId: slide.briefing,
-      name: slide.name,
-      type: slide.type);
+  Slide s;
+  switch (slide.type) {
+    case SlideType.Text:
+      s = TextSlide(id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.Chart:
+      s = ChartSlide(
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    default:
+      s = Slide(
+          id: slide.id,
+          briefingId: slide.briefing,
+          name: slide.name,
+          type: slide.type);
+  }
   s.content = slide.content;
   s.sortPosition = slide.sortPosition;
   s.lastEdit = slide.lastEdit;
