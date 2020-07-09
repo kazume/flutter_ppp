@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:ppp/app/extensions.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -41,7 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: StreamBuilder<int>(
           stream: _overviewBloc.briefings.map((event) => event.length),
           builder: (context, snapshot) {
-            final word = (snapshot.data ?? 0).asWord().toUpperCase();
+            final word = (snapshot.data ?? 0).toString();
             final briefing = snapshot.data == 1 ? 'BRIEFING' : 'BRIEFINGS';
             return Text(
               '$word $briefing',
