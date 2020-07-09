@@ -13,13 +13,13 @@ class ChartSlide extends Slide {
 
   int get numberOfLines => data.hasChart ? data.ySeries.length : 0;
 
-  String get description => content;
+  String get description => content ?? '';
   set description(String d) => content = d;
 
   void addX(String xLabel) => data.addX(xLabel);
   void removeXAt(int index) => data.removeX(index);
-  void addLine(String name) => data.addSeries(name);
-  void removeLineAt(int index) => data.removeSeries(index);
+  void addSeries(String name) => data.addSeries(name);
+  void removeSeriesAt(int index) => data.removeSeries(index);
 
   void setValue(
           {@required int seriesIndex,

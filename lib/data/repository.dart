@@ -45,22 +45,17 @@ class Repository {
   Future<Slide> addSlideForBriefing(int id, SlideType type) {
     switch (type) {
       case SlideType.Text:
-        return addTextSlideForBriefing(id);
+        return dataStore.createSlide(id, 'Text Slide', SlideType.Text,
+            content:
+                '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
       case SlideType.Chart:
-        return addChartSlideForBriefing(id);
+        return dataStore.createSlide(id, 'Chart Slide', SlideType.Chart,
+            content:
+                'This should nicely describe what the chart above shows you');
       default:
         return null;
     }
   }
-
-  @deprecated
-  Future<Slide> addTextSlideForBriefing(int id) => dataStore.createSlide(
-      id, 'Text Slide', SlideType.Text,
-      content: '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
-
-  @deprecated
-  Future<Slide> addChartSlideForBriefing(int id) =>
-      dataStore.createSlide(id, 'Chart Slide', SlideType.Chart);
 
   Future<bool> renameSlideWithId(int id, String to) =>
       dataStore.renameSlide(id, to);
