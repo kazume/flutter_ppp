@@ -28,7 +28,7 @@ class EditSlideScreen extends StatelessWidget {
             builder: (context, briefingSnapshot) {
               return SlideScreenHeader(
                 briefingName: briefingSnapshot.data?.name ?? '',
-                editHints: 'editHints',
+                editHint: slide.editHint,
               );
             },
           ),

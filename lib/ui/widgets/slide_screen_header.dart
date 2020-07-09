@@ -5,12 +5,12 @@ import 'package:ppp/ui/colors.dart';
 class SlideScreenHeader extends StatelessWidget {
   final String briefingName;
   final String subtitle;
-  final String editHints;
+  final String editHint;
 
   SlideScreenHeader({
     @required this.briefingName,
     this.subtitle = '',
-    this.editHints = '',
+    this.editHint = '',
   });
 
   @override
@@ -40,14 +40,14 @@ class SlideScreenHeader extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
                   Text(
-                    editHints != null && editHints != '' ? 'EDIT' : '',
+                    editHint != null && editHint != '' ? 'EDIT' : '',
                     style: GoogleFonts.oswald(
                       fontSize: 12.0,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   Text(
-                    editHints,
+                    editHint,
                     style: GoogleFonts.roboto(fontSize: 11.0),
                   ),
                 ],

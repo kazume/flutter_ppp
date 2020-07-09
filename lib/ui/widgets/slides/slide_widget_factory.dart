@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/widgets/slides/chart_slide_widget_builder.dart';
 import 'package:ppp/ui/widgets/slides/text_slide_widget_builder.dart';
 import 'package:ppp/ui/widgets/spacers.dart';
 
@@ -36,6 +37,8 @@ class SlideWidgetFactory {
     switch (type) {
       case SlideType.Text:
         return TextSlideWidgetBuilder();
+      case SlideType.Chart:
+        return ChartSlideWidgetBuilder();
       default:
         return DefaultSlideWidgetBuilder(type: type);
     }
