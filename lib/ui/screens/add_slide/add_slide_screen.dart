@@ -68,7 +68,10 @@ class AddSlideScreen extends StatelessWidget {
         repo.addSlideForBriefing(briefingId, type);
         Navigator.pop(context);
       },
-      child: SlideWidgetFactory.getSummaryWidgetFor(type: type),
+      child: SlideWidgetFactory.getSummaryWidgetFor(
+        context: context,
+        type: type,
+      ),
     );
   }
 }

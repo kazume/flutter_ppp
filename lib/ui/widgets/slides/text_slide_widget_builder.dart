@@ -25,7 +25,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: I18n.of(context).text,
+      title: I18n.of(context).text.toUpperCase(),
       iconData: Icons.format_align_left,
     );
   }
