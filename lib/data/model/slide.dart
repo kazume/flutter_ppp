@@ -36,6 +36,8 @@ class Slide {
       @required this.briefingId,
       @required this.type,
       @required this.name});
+
+  String get editHint => null;
 }
 
 // Slide content
