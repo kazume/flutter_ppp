@@ -17,6 +17,7 @@ class ChartSlide extends Slide {
 
   void addX(String xLabel) => data.addX(xLabel);
   void removeXAt(int index) => data.removeX(index);
+  void renameXAt(int index, String label) => data.renameX(index, label);
   void addSeries(String name) => data.addSeries(name);
   void removeSeriesAt(int index) => data.removeSeries(index);
 

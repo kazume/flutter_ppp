@@ -68,6 +68,10 @@ class SlideData {
     xAxisLabels.add(label);
   }
 
+  void renameX(int index, String label) {
+    xAxisLabels[index] = label;
+  }
+
   void removeX(int index) {
     if (index < xAxisLabels.length) {
       xAxisLabels.removeAt(index);
@@ -126,7 +130,9 @@ class SlideData {
   }
 
   // for type images:
-  // re-use header and content for the images ......
+  // re-useing HeaderAndContent
+  // header .... the descriptive text
+  // content ... the file path of the image
 
   // add other types here...
 
