@@ -57,7 +57,14 @@ class _BriefingScreenState extends State<BriefingScreen> {
   @override
   Widget build(BuildContext context) {
     return BottomBarFrame.colored(
-      appBar: PppAppBar(),
+      appBar: PppAppBar(
+        actions: <Widget>[
+          IconButton(
+            icon: Icon(PppIcons.ui_settings),
+            onPressed: () {},
+          )
+        ],
+      ),
       content: _buildContent(),
       bottomAppBar: PppBottomAppBar.colored(
         leftBottomBarIconButton: IconButton(

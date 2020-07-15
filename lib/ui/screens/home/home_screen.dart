@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/numbers_to_words.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -87,14 +88,14 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomAppBar: PppBottomAppBar.white(
         leftBottomBarIconButton: IconButton(
           icon: Icon(
-            Icons.settings,
+            PppIcons.ui_settings,
             color: ColorPalette.primaryBottomBarIconColor,
           ),
           onPressed: () {},
         ),
         rightBottomBarIconButton: IconButton(
           icon: Icon(
-            Icons.help,
+            PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
           ),
           onPressed: () {},
