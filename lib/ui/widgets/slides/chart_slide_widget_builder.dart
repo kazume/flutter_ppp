@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart' show Slide;
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/extensions.dart';
+import 'package:ppp/ui/widgets/column_builder.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
 import 'package:ppp/ui/widgets/spacers.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -70,6 +72,29 @@ class ChartSlideEditWidget extends StatefulWidget {
 }
 
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
+  final headerValueHolder = RowValueHolder();
+  final valueHolders = List<RowValueHolder>();
+
+  @override
+  void initState() {
+    valueHolders.add(RowValueHolder(
+      xValueLabel: 'label',
+      xValueSeries1: 'value 1',
+      xValueSeries2: 'value 2',
+    ));
+    valueHolders.add(RowValueHolder(
+      xValueLabel: 'label',
+      xValueSeries1: 'value 1',
+      xValueSeries2: 'value 2',
+    ));
+    valueHolders.add(RowValueHolder(
+      xValueLabel: 'label',
+      xValueSeries1: 'value 1',
+      xValueSeries2: 'value 2',
+    ));
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -87,140 +112,136 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
           ),
         ),
         VerticalSpacer(12.0),
-        Table(
-          border: TableBorder.symmetric(
-              inside: BorderSide(color: ColorPalette.accentColor)),
-          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-          children: [
-            TableRow(
-              children: [
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: Text(
-                        'X axis',
-                        style: GoogleFonts.roboto(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.0,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: InputDecoration.collapsed(
-                            hintText: 'Label',
-                          hintStyle: GoogleFonts.roboto(
-                            fontSize: 14.0,
-                            color: ColorPalette.accentColor,
-                          ),
-                        ),
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.roboto(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.0,
-                          color: ColorPalette.accentColor,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+        EntryRow(
+          rowValueHolder: headerValueHolder,
+          editableLabel: false,
+        ),
+        _buildEntryTable(),
+        VerticalSpacer(24.0),
+        RaisedButton(
+          child: Text('SAVE'),
+          onPressed: () {
+            valueHolders.forEach((element) {
+              element.printContent();
+            });
+          },
+        )
+      ],
+    );
+  }
+
+  Widget _buildEntryTable() {
+    return ColumnBuilder(
+      itemCount: valueHolders.length,
+      itemBuilder: (BuildContext context, int index) {
+        return EntryRow(
+          rowValueHolder: valueHolders[index],
+        );
+      },
+    );
+  }
+}
+
+class RowValueHolder {
+  String xValueLabel;
+  String xValueSeries1;
+  String xValueSeries2;
+
+  RowValueHolder({
+    this.xValueLabel,
+    this.xValueSeries1 = '',
+    this.xValueSeries2 = '',
+  });
+
+  void printContent() {
+    print('RowValueHolder: $xValueLabel | $xValueSeries1 | $xValueSeries2');
+  }
+}
+
+class EntryRow extends StatefulWidget {
+  final RowValueHolder rowValueHolder;
+  final editableLabel;
+
+  EntryRow({
+    @required this.rowValueHolder,
+    this.editableLabel = true,
+  });
+
+  @override
+  _EntryRowState createState() => _EntryRowState();
+}
+
+class _EntryRowState extends State<EntryRow> {
+  final labelController = TextEditingController();
+  final series1Controller = TextEditingController();
+  final series2Controller = TextEditingController();
+
+  final labelFN = FocusNode();
+  final series1FN = FocusNode();
+  final series2FN = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    labelController.text = widget.rowValueHolder.xValueLabel;
+    series1Controller.text = widget.rowValueHolder.xValueSeries1;
+    series2Controller.text = widget.rowValueHolder.xValueSeries2;
+    labelFN.selectAllOnFocus(labelController);
+    series1FN.selectAllOnFocus(series1Controller);
+    series2FN.selectAllOnFocus(series2Controller);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextField(
+              enabled: widget.editableLabel,
+              decoration: null,
+              textAlign: TextAlign.center,
+              controller: labelController,
+              focusNode: labelFN,
+              onChanged: (text) => widget.rowValueHolder.xValueLabel = text,
             ),
-            TableRow(
-              children: [
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextField(
+              decoration: null,
+              textAlign: TextAlign.center,
+              controller: series1Controller,
+              focusNode: series1FN,
+              onChanged: (text) => widget.rowValueHolder.xValueSeries1 = text,
             ),
-            TableRow(
-              children: [
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-                TableCell(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Center(
-                      child: TextField(
-                        decoration: null,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextField(
+              decoration: null,
+              textAlign: TextAlign.center,
+              controller: series2Controller,
+              focusNode: series2FN,
+              onChanged: (text) => widget.rowValueHolder.xValueSeries2 = text,
             ),
-          ],
+          ),
         ),
       ],
     );
+  }
+
+  @override
+  void dispose() {
+    labelController.dispose();
+    series1Controller.dispose();
+    series2Controller.dispose();
+    super.dispose();
   }
 }
 
