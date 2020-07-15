@@ -79,7 +79,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
 
   @override
   void initState() {
-    // fill header info (2 series)
+    // fill header info (max 2 series)
 
     valueHolders.add(RowValueHolder(
       xValueLabel: 'label',
@@ -118,7 +118,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
         VerticalSpacer(12.0),
         EntryRow(
           rowValueHolder: headerValueHolder,
-          editableLabel: false,
+          isHeader: true,
         ),
         _buildEntryTable(),
         VerticalSpacer(24.0),
@@ -164,11 +164,11 @@ class RowValueHolder {
 
 class EntryRow extends StatefulWidget {
   final RowValueHolder rowValueHolder;
-  final editableLabel;
+  final bool isHeader;
 
   EntryRow({
     @required this.rowValueHolder,
-    this.editableLabel = true,
+    this.isHeader = false,
   });
 
   @override
@@ -203,7 +203,7 @@ class _EntryRowState extends State<EntryRow> {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
-              enabled: widget.editableLabel,
+              enabled: !widget.isHeader,
               decoration: null,
               textAlign: TextAlign.center,
               controller: labelController,
