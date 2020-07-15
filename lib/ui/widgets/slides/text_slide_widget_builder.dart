@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -26,7 +27,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
       title: I18n.of(context).text.toUpperCase(),
-      iconData: Icons.format_align_left,
+      iconData: PppIcons.add_slide_text,
     );
   }
 
@@ -51,7 +52,8 @@ class TextSlideWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              slide.name.toUpperCase(),
+              slide.name?.toUpperCase() ??
+                  I18n.of(context).defaultSlideName.toUpperCase(),
               style: GoogleFonts.oswald(
                 fontSize: 22.0,
                 fontWeight: FontWeight.w300,
@@ -60,7 +62,7 @@ class TextSlideWidget extends StatelessWidget {
             ),
             VerticalSpacer(28.0),
             Text(
-              slide.content,
+              slide.content ?? I18n.of(context).defaultSlideContent,
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.secondaryTextColor,

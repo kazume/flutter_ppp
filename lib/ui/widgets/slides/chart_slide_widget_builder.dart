@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart' show Slide;
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/ui/colors.dart';
@@ -24,8 +26,8 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: 'Chart',
-      iconData: Icons.insert_chart,
+      title: I18n.of(context).chart.toUpperCase(),
+      iconData: PppIcons.add_slide_chart,
     );
   }
 
@@ -55,7 +57,7 @@ class ChartSlideWidget extends StatelessWidget {
             ),
           ),
           SingleChildScrollView(
-            child: Text(s.content),
+            child: Text(s.content ?? ''),
           ),
         ],
       );

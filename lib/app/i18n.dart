@@ -31,6 +31,14 @@ class I18n {
 
   String get cardinality10 => _getText("cardinality10");
 
+  String get chart => _getText("chart");
+
+  String get defaultSlideName => _getText("defaultSlideName");
+
+  String get defaultSlideContent => _getText("defaultSlideContent");
+
+  String get images => _getText("images");
+
   String get text => _getText("text");
 
   static Map<String, String> _localizedValues;
@@ -38,35 +46,43 @@ class I18n {
   static Map<String, String> _enValues = {
     "addSlideTitle": "add slide",
     "briefing": "briefing",
-    "cardinality0": " zero",
-    "cardinality1": " one",
-    "cardinality2": " two",
-    "cardinality3": " three",
-    "cardinality4": " four",
-    "cardinality5": " five",
-    "cardinality6": " six",
-    "cardinality7": " seven",
-    "cardinality8": " eight",
-    "cardinality9": " nine",
-    "cardinality10": " ten",
+    "cardinality0": "zero",
+    "cardinality1": "one",
+    "cardinality2": "two",
+    "cardinality3": "three",
+    "cardinality4": "four",
+    "cardinality5": "five",
+    "cardinality6": "six",
+    "cardinality7": "seven",
+    "cardinality8": "eight",
+    "cardinality9": "nine",
+    "cardinality10": "ten",
+    "chart": "chart",
+    "defaultSlideName": "Slide name",
+    "defaultSlideContent": "This is a descriptive text.",
+    "images": "images",
     "text": "text",
   };
 
   static Map<String, String> _deValues = {
     "addSlideTitle": "slide hinzufügen",
     "briefing": "briefing",
-    "cardinality0": " null",
-    "cardinality1": " ein",
-    "cardinality2": " zwei",
-    "cardinality3": " drei",
-    "cardinality4": " vier",
-    "cardinality5": " fünf",
-    "cardinality6": " sechs",
-    "cardinality7": " sieben",
-    "cardinality8": " acht",
-    "cardinality9": " neun",
-    "cardinality10": " zehn",
-    "text": " text",
+    "cardinality0": "null",
+    "cardinality1": "ein",
+    "cardinality2": "zwei",
+    "cardinality3": "drei",
+    "cardinality4": "vier",
+    "cardinality5": "fünf",
+    "cardinality6": "sechs",
+    "cardinality7": "sieben",
+    "cardinality8": "acht",
+    "cardinality9": "neun",
+    "cardinality10": "zehn",
+    "chart": "Diagramm",
+    "defaultSlideName": "Slide Name",
+    "defaultSlideContent": "Dies ist die Beschreibung.",
+    "images": "Bilder",
+    "text": "text",
   };
 
   static Map<String, Map<String, String>> _allValues = {

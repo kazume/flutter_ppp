@@ -126,21 +126,18 @@ class SummaryWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Text(
-                title?.toUpperCase() ?? 'MISSING',
-                style: GoogleFonts.oswald(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.w500,
-                ),
+            Text(
+              title?.toUpperCase() ?? 'MISSING',
+              style: GoogleFonts.oswald(
+                fontSize: 16.0,
+                fontWeight: FontWeight.w500,
               ),
             ),
-            VerticalSpacer(20.0),
+            VerticalSpacer(30.0),
             Icon(
               iconData,
               color: ColorPalette.accentColor,
-              size: 58.0,
+              size: 54.0,
             )
           ],
         ),
