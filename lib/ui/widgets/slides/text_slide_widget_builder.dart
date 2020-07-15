@@ -4,6 +4,7 @@ import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -15,12 +16,12 @@ import 'package:provider/provider.dart';
 class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildWidget(Slide slide) {
-    return TextSlideWidget(slide: slide);
+    return TextSlideWidget(slide);
   }
 
   @override
   Widget buildEditWidget(Slide slide) {
-    return TextSlideEditWidget(slide: slide);
+    return TextSlideEditWidget(slide);
   }
 
   @override
@@ -39,9 +40,9 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
 }
 
 class TextSlideWidget extends StatelessWidget {
-  final Slide slide;
+  final TextSlide textSlide;
 
-  TextSlideWidget({@required this.slide});
+  TextSlideWidget(Slide slide) : textSlide = slide as TextSlide;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,7 @@ class TextSlideWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              slide.name?.toUpperCase() ??
+              textSlide.name?.toUpperCase() ??
                   I18n.of(context).defaultSlideName.toUpperCase(),
               style: GoogleFonts.oswald(
                 fontSize: 22.0,
@@ -62,7 +63,7 @@ class TextSlideWidget extends StatelessWidget {
             ),
             VerticalSpacer(28.0),
             Text(
-              slide.content ?? I18n.of(context).defaultSlideContent,
+              textSlide.content ?? I18n.of(context).defaultSlideContent,
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.secondaryTextColor,
@@ -77,9 +78,9 @@ class TextSlideWidget extends StatelessWidget {
 }
 
 class TextSlideEditWidget extends StatefulWidget {
-  final Slide slide;
+  final TextSlide textSlide;
 
-  TextSlideEditWidget({@required this.slide});
+  TextSlideEditWidget(Slide slide) : this.textSlide = slide as TextSlide;
 
   @override
   _TextSlideEditWidgetState createState() => _TextSlideEditWidgetState();
@@ -95,9 +96,9 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
   @override
   void initState() {
     super.initState();
-    nameController.text = widget.slide?.name?.toUpperCase() ?? '';
+    nameController.text = widget.textSlide?.name?.toUpperCase() ?? '';
     nameFocusNode.selectAllOnFocus(nameController);
-    contentController.text = widget.slide?.content ?? '';
+    contentController.text = widget.textSlide?.content ?? '';
   }
 
   @override
@@ -133,7 +134,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
                 color: ColorPalette.accentColor,
               ),
               onChanged: (newText) => repository.renameSlide(
-                widget.slide,
+                widget.textSlide,
                 newText,
               ),
             ),
@@ -153,7 +154,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
                 height: 2.5,
               ),
               onChanged: (newText) => repository.updateSlideContentOf(
-                widget.slide,
+                widget.textSlide,
                 newText,
               ),
             ),
