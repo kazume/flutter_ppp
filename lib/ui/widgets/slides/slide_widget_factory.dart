@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/widgets/slides/chart_slide_widget_builder.dart';
+import 'package:ppp/ui/widgets/slides/images_slide_widget.dart';
 import 'package:ppp/ui/widgets/slides/text_slide_widget_builder.dart';
 import 'package:ppp/ui/widgets/spacers.dart';
 
@@ -39,6 +40,8 @@ class SlideWidgetFactory {
         return TextSlideWidgetBuilder();
       case SlideType.Chart:
         return ChartSlideWidgetBuilder();
+      case SlideType.Images:
+        return ImagesSlideWidgetBuilder();
       default:
         return DefaultSlideWidgetBuilder(type: type);
     }
