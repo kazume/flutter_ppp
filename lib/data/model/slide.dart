@@ -104,6 +104,27 @@ class SlideData {
   SlideData.table(this.tableRows);
   bool get hasTable => (tableRows != null);
 
+  void moveRow({@required int from, @required int to}) {
+    final element = tableRows.removeAt(from);
+    if (to < from) {
+      tableRows.insert(to, element);
+    } else {
+      tableRows.insert(to - 1, element);
+    }
+  }
+
+  void deleteRow(int index) {
+    tableRows.removeAt(index);
+    if (tableRows.isEmpty) tableRows = null;
+  }
+
+  void addRow(String header, String content) {
+    if (!hasTable) {
+      tableRows = [];
+    }
+    tableRows.add(HeaderAndContent(header, content));
+  }
+
   // for type images:
   // re-use header and content for the images ......
 

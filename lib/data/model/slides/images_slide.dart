@@ -22,28 +22,17 @@ class ImagesSlide extends Slide {
   }
 
   void moveImage({@required int from, @required int to}) {
-    final element = data.tableRows.removeAt(from);
-    if (to < from) {
-      data.tableRows.insert(to, element);
-    } else {
-      data.tableRows.insert(to - 1, element);
-    }
+    data.moveRow(from: from, to: to);
   }
 
   ImageWithDescription add(
       {@required File image, @required String description}) {
-    if (!data.hasTable) {
-      data.tableRows = [];
-    }
-    data.tableRows.add(HeaderAndContent(description, image.absolute.path));
+    data.addRow(description, image.absolute.path);
     return ImageWithDescription(image, description);
   }
 
-  void removeImageAt(int position) {
-    data.tableRows.removeAt(position);
-    if (data.tableRows.isEmpty) {
-      data.tableRows = null;
-    }
+  void removeImageAt(int index) {
+    data.deleteRow(index);
   }
 
   void setDescriptionAt(int position, String description) {

@@ -65,7 +65,7 @@ class AddSlideScreen extends StatelessWidget {
     final repo = Provider.of<Repository>(context);
     return GestureDetector(
       onTap: () {
-        repo.addSlideForBriefing(briefingId, type);
+        repo.addSlideForBriefing(briefingId, type, 'new slide', '');
         Navigator.pop(context);
       },
       child: SlideWidgetFactory.getSummaryWidgetFor(

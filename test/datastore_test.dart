@@ -9,8 +9,8 @@ void main() {
     final repository = Repository(dataStore: dataStore);
 
     final brief1 = repository.createBriefing('People');
-    final slide1 =
-        await repository.addSlideForBriefing((await brief1).id, SlideType.Text);
+    final slide1 = await repository.addSlideForBriefing(
+        (await brief1).id, SlideType.Text, '', '');
     print('slide1.content = ${slide1.content}');
     final slidesId = slide1.id;
     final brief2 = repository.createBriefing('Propose');

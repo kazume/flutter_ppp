@@ -42,18 +42,22 @@ class Repository {
   Future<List<Slide>> getAllSlidesForBriefing(int id) =>
       dataStore.getAllSlidesForBriefing(id);
 
-  Future<Slide> addSlideForBriefing(int id, SlideType type) {
+  Future<Slide> addSlideForBriefing(
+      int id, SlideType type, String name, String content) {
     switch (type) {
       case SlideType.Text:
-        return dataStore.createSlide(id, 'Text Slide', SlideType.Text,
-            content:
+        return dataStore.createSlide(id, name, SlideType.Text,
+            content: content ??
                 '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
       case SlideType.Chart:
-        return dataStore.createSlide(id, 'Chart Slide', SlideType.Chart,
-            content:
+        return dataStore.createSlide(id, name, SlideType.Chart,
+            content: content ??
                 'This should nicely describe what the chart above shows you');
       case SlideType.Images:
-        return dataStore.createSlide(id, 'Images', SlideType.Images);
+        return dataStore.createSlide(id, name, SlideType.Images,
+            content: content ?? '');
+      case SlideType.Donut:
+        return dataStore.createSlide(id, name, type, content: content);
       default:
         return null;
     }

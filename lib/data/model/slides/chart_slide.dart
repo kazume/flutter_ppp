@@ -11,8 +11,9 @@ class ChartSlide extends Slide {
   @override
   String get editHint => 'tap & type, swipe to delete';
 
-  int get numberOfSeries => data.hasChart ? data.ySeries.length : 0;
-  int get numberOfXValues => data.hasChart ? data.xAxisLabels.length : 0;
+  int get numberOfSeries => data?.hasChart == true ? data.ySeries.length : 0;
+  int get numberOfXValues =>
+      data?.hasChart == true ? data.xAxisLabels.length : 0;
 
   void addX(String xLabel) => data.addX(xLabel);
   void removeXAt(int index) => data.removeX(index);

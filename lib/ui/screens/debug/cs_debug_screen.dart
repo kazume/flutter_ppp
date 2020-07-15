@@ -8,6 +8,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
 class CsDebugScreen extends StatelessWidget {
@@ -62,7 +63,7 @@ class CsDebugScreen extends StatelessWidget {
                                     .nextInt(briefs.length)]
                             .id;
                         await repository.addSlideForBriefing(
-                            briefingId, SlideType.Text);
+                            briefingId, SlideType.Text, 'new text slide', null);
                         Navigator.pop(context);
                       }
                     },
@@ -76,7 +77,7 @@ class CsDebugScreen extends StatelessWidget {
                                     .nextInt(briefs.length)]
                             .id;
                         Slide s = await repository.addSlideForBriefing(
-                            briefingId, SlideType.Chart);
+                            briefingId, SlideType.Chart, 'new chart slide', '');
 
 //                        final ySeriesNames = ['Austria'];
 //                        final xAxisLabels = [
@@ -119,6 +120,15 @@ class CsDebugScreen extends StatelessWidget {
               ],
             ),
             Divider(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: <Widget>[
+                OutlineButton(
+                    onPressed: () => _makeDonut(repository),
+                    child: Text('donut')),
+              ],
+            ),
+            Divider(),
             StreamBuilder<List<Slide>>(
               stream: repository.watchAllSlidesForBriefing(3),
               builder: (context, snapshot) {
@@ -142,6 +152,17 @@ class CsDebugScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  _makeDonut(Repository repo) async {
+    final briefings = await repo.allBriefings();
+    if (briefings.isEmpty) return;
+    final briefing = briefings.first;
+    for (Slide slide in await repo.getAllSlidesForBriefing(briefing.id)) {
+      repo.deleteSlide(slide);
+    }
+    final slide = await repo.addSlideForBriefing(
+        briefing.id, SlideType.Donut, 'DoNut', 'blah...');
   }
 
   _addChartData(Repository repository) async {
@@ -189,8 +210,8 @@ class CsDebugScreen extends StatelessWidget {
           slides.any((element) => element.type == SlideType.Images);
 //      print('have image slide? $foundImage');
       if (!foundImage) {
-        final slide =
-            await repository.addSlideForBriefing(briefing.id, SlideType.Images);
+        final slide = await repository.addSlideForBriefing(
+            briefing.id, SlideType.Images, 'new images slide', '');
 //        print('new slide has id ${slide.id}');
       }
       for (Slide slide in slides) {
