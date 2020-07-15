@@ -66,6 +66,9 @@ class SlideData {
       (xAxisLabels != null && ySeriesNames != null && ySeries != null);
   void addX(String label) {
     xAxisLabels.add(label);
+    for (final y in ySeries) {
+      y.add(0.0);
+    }
   }
 
   void renameX(int index, String label) {
@@ -83,7 +86,11 @@ class SlideData {
 
   void addSeries(String name) {
     ySeriesNames.add(name);
-    ySeries.add(<double>[]);
+    ySeries.add(List.generate(xAxisLabels.length, (_) => 0.0));
+  }
+
+  void renameSeries(int index, String name) {
+    ySeriesNames[index] = name;
   }
 
   void removeSeries(int index) {

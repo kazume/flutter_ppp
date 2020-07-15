@@ -178,7 +178,7 @@ class CsDebugScreen extends StatelessWidget {
           while (chartSlide.numberOfSeries > 0) {
             chartSlide.removeSeriesAt(0);
           }
-          while (chartSlide.numberOfXValues > 0) {
+          while (chartSlide.numberOfXLabels > 0) {
             chartSlide.removeXAt(0);
           }
           print('removed all data');

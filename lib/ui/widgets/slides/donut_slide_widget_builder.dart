@@ -10,15 +10,14 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildInfoWidget(BuildContext slidext) {
+  Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
     throw UnimplementedError();
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext slidext) {
-    // TODO: implement buildSummaryWidget
-    throw UnimplementedError();
+  Widget buildSummaryWidget(BuildContext context) {
+    return Container();
   }
 
   @override
