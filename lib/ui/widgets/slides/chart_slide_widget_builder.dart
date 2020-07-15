@@ -4,11 +4,13 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart' show Slide;
 import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/widgets/column_builder.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
 import 'package:ppp/ui/widgets/spacers.dart';
+import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -132,6 +134,22 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
         RaisedButton(
           child: Text('SAVE'),
           onPressed: () {
+            final slide = widget.chartSlide;
+            final repo = Provider.of<Repository>(context, listen: false);
+
+            for (int i = 0; i < valueHolders.length; i = i + 1) {
+              slide.renameXAt(i, valueHolders[i].xValueLabel);
+              slide.setValue(
+                  seriesIndex: 0,
+                  xIndex: i,
+                  value: double.parse(valueHolders[i].xValueSeries1));
+              slide.setValue(
+                  seriesIndex: 1,
+                  xIndex: i,
+                  value: double.parse(valueHolders[i].xValueSeries2));
+            }
+            repo.updateSlideDataOf(slide);
+
             valueHolders.forEach((element) {
               element.printContent();
             });

@@ -13,7 +13,7 @@ class ImagesSlide extends Slide {
   String get editHint => 'arrange, tap to type, swipe to delete';
 
   List<ImageWithDescription> get images {
-    if (!data.hasTable) {
+    if (!(data?.hasTable == true)) {
       return [];
     }
     return data.tableRows
@@ -25,7 +25,7 @@ class ImagesSlide extends Slide {
     data.moveRow(from: from, to: to);
   }
 
-  ImageWithDescription add(
+  ImageWithDescription addImage(
       {@required File image, @required String description}) {
     data.addRow(description, image.absolute.path);
     return ImageWithDescription(image, description);

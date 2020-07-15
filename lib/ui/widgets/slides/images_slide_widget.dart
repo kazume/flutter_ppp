@@ -43,9 +43,12 @@ class ImagesSlideWidget extends StatelessWidget {
     if (imagesSlide.images.isEmpty) {
       return Center(child: Text('no images'));
     }
-    return Column(children: <Widget>[
-      Text(imagesSlide.images.first.description),
-      Image.file(imagesSlide.images.first.imageFile),
-    ]);
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(children: <Widget>[
+        Text(imagesSlide.images.first.description),
+        Flexible(child: Image.file(imagesSlide.images.first.imageFile)),
+      ]),
+    );
   }
 }

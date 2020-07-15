@@ -971,11 +971,8 @@ class $SlideBackupsTable extends SlideBackups
   @override
   GeneratedIntColumn get slideId => _slideId ??= _constructSlideId();
   GeneratedIntColumn _constructSlideId() {
-    return GeneratedIntColumn(
-      'slide_id',
-      $tableName,
-      false,
-    );
+    return GeneratedIntColumn('slide_id', $tableName, false,
+        $customConstraints: 'REFERENCES slides(id) ON DELETE CASCADE');
   }
 
   final VerificationMeta _nameMeta = const VerificationMeta('name');

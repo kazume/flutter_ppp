@@ -31,7 +31,8 @@ class Slides extends Table {
 }
 
 class SlideBackups extends Table {
-  IntColumn get slideId => integer()();
+  IntColumn get slideId =>
+      integer().customConstraint('REFERENCES slides(id) ON DELETE CASCADE')();
   TextColumn get name => text()();
   TextColumn get content => text().nullable()();
   TextColumn get data => text().map(const SlideDataConverter()).nullable()();

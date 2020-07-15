@@ -13,11 +13,19 @@ HeaderAndContent _$HeaderAndContentFromJson(Map<String, dynamic> json) {
   );
 }
 
-Map<String, dynamic> _$HeaderAndContentToJson(HeaderAndContent instance) =>
-    <String, dynamic>{
-      'header': instance.header,
-      'content': instance.content,
-    };
+Map<String, dynamic> _$HeaderAndContentToJson(HeaderAndContent instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('header', instance.header);
+  writeNotNull('content', instance.content);
+  return val;
+}
 
 SlideData _$SlideDataFromJson(Map<String, dynamic> json) {
   return SlideData(
@@ -34,9 +42,18 @@ SlideData _$SlideDataFromJson(Map<String, dynamic> json) {
   );
 }
 
-Map<String, dynamic> _$SlideDataToJson(SlideData instance) => <String, dynamic>{
-      'xAxisLabels': instance.xAxisLabels,
-      'ySeriesNames': instance.ySeriesNames,
-      'ySeries': instance.ySeries,
-      'tableRows': instance.tableRows,
-    };
+Map<String, dynamic> _$SlideDataToJson(SlideData instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('xAxisLabels', instance.xAxisLabels);
+  writeNotNull('ySeriesNames', instance.ySeriesNames);
+  writeNotNull('ySeries', instance.ySeries);
+  writeNotNull('tableRows', instance.tableRows);
+  return val;
+}

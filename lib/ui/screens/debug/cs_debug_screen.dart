@@ -226,7 +226,7 @@ class CsDebugScreen extends StatelessWidget {
                 await imagePicker.getImage(source: ImageSource.gallery);
             print('pickedFile = $pickedFile');
             if (pickedFile != null) {
-              slide.add(
+              slide.addImage(
                   image: File(pickedFile.path), description: 'some image');
               repository.updateSlideDataOf(slide);
             }

@@ -81,14 +81,26 @@ class DataStore {
   // Slides
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
       {String content}) async {
-//    final emptySlideData = SlideData.chart([], [], []);
+//    SlideData data;
+//    switch (type) {
+//      case SlideType.Chart:
+//        data = SlideData.chart([], [], []);
+//        break;
+//      case SlideType.Images:
+//      case SlideType.Table:
+//        data = SlideData.table([]);
+//        break;
+//      default:
+//        data = null;
+//        break;
+//    }
 
     final insertId = await _db.slidesDao.create(
       briefingId,
       type,
       name,
 //      content: content,
-//      data: emptySlideData,
+      data: (type != SlideType.Text) ? SlideData.empty() : null,
     );
     final dbSlide = await _db.slidesDao.get(insertId);
     return slideFromDatabase(dbSlide);

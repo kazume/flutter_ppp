@@ -57,11 +57,15 @@ class HeaderAndContent {
 
 @j.JsonSerializable()
 class SlideData {
+  SlideData.empty();
+
   // for type chart:
   List<String> xAxisLabels;
   List<String> ySeriesNames;
   List<List<double>> ySeries;
+
   SlideData.chart(this.xAxisLabels, this.ySeriesNames, this.ySeries);
+
   bool get hasChart =>
       (xAxisLabels != null && ySeriesNames != null && ySeries != null);
   void addX(String label) {
@@ -113,6 +117,7 @@ class SlideData {
   // for type table :
   List<HeaderAndContent> tableRows;
   SlideData.table(this.tableRows);
+
   bool get hasTable => (tableRows != null);
 
   void moveRow({@required int from, @required int to}) {
