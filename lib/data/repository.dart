@@ -50,9 +50,24 @@ class Repository {
             content: content ??
                 '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
       case SlideType.Chart:
-        return dataStore.createSlide(id, name, SlideType.Chart,
+        final chartSlide = dataStore.createSlide(id, name, SlideType.Chart,
             content: content ??
                 'This should nicely describe what the chart above shows you');
+
+        final data = SlideData.chart([
+          'foo',
+          'bar',
+          'baz',
+        ], [
+          'one',
+          'two',
+        ], [
+          [1, 4, 6],
+          [1, 8, 2],
+        ]);
+        chartSlide.then((value) => dataStore.updateSlideData(value.id, data));
+
+        return chartSlide;
       case SlideType.Images:
         return dataStore.createSlide(id, name, SlideType.Images,
             content: content ?? '');

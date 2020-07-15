@@ -81,21 +81,28 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void initState() {
     // fill header info (max 2 series)
 
-    valueHolders.add(RowValueHolder(
-      xValueLabel: 'label',
-      xValueSeries1: 'value 1',
-      xValueSeries2: 'value 2',
+    valueHolders.addAll(widget.chartSlide.chartValues.map(
+      (e) => RowValueHolder(
+          xValueLabel: e.xLabel,
+          xValueSeries1: e.y1?.toString(),
+          xValueSeries2: e.y2?.toString()),
     ));
-    valueHolders.add(RowValueHolder(
-      xValueLabel: 'label',
-      xValueSeries1: 'value 1',
-      xValueSeries2: 'value 2',
-    ));
-    valueHolders.add(RowValueHolder(
-      xValueLabel: 'label',
-      xValueSeries1: 'value 1',
-      xValueSeries2: 'value 2',
-    ));
+//
+//    valueHolders.add(RowValueHolder(
+//      xValueLabel: 'label',
+//      xValueSeries1: 'value 1',
+//      xValueSeries2: 'value 2',
+//    ));
+//    valueHolders.add(RowValueHolder(
+//      xValueLabel: 'label',
+//      xValueSeries1: 'value 1',
+//      xValueSeries2: 'value 2',
+//    ));
+//    valueHolders.add(RowValueHolder(
+//      xValueLabel: 'label',
+//      xValueSeries1: 'value 1',
+//      xValueSeries2: 'value 2',
+//    ));
     super.initState();
   }
 
