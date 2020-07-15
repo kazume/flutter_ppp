@@ -3,7 +3,10 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:provider/provider.dart';
 
@@ -107,8 +110,12 @@ class CsDebugScreen extends StatelessWidget {
                 RaisedButton(
                     onPressed: () => _renameAt2(context),
                     child: Text('repair #3')),
-                RaisedButton(onPressed: () {}, child: Text('')),
-                RaisedButton(onPressed: () {}, child: Text('')),
+                RaisedButton(
+                    onPressed: () => _addChartData(repository),
+                    child: Text('chart w data')),
+                RaisedButton(
+                    onPressed: () => _addImageSlide(repository),
+                    child: Text('imgs')),
               ],
             ),
             Divider(),
@@ -135,6 +142,81 @@ class CsDebugScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  _addChartData(Repository repository) async {
+    final briefings = await repository.allBriefings();
+    if (briefings.isNotEmpty) {
+      final briefing = briefings.first;
+      final slides = await repository.getAllSlidesForBriefing(briefing.id);
+      for (var slide in slides) {
+        print('slide: $slide');
+        if (slide.type == SlideType.Chart) {
+          final chartSlide = slide as ChartSlide;
+
+          while (chartSlide.numberOfSeries > 0) {
+            chartSlide.removeSeriesAt(0);
+          }
+          while (chartSlide.numberOfXValues > 0) {
+            chartSlide.removeXAt(0);
+          }
+          print('removed all data');
+
+          chartSlide.addSeries('productivity');
+          ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+              .forEach((e) => chartSlide.addX(e));
+          chartSlide.setValue(seriesIndex: 0, xIndex: 0, value: 2.1);
+          chartSlide.setValue(seriesIndex: 0, xIndex: 1, value: 10.2);
+          chartSlide.setValue(seriesIndex: 0, xIndex: 2, value: 6.3);
+          chartSlide.setValue(seriesIndex: 0, xIndex: 3, value: 22.4);
+          chartSlide.setValue(seriesIndex: 0, xIndex: 4, value: 8.5);
+          chartSlide.setValue(seriesIndex: 0, xIndex: 5, value: 2.6);
+          chartSlide.setValue(seriesIndex: 0, xIndex: 6, value: 1.7);
+
+          repository.updateSlideDataOf(chartSlide);
+          return;
+        }
+      }
+    }
+  }
+
+  _addImageSlide(Repository repository) async {
+    final briefings = await repository.allBriefings();
+    if (briefings.isNotEmpty) {
+      final briefing = briefings.first;
+      final slides = await repository.getAllSlidesForBriefing(briefing.id);
+      bool foundImage =
+          slides.any((element) => element.type == SlideType.Images);
+//      print('have image slide? $foundImage');
+      if (!foundImage) {
+        final slide =
+            await repository.addSlideForBriefing(briefing.id, SlideType.Images);
+//        print('new slide has id ${slide.id}');
+      }
+      for (Slide slide in slides) {
+//        print('slide id ${slide.id} has type ${slide.type}');
+//        print(slide);
+        if (slide is ImagesSlide) {
+          final list = slide.images;
+          print('we have ${list.length} images here.');
+          if (list.isEmpty) {
+            final imagePicker = ImagePicker();
+            final pickedFile =
+                await imagePicker.getImage(source: ImageSource.gallery);
+            print('pickedFile = $pickedFile');
+            if (pickedFile != null) {
+              slide.add(
+                  image: File(pickedFile.path), description: 'some image');
+              repository.updateSlideDataOf(slide);
+            }
+          } else {
+            for (ImageWithDescription iwd in list) {
+              print(iwd);
+            }
+          }
+        }
+      }
+    }
   }
 
   _renameAt2(BuildContext context) {
@@ -224,6 +306,12 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
             onPressed: () async {
               await getImage();
               if (_image != null) {
+                final tempPath = _image.absolute.parent;
+                for (final item in tempPath.listSync()) {
+                  print('${item.path.substring(item.path.lastIndexOf('/'))}');
+                }
+                final tempDir = await getTemporaryDirectory();
+                print(tempDir.absolute.path);
                 print('${_image.absolute.path}');
               }
               print('pressed.');

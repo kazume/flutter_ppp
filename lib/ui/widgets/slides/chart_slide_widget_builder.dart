@@ -55,7 +55,7 @@ class ChartSlideWidget extends StatelessWidget {
             ),
           ),
           SingleChildScrollView(
-            child: Text(s.description),
+            child: Text(s.content),
           ),
         ],
       );

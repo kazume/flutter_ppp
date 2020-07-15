@@ -43,16 +43,16 @@ class Slide {
 // Slide content
 
 @j.JsonSerializable()
-class TableRow {
+class HeaderAndContent {
   String header;
   String content;
 
-  TableRow(this.header, this.content);
+  HeaderAndContent(this.header, this.content);
 
-  factory TableRow.fromJson(Map<String, dynamic> json) =>
-      _$TableRowFromJson(json);
+  factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
+      _$HeaderAndContentFromJson(json);
 
-  Map<String, dynamic> toJson() => _$TableRowToJson(this);
+  Map<String, dynamic> toJson() => _$HeaderAndContentToJson(this);
 }
 
 @j.JsonSerializable()
@@ -99,10 +99,13 @@ class SlideData {
     }
   }
 
-  // fot type table 30/70:
-  List<TableRow> tableRows;
+  // for type table :
+  List<HeaderAndContent> tableRows;
   SlideData.table(this.tableRows);
   bool get hasTable => (tableRows != null);
+
+  // for type images:
+  // re-use header and content for the images ......
 
   // add other types here...
 

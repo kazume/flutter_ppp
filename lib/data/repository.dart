@@ -52,6 +52,8 @@ class Repository {
         return dataStore.createSlide(id, 'Chart Slide', SlideType.Chart,
             content:
                 'This should nicely describe what the chart above shows you');
+      case SlideType.Images:
+        return dataStore.createSlide(id, 'Images', SlideType.Images);
       default:
         return null;
     }

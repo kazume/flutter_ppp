@@ -1,6 +1,7 @@
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
@@ -40,6 +41,10 @@ Slide slideFromDatabase(db.Slide slide) {
       break;
     case SlideType.Chart:
       s = ChartSlide(
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.Images:
+      s = ImagesSlide(
           id: slide.id, briefingId: slide.briefing, name: slide.name);
       break;
     default:

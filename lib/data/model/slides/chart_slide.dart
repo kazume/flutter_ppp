@@ -11,10 +11,8 @@ class ChartSlide extends Slide {
   @override
   String get editHint => 'tap & type, swipe to delete';
 
-  int get numberOfLines => data.hasChart ? data.ySeries.length : 0;
-
-  String get description => content ?? '';
-  set description(String d) => content = d;
+  int get numberOfSeries => data.hasChart ? data.ySeries.length : 0;
+  int get numberOfXValues => data.hasChart ? data.xAxisLabels.length : 0;
 
   void addX(String xLabel) => data.addX(xLabel);
   void removeXAt(int index) => data.removeX(index);
@@ -28,7 +26,7 @@ class ChartSlide extends Slide {
       data.setYValue(seriesIndex, xIndex, value);
 
   List<ChartSeries> get series {
-    return List<int>.generate(numberOfLines, (i) => i)
+    return List<int>.generate(numberOfSeries, (i) => i)
         .map((i) => SplineSeries(
               name: data.ySeriesNames[i],
               dataSource: data.ySeries[i],
