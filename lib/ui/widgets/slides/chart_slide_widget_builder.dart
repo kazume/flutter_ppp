@@ -14,7 +14,7 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
-    return ChartSlideEditWidget();
+    return ChartSlideEditWidget(slide);
   }
 
   @override
@@ -38,47 +38,49 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 }
 
 class ChartSlideWidget extends StatelessWidget {
-  final Slide slide;
+  final ChartSlide chartSlide;
 
-  ChartSlideWidget(this.slide);
+  ChartSlideWidget(Slide slide) : this.chartSlide = slide as ChartSlide;
 
   @override
   Widget build(BuildContext context) {
-    if (slide is ChartSlide) {
-      final s = slide as ChartSlide;
-      return Column(
-        children: <Widget>[
-          AspectRatio(
-            aspectRatio: 1.5,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(),
-              series: s.series,
-              tooltipBehavior: TooltipBehavior(enable: true),
-            ),
+    return Column(
+      children: <Widget>[
+        AspectRatio(
+          aspectRatio: 1.5,
+          child: SfCartesianChart(
+            primaryXAxis: CategoryAxis(),
+            series: chartSlide.series,
+            tooltipBehavior: TooltipBehavior(enable: true),
           ),
-          SingleChildScrollView(
-            child: Text(s.content ?? ''),
-          ),
-        ],
-      );
-    }
-    return Center(
-      child: Text('Slide not of type ChartSlide'),
+        ),
+        SingleChildScrollView(
+          child: Text(chartSlide.content ?? ''),
+        ),
+      ],
     );
   }
 }
 
 class ChartSlideEditWidget extends StatefulWidget {
+  final ChartSlide chartSlide;
+
+  ChartSlideEditWidget(Slide slide) : this.chartSlide = slide as ChartSlide;
+
   @override
   _ChartSlideEditWidgetState createState() => _ChartSlideEditWidgetState();
 }
 
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
-  final headerValueHolder = RowValueHolder();
+  final headerValueHolder = RowValueHolder(
+    xValueLabel: 'X-Axis',
+  );
   final valueHolders = List<RowValueHolder>();
 
   @override
   void initState() {
+    // fill header info (2 series)
+
     valueHolders.add(RowValueHolder(
       xValueLabel: 'label',
       xValueSeries1: 'value 1',
@@ -150,7 +152,7 @@ class RowValueHolder {
   String xValueSeries2;
 
   RowValueHolder({
-    this.xValueLabel,
+    this.xValueLabel = '',
     this.xValueSeries1 = '',
     this.xValueSeries2 = '',
   });
