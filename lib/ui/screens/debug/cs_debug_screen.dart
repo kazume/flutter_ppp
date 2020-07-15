@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:provider/provider.dart';
 
@@ -112,7 +113,9 @@ class CsDebugScreen extends StatelessWidget {
                 RaisedButton(
                     onPressed: () => _addChartData(repository),
                     child: Text('chart w data')),
-                RaisedButton(onPressed: () {}, child: Text('')),
+                RaisedButton(
+                    onPressed: () => _addImageSlide(repository),
+                    child: Text('imgs')),
               ],
             ),
             Divider(),
@@ -172,6 +175,45 @@ class CsDebugScreen extends StatelessWidget {
 
           repository.updateSlideDataOf(chartSlide);
           return;
+        }
+      }
+    }
+  }
+
+  _addImageSlide(Repository repository) async {
+    final briefings = await repository.allBriefings();
+    if (briefings.isNotEmpty) {
+      final briefing = briefings.first;
+      final slides = await repository.getAllSlidesForBriefing(briefing.id);
+      bool foundImage =
+          slides.any((element) => element.type == SlideType.Images);
+//      print('have image slide? $foundImage');
+      if (!foundImage) {
+        final slide =
+            await repository.addSlideForBriefing(briefing.id, SlideType.Images);
+//        print('new slide has id ${slide.id}');
+      }
+      for (Slide slide in slides) {
+//        print('slide id ${slide.id} has type ${slide.type}');
+//        print(slide);
+        if (slide is ImagesSlide) {
+          final list = slide.images;
+          print('we have ${list.length} images here.');
+          if (list.isEmpty) {
+            final imagePicker = ImagePicker();
+            final pickedFile =
+                await imagePicker.getImage(source: ImageSource.gallery);
+            print('pickedFile = $pickedFile');
+            if (pickedFile != null) {
+              slide.add(
+                  image: File(pickedFile.path), description: 'some image');
+              repository.updateSlideDataOf(slide);
+            }
+          } else {
+            for (ImageWithDescription iwd in list) {
+              print(iwd);
+            }
+          }
         }
       }
     }

@@ -14,9 +14,6 @@ class ChartSlide extends Slide {
   int get numberOfSeries => data.hasChart ? data.ySeries.length : 0;
   int get numberOfXValues => data.hasChart ? data.xAxisLabels.length : 0;
 
-  String get description => content ?? '';
-  set description(String d) => content = d;
-
   void addX(String xLabel) => data.addX(xLabel);
   void removeXAt(int index) => data.removeX(index);
   void addSeries(String name) => data.addSeries(name);
