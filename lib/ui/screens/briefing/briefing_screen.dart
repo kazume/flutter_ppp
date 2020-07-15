@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -60,11 +61,11 @@ class _BriefingScreenState extends State<BriefingScreen> {
       content: _buildContent(),
       bottomAppBar: PppBottomAppBar.colored(
         leftBottomBarIconButton: IconButton(
-          icon: Icon(Icons.sort),
+          icon: Icon(PppIcons.ui_manage_slides_1),
           onPressed: () {},
         ),
         rightBottomBarIconButton: IconButton(
-          icon: Icon(Icons.add),
+          icon: Icon(PppIcons.ui_add),
           onPressed: () {
             Navigator.of(context).push(
               FadingRoute(

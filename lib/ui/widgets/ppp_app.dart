@@ -46,6 +46,8 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
         I18nDelegate(),
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        DefaultCupertinoLocalizations.delegate,
       ],
       supportedLocales: I18nDelegate.supportedLocals,
       home: HomeScreen(),

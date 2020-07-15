@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -18,7 +19,7 @@ class EditSlideScreen extends StatelessWidget {
     final repository = Provider.of<Repository>(context);
     return BottomBarFrame.colored(
       appBar: PppAppBar(
-        leadingIcon: Icon(Icons.arrow_back),
+        leadingIcon: Icon(PppIcons.ui_undo),
         leadingAction: () => repository.discardEditOfSlide(slide),
       ),
       content: Column(

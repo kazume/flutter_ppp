@@ -75,6 +75,11 @@ flutter:
   assets:
     - assets/google_fonts/
 
+  fonts:
+    - family: PppIcons
+      fonts:
+        - asset: assets/icons/PppIcons.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
 
