@@ -39,6 +39,10 @@ class I18n {
 
   String get images => _getText("images");
 
+  String get manageSlides => _getText("manageSlides");
+
+  String get manageSlidesHint => _getText("manageSlidesHint");
+
   String get text => _getText("text");
 
   static Map<String, String> _localizedValues;
@@ -61,6 +65,8 @@ class I18n {
     "defaultSlideName": "Slide name",
     "defaultSlideContent": "This is a descriptive text.",
     "images": "images",
+    "manageSlides": "manage slides",
+    "manageSlidesHint": "drag to reorder, swipe to delete",
     "text": "text",
   };
 
@@ -82,6 +88,8 @@ class I18n {
     "defaultSlideName": "Slide Name",
     "defaultSlideContent": "Dies ist die Beschreibung.",
     "images": "Bilder",
+    "manageSlides": "slides verwalten",
+    "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
     "text": "text",
   };
 

@@ -7,6 +7,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/add_slide/add_slide_screen.dart';
 import 'package:ppp/ui/screens/briefing/briefing_screen_bloc.dart';
 import 'package:ppp/ui/screens/edit_slide/edit_slide_screen.dart';
+import 'package:ppp/ui/screens/manage_slides/manage_slides_screen.dart';
 import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
 import 'package:ppp/ui/widgets/fading_route.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
@@ -68,8 +69,14 @@ class _BriefingScreenState extends State<BriefingScreen> {
       content: _buildContent(),
       bottomAppBar: PppBottomAppBar.colored(
         leftBottomBarIconButton: IconButton(
-          icon: Icon(PppIcons.ui_manage_slides_1),
-          onPressed: () {},
+          icon: Icon(PppIcons.ui_manage_slides),
+          onPressed: () {
+            Navigator.of(context).push(
+              FadingRoute(
+                widget: ManageSlidesScreen(briefingId: widget.briefingId),
+              ),
+            );
+          },
         ),
         rightBottomBarIconButton: IconButton(
           icon: Icon(PppIcons.ui_add),

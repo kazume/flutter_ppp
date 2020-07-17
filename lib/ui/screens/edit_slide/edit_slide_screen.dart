@@ -3,6 +3,7 @@ import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
 import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:ppp/ui/widgets/slide_screen_header.dart';
@@ -35,7 +36,7 @@ class EditSlideScreen extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32.0),
+              padding: const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
               child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
             ),
           ),
@@ -43,6 +44,7 @@ class EditSlideScreen extends StatelessWidget {
       ),
       fabIcon: Icon(Icons.check),
       fabAction: () async {
+        print(slide);
         await repository.commitEditOfSlide(slide);
         Navigator.of(context).pop();
       },
