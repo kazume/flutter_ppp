@@ -24,4 +24,19 @@ class ColorPalette {
   static const screenBackgroundColor = Color(0xFFF1F0EE);
   static const oddBackgroundColor = Color(0xFFD3C5B5);
   static const evenBackgroundColor = Color(0xFFEEEAE4);
+
+  // chart color palette
+  static const chartColors = [
+    Color(0xFFBB5435),
+    Color(0xFFFD9937),
+    Color(0xFF849D7D),
+    Color(0xFF586754),
+    Color(0xFF668482),
+    Color(0xFF456967),
+    Color(0xFFD39A33),
+    Color(0xFFE67E22),
+    Color(0xFF72866B),
+    Color(0xFF1F4844),
+    Color(0xFF79390D),
+  ];
 }

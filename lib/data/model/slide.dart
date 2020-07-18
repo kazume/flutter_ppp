@@ -57,7 +57,7 @@ class HeaderAndContent {
 
 @j.JsonSerializable()
 class SlideData {
-  SlideData.empty();
+  SlideData.empty(); // TODO: rework accessors to set to null if empty and create lists on the fly
 
   // for type chart:
   List<String> xAxisLabels;
@@ -69,9 +69,19 @@ class SlideData {
   bool get hasChart =>
       (xAxisLabels != null && ySeriesNames != null && ySeries != null);
   void addX(String label) {
-    xAxisLabels.add(label);
-    for (final y in ySeries) {
-      y.add(0.0);
+    if (xAxisLabels == null) {
+      xAxisLabels = [label];
+    } else {
+      xAxisLabels.add(label);
+    }
+    if (ySeries == null) {
+      ySeries = [
+        [0.0]
+      ];
+    } else {
+      for (final y in ySeries) {
+        y.add(0.0);
+      }
     }
   }
 

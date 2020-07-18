@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
@@ -162,7 +163,35 @@ class CsDebugScreen extends StatelessWidget {
       repo.deleteSlide(slide);
     }
     final slide = await repo.addSlideForBriefing(
-        briefing.id, SlideType.Donut, 'DoNut', 'blah...');
+        briefing.id,
+        SlideType.Donut,
+        'DoNut',
+        'Flights in EUROCONTROL airspace.\n\nThis is the total number of flights as seen by eurocontrol.int on July 16th. Mind you, this is after the full grounding/shutdown of quite a few carriers.\n\nIt will be years until this recovers to 2019 levels.');
+    if (slide is DonutSlide) {
+      while (slide.numberOfSlices > 0) {
+        slide.deleteSliceAt(index: 0);
+      }
+
+      slide.addSlice(name: 'Air France', value: 374);
+      slide.addSlice(name: 'Easyjet', value: 374);
+      slide.addSlice(name: 'Lufthansa', value: 411);
+      slide.addSlice(name: 'Ryanair', value: 855);
+      slide.addSlice(name: 'SAS', value: 306);
+      slide.addSlice(name: 'Turkish', value: 613);
+      slide.addSlice(name: 'Vueling', value: 270);
+      slide.addSlice(name: 'Wideroe', value: 294);
+      slide.addSlice(name: 'Wizz Air', value: 448);
+      slide.addSlice(name: 'others', value: 2294);
+
+//      print('add sleep...');
+//      slide.addSlice(name: 'sleep', value: 6.5);
+//      slide.deleteSliceAt(index: 1);
+//      slide.addSlice(name: 'be serious', value: 0.3);
+//      slide.renameSliceAt(index: 0, to: '\'at\' work');
+//      slide.changeValueAt(index: 0, to: slide.slices[0].value * 0.8);
+      final success = await repo.updateSlideDataOf(slide);
+      print('succes ? $success');
+    }
   }
 
   _addChartData(Repository repository) async {

@@ -50,10 +50,6 @@ class Repository {
             content: content ??
                 '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
       case SlideType.Chart:
-        final chartSlide = dataStore.createSlide(id, name, SlideType.Chart,
-            content: content ??
-                'This should nicely describe what the chart above shows you');
-
         final data = SlideData.chart([
           'foo',
           'bar',
@@ -65,14 +61,32 @@ class Repository {
           [1, 4, 6],
           [1, 8, 2],
         ]);
-        chartSlide.then((value) => dataStore.updateSlideData(value.id, data));
+
+        final chartSlide = dataStore.createSlide(
+          id,
+          name,
+          SlideType.Chart,
+          content: content ??
+              'This should nicely describe what the chart above shows you',
+          data: data,
+        );
 
         return chartSlide;
       case SlideType.Images:
         return dataStore.createSlide(id, name, SlideType.Images,
             content: content ?? '');
       case SlideType.Donut:
-        return dataStore.createSlide(id, name, type, content: content);
+        final data = SlideData.chart([
+          'work',
+          'play'
+        ], [
+          'donut'
+        ], [
+          [8, 3]
+        ]);
+        final donutSlide =
+            dataStore.createSlide(id, name, type, content: content, data: data);
+        return donutSlide;
       default:
         return null;
     }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 
 class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -21,12 +23,27 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildWidget(Slide slide) {
+  Widget buildWidget(Slide slide) => DonutSlideWidget(slide as DonutSlide);
+}
+
+class DonutSlideWidget extends StatelessWidget {
+  final DonutSlide slide;
+  DonutSlideWidget(this.slide);
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        Text(slide.name),
-        Divider(),
-        Text('continue here...'),
+        AspectRatio(
+          aspectRatio: 1.5,
+          child: SfCircularChart(
+            series: slide.series,
+            legend: Legend(isVisible: true, itemPadding: 2.0),
+          ),
+        ),
+        SingleChildScrollView(
+          child: Text(slide.content ?? ''),
+        ),
       ],
     );
   }
