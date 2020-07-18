@@ -182,6 +182,8 @@ class CsDebugScreen extends StatelessWidget {
       slide.addSlice(name: 'Wideroe', value: 294);
       slide.addSlice(name: 'Wizz Air', value: 448);
       slide.addSlice(name: 'others', value: 2294);
+//      slide.addSlice(name: 'Pegasus', value: 251);
+//      slide.addSlice(name: 'others', value: 2043);
 
 //      print('add sleep...');
 //      slide.addSlice(name: 'sleep', value: 6.5);

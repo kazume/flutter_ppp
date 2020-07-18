@@ -23,7 +23,7 @@ class DonutSlide extends Slide {
           pointColorMapper: (data, index) =>
               (index < ColorPalette.chartColors.length)
                   ? ColorPalette.chartColors[index]
-                  : ColorPalette.primaryColor,
+                  : ColorPalette.accentColor,
           dataLabelSettings: DataLabelSettings(isVisible: true),
         )
       ];

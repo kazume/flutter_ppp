@@ -38,7 +38,7 @@ class DonutSlideWidget extends StatelessWidget {
           aspectRatio: 1.5,
           child: SfCircularChart(
             series: slide.series,
-            legend: Legend(isVisible: true, itemPadding: 2.0),
+            legend: Legend(isVisible: true, itemPadding: 7.0),
           ),
         ),
         SingleChildScrollView(
