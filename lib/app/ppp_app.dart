@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/system_ui_overlay_specifications.dart';
 import 'package:ppp/ui/screens/home.dart';
-import 'package:ppp/ui/system_ui_overlay_specifications.dart';
 
 class PppApp extends StatefulWidget {
   @override
