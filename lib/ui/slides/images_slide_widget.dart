@@ -3,7 +3,7 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
-import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override

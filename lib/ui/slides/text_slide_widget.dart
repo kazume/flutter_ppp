@@ -7,10 +7,10 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/ppp_keyboard_action.dart';
+import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/extensions.dart';
-import 'package:ppp/ui/widgets/ppp_keyboard_action.dart';
-import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
-import 'package:ppp/ui/widgets/spacers.dart';
+import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
 class TextSlideWidgetBuilder implements SlideWidgetBuilder {

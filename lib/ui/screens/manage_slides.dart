@@ -5,7 +5,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/widgets/fullscreen_dialog_frame.dart';
+import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:provider/provider.dart';
 
 class ManageSlidesScreen extends StatelessWidget {
