@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ppp/data/data_store.dart';
+import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 
 void main() {
   test('briefings methods', () async {
-    final dataStore = DataStore.inMemory(logSql: true);
+    final dataStore = MoorDataStore.inMemory(logSql: true);
     final repository = Repository(dataStore: dataStore);
 
     final brief1 = repository.createBriefing('People');

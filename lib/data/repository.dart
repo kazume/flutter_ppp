@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:pdf/widgets.dart';
-import 'package:ppp/data/data_store.dart';
+import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:rxdart/rxdart.dart';
 
 class Repository {
-  final DataStore dataStore;
+  final MoorDataStore dataStore;
   List<StreamSubscription> _streamSubscriptions = List();
 
   Repository({@required this.dataStore});

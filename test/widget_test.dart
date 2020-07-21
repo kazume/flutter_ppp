@@ -7,14 +7,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ppp/data/data_store.dart';
+import 'package:ppp/data/moor_db/moor_data_store.dart';
 
 import 'package:ppp/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    DataStore dataStore = DataStore.inMemory();
+    MoorDataStore dataStore = MoorDataStore.inMemory();
     await tester.pumpWidget(AppProviders(dataStore: dataStore));
 
     expect(find.text('0 SLIDES'), findsNothing);

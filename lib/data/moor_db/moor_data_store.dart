@@ -4,18 +4,18 @@ import 'package:moor/moor.dart';
 import 'package:moor_ffi/moor_ffi.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:ppp/data/converters.dart';
+import 'package:ppp/data/moor_db/adapters.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
-class DataStore {
+class MoorDataStore {
   // ignore: unused_element
-  DataStore._() : enableDiscard = false;
+  MoorDataStore._() : enableDiscard = false;
 
   db.Database _db;
 
-  DataStore.inMemory({bool logSql = false, this.enableDiscard}) {
+  MoorDataStore.inMemory({bool logSql = false, this.enableDiscard}) {
 //    print('in memory DB');
     _db = db.Database(VmDatabase.memory(logStatements: logSql));
 //    _db.briefingsDao.watchAll().listen((event) {
@@ -37,7 +37,7 @@ class DataStore {
 
   final bool enableDiscard;
 
-  DataStore.withFile(String fileName,
+  MoorDataStore.withFile(String fileName,
       {bool logSql = false, this.enableDiscard = false}) {
     print('loading DB "$fileName"');
     _db = db.Database(_openConnection(fileName, logStatements: logSql));

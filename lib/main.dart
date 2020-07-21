@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/app/ppp_app.dart';
 import 'package:ppp/app/syncfusion_license.dart';
-import 'package:ppp/data/data_store.dart';
+import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_core/core.dart';
@@ -16,7 +16,7 @@ void main() {
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
   registerGoogleFontsLicenses();
   final dataStore =
-      DataStore.withFile('ppp.db', logSql: false, enableDiscard: true);
+      MoorDataStore.withFile('ppp.db', logSql: false, enableDiscard: true);
 
   // futures to wait for during splash
   final minimumSplashDelay = Future.delayed(Duration(milliseconds: 1500));
@@ -29,7 +29,7 @@ void main() {
 }
 
 class AppProviders extends StatelessWidget {
-  final DataStore dataStore;
+  final MoorDataStore dataStore;
 
   AppProviders({@required this.dataStore});
 
