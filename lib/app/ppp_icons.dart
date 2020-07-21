@@ -33,7 +33,7 @@ class PppIcons {
   static const IconData ui_row_add = IconData(0xe809, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_row_delete = IconData(0xe80a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_send = IconData(0xe80b, fontFamily: _kFontFam, fontPackage: _kFontPkg);
-  static const IconData ui_settings = IconData(0xe80c, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData ui_settings_old = IconData(0xe80c, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_share = IconData(0xe80d, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_star_filled = IconData(0xe80e, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_star_outline = IconData(0xe80f, fontFamily: _kFontFam, fontPackage: _kFontPkg);
@@ -61,4 +61,5 @@ class PppIcons {
   static const IconData personas_08 = IconData(0xe825, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData personas_09 = IconData(0xe826, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData personas_10 = IconData(0xe827, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData ui_settings = IconData(0xe828, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }
