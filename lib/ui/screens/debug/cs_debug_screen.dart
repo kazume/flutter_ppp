@@ -9,7 +9,7 @@ import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
-import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:provider/provider.dart';
 
 class CsDebugScreen extends StatelessWidget {
@@ -80,6 +80,10 @@ class CsDebugScreen extends StatelessWidget {
                         Slide s = await repository.addSlideForBriefing(
                             briefingId, SlideType.Chart, 'new chart slide', '');
 
+                        if (s == null) {
+                          print('couldn\'t create slide');
+                        }
+
 //                        final ySeriesNames = ['Austria'];
 //                        final xAxisLabels = [
 //                          '2000',
@@ -127,6 +131,10 @@ class CsDebugScreen extends StatelessWidget {
                 OutlineButton(
                     onPressed: () => _makeDonut(repository),
                     child: Text('donut')),
+                OutlineButton(
+                  onPressed: () => _tryCloud(),
+                  child: Text('cloud...'),
+                ),
               ],
             ),
             Divider(),
@@ -153,6 +161,38 @@ class CsDebugScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  _tryCloud() async {
+    print('_tryCloud()');
+
+//    final token = await Dropbox.getAccessToken();
+//    print('token = $token');
+//    if (token == null) {
+//      await Dropbox.authorize();
+//      print('authorized?');
+//    }
+//    final user = await Dropbox.getAccountName();
+//    print('user = $user');
+
+//    final tempDir = await getTemporaryDirectory();
+//    var filepath = '${tempDir.path}/test_download.png'; // for iOS only!!
+//    print(filepath);
+//
+//    final result = await Dropbox.download('/screenshot.png', filepath,
+//        (downloaded, total) {
+//      print('progress $downloaded / $total');
+//    });
+//
+//    print(result);
+//    print(File(filepath).statSync());
+
+//    final List<dynamic> list = await Dropbox.listFolder('');
+//    for (final item in list) {
+//      print('item = $item');
+//      print('type = ${item.runtimeType}');
+//      print('filename = ${item['name']}');
+//    }
   }
 
   _makeDonut(Repository repo) async {
@@ -243,7 +283,7 @@ class CsDebugScreen extends StatelessWidget {
       if (!foundImage) {
         final slide = await repository.addSlideForBriefing(
             briefing.id, SlideType.Images, 'new images slide', '');
-//        print('new slide has id ${slide.id}');
+        print('new slide has id ${slide.id}');
       }
       for (Slide slide in slides) {
 //        print('slide id ${slide.id} has type ${slide.type}');
@@ -282,14 +322,126 @@ class CsDebugScreen extends StatelessWidget {
   }
 }
 
+class SfChartData {
+  SfChartData(this.x, this.y, [this.color]);
+  final String x;
+  final double y;
+  final Color color;
+}
+
 class CsDebugScreen1 extends StatelessWidget {
+  final bool makeFunnel;
+
+  CsDebugScreen1({this.makeFunnel = true});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text('+1 CS Debug'),
       ),
-      body: _body(context),
+      body: makeFunnel ? _myFunnel(context) : _body(context),
+    );
+  }
+
+  Widget _myFunnel(BuildContext context) {
+    final funnelBars = <Widget>[
+      Container(
+        alignment: Alignment.center,
+        color: ColorPalette.cheatSheet1,
+        height: 80.0,
+        width: double.infinity,
+        child: Text(
+          'one',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text('5.000'),
+      ),
+      Container(
+        alignment: Alignment.center,
+        color: ColorPalette.cheatSheet2,
+        height: 80.0,
+        width: double.infinity,
+        child: Text(
+          'two',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text('5.000'),
+      ),
+      Container(
+        alignment: Alignment.center,
+        color: ColorPalette.cheatSheet3,
+        height: 80.0,
+        width: double.infinity,
+        child: Text(
+          'three',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text('5.000'),
+      ),
+      Container(
+        alignment: Alignment.center,
+        color: ColorPalette.cheatSheet4,
+        height: 80.0,
+        width: double.infinity,
+        child: Text(
+          'four',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text('5.000'),
+      ),
+      Container(
+        alignment: Alignment.center,
+        color: ColorPalette.cheatSheet5,
+        height: 80.0,
+        width: double.infinity,
+        child: Text(
+          'five',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text('5.000'),
+      ),
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: ClipPath(
+        clipper: ChristophClipper(120.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: funnelBars.take(2 * 4).toList(),
+        ),
+      ),
     );
   }
 
@@ -381,4 +533,24 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       ),
     );
   }
+}
+
+class ChristophClipper extends CustomClipper<Path> {
+  final double bottomWidth;
+
+  ChristophClipper(this.bottomWidth);
+
+  @override
+  Path getClip(Size size) {
+    var path = Path();
+
+    path.lineTo((size.width - bottomWidth) / 2.0, size.height);
+    path.lineTo(size.width - (size.width - bottomWidth) / 2.0, size.height);
+    path.lineTo(size.width, 0.0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
 }
