@@ -18,13 +18,14 @@ class DonutSlide extends Slide {
   List<DoughnutSeries<DonutSlice, String>> get series => [
         DoughnutSeries<DonutSlice, String>(
           dataSource: slices,
-          xValueMapper: (data, _) => data.name,
+          xValueMapper: (data, _) => (data.name.length > 11)
+              ? '${data.name.substring(0, 10)}…'
+              : data.name,
           yValueMapper: (data, _) => data.value,
           pointColorMapper: (data, index) =>
               (index < ColorPalette.chartColors.length)
                   ? ColorPalette.chartColors[index]
                   : ColorPalette.accentColor,
-          dataLabelSettings: DataLabelSettings(isVisible: true),
         )
       ];
 

@@ -172,7 +172,7 @@ class CsDebugScreen extends StatelessWidget {
         slide.deleteSliceAt(index: 0);
       }
 
-      slide.addSlice(name: 'Air France', value: 374);
+      slide.addSlice(name: 'Air France or whatever it is called', value: 374);
       slide.addSlice(name: 'Easyjet', value: 374);
       slide.addSlice(name: 'Lufthansa', value: 411);
       slide.addSlice(name: 'Ryanair', value: 855);
@@ -181,7 +181,7 @@ class CsDebugScreen extends StatelessWidget {
       slide.addSlice(name: 'Vueling', value: 270);
       slide.addSlice(name: 'Wideroe', value: 294);
       slide.addSlice(name: 'Wizz Air', value: 448);
-      slide.addSlice(name: 'others', value: 2294);
+      slide.addSlice(name: 'others', value: 2293.747);
 //      slide.addSlice(name: 'Pegasus', value: 251);
 //      slide.addSlice(name: 'others', value: 2043);
 

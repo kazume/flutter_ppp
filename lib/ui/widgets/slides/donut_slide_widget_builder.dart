@@ -38,11 +38,23 @@ class DonutSlideWidget extends StatelessWidget {
           aspectRatio: 1.5,
           child: SfCircularChart(
             series: slide.series,
-            legend: Legend(isVisible: true, itemPadding: 7.0),
+            tooltipBehavior: TooltipBehavior(
+              enable: true,
+              //format: 'point.y series.name',
+            ),
+            legend: Legend(
+              isVisible: true,
+              itemPadding: 7.0,
+              position: LegendPosition.right,
+              overflowMode: LegendItemOverflowMode.wrap,
+            ),
           ),
         ),
-        SingleChildScrollView(
-          child: Text(slide.content ?? ''),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: SingleChildScrollView(
+            child: Text(slide.content ?? ''),
+          ),
         ),
       ],
     );
