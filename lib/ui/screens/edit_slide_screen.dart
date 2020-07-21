@@ -4,10 +4,10 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
-import 'package:ppp/ui/widgets/ppp_app_bars.dart';
-import 'package:ppp/ui/widgets/slide_screen_header.dart';
-import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
+import 'package:ppp/ui/elements/slide_screen_header.dart';
+import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
 class EditSlideScreen extends StatelessWidget {

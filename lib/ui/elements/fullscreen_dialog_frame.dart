@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/widgets/colored_safe_area.dart';
-import 'package:ppp/ui/widgets/ppp_app_bars.dart';
-import 'package:ppp/ui/widgets/spacers.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 
 class FullscreenDialogFrame extends StatelessWidget {
   final Widget content;

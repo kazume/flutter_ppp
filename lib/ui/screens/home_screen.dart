@@ -7,12 +7,12 @@ import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/screens/add_slide_screen.dart';
 import 'package:ppp/ui/screens/briefing_screen.dart';
-import 'package:ppp/ui/widgets/bottom_bar_frame.dart';
-import 'package:ppp/ui/widgets/fading_route.dart';
-import 'package:ppp/ui/widgets/ppp_app_bars.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 

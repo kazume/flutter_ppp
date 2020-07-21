@@ -4,10 +4,10 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/widgets/colored_safe_area.dart';
-import 'package:ppp/ui/widgets/ppp_app_bars.dart';
-import 'package:ppp/ui/widgets/slides/slide_widget_factory.dart';
-import 'package:ppp/ui/widgets/spacers.dart';
+import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
+import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
 class AddSlideScreen extends StatelessWidget {

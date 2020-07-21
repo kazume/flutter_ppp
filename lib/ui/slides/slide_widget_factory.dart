@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/widgets/slides/chart_slide_widget.dart';
-import 'package:ppp/ui/widgets/slides/donut_slide_widget.dart';
-import 'package:ppp/ui/widgets/slides/images_slide_widget.dart';
-import 'package:ppp/ui/widgets/slides/text_slide_widget.dart';
-import 'package:ppp/ui/widgets/spacers.dart';
+import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/slides/chart_slide_widget.dart';
+import 'package:ppp/ui/slides/donut_slide_widget.dart';
+import 'package:ppp/ui/slides/images_slide_widget.dart';
+import 'package:ppp/ui/slides/text_slide_widget.dart';
 
 class SlideWidgetFactory {
   static Widget getSummaryWidgetFor({

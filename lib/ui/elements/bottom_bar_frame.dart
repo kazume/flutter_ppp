@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:keyboard_visibility/keyboard_visibility.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/widgets/colored_safe_area.dart';
-import 'package:ppp/ui/widgets/ppp_app_bars.dart';
+import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:rxdart/rxdart.dart';
 
 class BottomBarFrame extends StatefulWidget {
