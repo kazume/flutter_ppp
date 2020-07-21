@@ -11,8 +11,8 @@ import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
-import 'package:ppp/ui/screens/add_slide_screen.dart';
-import 'package:ppp/ui/screens/briefing_screen.dart';
+import 'package:ppp/ui/screens/add_slide.dart';
+import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 

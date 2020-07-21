@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/screens/cs_debug_screen.dart';
+import 'package:ppp/ui/screens/cs_debug.dart';
 
 class PppBottomAppBar extends StatelessWidget {
   final Color bottomBarColor;
