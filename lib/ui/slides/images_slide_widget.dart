@@ -3,6 +3,8 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -28,15 +30,15 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildWidget(Slide slide) {
-    return ImagesSlideWidget(slide: slide);
+    if (slide is ImagesSlide) return ImagesSlideWidget(slide);
+    return ErrorContainer('Slide is not of type ImagesSlide');
   }
 }
 
 class ImagesSlideWidget extends StatelessWidget {
   final ImagesSlide imagesSlide;
 
-  ImagesSlideWidget({@required Slide slide})
-      : imagesSlide = slide as ImagesSlide;
+  ImagesSlideWidget(this.imagesSlide);
 
   @override
   Widget build(BuildContext context) {

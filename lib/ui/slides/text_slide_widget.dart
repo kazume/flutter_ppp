@@ -7,8 +7,10 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/ppp_keyboard_action.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
@@ -16,12 +18,14 @@ import 'package:provider/provider.dart';
 class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildWidget(Slide slide) {
-    return TextSlideWidget(slide);
+    if (slide is TextSlide) return TextSlideWidget(slide);
+    return ErrorContainer('Slide is not of type TextSlide');
   }
 
   @override
   Widget buildEditWidget(Slide slide) {
-    return TextSlideEditWidget(slide);
+    if (slide is TextSlide) return TextSlideEditWidget(slide);
+    return ErrorContainer('Slide is not of type TextSlide');
   }
 
   @override
@@ -42,7 +46,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
 class TextSlideWidget extends StatelessWidget {
   final TextSlide textSlide;
 
-  TextSlideWidget(Slide slide) : textSlide = slide as TextSlide;
+  TextSlideWidget(this.textSlide);
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +84,7 @@ class TextSlideWidget extends StatelessWidget {
 class TextSlideEditWidget extends StatefulWidget {
   final TextSlide textSlide;
 
-  TextSlideEditWidget(Slide slide) : this.textSlide = slide as TextSlide;
+  TextSlideEditWidget(this.textSlide);
 
   @override
   _TextSlideEditWidgetState createState() => _TextSlideEditWidgetState();

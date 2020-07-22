@@ -7,7 +7,9 @@ import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
+import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +18,8 @@ import 'package:syncfusion_flutter_charts/charts.dart';
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
-    return ChartSlideEditWidget(slide);
+    if (slide is ChartSlide) return ChartSlideEditWidget(slide);
+    return ErrorContainer('Slide is not of type ChartSlide');
   }
 
   @override
@@ -35,14 +38,15 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildWidget(Slide slide) {
-    return ChartSlideWidget(slide);
+    if (slide is ChartSlide) return ChartSlideWidget(slide);
+    return ErrorContainer('Slide is not of type ChartSlide');
   }
 }
 
 class ChartSlideWidget extends StatelessWidget {
   final ChartSlide chartSlide;
 
-  ChartSlideWidget(Slide slide) : this.chartSlide = slide as ChartSlide;
+  ChartSlideWidget(this.chartSlide);
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,7 @@ class ChartSlideWidget extends StatelessWidget {
 class ChartSlideEditWidget extends StatefulWidget {
   final ChartSlide chartSlide;
 
-  ChartSlideEditWidget(Slide slide) : this.chartSlide = slide as ChartSlide;
+  ChartSlideEditWidget(this.chartSlide);
 
   @override
   _ChartSlideEditWidgetState createState() => _ChartSlideEditWidgetState();

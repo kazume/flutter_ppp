@@ -37,6 +37,8 @@ class I18n {
 
   String get defaultSlideContent => _getText("defaultSlideContent");
 
+  String get donut => _getText("donut");
+
   String get images => _getText("images");
 
   String get manageSlides => _getText("manageSlides");
@@ -64,6 +66,7 @@ class I18n {
     "chart": "chart",
     "defaultSlideName": "Slide name",
     "defaultSlideContent": "This is a descriptive text.",
+    "donut": "donut",
     "images": "images",
     "manageSlides": "manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
@@ -87,6 +90,7 @@ class I18n {
     "chart": "Diagramm",
     "defaultSlideName": "Slide Name",
     "defaultSlideContent": "Dies ist die Beschreibung.",
+    "donut": "Donut",
     "images": "Bilder",
     "manageSlides": "slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",

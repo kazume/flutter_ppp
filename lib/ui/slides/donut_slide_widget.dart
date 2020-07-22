@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
+import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
@@ -19,15 +23,22 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildSummaryWidget(BuildContext context) {
-    return Container();
+    return SummaryWidget(
+      title: I18n.of(context).donut,
+      iconData: PppIcons.add_slide_donut,
+    );
   }
 
   @override
-  Widget buildWidget(Slide slide) => DonutSlideWidget(slide as DonutSlide);
+  Widget buildWidget(Slide slide) {
+    if (slide is DonutSlide) return DonutSlideWidget(slide);
+    return ErrorContainer('Slide ist not of type DonutSlide');
+  }
 }
 
 class DonutSlideWidget extends StatelessWidget {
   final DonutSlide slide;
+
   DonutSlideWidget(this.slide);
 
   @override

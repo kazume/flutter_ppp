@@ -15,6 +15,7 @@ cardinality10,ten,zehn
 chart,chart,Diagramm
 defaultSlideName,Slide name,Slide Name
 defaultSlideContent,This is a descriptive text.,Dies ist die Beschreibung.
+donut,donut,Donut
 images,images,Bilder
 manageSlides,manage slides,slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"

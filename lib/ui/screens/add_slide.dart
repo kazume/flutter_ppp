@@ -5,6 +5,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -52,7 +53,7 @@ class AddSlideScreen extends StatelessWidget {
               mainAxisSpacing: 15.0,
               crossAxisSpacing: 25.0,
               children: list
-                  .where((e) => !((e as GestureDetector)?.child is Placeholder))
+                  .where((e) => !((e as GestureDetector)?.child is ErrorContainer))
                   .toList(),
             ),
           ),
