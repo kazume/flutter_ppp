@@ -29,10 +29,11 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
     return SummaryWidget(
       title: I18n.of(context).text.toUpperCase(),
       iconData: PppIcons.add_slide_text,
+      onTap: onTap,
     );
   }
 

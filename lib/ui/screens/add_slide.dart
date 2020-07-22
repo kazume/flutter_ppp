@@ -52,9 +52,8 @@ class AddSlideScreen extends StatelessWidget {
               childAspectRatio: 0.75,
               mainAxisSpacing: 15.0,
               crossAxisSpacing: 25.0,
-              children: list
-                  .where((e) => !((e as GestureDetector)?.child is ErrorContainer))
-                  .toList(),
+              children:
+                  list.where((widget) => !(widget is ErrorContainer)).toList(),
             ),
           ),
         ],
@@ -64,15 +63,13 @@ class AddSlideScreen extends StatelessWidget {
 
   Widget _buildCardFor(BuildContext context, SlideType type) {
     final repo = Provider.of<Repository>(context);
-    return GestureDetector(
+    return SlideWidgetFactory.getSummaryWidgetFor(
+      context: context,
+      type: type,
       onTap: () {
         repo.addSlideForBriefing(briefingId, type, 'new slide', '');
         Navigator.pop(context);
       },
-      child: SlideWidgetFactory.getSummaryWidgetFor(
-        context: context,
-        type: type,
-      ),
     );
   }
 }

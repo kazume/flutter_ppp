@@ -10,9 +10,10 @@ class SlideWidgetFactory {
   static Widget getSummaryWidgetFor({
     @required BuildContext context,
     @required SlideType type,
+    @required VoidCallback onTap,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return slideWidgetBuilder.buildSummaryWidget(context);
+    return slideWidgetBuilder.buildSummaryWidget(context, onTap);
   }
 
   static Widget getInfoWidgetFor({
@@ -57,7 +58,7 @@ abstract class SlideWidgetBuilder {
 
   Widget buildInfoWidget(BuildContext context);
 
-  Widget buildSummaryWidget(BuildContext context);
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap);
 }
 
 /// Default Strategy implementation
@@ -77,7 +78,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
     return ErrorContainer('DefaultSummaryWidget for type $type');
   }
 

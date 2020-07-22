@@ -22,10 +22,10 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
     return SummaryWidget(
       title: I18n.of(context).donut,
-      iconData: PppIcons.add_slide_donut,
+      iconData: PppIcons.add_slide_donut, onTap: onTap,
     );
   }
 
