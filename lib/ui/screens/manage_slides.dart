@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -61,7 +62,7 @@ class ManageSlidesScreen extends StatelessWidget {
                   contentPadding: const EdgeInsets.all(0.0),
                   key: Key('$index'),
                   leading: Icon(
-                    Icons.calendar_view_day,
+                    PppIcons.ui_reorder,
                     color: ColorPalette.primaryTextColor,
                   ),
                   title: Text(

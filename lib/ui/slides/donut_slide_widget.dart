@@ -25,7 +25,8 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
     return SummaryWidget(
       title: I18n.of(context).donut,
-      iconData: PppIcons.add_slide_donut, onTap: onTap,
+      iconData: PppIcons.add_slide_donut,
+      onTap: onTap,
     );
   }
 
