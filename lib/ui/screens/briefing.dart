@@ -60,7 +60,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
   Widget build(BuildContext context) {
     return BottomBarFrame.colored(
       appBar: PppAppBar(
-        actions: <Widget>[
+        actions: [
           IconButton(
             icon: Icon(PppIcons.ui_settings),
             onPressed: () {},
@@ -81,12 +81,22 @@ class _BriefingScreenState extends State<BriefingScreen> {
         ),
         rightBottomBarIconButton: IconButton(
           icon: Icon(PppIcons.ui_add),
-          onPressed: () {
-            Navigator.of(context).push(
+          onPressed: () async {
+            final slideAdded = await Navigator.of(context).push(
               FadingRoute(
                 widget: AddSlideScreen(briefingId: widget.briefingId),
               ),
             );
+            if (slideAdded == true) {
+              // jump to last page
+              // TODO: it seems the number of pages isn't updated yet when
+              // returning here - works with jumpToPage(numberOfPages) but
+              // would think it should be index numberOfPages - 1
+              final numberOfPages = briefingBloc?.slides?.value?.length ?? 0;
+              print('number of pages = $numberOfPages');
+              pageController.jumpToPage(numberOfPages);
+              briefingBloc.setCurrentPageIndex(numberOfPages.toDouble());
+            }
           },
         ),
       ),
@@ -174,9 +184,13 @@ class BriefingScreenBloc {
     _briefingWatcher = repository
         .watchBriefing(briefingId)
         .listen((briefing) => _briefing.add(briefing));
-    _slidesWatcher = repository
-        .watchAllSlidesForBriefing(briefingId)
-        .listen((slides) => _slides.add(slides));
+    _slidesWatcher =
+        repository.watchAllSlidesForBriefing(briefingId).listen((slides) {
+      // TODO: added print to demonstrate slide change from Repo occurs after
+      // returning from AddSlideScreen
+      print('slides changed');
+      _slides.add(slides);
+    });
   }
 
   ValueStream<Briefing> get briefing => _briefing.stream;
