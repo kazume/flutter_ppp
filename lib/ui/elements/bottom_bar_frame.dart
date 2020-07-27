@@ -75,6 +75,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
   }
 
   Widget _buildFab() {
+    if (widget.fabIcon == null) return null;
     return StreamBuilder<bool>(
       stream: bloc.isFabVisible,
       builder: (context, snapshot) {

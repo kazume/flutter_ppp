@@ -10,6 +10,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/ppp_keyboard_action.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -40,7 +41,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    throw UnimplementedError();
+    return ErrorContainer('InfoWidget for TextSlide not yet implemented');
   }
 }
 
@@ -66,13 +67,13 @@ class TextSlideWidget extends StatelessWidget {
                 color: ColorPalette.primaryTextColor,
               ),
             ),
-            VerticalSpacer(28.0),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
             Text(
               textSlide.content ?? I18n.of(context).defaultSlideContent,
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.secondaryTextColor,
-                height: 2.5,
+                //height: 2.5,
               ),
             ),
           ],

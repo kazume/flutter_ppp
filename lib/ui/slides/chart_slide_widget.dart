@@ -25,7 +25,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    throw UnimplementedError();
+    return ErrorContainer('InfoWidget for ChartSlide not yet implemented');
   }
 
   @override

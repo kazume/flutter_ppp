@@ -12,13 +12,13 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     // TODO: implement buildEditWidget
-    throw UnimplementedError();
+    return ErrorContainer('EditWidget for DonutSlide not yet implemented');
   }
 
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    throw UnimplementedError();
+    return ErrorContainer('InfoWidget for DonutSlide not yet implemented');
   }
 
   @override

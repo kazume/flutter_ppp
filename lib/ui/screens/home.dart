@@ -11,7 +11,6 @@ import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
-import 'package:ppp/ui/screens/add_slide.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
@@ -114,14 +113,14 @@ class _HomeScreenState extends State<HomeScreen> {
       onDismissed: (_) => _overviewBloc.repository.deleteBriefing(briefing.id),
       key: Key(briefing.id.toString()),
       child: GestureDetector(
-        onTap: () async {
-          if (briefing.numberOfSlides == 0) {
-            Navigator.of(context).push(
-                FadingRoute(widget: AddSlideScreen(briefingId: briefing.id)));
-          } else {
+        onTap: () {
+          //if (briefing.numberOfSlides == 0) {
+          //  Navigator.of(context).push(
+          //      FadingRoute(widget: AddSlideScreen(briefingId: briefing.id)));
+          //} else {
             Navigator.of(context).push(
                 FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
-          }
+          //}
         },
         child: Container(
           height: 210,

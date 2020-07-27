@@ -5,3 +5,4 @@ const pppDialogShape = RoundedRectangleBorder(
 );
 
 const kHorizontalContentPadding = 32.0;
+const kVerticalSpaceBetweenNameAndContent = 28.0;
