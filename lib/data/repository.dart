@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:pdf/widgets.dart';
-import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:rxdart/rxdart.dart';
 
 class Repository {
@@ -47,8 +46,10 @@ class Repository {
     switch (type) {
       case SlideType.Text:
         return dataStore.createSlide(id, name, SlideType.Text,
-            content: content ??
-                '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}');
+            content:
+                content /*??
+                '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}'*/
+            );
       case SlideType.Chart:
         final data = SlideData.chart([
           'foo',

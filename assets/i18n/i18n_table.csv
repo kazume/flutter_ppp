@@ -15,8 +15,8 @@ cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
 chart,chart,Diagramm
-defaultSlideName,Slide name,Slide Name
-defaultSlideContent,This is a descriptive text.,Dies ist die Beschreibung.
+defaultTextSlideName,Text slide,Text Slide
+defaultTextSlideContent,This is the content of the text slide.\n\nClick the edit icon on the bottom to change the name and content of the slide.,Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Name und Inhalt zu ändern.
 donut,donut,Donut
 images,images,Bilder
 manageSlides,manage slides,slides verwalten

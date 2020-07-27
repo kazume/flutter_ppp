@@ -67,7 +67,12 @@ class AddSlideScreen extends StatelessWidget {
       context: context,
       type: type,
       onTap: () {
-        repo.addSlideForBriefing(briefingId, type, 'new slide', '');
+        repo.addSlideForBriefing(
+          briefingId,
+          type,
+          SlideWidgetFactory.getDefaultNameFor(context: context, type: type),
+          null,
+        );
         Navigator.of(context).pop(true);
       },
     );

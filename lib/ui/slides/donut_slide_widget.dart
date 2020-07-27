@@ -35,6 +35,12 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
     if (slide is DonutSlide) return DonutSlideWidget(slide);
     return ErrorContainer('Slide ist not of type DonutSlide');
   }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    // TODO: implement getDefaultName
+    throw UnimplementedError();
+  }
 }
 
 class DonutSlideWidget extends StatelessWidget {

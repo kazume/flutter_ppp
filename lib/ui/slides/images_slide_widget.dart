@@ -34,6 +34,12 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
     if (slide is ImagesSlide) return ImagesSlideWidget(slide);
     return ErrorContainer('Slide is not of type ImagesSlide');
   }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    // TODO: implement getDefaultName
+    throw UnimplementedError();
+  }
 }
 
 class ImagesSlideWidget extends StatelessWidget {

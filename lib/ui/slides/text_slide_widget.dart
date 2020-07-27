@@ -43,6 +43,11 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
     // TODO: implement buildInfoWidget
     return ErrorContainer('InfoWidget for TextSlide not yet implemented');
   }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).defaultTextSlideName;
+  }
 }
 
 class TextSlideWidget extends StatelessWidget {
@@ -60,7 +65,7 @@ class TextSlideWidget extends StatelessWidget {
           children: [
             Text(
               textSlide.name?.toUpperCase() ??
-                  I18n.of(context).defaultSlideName.toUpperCase(),
+                  I18n.of(context).defaultTextSlideName.toUpperCase(),
               style: GoogleFonts.oswald(
                 fontSize: 22.0,
                 fontWeight: FontWeight.w300,
@@ -69,7 +74,7 @@ class TextSlideWidget extends StatelessWidget {
             ),
             VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
             Text(
-              textSlide.content ?? I18n.of(context).defaultSlideContent,
+              textSlide.content ?? I18n.of(context).defaultTextSlideContent,
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.secondaryTextColor,
@@ -146,10 +151,13 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
             ),
             VerticalSpacer(28.0),
             TextField(
-              decoration: null,
+              decoration: InputDecoration.collapsed(
+                hintText: I18n.of(context).defaultTextSlideContent,
+              ),
               controller: contentController,
               focusNode: contentFocusNode,
-              maxLines: null,
+              maxLines: 1000,
+              minLines: 5,
               keyboardType: TextInputType.multiline,
               textInputAction: TextInputAction.newline,
               autocorrect: false,
@@ -157,7 +165,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.accentColor,
-                height: 2.5,
+                //height: 2.5,
               ),
               onChanged: (newText) => repository.updateSlideContentOf(
                 widget.textSlide,

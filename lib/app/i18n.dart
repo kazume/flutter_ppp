@@ -37,9 +37,9 @@ class I18n {
 
   String get chart => _getText("chart");
 
-  String get defaultSlideName => _getText("defaultSlideName");
+  String get defaultTextSlideName => _getText("defaultTextSlideName");
 
-  String get defaultSlideContent => _getText("defaultSlideContent");
+  String get defaultTextSlideContent => _getText("defaultTextSlideContent");
 
   String get donut => _getText("donut");
 
@@ -70,8 +70,9 @@ class I18n {
     "cardinality9": "nine",
     "cardinality10": "ten",
     "chart": "chart",
-    "defaultSlideName": "Slide name",
-    "defaultSlideContent": "This is a descriptive text.",
+    "defaultTextSlideName": "Text slide",
+    "defaultTextSlideContent":
+        "This is the content of the text slide.\n\nClick the edit icon on the bottom to change the name and content of the slide.",
     "donut": "donut",
     "images": "images",
     "manageSlides": "manage slides",
@@ -96,8 +97,9 @@ class I18n {
     "cardinality9": "neun",
     "cardinality10": "zehn",
     "chart": "Diagramm",
-    "defaultSlideName": "Slide Name",
-    "defaultSlideContent": "Dies ist die Beschreibung.",
+    "defaultTextSlideName": "Text Slide",
+    "defaultTextSlideContent":
+        "Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Name und Inhalt zu ändern.",
     "donut": "Donut",
     "images": "Bilder",
     "manageSlides": "slides verwalten",

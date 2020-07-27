@@ -42,6 +42,12 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
     if (slide is ChartSlide) return ChartSlideWidget(slide);
     return ErrorContainer('Slide is not of type ChartSlide');
   }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    // TODO: implement getDefaultName
+    throw UnimplementedError();
+  }
 }
 
 class ChartSlideWidget extends StatelessWidget {

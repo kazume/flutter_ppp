@@ -30,8 +30,16 @@ class SlideWidgetFactory {
   }
 
   static Widget getEditWidgetFor({@required Slide slide}) {
-    final buildStrategy = _getSlideWidgetBuilder(slide?.type);
-    return buildStrategy.buildEditWidget(slide);
+    final slideWidgetBuilder = _getSlideWidgetBuilder(slide?.type);
+    return slideWidgetBuilder.buildEditWidget(slide);
+  }
+
+  static String getDefaultNameFor({
+    @required BuildContext context,
+    @required SlideType type,
+  }) {
+    final slideWidgetBuilder = _getSlideWidgetBuilder(type);
+    return slideWidgetBuilder.getDefaultName(context);
   }
 
   static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType type) {
@@ -59,6 +67,8 @@ abstract class SlideWidgetBuilder {
   Widget buildInfoWidget(BuildContext context);
 
   Widget buildSummaryWidget(BuildContext context, VoidCallback onTap);
+
+  String getDefaultName(BuildContext context);
 }
 
 /// Default Strategy implementation
@@ -85,5 +95,10 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     return ErrorContainer('DefaultInfoWidget for type $type');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return 'default name';
   }
 }
