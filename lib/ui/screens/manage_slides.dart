@@ -7,6 +7,7 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
+import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:provider/provider.dart';
 
 class ManageSlidesScreen extends StatelessWidget {
@@ -37,19 +38,7 @@ class ManageSlidesScreen extends StatelessWidget {
             snapshot.data?.length ?? 0,
             (index) => Dismissible(
               direction: DismissDirection.endToStart,
-              background: Container(
-                color: Colors.red[900],
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Icon(
-                      Icons.delete,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
+              background: PppDismissibleBackground(),
               onDismissed: (_) {
                 repo.deleteSlide(snapshot.data[index]);
               },

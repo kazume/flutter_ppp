@@ -37,6 +37,10 @@ class I18n {
 
   String get chart => _getText("chart");
 
+  String get defaultChartSlideName => _getText("defaultChartSlideName");
+
+  String get defaultChartSlideContent => _getText("defaultChartSlideContent");
+
   String get defaultTextSlideName => _getText("defaultTextSlideName");
 
   String get defaultTextSlideContent => _getText("defaultTextSlideContent");
@@ -50,6 +54,8 @@ class I18n {
   String get manageSlidesHint => _getText("manageSlidesHint");
 
   String get text => _getText("text");
+
+  String get xAxis => _getText("xAxis");
 
   static Map<String, String> _localizedValues;
 
@@ -70,14 +76,18 @@ class I18n {
     "cardinality9": "nine",
     "cardinality10": "ten",
     "chart": "chart",
+    "defaultChartSlideName": "Chart slide",
+    "defaultChartSlideContent":
+        "This is the content of the chart slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
     "defaultTextSlideName": "Text slide",
     "defaultTextSlideContent":
-        "This is the content of the text slide.\n\nClick the edit icon on the bottom to change the name and content of the slide.",
+        "This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.",
     "donut": "donut",
     "images": "images",
     "manageSlides": "manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
     "text": "text",
+    "xAxis": "X axis",
   };
 
   static Map<String, String> _deValues = {
@@ -97,14 +107,18 @@ class I18n {
     "cardinality9": "neun",
     "cardinality10": "zehn",
     "chart": "Diagramm",
+    "defaultChartSlideName": "Diagramm-Slide",
+    "defaultChartSlideContent":
+        "Dies ist der Inhalt der Diagramm-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultTextSlideName": "Text Slide",
     "defaultTextSlideContent":
-        "Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Name und Inhalt zu ändern.",
+        "Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "donut": "Donut",
     "images": "Bilder",
     "manageSlides": "slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
     "text": "text",
+    "xAxis": "X-Achse",
   };
 
   static Map<String, Map<String, String>> _allValues = {

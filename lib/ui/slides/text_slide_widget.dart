@@ -64,8 +64,7 @@ class TextSlideWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              textSlide.name?.toUpperCase() ??
-                  I18n.of(context).defaultTextSlideName.toUpperCase(),
+              textSlide.name?.toUpperCase() ?? 'unexpected',
               style: GoogleFonts.oswald(
                 fontSize: 22.0,
                 fontWeight: FontWeight.w300,

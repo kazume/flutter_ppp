@@ -15,10 +15,13 @@ cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
 chart,chart,Diagramm
+defaultChartSlideName,Chart slide,Diagramm-Slide
+defaultChartSlideContent,This is the content of the chart slide.\n\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Diagramm-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultTextSlideName,Text slide,Text Slide
-defaultTextSlideContent,This is the content of the text slide.\n\nClick the edit icon on the bottom to change the name and content of the slide.,Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Name und Inhalt zu ändern.
+defaultTextSlideContent,This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 donut,donut,Donut
 images,images,Bilder
 manageSlides,manage slides,slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
 text,text,text
+xAxis,X axis,X-Achse

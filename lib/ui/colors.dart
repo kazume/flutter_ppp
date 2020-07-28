@@ -8,6 +8,7 @@ class ColorPalette {
   static const primaryTextColor = Color(0xFF171717);
   static const secondaryTextColor = Color(0xFF2E2B2C);
   static const accentColor = Color(0xFFD95B23);
+  static const dismissibleBackgroundColor = Color(0xFFA40000);
 
   // bottom bar colors
   static const primaryBottomBarColor = Color(0xFFFFFFFF);
@@ -26,7 +27,6 @@ class ColorPalette {
   static const evenBackgroundColor = Color(0xFFEEEAE4);
 
   // chart color palette
-
   static const cheatSheet1 = Color(0xFFFD9937);
   static const cheatSheet2 = Color(0xFFBB5435);
   static const cheatSheet3 = Color(0xFF79390D);
