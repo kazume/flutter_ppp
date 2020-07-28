@@ -106,6 +106,7 @@ class ChartSlideEditWidget extends StatefulWidget {
 }
 
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
+  Repository repository;
   final nameController = TextEditingController();
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
@@ -113,7 +114,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   final headerValueHolder = RowValueHolder(
     firstValue: 'X',
   );
-  final valueHolders = List<RowValueHolder>();
+  final tableValueHolders = List<RowValueHolder>();
 
   @override
   void initState() {
@@ -130,7 +131,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     }
     headerValueHolder.secondValue = firstSeriesLabel;
     headerValueHolder.thirdValue = secondSeriesLabel;
-    valueHolders.addAll(widget.chartSlide.chartValues.map(
+    tableValueHolders.addAll(widget.chartSlide.chartValues.map(
       (e) => RowValueHolder(
           firstValue: e.xLabel,
           secondValue: e.y1?.toString(),
@@ -142,12 +143,12 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    repository = Provider.of<Repository>(context);
     headerValueHolder.firstValue = I18n.of(context).xAxis;
   }
 
   @override
   Widget build(BuildContext context) {
-    final repository = Provider.of<Repository>(context);
     return KeyboardActions(
       config: KeyboardActionsConfig(
         keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
@@ -158,24 +159,61 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
       ),
       child: Column(
         children: [
-          TextField(
-            textCapitalization: TextCapitalization.characters,
-            decoration: null,
-            controller: nameController,
-            focusNode: nameFocusNode,
-            autocorrect: false,
-            enableSuggestions: false,
-            style: GoogleFonts.oswald(
-              fontSize: 22.0,
-              fontWeight: FontWeight.w300,
-              color: ColorPalette.accentColor,
-            ),
-            onChanged: (newText) => repository.renameSlide(
-              widget.chartSlide,
-              newText,
+          Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding),
+            child: TextField(
+              textCapitalization: TextCapitalization.characters,
+              decoration: null,
+              controller: nameController,
+              focusNode: nameFocusNode,
+              autocorrect: false,
+              enableSuggestions: false,
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.accentColor,
+              ),
+              onChanged: (newText) => repository.renameSlide(
+                widget.chartSlide,
+                newText,
+              ),
             ),
           ),
           VerticalSpacer(28.0),
+          Row(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Flexible(
+                fit: FlexFit.tight,
+                child: Container(),
+              ),
+              Flexible(
+                fit: FlexFit.tight,
+                child: Container(
+                  child: IconButton(
+                    icon: Icon(
+                      PppIcons.ui_row_delete,
+                      color: ColorPalette.accentColor,
+                    ),
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+              Flexible(
+                fit: FlexFit.tight,
+                child: Container(
+                  child: IconButton(
+                    icon: Icon(
+                      PppIcons.ui_row_delete,
+                      color: ColorPalette.accentColor,
+                    ),
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+            ],
+          ),
           EntryRow(
             rowValueHolder: headerValueHolder,
             isHeader: true,
@@ -186,22 +224,22 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
             child: Text('SAVE'),
             onPressed: () {
               final slide = widget.chartSlide;
-              final repo = Provider.of<Repository>(context, listen: false);
+              //final repo = Provider.of<Repository>(context, listen: false);
 
-              for (int i = 0; i < valueHolders.length; i = i + 1) {
-                slide.renameXAt(i, valueHolders[i].firstValue);
+              for (int i = 0; i < tableValueHolders.length; i = i + 1) {
+                slide.renameXAt(i, tableValueHolders[i].firstValue);
                 slide.setValue(
                     seriesIndex: 0,
                     xIndex: i,
-                    value: double.parse(valueHolders[i].secondValue));
+                    value: double.tryParse(tableValueHolders[i].secondValue) ?? 0.0);
                 slide.setValue(
                     seriesIndex: 1,
                     xIndex: i,
-                    value: double.parse(valueHolders[i].thirdValue));
+                    value: double.tryParse(tableValueHolders[i].thirdValue) ?? 0.0);
               }
-              repo.updateSlideDataOf(slide);
+              repository.updateSlideDataOf(slide);
 
-              valueHolders.forEach((element) {
+              tableValueHolders.forEach((element) {
                 element.printContent();
               });
             },
@@ -212,19 +250,64 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   }
 
   Widget _buildEntryTable() {
-    return ColumnBuilder(
-      itemCount: valueHolders.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Dismissible(
-          direction: DismissDirection.endToStart,
-          background: PppDismissibleBackground(),
-          key: UniqueKey(),
-          child: EntryRow(
-            rowValueHolder: valueHolders[index],
-          ),
-        );
-      },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ColumnBuilder(
+          itemCount: tableValueHolders.length,
+          itemBuilder: (BuildContext context, int index) {
+            return Dismissible(
+              onDismissed: (_) => _deleteEntryRow(index),
+              direction: DismissDirection.endToStart,
+              background: PppDismissibleBackground(),
+              key: UniqueKey(),
+              child: EntryRow(
+                rowValueHolder: tableValueHolders[index],
+              ),
+            );
+          },
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Flexible(
+              fit: FlexFit.tight,
+              child: IconButton(
+                icon: Icon(
+                  PppIcons.ui_row_add,
+                  color: ColorPalette.accentColor,
+                ),
+                onPressed: _addEntryRow,
+              ),
+            ),
+            Flexible(
+              fit: FlexFit.tight,
+              child: Container(),
+            ),
+            Flexible(
+              fit: FlexFit.tight,
+              child: Container(),
+            ),
+          ],
+        ),
+      ],
     );
+  }
+
+  void _addEntryRow() {
+    widget.chartSlide.data.addX('');
+    repository.updateSlideDataOf(widget.chartSlide);
+
+    setState(() {
+      tableValueHolders.add(RowValueHolder());
+    });
+
+  }
+
+  void _deleteEntryRow(int index) {
+    widget.chartSlide.data.deleteRow(index);
+    repository.updateSlideDataOf(widget.chartSlide);
+    tableValueHolders.removeAt(index);
   }
 }
 
@@ -280,58 +363,60 @@ class _EntryRowState extends State<EntryRow> {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: <Widget>[
+      children: [
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              enabled: !widget.isHeader,
-              decoration: null,
-              textAlign: TextAlign.center,
-              controller: labelController,
-              focusNode: labelFN,
-              onChanged: (text) => widget.rowValueHolder.firstValue = text,
-              style: GoogleFonts.roboto(
-                fontWeight:
-                    widget.isHeader ? FontWeight.bold : FontWeight.normal,
-                color: widget.isHeader
-                    ? ColorPalette.primaryTextColor
-                    : ColorPalette.accentColor,
-              ),
+          child: TextField(
+            enabled: !widget.isHeader,
+            decoration: InputDecoration.collapsed(
+                hintText: 'x label',
+                hintStyle: TextStyle(
+                  color: ColorPalette.editableHintColor,
+                )),
+            textAlign: TextAlign.center,
+            controller: labelController,
+            focusNode: labelFN,
+            onChanged: (text) => widget.rowValueHolder.firstValue = text,
+            style: GoogleFonts.roboto(
+              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+              color: widget.isHeader
+                  ? ColorPalette.primaryTextColor
+                  : ColorPalette.accentColor,
             ),
           ),
         ),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: null,
-              textAlign: TextAlign.center,
-              controller: series1Controller,
-              focusNode: series1FN,
-              onChanged: (text) => widget.rowValueHolder.secondValue = text,
-              style: GoogleFonts.roboto(
-                fontWeight:
-                    widget.isHeader ? FontWeight.bold : FontWeight.normal,
-                color: ColorPalette.accentColor,
+          child: TextField(
+            decoration: InputDecoration.collapsed(
+              hintText: widget.isHeader ? 'Series title' : 'x value',
+              hintStyle: TextStyle(
+                color: ColorPalette.editableHintColor,
               ),
+            ),
+            textAlign: TextAlign.center,
+            controller: series1Controller,
+            focusNode: series1FN,
+            onChanged: (text) => widget.rowValueHolder.secondValue = text,
+            style: GoogleFonts.roboto(
+              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+              color: ColorPalette.accentColor,
             ),
           ),
         ),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextField(
-              decoration: null,
-              textAlign: TextAlign.center,
-              controller: series2Controller,
-              focusNode: series2FN,
-              onChanged: (text) => widget.rowValueHolder.thirdValue = text,
-              style: GoogleFonts.roboto(
-                fontWeight:
-                    widget.isHeader ? FontWeight.bold : FontWeight.normal,
-                color: ColorPalette.accentColor,
+          child: TextField(
+            decoration: InputDecoration.collapsed(
+              hintText: widget.isHeader ? 'Series title' : 'x value',
+              hintStyle: TextStyle(
+                color: ColorPalette.editableHintColor,
               ),
+            ),
+            textAlign: TextAlign.center,
+            controller: series2Controller,
+            focusNode: series2FN,
+            onChanged: (text) => widget.rowValueHolder.thirdValue = text,
+            style: GoogleFonts.roboto(
+              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+              color: ColorPalette.accentColor,
             ),
           ),
         ),
