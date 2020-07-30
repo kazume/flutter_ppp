@@ -11,6 +11,7 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/ppp_keyboard_action.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/common/value_holder.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -111,10 +112,10 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
   final contentFocusNode = FocusNode();
-  final headerValueHolder = RowValueHolder(
+  final headerValueHolder = ValueHolder(
     initialValues: ['X'],
   );
-  final tableValueHolders = List<RowValueHolder>();
+  final tableValueHolders = List<ValueHolder>();
 
   @override
   void initState() {
@@ -125,7 +126,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
       headerValueHolder.values.add(label);
     });
     tableValueHolders.addAll(widget.chartSlide.chartValues.map(
-      (e) => RowValueHolder(initialValues: [
+      (e) => ValueHolder(initialValues: [
         e.xLabel,
         e.y1?.toString(),
         e.y2?.toString(),
@@ -283,7 +284,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void _addEntryRow() {
     widget.chartSlide.addX('');
     setState(() {
-      tableValueHolders.add(RowValueHolder(initialValues: ['', '', '']));
+      tableValueHolders.add(ValueHolder(initialValues: ['', '', '']));
     });
     _saveSlideData();
   }
@@ -323,40 +324,8 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   }
 }
 
-class RowValueHolder {
-  final List<String> values = List<String>();
-
-  RowValueHolder({List<String> initialValues}) {
-    if (initialValues != null && initialValues.isNotEmpty) {
-      values.addAll(initialValues);
-    }
-  }
-
-  bool isEmpty() {
-    if (values == null || values.isEmpty) return true;
-    bool returnValue = true;
-    values.forEach((value) {
-      if (value != null && value != '') {
-        returnValue = false;
-      }
-    });
-    return returnValue;
-  }
-
-  void printContent() {
-    final sb = StringBuffer('RowValueHolder: ');
-    values.asMap().forEach((index, value) {
-      sb.write(value);
-      if (index < values.length - 1) {
-        sb.write(' | ');
-      }
-    });
-    print(sb.toString());
-  }
-}
-
 class EntryRow extends StatefulWidget {
-  final RowValueHolder rowValueHolder;
+  final ValueHolder rowValueHolder;
   final bool isHeader;
   final Key key;
 
