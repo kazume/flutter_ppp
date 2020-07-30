@@ -231,11 +231,13 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                 slide.setValue(
                     seriesIndex: 0,
                     xIndex: i,
-                    value: double.tryParse(tableValueHolders[i].secondValue) ?? 0.0);
+                    value: double.tryParse(tableValueHolders[i].secondValue) ??
+                        0.0);
                 slide.setValue(
                     seriesIndex: 1,
                     xIndex: i,
-                    value: double.tryParse(tableValueHolders[i].thirdValue) ?? 0.0);
+                    value: double.tryParse(tableValueHolders[i].thirdValue) ??
+                        0.0);
               }
               repository.updateSlideDataOf(slide);
 
@@ -301,11 +303,10 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     setState(() {
       tableValueHolders.add(RowValueHolder());
     });
-
   }
 
   void _deleteEntryRow(int index) {
-    widget.chartSlide.data.deleteRow(index);
+    widget.chartSlide.removeXAt(index);
     repository.updateSlideDataOf(widget.chartSlide);
     tableValueHolders.removeAt(index);
   }
