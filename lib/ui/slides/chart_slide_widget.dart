@@ -18,6 +18,7 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
+import 'package:rxdart/rxdart.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -108,21 +109,36 @@ class ChartSlideEditWidget extends StatefulWidget {
 
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Repository repository;
+  ChartSlideEditWidgetBloc chartSlideEditWidgetBloc;
   final nameController = TextEditingController();
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
   final contentFocusNode = FocusNode();
   final headerValueHolder = ValueHolder(initialValues: ['X']);
   final tableValueHolders = List<ValueHolder>();
+  final tableValueHolder = TableValueHolder();
 
   @override
   void initState() {
+    chartSlideEditWidgetBloc = ChartSlideEditWidgetBloc(widget.chartSlide);
+
     nameController.text = widget.chartSlide.name.toUpperCase();
     nameFocusNode.selectAllOnFocus(nameController);
-    // fill header info (max 2 series for the moment)
-    widget.chartSlide.seriesLabels.forEach((label) {
-      //headerValueHolder.values.add(label);
-      headerValueHolder.setValue(label);
+
+    chartSlideEditWidgetBloc.seriesLabels.listen((list) {
+      tableValueHolder.reset(
+        columns: widget.chartSlide.numberOfSeries + 1,
+      );
+      //tableValueHolder.label = 'X axis';
+      tableValueHolder.header = list;
+      list.forEach((label) => headerValueHolder.setValue(label));
+    });
+    widget.chartSlide.chartValues.forEach((chartValue) {
+      tableValueHolder.addRow([
+        chartValue.xLabel,
+        chartValue.y1?.toString() ?? '',
+        chartValue.y2?.toString() ?? '',
+      ]);
     });
     tableValueHolders.addAll(widget.chartSlide.chartValues.map(
       (e) => ValueHolder(initialValues: [
@@ -132,6 +148,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
       ])
         ..addListener(() => _saveSlideData()),
     ));
+    tableValueHolder.addListener(() => _saveSlideData());
     headerValueHolder.addListener(() => _saveSlideData());
     super.initState();
   }
@@ -141,6 +158,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
     headerValueHolder.values[0] = I18n.of(context).xAxis;
+    tableValueHolder.setValueAt(0, 0, I18n.of(context).xAxis);
   }
 
   @override
@@ -273,9 +291,14 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
 
   void _addEntryRow() {
     widget.chartSlide.addX('');
+    final numberOfSeries = headerValueHolder.values.length;
+    final initialList = List<String>();
+    for (int i = 0; i < numberOfSeries; i++) {
+      initialList.add('');
+    }
     setState(() {
       tableValueHolders.add(
-        ValueHolder(initialValues: ['', '', ''])
+        ValueHolder(initialValues: initialList)
           ..addListener(() => _saveSlideData()),
       );
     });
@@ -291,29 +314,34 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void _clearSeries(int index) {
     setState(() {
       headerValueHolder.setValue('', index: index + 1);
-      //headerValueHolder.values[index + 1] = '';
-      tableValueHolders.forEach((holder) => holder.setValue('', index: index + 1));
-      //tableValueHolders.forEach((holder) => holder.values[index + 1] = '');
+      tableValueHolders
+          .forEach((holder) => holder.setValue('', index: index + 1));
     });
-    //_saveSlideData();
   }
 
   void _saveSlideData() {
-    widget.chartSlide.renameSeriesAt(0, headerValueHolder.values[1]);
-    widget.chartSlide.renameSeriesAt(1, headerValueHolder.values[2]);
-    tableValueHolders.asMap().forEach((index, holder) {
-      print('saving row $index');
-      widget.chartSlide.renameXAt(index, holder.values[0]);
-      widget.chartSlide.setValue(
-        seriesIndex: 0,
-        xIndex: index,
-        value: double.tryParse(holder.values[1]) ?? 0.0,
+    for (int index = 1; index < headerValueHolder.values.length; index++) {
+      widget.chartSlide.renameSeriesAt(
+        index - 1,
+        headerValueHolder.values[index],
       );
-      widget.chartSlide.setValue(
-        seriesIndex: 1,
-        xIndex: index,
-        value: double.tryParse(holder.values[2]) ?? 0.0,
-      );
+    }
+
+    tableValueHolders.asMap().forEach((xIndex, holder) {
+      print('saving row $xIndex');
+      holder.values.asMap().forEach((seriesIndex, value) {
+        switch (seriesIndex) {
+          case 0:
+            widget.chartSlide.renameXAt(xIndex, holder.values[0]);
+            break;
+          default:
+            widget.chartSlide.setValue(
+              seriesIndex: seriesIndex - 1,
+              xIndex: xIndex,
+              value: double.tryParse(value) ?? 0.0,
+            );
+        }
+      });
     });
     repository.updateSlideDataOf(widget.chartSlide);
   }
@@ -336,22 +364,24 @@ class EntryRow extends StatefulWidget {
 
 class _EntryRowState extends State<EntryRow> {
   final labelController = TextEditingController();
-  final series1Controller = TextEditingController();
-  final series2Controller = TextEditingController();
+  final seriesControllers = List<TextEditingController>();
 
   final labelFN = FocusNode();
-  final series1FN = FocusNode();
-  final series2FN = FocusNode();
+  final seriesFocusNodes = List<FocusNode>();
 
   @override
   void initState() {
     super.initState();
     labelController.text = widget.rowValueHolder.values[0];
-    series1Controller.text = widget.rowValueHolder.values[1];
-    series2Controller.text = widget.rowValueHolder.values[2];
+    widget.rowValueHolder.values.asMap().forEach((index, value) {
+      seriesControllers.add(
+        TextEditingController()..text = value,
+      );
+      seriesFocusNodes.add(
+        FocusNode()..selectAllOnFocus(seriesControllers[index]),
+      );
+    });
     labelFN.selectAllOnFocus(labelController);
-    series1FN.selectAllOnFocus(series1Controller);
-    series2FN.selectAllOnFocus(series2Controller);
   }
 
   @override
@@ -359,24 +389,28 @@ class _EntryRowState extends State<EntryRow> {
     return Row(
       children: [
         Expanded(
-          child: TextField(
-            enabled: !widget.isHeader,
-            decoration: InputDecoration.collapsed(
-                hintText: 'x label',
-                hintStyle: TextStyle(
-                  color: ColorPalette.editableHintColor,
-                )),
-            textAlign: TextAlign.center,
-            controller: labelController,
-            focusNode: labelFN,
-            onChanged: (text) => widget.rowValueHolder.setValue(text, index: 0),
-            style: GoogleFonts.roboto(
-              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-              color: widget.isHeader
-                  ? ColorPalette.primaryTextColor
-                  : ColorPalette.accentColor,
-            ),
-          ),
+          child: widget.rowValueHolder.values.isNotEmpty
+              ? TextField(
+                  enabled: !widget.isHeader,
+                  decoration: InputDecoration.collapsed(
+                      hintText: 'x label',
+                      hintStyle: TextStyle(
+                        color: ColorPalette.editableHintColor,
+                      )),
+                  textAlign: TextAlign.center,
+                  controller: labelController,
+                  focusNode: labelFN,
+                  onChanged: (text) =>
+                      widget.rowValueHolder.setValue(text, index: 0),
+                  style: GoogleFonts.roboto(
+                    fontWeight:
+                        widget.isHeader ? FontWeight.bold : FontWeight.normal,
+                    color: widget.isHeader
+                        ? ColorPalette.primaryTextColor
+                        : ColorPalette.accentColor,
+                  ),
+                )
+              : Container(),
         ),
         Expanded(
           child: TextField(
@@ -387,8 +421,8 @@ class _EntryRowState extends State<EntryRow> {
               ),
             ),
             textAlign: TextAlign.center,
-            controller: series1Controller,
-            focusNode: series1FN,
+            //controller: series1Controller,
+            //focusNode: series1FN,
             onChanged: (text) => widget.rowValueHolder.setValue(text, index: 1),
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
@@ -405,8 +439,8 @@ class _EntryRowState extends State<EntryRow> {
               ),
             ),
             textAlign: TextAlign.center,
-            controller: series2Controller,
-            focusNode: series2FN,
+            //controller: series2Controller,
+            //focusNode: series2FN,
             onChanged: (text) => widget.rowValueHolder.setValue(text, index: 2),
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
@@ -421,10 +455,27 @@ class _EntryRowState extends State<EntryRow> {
   @override
   void dispose() {
     labelController.dispose();
-    series1Controller.dispose();
-    series2Controller.dispose();
+    //series1Controller.dispose();
+    //series2Controller.dispose();
     super.dispose();
   }
 }
 
-class ChartSlideEditWidgetBloc {}
+class ChartSlideEditWidgetBloc {
+  final _seriesLabels = BehaviorSubject<List<String>>();
+  final _chartValues = BehaviorSubject<List<SimpleChartValues>>();
+
+  ChartSlideEditWidgetBloc(ChartSlide chartSlide) {
+    _seriesLabels.add(chartSlide.seriesLabels);
+    _chartValues.add(chartSlide.chartValues);
+  }
+
+  ValueStream<List<String>> get seriesLabels => _seriesLabels.stream;
+
+  ValueStream<List<SimpleChartValues>> get chartValues => _chartValues.stream;
+
+  void dispose() {
+    _seriesLabels.close();
+    _chartValues.close();
+  }
+}
