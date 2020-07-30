@@ -10,22 +10,31 @@ void main() {
     tableValueHolder.reset(columns: 3);
     tableValueHolder.printContent();
     tableValueHolder.reset(
-      newHeader: ['X axis', 'series title 1', 'series title 2'],
-      newValues: [
-        ['x-label 1', 'value 11', 'value 12'],
-        ['x-label 2', 'value 21', 'value 22'],
-        ['x-label 3', 'value 31', 'value 32'],
-        ['x-label 4', 'value 41', 'value 42'],
+      label: 'X axis',
+      seriesLabels: ['series title 0', 'series title 1'],
+      xLabels: [
+        'x-label 0',
+        'x-label 1',
+        'x-label 2',
+        'x-label 3',
+      ],
+      values: [
+        ['value 00', 'value 01'],
+        ['value 10', 'value 11'],
+        ['value 20', 'value 21'],
+        ['value 30', 'value 31'],
       ],
     );
-    print('numberOfRows = ${tableValueHolder.numberOfRows}');
-    print('numberOfColumns = ${tableValueHolder.numberOfColumns}');
     tableValueHolder.printContent();
     tableValueHolder.setValueAt(1, 1, 'newValue');
     tableValueHolder.printContent();
-    tableValueHolder.removeColumnAt(2);
+    tableValueHolder.removeSeriesAt(2);
     tableValueHolder.printContent();
     tableValueHolder.removeRowAt(2);
+    tableValueHolder.printContent();
+    tableValueHolder.reset(rows: 1, columns: 1);
+    tableValueHolder.printContent();
+    tableValueHolder.addAll([['SINGLE VALUE']]);
     tableValueHolder.printContent();
   });
 }
