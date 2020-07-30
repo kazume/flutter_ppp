@@ -112,7 +112,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   final nameFocusNode = FocusNode();
   final contentFocusNode = FocusNode();
   final headerValueHolder = RowValueHolder(
-    firstValue: 'X',
+    initialValues: ['X'],
   );
   final tableValueHolders = List<RowValueHolder>();
 
@@ -120,22 +120,16 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void initState() {
     nameController.text = widget.chartSlide.name.toUpperCase();
     nameFocusNode.selectAllOnFocus(nameController);
-    // fill header info (max 2 series)
-    String firstSeriesLabel = '';
-    String secondSeriesLabel = '';
-    if (widget.chartSlide.seriesLabels.length > 0) {
-      firstSeriesLabel = widget.chartSlide.seriesLabels[0];
-    }
-    if (widget.chartSlide.seriesLabels.length > 1) {
-      secondSeriesLabel = widget.chartSlide.seriesLabels[1];
-    }
-    headerValueHolder.secondValue = firstSeriesLabel;
-    headerValueHolder.thirdValue = secondSeriesLabel;
+    // fill header info (max 2 series for the moment)
+    widget.chartSlide.seriesLabels.forEach((label) {
+      headerValueHolder.values.add(label);
+    });
     tableValueHolders.addAll(widget.chartSlide.chartValues.map(
-      (e) => RowValueHolder(
-          firstValue: e.xLabel,
-          secondValue: e.y1?.toString(),
-          thirdValue: e.y2?.toString()),
+      (e) => RowValueHolder(initialValues: [
+        e.xLabel,
+        e.y1?.toString(),
+        e.y2?.toString(),
+      ]),
     ));
     super.initState();
   }
@@ -144,7 +138,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
-    headerValueHolder.firstValue = I18n.of(context).xAxis;
+    headerValueHolder.values[0] = I18n.of(context).xAxis;
   }
 
   @override
@@ -161,7 +155,8 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding),
+              horizontal: kHorizontalContentPadding,
+            ),
             child: TextField(
               textCapitalization: TextCapitalization.characters,
               decoration: null,
@@ -196,7 +191,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                       PppIcons.ui_row_delete,
                       color: ColorPalette.accentColor,
                     ),
-                    onPressed: () {},
+                    onPressed: () => _clearSeries(0),
                   ),
                 ),
               ),
@@ -208,48 +203,39 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                       PppIcons.ui_row_delete,
                       color: ColorPalette.accentColor,
                     ),
-                    onPressed: () {},
+                    onPressed: () => _clearSeries(1),
                   ),
                 ),
               ),
             ],
           ),
-          EntryRow(
-            rowValueHolder: headerValueHolder,
-            isHeader: true,
-          ),
-          _buildEntryTable(),
+          _buildTableHeader(),
+          _buildTableContent(),
           VerticalSpacer(24.0),
           RaisedButton(
             child: Text('SAVE'),
             onPressed: () {
-              final slide = widget.chartSlide;
-              //final repo = Provider.of<Repository>(context, listen: false);
-
-              for (int i = 0; i < tableValueHolders.length; i = i + 1) {
-                slide.renameXAt(i, tableValueHolders[i].firstValue);
-                slide.setValue(
-                    seriesIndex: 0,
-                    xIndex: i,
-                    value: double.tryParse(tableValueHolders[i].secondValue) ?? 0.0);
-                slide.setValue(
-                    seriesIndex: 1,
-                    xIndex: i,
-                    value: double.tryParse(tableValueHolders[i].thirdValue) ?? 0.0);
-              }
-              repository.updateSlideDataOf(slide);
-
+              _saveSlideData();
+              headerValueHolder.printContent();
               tableValueHolders.forEach((element) {
                 element.printContent();
               });
             },
-          )
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildEntryTable() {
+  Widget _buildTableHeader() {
+    return EntryRow(
+      key: UniqueKey(),
+      rowValueHolder: headerValueHolder,
+      isHeader: true,
+    );
+  }
+
+  Widget _buildTableContent() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -295,46 +281,90 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   }
 
   void _addEntryRow() {
-    widget.chartSlide.data.addX('');
-    repository.updateSlideDataOf(widget.chartSlide);
-
+    widget.chartSlide.addX('');
     setState(() {
-      tableValueHolders.add(RowValueHolder());
+      tableValueHolders.add(RowValueHolder(initialValues: ['', '', '']));
     });
-
+    _saveSlideData();
   }
 
   void _deleteEntryRow(int index) {
-    widget.chartSlide.data.deleteRow(index);
-    repository.updateSlideDataOf(widget.chartSlide);
+    widget.chartSlide.removeXAt(index);
     tableValueHolders.removeAt(index);
+    _saveSlideData();
+  }
+
+  void _clearSeries(int index) {
+    setState(() {
+      headerValueHolder.values[index + 1] = '';
+      tableValueHolders.forEach((holder) => holder.values[index + 1] = '');
+    });
+    _saveSlideData();
+  }
+
+  void _saveSlideData() {
+    widget.chartSlide.renameSeriesAt(0, headerValueHolder.values[1]);
+    widget.chartSlide.renameSeriesAt(1, headerValueHolder.values[2]);
+    tableValueHolders.asMap().forEach((index, holder) {
+      print('saving row $index');
+      widget.chartSlide.renameXAt(index, holder.values[0]);
+      widget.chartSlide.setValue(
+        seriesIndex: 0,
+        xIndex: index,
+        value: double.tryParse(holder.values[1]) ?? 0.0,
+      );
+      widget.chartSlide.setValue(
+        seriesIndex: 1,
+        xIndex: index,
+        value: double.tryParse(holder.values[2]) ?? 0.0,
+      );
+    });
+    repository.updateSlideDataOf(widget.chartSlide);
   }
 }
 
 class RowValueHolder {
-  String firstValue;
-  String secondValue;
-  String thirdValue;
+  final List<String> values = List<String>();
 
-  RowValueHolder({
-    this.firstValue = '',
-    this.secondValue = '',
-    this.thirdValue = '',
-  });
+  RowValueHolder({List<String> initialValues}) {
+    if (initialValues != null && initialValues.isNotEmpty) {
+      values.addAll(initialValues);
+    }
+  }
+
+  bool isEmpty() {
+    if (values == null || values.isEmpty) return true;
+    bool returnValue = true;
+    values.forEach((value) {
+      if (value != null && value != '') {
+        returnValue = false;
+      }
+    });
+    return returnValue;
+  }
 
   void printContent() {
-    print('RowValueHolder: $firstValue | $secondValue | $thirdValue');
+    final sb = StringBuffer('RowValueHolder: ');
+    values.asMap().forEach((index, value) {
+      sb.write(value);
+      if (index < values.length - 1) {
+        sb.write(' | ');
+      }
+    });
+    print(sb.toString());
   }
 }
 
 class EntryRow extends StatefulWidget {
   final RowValueHolder rowValueHolder;
   final bool isHeader;
+  final Key key;
 
   EntryRow({
     @required this.rowValueHolder,
+    this.key,
     this.isHeader = false,
-  });
+  }) : super(key: key);
 
   @override
   _EntryRowState createState() => _EntryRowState();
@@ -352,9 +382,9 @@ class _EntryRowState extends State<EntryRow> {
   @override
   void initState() {
     super.initState();
-    labelController.text = widget.rowValueHolder.firstValue;
-    series1Controller.text = widget.rowValueHolder.secondValue;
-    series2Controller.text = widget.rowValueHolder.thirdValue;
+    labelController.text = widget.rowValueHolder.values[0];
+    series1Controller.text = widget.rowValueHolder.values[1];
+    series2Controller.text = widget.rowValueHolder.values[2];
     labelFN.selectAllOnFocus(labelController);
     series1FN.selectAllOnFocus(series1Controller);
     series2FN.selectAllOnFocus(series2Controller);
@@ -375,7 +405,7 @@ class _EntryRowState extends State<EntryRow> {
             textAlign: TextAlign.center,
             controller: labelController,
             focusNode: labelFN,
-            onChanged: (text) => widget.rowValueHolder.firstValue = text,
+            onChanged: (text) => widget.rowValueHolder.values[0] = text,
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
               color: widget.isHeader
@@ -387,7 +417,7 @@ class _EntryRowState extends State<EntryRow> {
         Expanded(
           child: TextField(
             decoration: InputDecoration.collapsed(
-              hintText: widget.isHeader ? 'Series title' : 'x value',
+              hintText: widget.isHeader ? 'Series label' : 'x value',
               hintStyle: TextStyle(
                 color: ColorPalette.editableHintColor,
               ),
@@ -395,7 +425,7 @@ class _EntryRowState extends State<EntryRow> {
             textAlign: TextAlign.center,
             controller: series1Controller,
             focusNode: series1FN,
-            onChanged: (text) => widget.rowValueHolder.secondValue = text,
+            onChanged: (text) => widget.rowValueHolder.values[1] = text,
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
               color: ColorPalette.accentColor,
@@ -405,7 +435,7 @@ class _EntryRowState extends State<EntryRow> {
         Expanded(
           child: TextField(
             decoration: InputDecoration.collapsed(
-              hintText: widget.isHeader ? 'Series title' : 'x value',
+              hintText: widget.isHeader ? 'Series label' : 'x value',
               hintStyle: TextStyle(
                 color: ColorPalette.editableHintColor,
               ),
@@ -413,7 +443,7 @@ class _EntryRowState extends State<EntryRow> {
             textAlign: TextAlign.center,
             controller: series2Controller,
             focusNode: series2FN,
-            onChanged: (text) => widget.rowValueHolder.thirdValue = text,
+            onChanged: (text) => widget.rowValueHolder.values[2] = text,
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
               color: ColorPalette.accentColor,
