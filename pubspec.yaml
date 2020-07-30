@@ -28,7 +28,9 @@ dependencies:
     sdk: flutter
 
   device_info: ^0.4.2+4
-  flutter_mailer: ^0.5.0
+  dropbox_client: ^0.7.1
+  flutter_archive: ^1.0.2
+  flutter_mailer: ^0.5.1
   google_fonts: ^1.1.0
   intl: ^0.16.1
   image_picker: ^0.6.7+4
@@ -46,6 +48,7 @@ dependencies:
   rxdart: ^0.24.1
   shared_preferences: ^0.5.7+3
   syncfusion_flutter_charts: ^18.1.56
+  uuid: ^2.2.0
   #zefyr: ^0.11.0
 
   # The following adds the Cupertino Icons font to your application.
