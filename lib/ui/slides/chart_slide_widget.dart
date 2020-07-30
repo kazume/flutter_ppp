@@ -112,9 +112,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
   final contentFocusNode = FocusNode();
-  final headerValueHolder = ValueHolder(
-    initialValues: ['X'],
-  );
+  final headerValueHolder = ValueHolder(initialValues: ['X']);
   final tableValueHolders = List<ValueHolder>();
 
   @override
@@ -123,15 +121,18 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     nameFocusNode.selectAllOnFocus(nameController);
     // fill header info (max 2 series for the moment)
     widget.chartSlide.seriesLabels.forEach((label) {
-      headerValueHolder.values.add(label);
+      //headerValueHolder.values.add(label);
+      headerValueHolder.setValue(label);
     });
     tableValueHolders.addAll(widget.chartSlide.chartValues.map(
       (e) => ValueHolder(initialValues: [
         e.xLabel,
         e.y1?.toString(),
         e.y2?.toString(),
-      ]),
+      ])
+        ..addListener(() => _saveSlideData()),
     ));
+    headerValueHolder.addListener(() => _saveSlideData());
     super.initState();
   }
 
@@ -212,17 +213,6 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
           ),
           _buildTableHeader(),
           _buildTableContent(),
-          VerticalSpacer(24.0),
-          RaisedButton(
-            child: Text('SAVE'),
-            onPressed: () {
-              _saveSlideData();
-              headerValueHolder.printContent();
-              tableValueHolders.forEach((element) {
-                element.printContent();
-              });
-            },
-          ),
         ],
       ),
     );
@@ -284,7 +274,10 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void _addEntryRow() {
     widget.chartSlide.addX('');
     setState(() {
-      tableValueHolders.add(ValueHolder(initialValues: ['', '', '']));
+      tableValueHolders.add(
+        ValueHolder(initialValues: ['', '', ''])
+          ..addListener(() => _saveSlideData()),
+      );
     });
     _saveSlideData();
   }
@@ -297,10 +290,12 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
 
   void _clearSeries(int index) {
     setState(() {
-      headerValueHolder.values[index + 1] = '';
-      tableValueHolders.forEach((holder) => holder.values[index + 1] = '');
+      headerValueHolder.setValue('', index: index + 1);
+      //headerValueHolder.values[index + 1] = '';
+      tableValueHolders.forEach((holder) => holder.setValue('', index: index + 1));
+      //tableValueHolders.forEach((holder) => holder.values[index + 1] = '');
     });
-    _saveSlideData();
+    //_saveSlideData();
   }
 
   void _saveSlideData() {
@@ -374,7 +369,7 @@ class _EntryRowState extends State<EntryRow> {
             textAlign: TextAlign.center,
             controller: labelController,
             focusNode: labelFN,
-            onChanged: (text) => widget.rowValueHolder.values[0] = text,
+            onChanged: (text) => widget.rowValueHolder.setValue(text, index: 0),
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
               color: widget.isHeader
@@ -394,7 +389,7 @@ class _EntryRowState extends State<EntryRow> {
             textAlign: TextAlign.center,
             controller: series1Controller,
             focusNode: series1FN,
-            onChanged: (text) => widget.rowValueHolder.values[1] = text,
+            onChanged: (text) => widget.rowValueHolder.setValue(text, index: 1),
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
               color: ColorPalette.accentColor,
@@ -412,7 +407,7 @@ class _EntryRowState extends State<EntryRow> {
             textAlign: TextAlign.center,
             controller: series2Controller,
             focusNode: series2FN,
-            onChanged: (text) => widget.rowValueHolder.values[2] = text,
+            onChanged: (text) => widget.rowValueHolder.setValue(text, index: 2),
             style: GoogleFonts.roboto(
               fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
               color: ColorPalette.accentColor,
