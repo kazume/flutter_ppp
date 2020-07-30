@@ -212,6 +212,18 @@ class BriefingsCompanion extends UpdateCompanion<Briefing> {
     }
     return map;
   }
+
+  @override
+  String toString() {
+    return (StringBuffer('BriefingsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('sortPosition: $sortPosition, ')
+          ..write('starred: $starred, ')
+          ..write('created: $created')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class $BriefingsTable extends Briefings
@@ -623,6 +635,21 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     }
     return map;
   }
+
+  @override
+  String toString() {
+    return (StringBuffer('SlidesCompanion(')
+          ..write('id: $id, ')
+          ..write('briefing: $briefing, ')
+          ..write('type: $type, ')
+          ..write('name: $name, ')
+          ..write('content: $content, ')
+          ..write('data: $data, ')
+          ..write('lastEdit: $lastEdit, ')
+          ..write('sortPosition: $sortPosition')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
@@ -958,6 +985,17 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
       map['data'] = Variable<String>(converter.mapToSql(data.value));
     }
     return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SlideBackupsCompanion(')
+          ..write('slideId: $slideId, ')
+          ..write('name: $name, ')
+          ..write('content: $content, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
   }
 }
 

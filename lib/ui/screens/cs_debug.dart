@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_archive/flutter_archive.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/dropbox/dropbox.dart';
@@ -146,7 +148,9 @@ class CsDebugScreen extends StatelessWidget {
               children: <Widget>[
                 OutlineButton(onPressed: _dbInit, child: Text('Init')),
                 OutlineButton(onPressed: _dbConnect, child: Text('Connect')),
-                OutlineButton(onPressed: _dbUpload, child: Text('Upload')),
+                OutlineButton(
+                    onPressed: () => _dbUpload(repository),
+                    child: Text('Upload')),
                 OutlineButton(onPressed: _dbDownload, child: Text('Download')),
               ],
             ),
@@ -168,22 +172,61 @@ class CsDebugScreen extends StatelessWidget {
     Dropbox.testLogin();
   }
 
-  void _dbUpload() async {
+  Future<File> _generateFile(Repository repository) async {
+    final allBriefings = await repository.allBriefings();
+    if (allBriefings.isNotEmpty) {
+      final allSlides =
+          await repository.getAllSlidesForBriefing(allBriefings.first.id);
+
+      final json = jsonEncode(allSlides);
+
+//      for (final slide in allSlides) {
+//        final json = jsonEncode(slide);
+      print(json);
+//      }
+
+      final documentsDir = await getApplicationDocumentsDirectory();
+      final briefingDir =
+          Directory('${documentsDir.path}/${allBriefings.first.id}');
+      final slidesFile = File('${briefingDir.path}/slides.json');
+      slidesFile.writeAsStringSync(json);
+
+      final tempPath = await getTemporaryDirectory();
+
+      final zipFile = File('${tempPath.path}/uplsl.zip');
+      try {
+        await ZipFile.createFromDirectory(
+            sourceDir: briefingDir, zipFile: zipFile);
+        return zipFile;
+      } catch (e) {
+        print(e);
+      }
+    }
+
+    return null;
+  }
+
+  void _dbUpload(Repository repository) async {
     print('DropboxUpload');
 
-    final tempPath = await getTemporaryDirectory();
-    final tempFilename = '${tempPath.path}/myTempFile.txt';
-    final tempFile = File(tempFilename);
-    tempFile.writeAsStringSync('hello on the other side!');
-    tempFile.writeAsStringSync('something else', mode: FileMode.append);
-    final result = await Dropbox.testUpload(tempFile.path);
-    print('testUpload result = $result');
+    final fileToUpload = await _generateFile(repository);
 
-    final docPath = await getApplicationDocumentsDirectory();
-    final databaseFilename = '${docPath.path}/ppp.db';
-    //print('is DB at $databaseFilename ?');
-    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
-    print('dbUpload resulst = $dbUploadResult');
+    final uploadResult = await Dropbox.testUpload(fileToUpload?.path);
+    print('uploadResult = $uploadResult');
+
+//    final tempPath = await getTemporaryDirectory();
+//    final tempFilename = '${tempPath.path}/myTempFile.txt';
+//    final tempFile = File(tempFilename);
+//    tempFile.writeAsStringSync('hello on the other side!');
+//    tempFile.writeAsStringSync('something else', mode: FileMode.append);
+//    final result = await Dropbox.testUpload(tempFile.path);
+//    print('testUpload result = $result');
+//
+//    final docPath = await getApplicationDocumentsDirectory();
+//    final databaseFilename = '${docPath.path}/ppp.db';
+//    //print('is DB at $databaseFilename ?');
+//    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
+//    print('dbUpload resulst = $dbUploadResult');
   }
 
   void _dbDownload() {

@@ -20,6 +20,7 @@ enum SlideType {
   Journey,
 }
 
+@j.JsonSerializable()
 class Slide {
   int id;
   int briefingId;
@@ -38,6 +39,10 @@ class Slide {
       @required this.name});
 
   String get editHint => null;
+
+  factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SlideToJson(this);
 }
 
 // Slide content

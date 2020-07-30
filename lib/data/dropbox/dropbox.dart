@@ -39,6 +39,9 @@ class Dropbox {
   }
 
   static Future<bool> testUpload(String pathToFile) async {
+    if (pathToFile?.isNotEmpty != true) {
+      return false;
+    }
     final index = pathToFile.lastIndexOf('/');
     final remoteFilename =
         (index == -1) ? pathToFile : pathToFile.substring(index);
