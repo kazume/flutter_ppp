@@ -2,7 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ppp/ui/common/value_holder.dart';
 
 void main() {
-  test('TableValueHolder', () async {
+  test('RowValueHolder', () async {
+    final valueHolder = RowValueHolder(
+      label: 'newLabel',
+      values: ['0', '1', '2', '3'],
+    );
+    print(valueHolder.toString());
+    valueHolder.addListener(() => print(valueHolder.toString()));
+    valueHolder.setLabel('anotherLabel');
+    valueHolder.values = ['5', '6'];
+  });
+
+  /*test('TableValueHolder', () async {
     print('TableValueHolder with 1 row and 2 columns:');
     final tableValueHolder = TableValueHolder(rows: 1, columns: 2);
     tableValueHolder.printContent();
@@ -36,5 +47,5 @@ void main() {
     tableValueHolder.printContent();
     tableValueHolder.addAll([['SINGLE VALUE']]);
     tableValueHolder.printContent();
-  });
+  });*/
 }
