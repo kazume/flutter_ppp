@@ -29,6 +29,11 @@ class ManageSlidesScreen extends StatelessWidget {
     return StreamBuilder<List<Slide>>(
       stream: repo.watchAllSlidesForBriefing(briefingId),
       builder: (context, snapshot) {
+        if (snapshot.hasData && snapshot.data.isEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Navigator.of(context).pop();
+          });
+        }
         return ReorderableListView(
           scrollDirection: Axis.vertical,
           onReorder: (int oldIndex, int newIndex) {
