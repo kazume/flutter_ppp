@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_archive/flutter_archive.dart';
+import 'package:flutter_mailer/flutter_mailer.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/dropbox/dropbox.dart';
@@ -155,11 +156,32 @@ class CsDebugScreen extends StatelessWidget {
               ],
             ),
             Divider(),
+            Row(
+              children: <Widget>[
+                MaterialButton(
+                  onPressed: () => _mailBackup(repository),
+                  child: Text('mail backup'),
+                ),
+              ],
+            ),
             //_testReorderingUsing(repository),
           ],
         ),
       ),
     );
+  }
+
+  void _mailBackup(Repository repository) async {
+    print('Mail Backup...');
+    final briefingName = (await repository.allBriefings()).first.name;
+    final backupFile = await _generateFile(repository);
+    final mailOptions = MailOptions(
+      subject: 'Your Backup of "$briefingName"',
+      body:
+          'Please find enclosed a backup file containing your work on $briefingName.',
+      attachments: [backupFile.path],
+    );
+    await FlutterMailer.send(mailOptions);
   }
 
   void _dbInit() {
@@ -185,15 +207,17 @@ class CsDebugScreen extends StatelessWidget {
       print(json);
 //      }
 
+      final briefingId = allBriefings.first.id;
+      final briefingName = allBriefings.first.name;
+
       final documentsDir = await getApplicationDocumentsDirectory();
-      final briefingDir =
-          Directory('${documentsDir.path}/${allBriefings.first.id}');
+      final briefingDir = Directory('${documentsDir.path}/$briefingId');
       final slidesFile = File('${briefingDir.path}/slides.json');
       slidesFile.writeAsStringSync(json);
 
       final tempPath = await getTemporaryDirectory();
 
-      final zipFile = File('${tempPath.path}/uplsl.zip');
+      final zipFile = File('${tempPath.path}/$briefingName.ppp');
       try {
         await ZipFile.createFromDirectory(
             sourceDir: briefingDir, zipFile: zipFile);
