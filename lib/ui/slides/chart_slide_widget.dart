@@ -65,33 +65,40 @@ class ChartSlideWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         horizontal: kHorizontalContentPadding,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            chartSlide.name?.toUpperCase() ?? 'unexpected',
-            style: GoogleFonts.oswald(
-              fontSize: 22.0,
-              fontWeight: FontWeight.w300,
-              color: ColorPalette.primaryTextColor,
-            ),
-          ),
-          VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-          AspectRatio(
-            aspectRatio: 1.5,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(),
-              series: chartSlide.series,
-              tooltipBehavior: TooltipBehavior(
-                enable: true,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              chartSlide.name?.toUpperCase() ?? 'unexpected',
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.primaryTextColor,
               ),
             ),
-          ),
-          SingleChildScrollView(
-            child: Text(chartSlide.content ??
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            AspectRatio(
+              aspectRatio: 1.5,
+              child: SfCartesianChart(
+                primaryXAxis: CategoryAxis(),
+                series: chartSlide.series,
+                legend: Legend(
+                  isVisible: true,
+                  itemPadding: 10.0,
+                  position: LegendPosition.bottom,
+                  overflowMode: LegendItemOverflowMode.wrap,
+                ),
+                tooltipBehavior: TooltipBehavior(
+                  enable: true,
+                ),
+              ),
+            ),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            Text(chartSlide.content ??
                 I18n.of(context).defaultChartSlideContent),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -109,7 +116,6 @@ class ChartSlideEditWidget extends StatefulWidget {
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Repository repository;
 
-  //ChartSlideEditWidgetBloc chartSlideEditWidgetBloc;
   final nameController = TextEditingController();
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
