@@ -67,8 +67,7 @@ class Repository {
           id,
           name,
           SlideType.Chart,
-          content: content ??
-              'This should nicely describe what the chart above shows you',
+          content: content,
           data: data,
         );
 
