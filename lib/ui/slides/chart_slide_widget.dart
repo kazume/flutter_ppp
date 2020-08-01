@@ -18,7 +18,6 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -109,7 +108,8 @@ class ChartSlideEditWidget extends StatefulWidget {
 
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Repository repository;
-  ChartSlideEditWidgetBloc chartSlideEditWidgetBloc;
+
+  //ChartSlideEditWidgetBloc chartSlideEditWidgetBloc;
   final nameController = TextEditingController();
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
@@ -120,9 +120,9 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
 
   @override
   void initState() {
-    chartSlideEditWidgetBloc = ChartSlideEditWidgetBloc(widget.chartSlide);
     nameController.text = widget.chartSlide.name.toUpperCase();
     nameFocusNode.selectAllOnFocus(nameController);
+    contentController.text = widget.chartSlide.content;
 
     widget.chartSlide.seriesLabels.forEach(
       (value) => headerValueHolder.values.add(value),
@@ -190,7 +190,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                 maxLines: null,
               ),
             ),
-            VerticalSpacer(28.0),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
             Row(
               mainAxisSize: MainAxisSize.max,
               children: [
@@ -222,6 +222,34 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                   ],
                 ),
               ],
+            ),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: TextField(
+                decoration: InputDecoration.collapsed(
+                  hintText: I18n.of(context).defaultTextSlideContent,
+                ),
+                controller: contentController,
+                focusNode: contentFocusNode,
+                maxLines: 1000,
+                minLines: 5,
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: GoogleFonts.roboto(
+                  fontSize: 14.0,
+                  color: ColorPalette.accentColor,
+                  //height: 2.5,
+                ),
+                onChanged: (text) => repository.updateSlideContentOf(
+                  widget.chartSlide,
+                  text,
+                ),
+              ),
             ),
           ],
         ),
@@ -495,6 +523,7 @@ class _EntryRowState extends State<EntryRow> {
         focusNode: labelFN,
         onChanged: (text) => widget.rowValueHolder.setLabel(text),
         style: GoogleFonts.roboto(
+          fontSize: 14.0,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isHeader
               ? ColorPalette.primaryTextColor
@@ -523,29 +552,11 @@ class _EntryRowState extends State<EntryRow> {
         focusNode: seriesFocusNodes[index],
         onChanged: (text) => widget.rowValueHolder.setValueAt(text, index),
         style: GoogleFonts.roboto(
+          fontSize: 14.0,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: ColorPalette.accentColor,
         ),
       ),
     );
-  }
-}
-
-class ChartSlideEditWidgetBloc {
-  final _seriesLabels = BehaviorSubject<List<String>>();
-  final _chartValues = BehaviorSubject<List<SimpleChartValues>>();
-
-  ChartSlideEditWidgetBloc(ChartSlide chartSlide) {
-    _seriesLabels.add(chartSlide.seriesLabels);
-    _chartValues.add(chartSlide.chartValues);
-  }
-
-  ValueStream<List<String>> get seriesLabels => _seriesLabels.stream;
-
-  ValueStream<List<SimpleChartValues>> get chartValues => _chartValues.stream;
-
-  void dispose() {
-    _seriesLabels.close();
-    _chartValues.close();
   }
 }
