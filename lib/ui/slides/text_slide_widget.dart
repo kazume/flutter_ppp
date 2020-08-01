@@ -128,50 +128,55 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
         ],
       ),
       child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            TextField(
-              textCapitalization: TextCapitalization.characters,
-              decoration: null,
-              controller: nameController,
-              focusNode: nameFocusNode,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.accentColor,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kHorizontalContentPadding,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              TextField(
+                textCapitalization: TextCapitalization.characters,
+                decoration: null,
+                controller: nameController,
+                focusNode: nameFocusNode,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.accentColor,
+                ),
+                onChanged: (newText) => repository.renameSlide(
+                  widget.textSlide,
+                  newText,
+                ),
               ),
-              onChanged: (newText) => repository.renameSlide(
-                widget.textSlide,
-                newText,
+              VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              TextField(
+                decoration: InputDecoration.collapsed(
+                  hintText: I18n.of(context).defaultTextSlideContent,
+                ),
+                controller: contentController,
+                focusNode: contentFocusNode,
+                maxLines: 1000,
+                minLines: 5,
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: GoogleFonts.roboto(
+                  fontSize: 13.0,
+                  color: ColorPalette.accentColor,
+                  //height: 2.5,
+                ),
+                onChanged: (newText) => repository.updateSlideContentOf(
+                  widget.textSlide,
+                  newText,
+                ),
               ),
-            ),
-            VerticalSpacer(28.0),
-            TextField(
-              decoration: InputDecoration.collapsed(
-                hintText: I18n.of(context).defaultTextSlideContent,
-              ),
-              controller: contentController,
-              focusNode: contentFocusNode,
-              maxLines: 1000,
-              minLines: 5,
-              keyboardType: TextInputType.multiline,
-              textInputAction: TextInputAction.newline,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: GoogleFonts.roboto(
-                fontSize: 13.0,
-                color: ColorPalette.accentColor,
-                //height: 2.5,
-              ),
-              onChanged: (newText) => repository.updateSlideContentOf(
-                widget.textSlide,
-                newText,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
