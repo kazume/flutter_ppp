@@ -41,6 +41,14 @@ class I18n {
 
   String get defaultChartSlideContent => _getText("defaultChartSlideContent");
 
+  String get defaultDonutSlideName => _getText("defaultDonutSlideName");
+
+  String get defaultDonutSlideContent => _getText("defaultDonutSlideContent");
+
+  String get defaultImagesSlideName => _getText("defaultImagesSlideName");
+
+  String get defaultImagesSlideContent => _getText("defaultImagesSlideContent");
+
   String get defaultTextSlideName => _getText("defaultTextSlideName");
 
   String get defaultTextSlideContent => _getText("defaultTextSlideContent");
@@ -79,6 +87,12 @@ class I18n {
     "defaultChartSlideName": "Chart slide",
     "defaultChartSlideContent":
         "This is the content of the chart slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
+    "defaultDonutSlideName": "Donut slide",
+    "defaultDonutSlideContent":
+        "This is the content of the donut slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
+    "defaultImagesSlideName": "Images slide",
+    "defaultImagesSlideContent":
+        "This is the content of the images slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
     "defaultTextSlideName": "Text slide",
     "defaultTextSlideContent":
         "This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.",
@@ -110,6 +124,12 @@ class I18n {
     "defaultChartSlideName": "Diagramm-Slide",
     "defaultChartSlideContent":
         "Dies ist der Inhalt der Diagramm-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+    "defaultDonutSlideName": " Donut-Slide",
+    "defaultDonutSlideContent":
+        "Dies ist der Inhalt der Donut-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+    "defaultImagesSlideName": "Bilder-Slide",
+    "defaultImagesSlideContent":
+        "Dies ist der Inhalt der Bilder-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultTextSlideName": "Text Slide",
     "defaultTextSlideContent":
         "Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",

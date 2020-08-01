@@ -17,6 +17,10 @@ cardinality10,ten,zehn
 chart,chart,Diagramm
 defaultChartSlideName,Chart slide,Diagramm-Slide
 defaultChartSlideContent,This is the content of the chart slide.\n\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Diagramm-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultDonutSlideName,Donut slide, Donut-Slide
+defaultDonutSlideContent,This is the content of the donut slide.\n\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Donut-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultImagesSlideName,Images slide,Bilder-Slide
+defaultImagesSlideContent,This is the content of the images slide.\n\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Bilder-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultTextSlideName,Text slide,Text Slide
 defaultTextSlideContent,This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 donut,donut,Donut
