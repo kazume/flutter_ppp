@@ -129,7 +129,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     widget.chartSlide.seriesLabels.forEach(
       (value) => headerValueHolder.values.add(value),
     );
-    headerValueHolder.addListener(() => _saveHeaderInfo());
+    headerValueHolder.addListener(() => _saveHeader());
 
     widget.chartSlide.chartValues.forEach((chartValue) {
       final values = List<String>();
@@ -143,10 +143,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
       rowValueHolders.add(RowValueHolder(
         label: chartValue.xLabel,
         values: values,
-      )..addListener(() {
-          // TODO: save data
-          print('fake save');
-        }));
+      )..addListener(() => _saveRows()));
     });
 
     super.initState();
@@ -297,12 +294,27 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     );
   }
 
-  void _saveHeaderInfo() {
-    print('_saveHeaderInfo()');
+  void _saveHeader() {
+    print('_saveHeader()');
     headerValueHolder.values.asMap().forEach((index, name) {
       widget.chartSlide.renameSeriesAt(index, name);
     });
     repository?.updateSlideDataOf(widget.chartSlide);
+  }
+
+  void _saveRows() {
+    print('saveRows()');
+    rowValueHolders.asMap().forEach((xIndex, rvh) {
+      widget.chartSlide.renameXAt(xIndex, rvh.label);
+      rvh.values.asMap().forEach((index, value) {
+        widget.chartSlide.setValue(
+          seriesIndex: index,
+          xIndex: xIndex,
+          value: double.tryParse(value) ?? 0.0,
+        );
+      });
+    });
+    repository.updateSlideDataOf(widget.chartSlide);
   }
 
   void _addEntryRow() {
@@ -331,6 +343,9 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void _clearSeries(int index) {
     widget.chartSlide.removeSeriesAt(index);
     headerValueHolder.removeValueAt(index);
+    rowValueHolders.forEach((rvh) {
+      rvh.removeValueAt(index);
+    });
     setState(() {});
   }
 
