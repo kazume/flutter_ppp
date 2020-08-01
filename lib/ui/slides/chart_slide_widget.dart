@@ -164,65 +164,67 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
           PppKeyboardAction(focusNode: contentFocusNode),
         ],
       ),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: kHorizontalContentPadding,
-            ),
-            child: TextField(
-              textCapitalization: TextCapitalization.characters,
-              decoration: null,
-              controller: nameController,
-              focusNode: nameFocusNode,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.accentColor,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
               ),
-              onChanged: (newText) => repository.renameSlide(
-                widget.chartSlide,
-                newText,
-              ),
-              maxLines: null,
-            ),
-          ),
-          VerticalSpacer(28.0),
-          Row(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Flexible(
-                fit: FlexFit.tight,
-                child: Container(),
-              ),
-              Flexible(
-                fit: FlexFit.tight,
-                child: Container(
-                  child: _buildAddSeriesIcon(0),
+              child: TextField(
+                textCapitalization: TextCapitalization.characters,
+                decoration: null,
+                controller: nameController,
+                focusNode: nameFocusNode,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.accentColor,
                 ),
-              ),
-              Flexible(
-                fit: FlexFit.tight,
-                child: Container(
-                  child: _buildAddSeriesIcon(1),
+                onChanged: (newText) => repository.renameSlide(
+                  widget.chartSlide,
+                  newText,
                 ),
+                maxLines: null,
               ),
-            ],
-          ),
-          Stack(
-            children: [
-              _buildColumnSeparators(),
-              Column(
-                children: [
-                  _buildTableHeader(),
-                  _buildTableContent(),
-                ],
-              ),
-            ],
-          ),
-        ],
+            ),
+            VerticalSpacer(28.0),
+            Row(
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                Flexible(
+                  fit: FlexFit.tight,
+                  child: Container(),
+                ),
+                Flexible(
+                  fit: FlexFit.tight,
+                  child: Container(
+                    child: _buildAddSeriesIcon(0),
+                  ),
+                ),
+                Flexible(
+                  fit: FlexFit.tight,
+                  child: Container(
+                    child: _buildAddSeriesIcon(1),
+                  ),
+                ),
+              ],
+            ),
+            Stack(
+              children: [
+                _buildColumnSeparators(),
+                Column(
+                  children: [
+                    _buildTableHeader(),
+                    _buildTableContent(),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -450,7 +452,9 @@ class _EntryRowState extends State<EntryRow> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: _buildChildren());
+    return Row(
+      children: _buildChildren(),
+    );
   }
 
   @override
@@ -460,6 +464,20 @@ class _EntryRowState extends State<EntryRow> {
     seriesControllers.forEach((controller) => controller.dispose());
     seriesFocusNodes.forEach((focusNode) => focusNode.dispose());
     super.dispose();
+  }
+
+  List<Widget> _buildChildren() {
+    final listOfWidgets = List<Widget>();
+    listOfWidgets.add(_buildLabel());
+    widget.rowValueHolder.values.asMap().forEach((index, value) {
+      listOfWidgets.add(_buildValue(index, value));
+    });
+
+    while (listOfWidgets.length < 3) {
+      listOfWidgets.add(Expanded(child: Container()));
+    }
+
+    return listOfWidgets;
   }
 
   Widget _buildLabel() {
@@ -486,23 +504,14 @@ class _EntryRowState extends State<EntryRow> {
     );
   }
 
-  List<Widget> _buildChildren() {
-    final listOfWidgets = List<Widget>();
-    listOfWidgets.add(_buildLabel());
-    widget.rowValueHolder.values.asMap().forEach((index, value) {
-      listOfWidgets.add(_buildValue(index, value));
-    });
-
-    while (listOfWidgets.length < 3) {
-      listOfWidgets.add(Expanded(child: Container()));
-    }
-
-    return listOfWidgets;
-  }
-
   Widget _buildValue(int index, String value) {
     return Expanded(
       child: TextField(
+        keyboardType: widget.isHeader
+            ? TextInputType.text
+            : TextInputType.numberWithOptions(
+                decimal: true,
+              ),
         decoration: InputDecoration.collapsed(
           hintText: widget.isHeader ? 'Series label' : 'x value',
           hintStyle: TextStyle(
