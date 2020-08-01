@@ -398,10 +398,12 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     rowValueHolders.asMap().forEach((xIndex, rvh) {
       widget.chartSlide.renameXAt(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
+        // fuck german keyboards and their commas for decimals
+        final correctedDecimalValue = value.replaceAll(',', '.');
         widget.chartSlide.setValue(
           seriesIndex: index,
           xIndex: xIndex,
-          value: double.tryParse(value) ?? 0.0,
+          value: double.tryParse(correctedDecimalValue) ?? 0.0,
         );
       });
     });
