@@ -81,7 +81,10 @@ class ChartSlideWidget extends StatelessWidget {
             AspectRatio(
               aspectRatio: 1.5,
               child: SfCartesianChart(
-                primaryXAxis: CategoryAxis(),
+                primaryXAxis: CategoryAxis(
+                  //majorTickLines: MajorTickLines(width: 0.0),
+                  majorGridLines: MajorGridLines(width: 0.0),
+                ),
                 series: chartSlide.series,
                 legend: Legend(
                   isVisible: true,
