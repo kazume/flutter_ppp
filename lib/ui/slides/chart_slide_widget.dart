@@ -118,8 +118,6 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   final headerValueHolder = RowValueHolder();
   final rowValueHolders = List<RowValueHolder>();
 
-  final tableValueHolder = TableValueHolder();
-
   @override
   void initState() {
     chartSlideEditWidgetBloc = ChartSlideEditWidgetBloc(widget.chartSlide);
@@ -133,7 +131,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
 
     widget.chartSlide.chartValues.forEach((chartValue) {
       final values = List<String>();
-      print('y1 = ${chartValue.y1}, y2 = ${chartValue.y2}');
+      //print('y1 = ${chartValue.y1}, y2 = ${chartValue.y2}');
       if (chartValue.y1.toString() != 'NaN') {
         values.add(chartValue.y1.toString());
       }
@@ -188,6 +186,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                 widget.chartSlide,
                 newText,
               ),
+              maxLines: null,
             ),
           ),
           VerticalSpacer(28.0),
@@ -212,8 +211,17 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
               ),
             ],
           ),
-          _buildTableHeader(),
-          _buildTableContent(),
+          Stack(
+            children: [
+              _buildColumnSeparators(),
+              Column(
+                children: [
+                  _buildTableHeader(),
+                  _buildTableContent(),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -235,17 +243,29 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
           PppIcons.ui_row_add,
           color: ColorPalette.accentColor,
         ),
-        onPressed: () {},
+        onPressed: () => _addSeries(),
       );
     }
     return Container();
   }
 
   Widget _buildTableHeader() {
-    return EntryRow(
-      key: UniqueKey(),
-      rowValueHolder: headerValueHolder,
-      isHeader: true,
+    return Column(
+      children: [
+        EntryRow(
+          key: UniqueKey(),
+          rowValueHolder: headerValueHolder,
+          isHeader: true,
+        ),
+        Padding(
+          padding:
+              const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
+          child: Divider(
+            thickness: 0.8,
+            color: ColorPalette.accentColor,
+          ),
+        ),
+      ],
     );
   }
 
@@ -294,8 +314,41 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     );
   }
 
+  Widget _buildColumnSeparators() {
+    return Positioned.fill(
+      child: Row(
+        children: [
+          Expanded(child: Container()),
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: BorderSide(
+                    color: ColorPalette.accentColor,
+                    width: 0.8,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: BorderSide(
+                    color: ColorPalette.accentColor,
+                    width: 0.8,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _saveHeader() {
-    print('_saveHeader()');
     headerValueHolder.values.asMap().forEach((index, name) {
       widget.chartSlide.renameSeriesAt(index, name);
     });
@@ -303,7 +356,6 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   }
 
   void _saveRows() {
-    print('saveRows()');
     rowValueHolders.asMap().forEach((xIndex, rvh) {
       widget.chartSlide.renameXAt(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
@@ -318,26 +370,26 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   }
 
   void _addEntryRow() {
-    //widget.chartSlide.addX('');
-    //final numberOfSeries = headerValueHolder.values.length;
-    //final initialList = List<String>();
-    //for (int i = 0; i < numberOfSeries; i++) {
-    //  initialList.add('');
-    //}
-    //setState(() {
-    //  tableValueHolders.add(
-    //    ValueHolder(initialValues: initialList)
-    //      ..addListener(() => _saveSlideData()),
-    //  );
-    //});
-    //_saveSlideData();
+    widget.chartSlide.addX('');
+    final numberOfSeries = headerValueHolder.values.length;
+    final values = List<String>();
+    while (values.length < numberOfSeries) {
+      values.add('');
+    }
+    setState(() {
+      rowValueHolders.add(
+        RowValueHolder(
+          label: '',
+          values: values,
+        )..addListener(() => _saveRows()),
+      );
+    });
   }
 
   void _deleteEntryRow(int index) {
-    //widget.chartSlide.removeXAt(index);
-    //tableValueHolder.removeRowAt(index);
-    //tableValueHolders.removeAt(index);
-    //_saveSlideData();
+    widget.chartSlide.removeXAt(index);
+    rowValueHolders.removeAt(index);
+    _saveRows();
   }
 
   void _clearSeries(int index) {
@@ -349,32 +401,14 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     setState(() {});
   }
 
-/*void _saveSlideData() {
-    for (int index = 1; index < headerValueHolder.values.length; index++) {
-      widget.chartSlide.renameSeriesAt(
-        index - 1,
-        headerValueHolder.values[index],
-      );
-    }
-
-    tableValueHolders.asMap().forEach((xIndex, holder) {
-      print('saving row $xIndex');
-      holder.values.asMap().forEach((seriesIndex, value) {
-        switch (seriesIndex) {
-          case 0:
-            widget.chartSlide.renameXAt(xIndex, holder.values[0]);
-            break;
-          default:
-            widget.chartSlide.setValue(
-              seriesIndex: seriesIndex - 1,
-              xIndex: xIndex,
-              value: double.tryParse(value) ?? 0.0,
-            );
-        }
-      });
+  void _addSeries() {
+    widget.chartSlide.addSeries('');
+    headerValueHolder.addValue('');
+    rowValueHolders.forEach((rvh) {
+      rvh.addValue('');
     });
-    repository.updateSlideDataOf(widget.chartSlide);
-  }*/
+    setState(() {});
+  }
 }
 
 class EntryRow extends StatefulWidget {
