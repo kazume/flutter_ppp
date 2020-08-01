@@ -149,28 +149,6 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
         }));
     });
 
-    //chartSlideEditWidgetBloc.seriesLabels.listen((list) {
-    //  print('new list with length ${list.length}');
-    //  final xLabels = List<String>();
-    //  widget.chartSlide.chartValues.forEach((chartValue) {
-    //    xLabels.add(chartValue.xLabel);
-    //  });
-    //  final values = List<List<String>>();
-    //  widget.chartSlide.chartValues.forEach((chartValue) {
-    //    values.add([
-    //      chartValue.y1?.toString() ?? '',
-    //      chartValue.y2?.toString() ?? '',
-    //    ]);
-    //  });
-    //  tableValueHolder.reset(
-    //    seriesLabels: widget.chartSlide.seriesLabels,
-    //    xLabels: xLabels,
-    //    values: values,
-    //  );
-    //  //tableValueHolder.printContent();
-    //});
-
-    //tableValueHolder.addListener(() => _saveSlideData());
     super.initState();
   }
 
@@ -226,41 +204,13 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
               Flexible(
                 fit: FlexFit.tight,
                 child: Container(
-                  child: headerValueHolder.values.length == 0
-                      ? IconButton(
-                          icon: Icon(
-                            PppIcons.ui_row_add,
-                            color: ColorPalette.accentColor,
-                          ),
-                          onPressed: () {},
-                        )
-                      : IconButton(
-                          icon: Icon(
-                            PppIcons.ui_row_delete,
-                            color: ColorPalette.accentColor,
-                          ),
-                          onPressed: () => _clearSeries(0),
-                        ),
+                  child: _buildAddSeriesIcon(0),
                 ),
               ),
               Flexible(
                 fit: FlexFit.tight,
                 child: Container(
-                  child: headerValueHolder.values.length <= 1
-                      ? IconButton(
-                          icon: Icon(
-                            PppIcons.ui_row_add,
-                            color: ColorPalette.accentColor,
-                          ),
-                          onPressed: () {},
-                        )
-                      : IconButton(
-                          icon: Icon(
-                            PppIcons.ui_row_delete,
-                            color: ColorPalette.accentColor,
-                          ),
-                          onPressed: () => _clearSeries(1),
-                        ),
+                  child: _buildAddSeriesIcon(1),
                 ),
               ),
             ],
@@ -270,6 +220,28 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
         ],
       ),
     );
+  }
+
+  _buildAddSeriesIcon(int index) {
+    if (index < headerValueHolder.values.length) {
+      return IconButton(
+        icon: Icon(
+          PppIcons.ui_row_delete,
+          color: ColorPalette.accentColor,
+        ),
+        onPressed: () => _clearSeries(index),
+      );
+    }
+    if (index == headerValueHolder.values.length) {
+      return IconButton(
+        icon: Icon(
+          PppIcons.ui_row_add,
+          color: ColorPalette.accentColor,
+        ),
+        onPressed: () {},
+      );
+    }
+    return Container();
   }
 
   Widget _buildTableHeader() {
