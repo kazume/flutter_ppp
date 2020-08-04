@@ -105,9 +105,16 @@ class ChartSlideWidget extends StatelessWidget {
                       dataSource: series.dataSource,
                       xValueMapper: series.xValueMapper,
                       yValueMapper: series.yValueMapper,
+                      dashArray: [10.0, 5.0, 2.0, 5.0],
+                      markerSettings: MarkerSettings(
+                        isVisible: true,
+                        height: 12.0,
+                        width: 12.0
+                      ),
                       color: ColorPalette.newChartColors[i],
                       width: (i * 2.0) + 1.0,
-                      legendIconType: LegendIconType.values[i],
+                      legendIconType: LegendIconType.circle,
+                      //LegendIconType.values[i],
                       enableTooltip: true,
                     );
                   },
@@ -124,8 +131,9 @@ class ChartSlideWidget extends StatelessWidget {
               ),
             ),
             VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            Text(chartSlide.content ??
-                I18n.of(context).defaultChartSlideContent),
+            Text(
+              chartSlide.content ?? I18n.of(context).defaultChartSlideContent,
+            ),
           ],
         ),
       ),
@@ -134,6 +142,7 @@ class ChartSlideWidget extends StatelessWidget {
 }
 
 class ChartSlideEditWidget extends StatefulWidget {
+  static const maximumNumberOfSeries = 3;
   final ChartSlide chartSlide;
 
   ChartSlideEditWidget(this.chartSlide);
