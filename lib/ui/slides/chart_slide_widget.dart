@@ -20,6 +20,9 @@ import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
+const maximumNumberOfSeries = 3;
+const minimumNumberOfSeries = 2;
+
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
@@ -108,11 +111,11 @@ class ChartSlideWidget extends StatelessWidget {
                       dashArray: [10.0, 5.0, 2.0, 5.0],
                       markerSettings: MarkerSettings(
                         isVisible: true,
-                        height: 12.0,
-                        width: 12.0
+                        height: 10.0,
+                        width: 10.0,
                       ),
                       color: ColorPalette.newChartColors[i],
-                      width: (i * 2.0) + 1.0,
+                      //width: (i * 2.0) + 1.0,
                       legendIconType: LegendIconType.circle,
                       //LegendIconType.values[i],
                       enableTooltip: true,
@@ -147,7 +150,6 @@ class ChartSlideWidget extends StatelessWidget {
 }
 
 class ChartSlideEditWidget extends StatefulWidget {
-  static const maximumNumberOfSeries = 3;
   final ChartSlide chartSlide;
 
   ChartSlideEditWidget(this.chartSlide);
@@ -181,12 +183,14 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     widget.chartSlide.chartValues.forEach((chartValue) {
       final values = chartValue.y
           .map((e) => e.toString())
-          .where((element) => element != 'NaN')
+          //.where((element) => element != 'NaN')
           .toList();
-      rowValueHolders.add(RowValueHolder(
-        label: chartValue.x,
-        values: values,
-      )..addListener(() => _saveRows()));
+      rowValueHolders.add(
+        RowValueHolder(
+          label: chartValue.x,
+          values: values,
+        )..addListener(() => _saveRows()),
+      );
     });
 
     super.initState();
@@ -203,14 +207,15 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Widget build(BuildContext context) {
     return KeyboardActions(
       config: KeyboardActionsConfig(
-          keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
-          keyboardBarColor: iosKeyboardColor,
-          actions: [
-            PppKeyboardAction(
-              context: context,
-              focusNode: contentFocusNode,
-            )
-          ]),
+        keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
+        keyboardBarColor: iosKeyboardColor,
+        actions: [
+          PppKeyboardAction(
+            context: context,
+            focusNode: contentFocusNode,
+          ),
+        ],
+      ),
       child: SingleChildScrollView(
         child: Column(
           children: [
@@ -239,34 +244,14 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
               ),
             ),
             VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            Row(
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                Flexible(
-                  fit: FlexFit.tight,
-                  child: Container(),
-                ),
-                Flexible(
-                  fit: FlexFit.tight,
-                  child: Container(
-                    child: _buildAddSeriesIcon(0),
-                  ),
-                ),
-                Flexible(
-                  fit: FlexFit.tight,
-                  child: Container(
-                    child: _buildAddSeriesIcon(1),
-                  ),
-                ),
-              ],
-            ),
+            _buildAddSeriesButtonRow(),
             Stack(
               children: [
                 _buildColumnSeparators(),
                 Column(
                   children: [
                     _buildTableHeader(),
-                    _buildTableContent(),
+                    _buildTableRows(),
                   ],
                 ),
               ],
@@ -309,7 +294,43 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     );
   }
 
-  _buildAddSeriesIcon(int index) {
+  Widget _buildAddSeriesButtonRow() {
+    final currentNumberOfSeries = headerValueHolder.values.length;
+    final children = List<Widget>();
+    // add an empty Container above the x axis
+    children.add(
+      Flexible(
+        fit: FlexFit.tight,
+        child: Container(),
+      ),
+    );
+    for (int i = 0;
+        i <= currentNumberOfSeries && i < maximumNumberOfSeries;
+        i++) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(
+            child: _buildAddSeriesIcon(i),
+          ),
+        ),
+      );
+    }
+    while (children.length <= minimumNumberOfSeries) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      children: children,
+    );
+  }
+
+  Widget _buildAddSeriesIcon(int index) {
     if (index < headerValueHolder.values.length) {
       return IconButton(
         icon: Icon(
@@ -351,7 +372,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     );
   }
 
-  Widget _buildTableContent() {
+  Widget _buildTableRows() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -369,63 +390,95 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
             );
           },
         ),
-        Row(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Flexible(
-              fit: FlexFit.tight,
-              child: IconButton(
-                icon: Icon(
-                  PppIcons.ui_row_add,
-                  color: ColorPalette.accentColor,
-                ),
-                onPressed: _addEntryRow,
-              ),
-            ),
-            Flexible(
-              fit: FlexFit.tight,
-              child: Container(),
-            ),
-            Flexible(
-              fit: FlexFit.tight,
-              child: Container(),
-            ),
-          ],
-        ),
+        _buildAddValuesButton(),
       ],
     );
   }
 
+  Widget _buildAddValuesButton() {
+    final currentNumberOfSeries = headerValueHolder.values.length;
+    final children = List<Widget>();
+    // add the + button
+    children.add(
+      Flexible(
+        fit: FlexFit.tight,
+        child: IconButton(
+          icon: Icon(
+            PppIcons.ui_row_add,
+            color: ColorPalette.accentColor,
+          ),
+          onPressed: _addEntryRow,
+        ),
+      ),
+    );
+    // add placeholders for each series to achieve the correct spacing
+    for (int i = 0;
+        i <= currentNumberOfSeries && i < maximumNumberOfSeries;
+        i++) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (children.length <= minimumNumberOfSeries) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      children: children,
+    );
+  }
+
   Widget _buildColumnSeparators() {
+    final currentNumberOfSeries = headerValueHolder.values.length;
+    final children = List<Widget>();
+    children.add(Expanded(child: Container()));
+    for (int i = 0;
+        i <= currentNumberOfSeries && i < maximumNumberOfSeries;
+        i++) {
+      children.add(
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: ColorPalette.accentColor,
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (children.length <= minimumNumberOfSeries) {
+      children.add(
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: ColorPalette.accentColor,
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Positioned.fill(
       child: Row(
-        children: [
-          Expanded(child: Container()),
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  left: BorderSide(
-                    color: ColorPalette.accentColor,
-                    width: 0.8,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  left: BorderSide(
-                    color: ColorPalette.accentColor,
-                    width: 0.8,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+        children: children,
       ),
     );
   }
@@ -555,7 +608,15 @@ class _EntryRowState extends State<EntryRow> {
       listOfWidgets.add(_buildValue(index, value));
     });
 
-    while (listOfWidgets.length < 3) {
+    if (listOfWidgets.length <= minimumNumberOfSeries) {
+      // if the list of widgets is less than 3, let's fill up until we have 3
+      // so we have always at least 3 columns
+      while (listOfWidgets.length <= minimumNumberOfSeries) {
+        listOfWidgets.add(Expanded(child: Container()));
+      }
+    } else if (listOfWidgets.length <= maximumNumberOfSeries) {
+      // in other cases where we still have not reached the max number of series,
+      // we add 1 column so we can let the user enter more series
       listOfWidgets.add(Expanded(child: Container()));
     }
 
