@@ -105,6 +105,7 @@ class ChartSlideWidget extends StatelessWidget {
                   (i) {
                     final series = chartSlide.seriesSource[i];
                     return SplineSeries(
+                      name: series.name,
                       dataSource: series.dataSource,
                       xValueMapper: series.xValueMapper,
                       yValueMapper: series.yValueMapper,
