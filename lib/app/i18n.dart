@@ -63,6 +63,8 @@ class I18n {
 
   String get manageSlidesHint => _getText("manageSlidesHint");
 
+  String get noSlidesSubtitle => _getText("noSlidesSubtitle");
+
   String get text => _getText("text");
 
   String get xAxis => _getText("xAxis");
@@ -103,6 +105,7 @@ class I18n {
     "keyboardDoneButtonText": "Done",
     "manageSlides": "manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
+    "noSlidesSubtitle": "No slides",
     "text": "text",
     "xAxis": "X axis",
   };
@@ -124,13 +127,13 @@ class I18n {
     "cardinality9": "neun",
     "cardinality10": "zehn",
     "chart": "Diagramm",
-    "defaultChartSlideName": "Diagramm-Slide",
+    "defaultChartSlideName": "Diagramm Slide",
     "defaultChartSlideContent":
         "Dies ist der Inhalt der Diagramm-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultDonutSlideName": " Donut-Slide",
+    "defaultDonutSlideName": " Donut Slide",
     "defaultDonutSlideContent":
         "Dies ist der Inhalt der Donut-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultImagesSlideName": "Bilder-Slide",
+    "defaultImagesSlideName": "Bilder Slide",
     "defaultImagesSlideContent":
         "Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultTextSlideName": "Text Slide",
@@ -141,6 +144,7 @@ class I18n {
     "keyboardDoneButtonText": " Fertig",
     "manageSlides": "slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
+    "noSlidesSubtitle": "Keine Slides",
     "text": "text",
     "xAxis": "X-Achse",
   };
