@@ -85,7 +85,33 @@ class ChartSlideWidget extends StatelessWidget {
                   //majorTickLines: MajorTickLines(width: 0.0),
                   majorGridLines: MajorGridLines(width: 0.0),
                 ),
-                series: chartSlide.series,
+
+//                //*** below here ist the simple way of 'just' mapping
+//                series: chartSlide.seriesSource
+//                    .map((e) => SplineSeries(
+//                          dataSource: e.dataSource,
+//                          xValueMapper: e.xValueMapper,
+//                          yValueMapper: e.yValueMapper,
+//                        ))
+//                    .toList(),
+
+//                //*** below some values are changed per series, as we have access
+//                //    to the index :-)
+                series: List.generate(
+                  chartSlide.seriesSource.length,
+                  (i) {
+                    final series = chartSlide.seriesSource[i];
+                    return SplineSeries(
+                      dataSource: series.dataSource,
+                      xValueMapper: series.xValueMapper,
+                      yValueMapper: series.yValueMapper,
+                      color: ColorPalette.newChartColors[i],
+                      width: (i * 2.0) + 1.0,
+                      legendIconType: LegendIconType.values[i],
+                      enableTooltip: true,
+                    );
+                  },
+                ),
                 legend: Legend(
                   isVisible: true,
                   itemPadding: 10.0,
@@ -139,16 +165,12 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     headerValueHolder.addListener(() => _saveHeader());
 
     widget.chartSlide.chartValues.forEach((chartValue) {
-      final values = List<String>();
-      //print('y1 = ${chartValue.y1}, y2 = ${chartValue.y2}');
-      if (chartValue.y1.toString() != 'NaN') {
-        values.add(chartValue.y1.toString());
-      }
-      if (chartValue.y2.toString() != 'NaN') {
-        values.add(chartValue.y2.toString());
-      }
+      final values = chartValue.y
+          .map((e) => e.toString())
+          .where((element) => element != 'NaN')
+          .toList();
       rowValueHolders.add(RowValueHolder(
-        label: chartValue.xLabel,
+        label: chartValue.x,
         values: values,
       )..addListener(() => _saveRows()));
     });
