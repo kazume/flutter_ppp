@@ -139,16 +139,12 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     headerValueHolder.addListener(() => _saveHeader());
 
     widget.chartSlide.chartValues.forEach((chartValue) {
-      final values = List<String>();
-      //print('y1 = ${chartValue.y1}, y2 = ${chartValue.y2}');
-      if (chartValue.y1.toString() != 'NaN') {
-        values.add(chartValue.y1.toString());
-      }
-      if (chartValue.y2.toString() != 'NaN') {
-        values.add(chartValue.y2.toString());
-      }
+      final values = chartValue.y
+          .map((e) => e.toString())
+          .where((element) => element != 'NaN')
+          .toList();
       rowValueHolders.add(RowValueHolder(
-        label: chartValue.xLabel,
+        label: chartValue.x,
         values: values,
       )..addListener(() => _saveRows()));
     });

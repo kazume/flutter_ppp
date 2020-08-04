@@ -20,13 +20,16 @@ class ChartSlide extends Slide {
 
   List<String> get xLabels => (numberOfXLabels > 0) ? data.xAxisLabels : [];
 
-  List<SimpleChartValues> get chartValues => List.generate(
-      numberOfXLabels,
-      (i) => SimpleChartValues(
-            xLabels[i],
-            valueAt(x: i, series: 0),
-            valueAt(x: i, series: 1),
-          ));
+  List<ChartValuesHolder> get chartValues => List.generate(
+        numberOfXLabels,
+        (i) {
+          final yValues = List.generate(
+            numberOfSeries,
+            (j) => valueAt(x: i, series: j),
+          );
+          return ChartValuesHolder(xLabels[i], yValues);
+        },
+      );
 
   double valueAt({@required int x, @required int series}) {
     if (x < numberOfXLabels) {
@@ -52,7 +55,7 @@ class ChartSlide extends Slide {
 
   List<ChartSeries> get series {
     return List<int>.generate(numberOfSeries, (i) => i)
-        .map((i) => SplineSeries(
+        .map((i) => LineSeries(
               name: data.ySeriesNames[i],
               dataSource: data.ySeries[i],
               xValueMapper: (_, pos) => data.xAxisLabels[pos],
@@ -62,10 +65,9 @@ class ChartSlide extends Slide {
   }
 }
 
-class SimpleChartValues {
-  final String xLabel;
-  final double y1;
-  final double y2;
+class ChartValuesHolder {
+  final String x;
+  final List<num> y;
 
-  SimpleChartValues(this.xLabel, this.y1, this.y2);
+  ChartValuesHolder(this.x, this.y);
 }
