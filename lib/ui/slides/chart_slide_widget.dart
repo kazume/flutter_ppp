@@ -133,6 +133,11 @@ class ChartSlideWidget extends StatelessWidget {
             VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
             Text(
               chartSlide.content ?? I18n.of(context).defaultChartSlideContent,
+              style: GoogleFonts.roboto(
+                fontSize: 13.0,
+                color: ColorPalette.secondaryTextColor,
+                height: 2.5,
+              ),
             ),
           ],
         ),
@@ -287,9 +292,9 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
                 style: GoogleFonts.roboto(
-                  fontSize: 14.0,
+                  fontSize: 13.0,
                   color: ColorPalette.accentColor,
-                  //height: 2.5,
+                  height: 2.5,
                 ),
                 onChanged: (text) => repository.updateSlideContentOf(
                   widget.chartSlide,

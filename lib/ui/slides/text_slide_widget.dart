@@ -77,7 +77,7 @@ class TextSlideWidget extends StatelessWidget {
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.secondaryTextColor,
-                //height: 2.5,
+                height: 2.5,
               ),
             ),
           ],
@@ -123,8 +123,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
       config: KeyboardActionsConfig(
         keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
         actions: [
-          PppKeyboardAction(focusNode: nameFocusNode),
-          PppKeyboardAction(focusNode: contentFocusNode),
+          PppKeyboardAction(focusNode: contentFocusNode, context: context),
         ],
       ),
       child: SingleChildScrollView(
@@ -168,7 +167,7 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
                 style: GoogleFonts.roboto(
                   fontSize: 13.0,
                   color: ColorPalette.accentColor,
-                  //height: 2.5,
+                  height: 2.5,
                 ),
                 onChanged: (newText) => repository.updateSlideContentOf(
                   widget.textSlide,

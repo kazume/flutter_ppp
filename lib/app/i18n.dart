@@ -88,16 +88,16 @@ class I18n {
     "chart": "chart",
     "defaultChartSlideName": "Chart slide",
     "defaultChartSlideContent":
-        "This is the content of the chart slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
+        "This is the content of the chart slide.\nClick the edit icon on the bottom to make changes to the slide.",
     "defaultDonutSlideName": "Donut slide",
     "defaultDonutSlideContent":
-        "This is the content of the donut slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
+        "This is the content of the donut slide.\nClick the edit icon on the bottom to make changes to the slide.",
     "defaultImagesSlideName": "Images slide",
     "defaultImagesSlideContent":
-        "This is the content of the images slide.\n\nClick the edit icon on the bottom to make changes to the slide.",
+        "This is the content of the images slide.\nClick the edit icon on the bottom to make changes to the slide.",
     "defaultTextSlideName": "Text slide",
     "defaultTextSlideContent":
-        "This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.",
+        "This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
     "donut": "donut",
     "images": "images",
     "keyboardDoneButtonText": "Done",
@@ -126,16 +126,16 @@ class I18n {
     "chart": "Diagramm",
     "defaultChartSlideName": "Diagramm-Slide",
     "defaultChartSlideContent":
-        "Dies ist der Inhalt der Diagramm-Slide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Diagramm-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultDonutSlideName": " Donut-Slide",
     "defaultDonutSlideContent":
-        "Dies ist der Inhalt der Donut-Slide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Donut-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultImagesSlideName": "Bilder-Slide",
     "defaultImagesSlideContent":
-        "Dies ist der Inhalt der Bilder-Slide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultTextSlideName": "Text Slide",
     "defaultTextSlideContent":
-        "Dies ist der Inhalt der Textslide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Textslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "donut": "Donut",
     "images": "Bilder",
     "keyboardDoneButtonText": " Fertig",
