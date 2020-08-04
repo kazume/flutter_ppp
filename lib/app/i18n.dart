@@ -57,6 +57,8 @@ class I18n {
 
   String get images => _getText("images");
 
+  String get keyboardDoneButtonText => _getText("keyboardDoneButtonText");
+
   String get manageSlides => _getText("manageSlides");
 
   String get manageSlidesHint => _getText("manageSlidesHint");
@@ -98,6 +100,7 @@ class I18n {
         "This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.",
     "donut": "donut",
     "images": "images",
+    "keyboardDoneButtonText": "Done",
     "manageSlides": "manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
     "text": "text",
@@ -123,18 +126,19 @@ class I18n {
     "chart": "Diagramm",
     "defaultChartSlideName": "Diagramm-Slide",
     "defaultChartSlideContent":
-        "Dies ist der Inhalt der Diagramm-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Diagramm-Slide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultDonutSlideName": " Donut-Slide",
     "defaultDonutSlideContent":
-        "Dies ist der Inhalt der Donut-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Donut-Slide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultImagesSlideName": "Bilder-Slide",
     "defaultImagesSlideContent":
-        "Dies ist der Inhalt der Bilder-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Bilder-Slide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultTextSlideName": "Text Slide",
     "defaultTextSlideContent":
-        "Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Textslide.\n\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "donut": "Donut",
     "images": "Bilder",
+    "keyboardDoneButtonText": " Fertig",
     "manageSlides": "slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
     "text": "text",

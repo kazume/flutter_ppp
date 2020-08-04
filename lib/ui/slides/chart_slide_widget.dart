@@ -167,12 +167,14 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Widget build(BuildContext context) {
     return KeyboardActions(
       config: KeyboardActionsConfig(
-        keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
-        actions: [
-          PppKeyboardAction(focusNode: nameFocusNode),
-          PppKeyboardAction(focusNode: contentFocusNode),
-        ],
-      ),
+          keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
+          keyboardBarColor: iosKeyboardColor,
+          actions: [
+            PppKeyboardAction(
+              context: context,
+              focusNode: contentFocusNode,
+            )
+          ]),
       child: SingleChildScrollView(
         child: Column(
           children: [
@@ -197,6 +199,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                   newText,
                 ),
                 maxLines: null,
+                textInputAction: TextInputAction.done,
               ),
             ),
             VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
@@ -240,15 +243,18 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
               child: TextField(
                 decoration: InputDecoration.collapsed(
                   hintText: I18n.of(context).defaultTextSlideContent,
+                  hintStyle: GoogleFonts.roboto(
+                    color: ColorPalette.editableHintColor,
+                  ),
                 ),
                 controller: contentController,
+                autocorrect: false,
+                enableSuggestions: false,
                 focusNode: contentFocusNode,
                 maxLines: 1000,
                 minLines: 5,
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
-                autocorrect: false,
-                enableSuggestions: false,
                 style: GoogleFonts.roboto(
                   fontSize: 14.0,
                   color: ColorPalette.accentColor,
@@ -260,6 +266,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
                 ),
               ),
             ),
+            //VerticalSpacer(kDoneBarHeight + 8.0),
           ],
         ),
       ),
@@ -529,6 +536,8 @@ class _EntryRowState extends State<EntryRow> {
             color: ColorPalette.editableHintColor,
           ),
         ),
+        enableSuggestions: false,
+        autocorrect: false,
         textAlign: TextAlign.center,
         controller: labelController,
         focusNode: labelFN,
@@ -551,13 +560,16 @@ class _EntryRowState extends State<EntryRow> {
             ? TextInputType.text
             : TextInputType.numberWithOptions(
                 decimal: true,
+                signed: true,
               ),
         decoration: InputDecoration.collapsed(
           hintText: widget.isHeader ? 'Series label' : 'x value',
-          hintStyle: TextStyle(
+          hintStyle: GoogleFonts.roboto(
             color: ColorPalette.editableHintColor,
           ),
         ),
+        enableSuggestions: false,
+        autocorrect: false,
         textAlign: TextAlign.center,
         controller: seriesControllers[index],
         focusNode: seriesFocusNodes[index],
