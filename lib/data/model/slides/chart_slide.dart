@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ChartSlide extends Slide {
   ChartSlide(
@@ -53,16 +52,10 @@ class ChartSlide extends Slide {
           @required double value}) =>
       data.setYValue(seriesIndex, xIndex, value);
 
-  List<ChartSeries> get series {
-    return List<int>.generate(numberOfSeries, (i) => i)
-        .map((i) => LineSeries(
-              name: data.ySeriesNames[i],
-              dataSource: data.ySeries[i],
-              xValueMapper: (_, pos) => data.xAxisLabels[pos],
-              yValueMapper: (val, _) => val,
-            ))
-        .toList();
-  }
+  List<ChartSeriesSourceData> get seriesSource => List.generate(
+      numberOfSeries,
+      (i) => ChartSeriesSourceData(
+          data.ySeriesNames[i], data.ySeries[i], data.xAxisLabels));
 }
 
 class ChartValuesHolder {
@@ -70,4 +63,15 @@ class ChartValuesHolder {
   final List<num> y;
 
   ChartValuesHolder(this.x, this.y);
+}
+
+class ChartSeriesSourceData {
+  final String name;
+  final List<double> dataSource;
+  final List<String> x;
+
+  ChartSeriesSourceData(this.name, this.dataSource, this.x);
+
+  String xValueMapper(double value, int position) => x[position];
+  num yValueMapper(double value, int position) => value;
 }

@@ -85,7 +85,33 @@ class ChartSlideWidget extends StatelessWidget {
                   //majorTickLines: MajorTickLines(width: 0.0),
                   majorGridLines: MajorGridLines(width: 0.0),
                 ),
-                series: chartSlide.series,
+
+//                //*** below here ist the simple way of 'just' mapping
+//                series: chartSlide.seriesSource
+//                    .map((e) => SplineSeries(
+//                          dataSource: e.dataSource,
+//                          xValueMapper: e.xValueMapper,
+//                          yValueMapper: e.yValueMapper,
+//                        ))
+//                    .toList(),
+
+//                //*** below some values are changed per series, as we have access
+//                //    to the index :-)
+                series: List.generate(
+                  chartSlide.seriesSource.length,
+                  (i) {
+                    final series = chartSlide.seriesSource[i];
+                    return SplineSeries(
+                      dataSource: series.dataSource,
+                      xValueMapper: series.xValueMapper,
+                      yValueMapper: series.yValueMapper,
+                      color: ColorPalette.newChartColors[i],
+                      width: (i * 2.0) + 1.0,
+                      legendIconType: LegendIconType.values[i],
+                      enableTooltip: true,
+                    );
+                  },
+                ),
                 legend: Legend(
                   isVisible: true,
                   itemPadding: 10.0,
