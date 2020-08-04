@@ -155,6 +155,11 @@ class _TextSlideEditWidgetState extends State<TextSlideEditWidget> {
               TextField(
                 decoration: InputDecoration.collapsed(
                   hintText: I18n.of(context).defaultTextSlideContent,
+                  hintStyle: GoogleFonts.roboto(
+                    fontSize: 13.0,
+                    color: ColorPalette.accentColor,
+                    height: 2.5,
+                  ),
                 ),
                 controller: contentController,
                 focusNode: contentFocusNode,
