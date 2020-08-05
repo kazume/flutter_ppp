@@ -1,23 +1,33 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:path/path.dart' as p;
 import 'package:ppp/data/model/slide.dart';
 
 class ImagesSlide extends Slide {
+  final Directory documentsDirectory;
+
   ImagesSlide(
-      {@required int id, @required int briefingId, @required String name})
+      {@required int id,
+      @required int briefingId,
+      @required String name,
+      @required this.documentsDirectory})
       : super(
             id: id, briefingId: briefingId, type: SlideType.Images, name: name);
 
   @override
   String get editHint => 'arrange, tap to type, swipe to delete';
 
+  _fullFilePath(String filename) =>
+      p.join(documentsDirectory.path, briefingId.toString(), filename);
+
   List<ImageWithDescription> get images {
     if (!(data?.hasTable == true)) {
       return [];
     }
     return data.tableRows
-        .map((row) => ImageWithDescription(File(row.content), row.header))
+        .map((row) =>
+            ImageWithDescription(File(_fullFilePath(row.content)), row.header))
         .toList();
   }
 
@@ -26,13 +36,13 @@ class ImagesSlide extends Slide {
   }
 
   ImageWithDescription addImage(
-      {@required File image, @required String description}) {
-    data.addRow(description, image.absolute.path);
-    return ImageWithDescription(image, description);
+      {@required String image, @required String description}) {
+    data.addRow(description, image);
+    return ImageWithDescription(File(_fullFilePath(image)), description);
   }
 
   void removeImageAt(int index) {
-    final file = File(data.tableRows[index].content);
+    final file = File(_fullFilePath(data.tableRows[index].content));
     data.deleteRow(index);
     file.delete().then(
           (value) => print('File $file deleted.'),
@@ -45,7 +55,8 @@ class ImagesSlide extends Slide {
   }
 
   void setImageAt(int position, File image) {
-    final oldFile = File(data.tableRows[position].content);
+    final oldFilename = data.tableRows[position].content;
+    final oldFile = File(_fullFilePath(oldFilename));
     oldFile.delete().then(
           (value) => print('File $oldFile deleted.'),
           onError: (err) => print('couldn\'t delete $oldFile, because $err'),

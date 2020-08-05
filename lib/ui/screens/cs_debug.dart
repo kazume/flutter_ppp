@@ -5,7 +5,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:flutter_mailer/flutter_mailer.dart';
+import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -124,9 +126,9 @@ class CsDebugScreen extends StatelessWidget {
                 RaisedButton(
                     onPressed: () => _addChartData(repository),
                     child: Text('chart w data')),
-                RaisedButton(
-                    onPressed: () => _addImageSlide(repository),
-                    child: Text('imgs')),
+//                RaisedButton(
+//                    onPressed: () => _addImageSlide(repository),
+//                    child: Text('imgs')),
               ],
             ),
             Divider(),
@@ -402,44 +404,44 @@ class CsDebugScreen extends StatelessWidget {
     }
   }
 
-  _addImageSlide(Repository repository) async {
-    final briefings = await repository.allBriefings();
-    if (briefings.isNotEmpty) {
-      final briefing = briefings.first;
-      final slides = await repository.getAllSlidesForBriefing(briefing.id);
-      bool foundImage =
-          slides.any((element) => element.type == SlideType.Images);
-//      print('have image slide? $foundImage');
-      if (!foundImage) {
-        final slide = await repository.addSlideForBriefing(
-            briefing.id, SlideType.Images, 'new images slide', '');
-        print('new slide has id ${slide.id}');
-      }
-      for (Slide slide in slides) {
-//        print('slide id ${slide.id} has type ${slide.type}');
-//        print(slide);
-        if (slide is ImagesSlide) {
-          final list = slide.images;
-          print('we have ${list.length} images here.');
-          if (list.isEmpty) {
-            final imagePicker = ImagePicker();
-            final pickedFile =
-                await imagePicker.getImage(source: ImageSource.gallery);
-            print('pickedFile = $pickedFile');
-            if (pickedFile != null) {
-              slide.addImage(
-                  image: File(pickedFile.path), description: 'some image');
-              repository.updateSlideDataOf(slide);
-            }
-          } else {
-            for (ImageWithDescription iwd in list) {
-              print(iwd);
-            }
-          }
-        }
-      }
-    }
-  }
+//  _addImageSlide(Repository repository) async {
+//    final briefings = await repository.allBriefings();
+//    if (briefings.isNotEmpty) {
+//      final briefing = briefings.first;
+//      final slides = await repository.getAllSlidesForBriefing(briefing.id);
+//      bool foundImage =
+//          slides.any((element) => element.type == SlideType.Images);
+////      print('have image slide? $foundImage');
+//      if (!foundImage) {
+//        final slide = await repository.addSlideForBriefing(
+//            briefing.id, SlideType.Images, 'new images slide', '');
+//        print('new slide has id ${slide.id}');
+//      }
+//      for (Slide slide in slides) {
+////        print('slide id ${slide.id} has type ${slide.type}');
+////        print(slide);
+//        if (slide is ImagesSlide) {
+//          final list = slide.images;
+//          print('we have ${list.length} images here.');
+//          if (list.isEmpty) {
+//            final imagePicker = ImagePicker();
+//            final pickedFile =
+//                await imagePicker.getImage(source: ImageSource.gallery);
+//            print('pickedFile = $pickedFile');
+//            if (pickedFile != null) {
+//              slide.addImage(
+//                  image: File(pickedFile.path), description: 'some image');
+//              repository.updateSlideDataOf(slide);
+//            }
+//          } else {
+//            for (ImageWithDescription iwd in list) {
+//              print(iwd);
+//            }
+//          }
+//        }
+//      }
+//    }
+//  }
 
   _renameAt2(BuildContext context) {
     final repo = Provider.of<Repository>(context, listen: false);
@@ -632,12 +634,15 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       final documentsDir = await getApplicationDocumentsDirectory();
       final uuid = widget.uuid.v4();
       final ending =
-          pickedFile.path.substring(1 + pickedFile.path.lastIndexOf('.'));
+//          pickedFile.path.substring(1 + pickedFile.path.lastIndexOf('.'));
+          'png';
+      final filename = '$uuid.$ending';
 
-      final newPath = '${documentsDir.path}/${widget.briefingId}/$uuid.$ending';
+      final newPath =
+          p.join(documentsDir.path, widget.briefingId.toString(), filename);
 
       final briefingDir =
-          Directory('${documentsDir.path}/${widget.briefingId}');
+          Directory(p.join(documentsDir.path, widget.briefingId.toString()));
       if (!await briefingDir.exists()) {
         print('need to create the dir...');
         await briefingDir.create(recursive: true);
@@ -649,7 +654,22 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       final picked = File(pickedFile.path);
 //      _thisTempDirectory = picked.parent;
 
-      _image = await picked.copy(newPath);
+      final image = img.decodeImage(await picked.readAsBytes());
+      print('image is of size ${image.width} x ${image.height}');
+
+      final resizedImage = (image.width > image.height)
+          ? img.copyResize(
+              image,
+              height: 300,
+            )
+          : img.copyResize(
+              image,
+              width: 300,
+            );
+
+      _image = await File(newPath).writeAsBytes(img.encodePng(resizedImage));
+
+//      _image = await picked.copy(newPath);
       picked.delete();
 
       print(_image);
@@ -662,7 +682,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
         final random =
             fileName.substring(fileName.length - 8, fileName.length - 4);
         slide.addImage(
-            image: _image, description: 'This is just an Image $random');
+            image: filename, description: 'This is just an Image $random');
         repo.updateSlideDataOf(slide);
         print(slide);
       }
@@ -760,7 +780,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
                 return Center(child: Text('to be implemented'));
               //print('there is some data.');
               final imageFiles = snapshot.data
-                  .where((element) => element.path.endsWith('jpg'))
+                  .where((element) => element.path.endsWith('png'))
                   .toList();
               //print('should be ${imageFiles.length} files');
               return SingleChildScrollView(
@@ -773,7 +793,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
                             e,
                             height: 100.0,
                             width: 100.0,
-                            fit: BoxFit.cover,
+                            //fit: BoxFit.cover,
                           ))
                       .toList(),
                 ),

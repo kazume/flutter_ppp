@@ -15,12 +15,15 @@ class MoorDataStore {
 
   db.Database _db;
 
+  Directory _documentsDir;
+
   MoorDataStore.inMemory({bool logSql = false, this.enableDiscard}) {
 //    print('in memory DB');
     _db = db.Database(VmDatabase.memory(logStatements: logSql));
 //    _db.briefingsDao.watchAll().listen((event) {
 //      print('we have now ${event.length} briefings.');
 //    });
+    getApplicationDocumentsDirectory().then((value) => _documentsDir = value);
   }
 
   LazyDatabase _openConnection(String fileName, {bool logStatements = false}) {
@@ -29,6 +32,7 @@ class MoorDataStore {
       // put the database file, called db.sqlite here, into the documents folder
       // for your app.
       final dbFolder = await getApplicationDocumentsDirectory();
+      _documentsDir = dbFolder; // TODO: check if this is 'ok to do'
       final file = File(p.join(dbFolder.path, fileName));
       print('DB is at ${file.path}');
       return VmDatabase(file, logStatements: logStatements);
@@ -103,15 +107,15 @@ class MoorDataStore {
       data: data ?? ((type != SlideType.Text) ? SlideData.empty() : null),
     );
     final dbSlide = await _db.slidesDao.get(insertId);
-    return slideFromDatabase(dbSlide);
+    return slideFromDatabase(dbSlide, _documentsDir);
   }
 
   Future<Slide> getSlide(int id) async =>
-      slideFromDatabase(await _db.slidesDao.get(id));
+      slideFromDatabase(await _db.slidesDao.get(id), _documentsDir);
 
-  Stream<List<Slide>> watchAllSlidesForBriefing(int id) => _db.slidesDao
-      .watchAllForBriefing(id)
-      .map((list) => list.map(slideFromDatabase).toList());
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+      _db.slidesDao.watchAllForBriefing(id).map((list) =>
+          list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
 
   Future<bool> renameSlide(int id, String toName) =>
       _db.slidesDao.rename(id, toName);
@@ -126,7 +130,7 @@ class MoorDataStore {
 
   Future<List<Slide>> getAllSlidesForBriefing(int id) async {
     final dbSlides = await _db.slidesDao.getAllForBriefing(id);
-    return dbSlides.map(slideFromDatabase).toList();
+    return dbSlides.map((s) => slideFromDatabase(s, _documentsDir)).toList();
   }
 
   Future<void> moveSlide(int briefingId, int slideId, int oldPos, int newPos) =>

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -34,7 +36,7 @@ Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefing) {
   return b;
 }
 
-Slide slideFromDatabase(db.Slide slide) {
+Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {
   Slide s;
   switch (slide.type) {
     case SlideType.Text:
@@ -46,7 +48,10 @@ Slide slideFromDatabase(db.Slide slide) {
       break;
     case SlideType.Images:
       s = ImagesSlide(
-          id: slide.id, briefingId: slide.briefing, name: slide.name);
+          id: slide.id,
+          briefingId: slide.briefing,
+          name: slide.name,
+          documentsDirectory: documentsDirectory);
       break;
     case SlideType.Donut:
       s = DonutSlide(

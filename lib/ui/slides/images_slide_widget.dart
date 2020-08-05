@@ -56,26 +56,33 @@ class ImagesSlideWidget extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: ListView(
-        itemExtent: 140.0,
-        children: imagesSlide.images
-            .map((e) => Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Image.file(
-                      e.imageFile,
-                      height: 120,
-                      width: 120,
-                      fit: BoxFit.cover,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(e.description),
-                    ),
-                  ],
-                ))
-            .toList(),
+      child: Column(
+        children: <Widget>[
+          Text('do something with fixed height here...'),
+          Flexible(
+            child: ListView(
+              itemExtent: 140.0,
+              children: imagesSlide.images
+                  .map((e) => Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Image.file(
+                            e.imageFile,
+                            height: 120,
+                            width: 120,
+                            fit: BoxFit.cover,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(e.description),
+                          ),
+                        ],
+                      ))
+                  .toList(),
+            ),
+          ),
+        ],
       ),
 //      child: Column(children: <Widget>[
 //        Text(imagesSlide.images.first.description),
