@@ -49,14 +49,38 @@ class ImagesSlideWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (imagesSlide.images.isEmpty) {
+      print(
+          'empty image slide with id ${imagesSlide.id} of briefing ${imagesSlide.briefingId}');
       return Center(child: Text('no images'));
     }
+
     return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(children: <Widget>[
-        Text(imagesSlide.images.first.description),
-        Flexible(child: Image.file(imagesSlide.images.first.imageFile)),
-      ]),
+      padding: const EdgeInsets.all(16.0),
+      child: ListView(
+        itemExtent: 140.0,
+        children: imagesSlide.images
+            .map((e) => Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Image.file(
+                      e.imageFile,
+                      height: 120,
+                      width: 120,
+                      fit: BoxFit.cover,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(e.description),
+                    ),
+                  ],
+                ))
+            .toList(),
+      ),
+//      child: Column(children: <Widget>[
+//        Text(imagesSlide.images.first.description),
+//        Flexible(child: Image.file(imagesSlide.images.first.imageFile)),
+//      ]),
     );
   }
 }

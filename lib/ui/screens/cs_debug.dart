@@ -261,69 +261,69 @@ class CsDebugScreen extends StatelessWidget {
     Dropbox.testDownload();
   }
 
-  Widget _testReorderingUsing(Repository repository) =>
-      StreamBuilder<List<Slide>>(
-        initialData: [],
-        stream: repository.watchAllSlidesForBriefing(1),
-        builder: (context, snapshot) {
-          if (!snapshot.hasData) {
-            print('no data');
-            return Container(
-              child: Text('no data'),
-            );
-          }
-          print(snapshot);
-          repository
-              .allBriefings()
-              .then((value) => value.first.id)
-              .then((value) => print('id = $value'));
-          return Container(
-            height: 300,
-            child: ReorderableListView(
-              onReorder: (oldPos, newPos) =>
-                  repository.moveSlide(snapshot.data[oldPos], oldPos, newPos),
-              children: snapshot.data
-                  .map((slide) => ListTile(
-                      key: ValueKey(slide.id),
-                      title: Text(slide.name),
-                      trailing: Text('${slide.sortPosition}')))
-                  .toList(),
-            ),
-          );
-        },
-      );
+//  Widget _testReorderingUsing(Repository repository) =>
+//      StreamBuilder<List<Slide>>(
+//        initialData: [],
+//        stream: repository.watchAllSlidesForBriefing(1),
+//        builder: (context, snapshot) {
+//          if (!snapshot.hasData) {
+//            print('no data');
+//            return Container(
+//              child: Text('no data'),
+//            );
+//          }
+//          print(snapshot);
+//          repository
+//              .allBriefings()
+//              .then((value) => value.first.id)
+//              .then((value) => print('id = $value'));
+//          return Container(
+//            height: 300,
+//            child: ReorderableListView(
+//              onReorder: (oldPos, newPos) =>
+//                  repository.moveSlide(snapshot.data[oldPos], oldPos, newPos),
+//              children: snapshot.data
+//                  .map((slide) => ListTile(
+//                      key: ValueKey(slide.id),
+//                      title: Text(slide.name),
+//                      trailing: Text('${slide.sortPosition}')))
+//                  .toList(),
+//            ),
+//          );
+//        },
+//      );
 
-  _tryCloud() async {
-    print('_tryCloud()');
-
-//    final token = await Dropbox.getAccessToken();
-//    print('token = $token');
-//    if (token == null) {
-//      await Dropbox.authorize();
-//      print('authorized?');
-//    }
-//    final user = await Dropbox.getAccountName();
-//    print('user = $user');
-
-//    final tempDir = await getTemporaryDirectory();
-//    var filepath = '${tempDir.path}/test_download.png'; // for iOS only!!
-//    print(filepath);
+//  _tryCloud() async {
+//    print('_tryCloud()');
 //
-//    final result = await Dropbox.download('/screenshot.png', filepath,
-//        (downloaded, total) {
-//      print('progress $downloaded / $total');
-//    });
+////    final token = await Dropbox.getAccessToken();
+////    print('token = $token');
+////    if (token == null) {
+////      await Dropbox.authorize();
+////      print('authorized?');
+////    }
+////    final user = await Dropbox.getAccountName();
+////    print('user = $user');
 //
-//    print(result);
-//    print(File(filepath).statSync());
-
-//    final List<dynamic> list = await Dropbox.listFolder('');
-//    for (final item in list) {
-//      print('item = $item');
-//      print('type = ${item.runtimeType}');
-//      print('filename = ${item['name']}');
-//    }
-  }
+////    final tempDir = await getTemporaryDirectory();
+////    var filepath = '${tempDir.path}/test_download.png'; // for iOS only!!
+////    print(filepath);
+////
+////    final result = await Dropbox.download('/screenshot.png', filepath,
+////        (downloaded, total) {
+////      print('progress $downloaded / $total');
+////    });
+////
+////    print(result);
+////    print(File(filepath).statSync());
+//
+////    final List<dynamic> list = await Dropbox.listFolder('');
+////    for (final item in list) {
+////      print('item = $item');
+////      print('type = ${item.runtimeType}');
+////      print('filename = ${item['name']}');
+////    }
+//  }
 
   _makeDonut(Repository repo) async {
     final briefings = await repo.allBriefings();
@@ -612,6 +612,7 @@ class CsDebugScreen1 extends StatelessWidget {
 class CsDebugScreen2 extends StatefulWidget {
   final uuid = Uuid();
   final briefingId = 1;
+  final slideId = 12;
 
   @override
   _CsDebugScreen2State createState() => _CsDebugScreen2State();
@@ -619,10 +620,13 @@ class CsDebugScreen2 extends StatefulWidget {
 
 class _CsDebugScreen2State extends State<CsDebugScreen2> {
   File _image;
-  Directory _thisTempDirectory;
+//  Directory _thisTempDirectory;
   final imagePicker = ImagePicker();
 
   Future getImage() async {
+//    final repo = Provider.of<Repository>(context);
+//    final Slide slide = await repo.getSlideWithId(widget.slideId);
+
     final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       final documentsDir = await getApplicationDocumentsDirectory();
@@ -643,12 +647,25 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       }
 
       final picked = File(pickedFile.path);
-      _thisTempDirectory = picked.parent;
+//      _thisTempDirectory = picked.parent;
 
       _image = await picked.copy(newPath);
       picked.delete();
 
       print(_image);
+
+      final repo = Provider.of<Repository>(context, listen: false);
+      final slide = await repo.getSlideWithId(12);
+      if (slide is ImagesSlide) {
+        print('we got an images slide');
+        final fileName = _image.path;
+        final random =
+            fileName.substring(fileName.length - 8, fileName.length - 4);
+        slide.addImage(
+            image: _image, description: 'This is just an Image $random');
+        repo.updateSlideDataOf(slide);
+        print(slide);
+      }
     }
 
     setState(() {
@@ -691,6 +708,16 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
           IconButton(
               icon: Icon(Icons.delete_sweep),
               onPressed: () async {
+                final repo = Provider.of<Repository>(context, listen: false);
+                final slide = await repo.getSlideWithId(12);
+                if (slide is ImagesSlide) {
+                  var count = slide.images.length;
+                  while (count-- > 0) {
+                    slide.removeImageAt(0);
+                  }
+                  repo.updateSlideDataOf(slide);
+                }
+
                 final documentsDir = await getApplicationDocumentsDirectory();
                 final briefingDir =
                     Directory('${documentsDir.path}/${widget.briefingId}');

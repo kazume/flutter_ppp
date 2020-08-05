@@ -32,7 +32,12 @@ class ImagesSlide extends Slide {
   }
 
   void removeImageAt(int index) {
+    final file = File(data.tableRows[index].content);
     data.deleteRow(index);
+    file.delete().then(
+          (value) => print('File $file deleted.'),
+          onError: (err) => print('couldn\'t delete $file, because $err'),
+        );
   }
 
   void setDescriptionAt(int position, String description) {
@@ -40,6 +45,11 @@ class ImagesSlide extends Slide {
   }
 
   void setImageAt(int position, File image) {
+    final oldFile = File(data.tableRows[position].content);
+    oldFile.delete().then(
+          (value) => print('File $oldFile deleted.'),
+          onError: (err) => print('couldn\'t delete $oldFile, because $err'),
+        );
     data.tableRows[position].content = image.absolute.path;
   }
 }

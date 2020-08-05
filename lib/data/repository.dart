@@ -41,6 +41,8 @@ class Repository {
   Future<List<Slide>> getAllSlidesForBriefing(int id) =>
       dataStore.getAllSlidesForBriefing(id);
 
+  Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
+
   Future<Slide> addSlideForBriefing(
       int id, SlideType type, String name, String content) {
     switch (type) {
