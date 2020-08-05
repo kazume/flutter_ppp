@@ -26,8 +26,9 @@ class ImagesSlide extends Slide {
       return [];
     }
     return data.tableRows
-        .map((row) =>
-            ImageWithDescription(File(_fullFilePath(row.content)), row.header))
+        .map((row) => ImageWithDescription(
+            (row.content != null) ? File(_fullFilePath(row.content)) : null,
+            row.header))
         .toList();
   }
 
@@ -38,7 +39,8 @@ class ImagesSlide extends Slide {
   ImageWithDescription addImage(
       {@required String image, @required String description}) {
     data.addRow(description, image);
-    return ImageWithDescription(File(_fullFilePath(image)), description);
+    return ImageWithDescription(
+        (image != null) ? File(_fullFilePath(image)) : null, description);
   }
 
   void removeImageAt(int index) {

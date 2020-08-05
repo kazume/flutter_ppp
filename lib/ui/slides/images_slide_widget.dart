@@ -3,9 +3,11 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
 
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -58,7 +60,33 @@ class ImagesSlideWidget extends StatelessWidget {
       padding: const EdgeInsets.all(16.0),
       child: Column(
         children: <Widget>[
-          Text('do something with fixed height here...'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              OutlineButton(
+                onPressed: () {
+                  // CONTINUE HERE !!!
+                },
+                child: Text('add image'),
+              ),
+              FlatButton(
+                  onPressed: () {
+                    final repo =
+                        Provider.of<Repository>(context, listen: false);
+                    imagesSlide.removeImageAt(0);
+//                  imagesSlide.moveImage(from: 1, to: 0);
+//                  imagesSlide.addImage(
+//                      image: null, description: 'add new image here');
+//                  imagesSlide.removeImageAt(imagesSlide.images.length - 1);
+                    repo.updateSlideDataOf(imagesSlide);
+                  },
+                  child: Text('delete #0')),
+            ],
+          ),
+//          Padding(
+//            padding: const EdgeInsets.all(8.0),
+//            child: Text('do something with fixed height here...'),
+//          ),
           Flexible(
             child: ListView(
               itemExtent: 140.0,
@@ -67,12 +95,29 @@ class ImagesSlideWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Image.file(
-                            e.imageFile,
-                            height: 120,
-                            width: 120,
-                            fit: BoxFit.cover,
-                          ),
+                          (e.imageFile != null)
+                              ? Image.file(
+                                  e.imageFile,
+                                  height: 120,
+                                  width: 120,
+                                  fit: BoxFit.cover,
+                                )
+                              : Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    Container(
+                                        width: 120,
+                                        height: 120,
+                                        child: Placeholder()),
+                                    FlatButton(
+                                      color: Colors.amber,
+                                      onPressed: () {
+                                        print('pressed.');
+                                      },
+                                      child: Text('add'),
+                                    ),
+                                  ],
+                                ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Text(e.description),
