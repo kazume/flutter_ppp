@@ -218,6 +218,9 @@ class CsDebugScreen extends StatelessWidget {
       final tempPath = await getTemporaryDirectory();
 
       final zipFile = File('${tempPath.path}/$briefingName.ppp');
+      if (await zipFile.exists()) {
+        await zipFile.delete();
+      }
       try {
         await ZipFile.createFromDirectory(
             sourceDir: briefingDir, zipFile: zipFile);

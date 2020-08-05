@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:ppp/ui/colors.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
 
 class DonutSlide extends Slide {
   DonutSlide(
@@ -14,20 +12,6 @@ class DonutSlide extends Slide {
 
   int get numberOfSlices =>
       (data?.hasChart == true) ? data.xAxisLabels.length : 0;
-
-  List<DoughnutSeries<DonutSlice, String>> get series => [
-        DoughnutSeries<DonutSlice, String>(
-          dataSource: slices,
-          xValueMapper: (data, _) => (data.name.length > 11)
-              ? '${data.name.substring(0, 10)}…'
-              : data.name,
-          yValueMapper: (data, _) => data.value,
-          pointColorMapper: (data, index) =>
-              (index < ColorPalette.chartColors.length)
-                  ? ColorPalette.chartColors[index]
-                  : ColorPalette.accentColor,
-        )
-      ];
 
   void addSlice({@required String name, @required double value}) {
     data.addX(name);
@@ -52,17 +36,6 @@ class DonutSlide extends Slide {
           (index) =>
               DonutSlice(data.xAxisLabels[index], data.ySeries[0][index]))
       : [];
-//      [
-//        DonutSlice('Coal', 56.2),
-//        DonutSlice('Large Hydro', 12.7),
-//        DonutSlice('Small Hydro', 1.3),
-//        DonutSlice('Solar Power', 8),
-//        DonutSlice('Winds', 11.1),
-//      ];
-
-//  @override
-//  String get content =>
-//      'A significant growth through innovative projects, particularly through the launch of ASiS Ria3, the new HTML5 business platform, with an investment of approximately EUR 130,000.';
 }
 
 class DonutSlice {
