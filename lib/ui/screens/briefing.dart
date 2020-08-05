@@ -43,7 +43,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
   void initState() {
     super.initState();
     pageController.addListener(
-          () => briefingBloc.setCurrentPageIndex(pageController.page.round()),
+      () => briefingBloc.setCurrentPageIndex(pageController.page.round()),
     );
   }
 
@@ -85,58 +85,58 @@ class _BriefingScreenState extends State<BriefingScreen> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<bool>(
-      stream: briefingBloc.slides.map((list) => list.length == 0),
-      builder: (context, noSlidesSnapshot) {
-        return BottomBarFrame.colored(
-          appBar: PppAppBar(
-            actions: [
-              IconButton(
-                icon: Icon(PppIcons.ui_settings),
-                onPressed: () {
-                  // TODO: navigate to settings
-                },
-              )
-            ],
-          ),
-          content: _buildContent(),
-          bottomAppBar: PppBottomAppBar.colored(
-            leftBottomBarIconButton: noSlidesSnapshot.data == false ? IconButton(
-              icon: Icon(PppIcons.ui_manage_slides),
-              onPressed: () =>
-                  Navigator.of(context).push(
-                    FadingRoute(
-                      widget: ManageSlidesScreen(briefingId: widget.briefingId),
-                    ),
-                  ),
-            ) : null,
-            rightBottomBarIconButton: IconButton(
-              icon: Icon(PppIcons.ui_add),
-              onPressed: () =>
-                  Navigator.of(context).push(
-                    FadingRoute(
-                      widget: AddSlideScreen(briefingId: widget.briefingId),
-                    ),
-                  ),
+        stream: briefingBloc.slides.map((list) => list.length == 0),
+        builder: (context, noSlidesSnapshot) {
+          return BottomBarFrame.colored(
+            appBar: PppAppBar(
+              actions: [
+                IconButton(
+                  icon: Icon(PppIcons.ui_settings),
+                  onPressed: () {
+                    // TODO: navigate to settings
+                  },
+                )
+              ],
             ),
-          ),
-          fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
-          fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
-          fabAction: () async {
-            final numberOfSlides = briefingBloc.slides?.value?.length ?? 0;
-            if (numberOfSlides == 0) return;
-            final currentIndex = briefingBloc.currentPageIndex?.value ?? 0;
-            final slide = briefingBloc.slides?.value[currentIndex];
-            if (slide == null) return;
-            await repository.startEditOfSlide(slide);
-            Navigator.of(context).push(
-              FadingRoute(
-                widget: EditSlideScreen(slide: slide),
+            content: _buildContent(),
+            bottomAppBar: PppBottomAppBar.colored(
+              leftBottomBarIconButton: noSlidesSnapshot.data == false
+                  ? IconButton(
+                      icon: Icon(PppIcons.ui_manage_slides),
+                      onPressed: () => Navigator.of(context).push(
+                        FadingRoute(
+                          widget:
+                              ManageSlidesScreen(briefingId: widget.briefingId),
+                        ),
+                      ),
+                    )
+                  : null,
+              rightBottomBarIconButton: IconButton(
+                icon: Icon(PppIcons.ui_add),
+                onPressed: () => Navigator.of(context).push(
+                  FadingRoute(
+                    widget: AddSlideScreen(briefingId: widget.briefingId),
+                  ),
+                ),
               ),
-            );
-          },
-        );
-      }
-    );
+            ),
+            fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
+            fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
+            fabAction: () async {
+              final numberOfSlides = briefingBloc.slides?.value?.length ?? 0;
+              if (numberOfSlides == 0) return;
+              final currentIndex = briefingBloc.currentPageIndex?.value ?? 0;
+              final slide = briefingBloc.slides?.value[currentIndex];
+              if (slide == null) return;
+              await repository.startEditOfSlide(slide);
+              Navigator.of(context).push(
+                FadingRoute(
+                  widget: EditSlideScreen(slide: slide),
+                ),
+              );
+            },
+          );
+        });
   }
 
   Widget _buildContent() {
@@ -155,7 +155,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
                 controller: pageController,
                 children: snapshot.data
                     .map((slide) =>
-                    SlideWidgetFactory.getWidgetFor(slide: slide))
+                        SlideWidgetFactory.getWidgetFor(slide: slide))
                     .toList(),
               );
             },
@@ -176,7 +176,9 @@ class _BriefingScreenState extends State<BriefingScreen> {
             return StreamBuilder<int>(
               stream: briefingBloc.currentPageIndex,
               builder: (context, pageIndexSnapshot) {
-                String subtitle = 'NO SLIDES';
+                String subtitle =
+                    I18n.of(context).noSlidesSubtitle?.toUpperCase() ??
+                        'NO SLIDES';
                 final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                 if (numberOfSlides > 0) {
                   subtitle = 'SLIDE $slideNumber/$numberOfSlides';
@@ -196,15 +198,12 @@ class _BriefingScreenState extends State<BriefingScreen> {
   Widget _buildNoSlidesContent() {
     return Padding(
       padding:
-      const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
+          const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            I18n
-                .of(context)
-                .addFirstSlideTitle
-                .toUpperCase(),
+            I18n.of(context).addFirstSlideTitle.toUpperCase(),
             style: GoogleFonts.oswald(
               fontSize: 22.0,
               fontWeight: FontWeight.w300,
@@ -212,9 +211,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           ),
           VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
           Text(
-            I18n
-                .of(context)
-                .addFirstSlideContent,
+            I18n.of(context).addFirstSlideContent,
             style: GoogleFonts.roboto(
               fontSize: 14.0,
             ),

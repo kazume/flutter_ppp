@@ -38,8 +38,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    // TODO: implement getDefaultName
-    throw UnimplementedError();
+    return I18n.of(context).defaultDonutSlideName;
   }
 }
 

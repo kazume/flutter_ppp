@@ -11,6 +11,7 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/ppp_keyboard_action.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/common/value_holder.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -18,6 +19,9 @@ import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+
+const maximumNumberOfSeries = 3;
+const minimumNumberOfSeries = 2;
 
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -64,33 +68,83 @@ class ChartSlideWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         horizontal: kHorizontalContentPadding,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            chartSlide.name?.toUpperCase() ?? 'unexpected',
-            style: GoogleFonts.oswald(
-              fontSize: 22.0,
-              fontWeight: FontWeight.w300,
-              color: ColorPalette.primaryTextColor,
-            ),
-          ),
-          VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-          AspectRatio(
-            aspectRatio: 1.5,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(),
-              series: chartSlide.series,
-              tooltipBehavior: TooltipBehavior(
-                enable: true,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              chartSlide.name?.toUpperCase() ?? 'unexpected',
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.primaryTextColor,
               ),
             ),
-          ),
-          SingleChildScrollView(
-            child: Text(chartSlide.content ??
-                I18n.of(context).defaultChartSlideContent),
-          ),
-        ],
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            AspectRatio(
+              aspectRatio: 1.5,
+              child: SfCartesianChart(
+                primaryXAxis: CategoryAxis(
+                  //majorTickLines: MajorTickLines(width: 0.0),
+                  majorGridLines: MajorGridLines(width: 0.0),
+                ),
+
+//                //*** below here ist the simple way of 'just' mapping
+//                series: chartSlide.seriesSource
+//                    .map((e) => SplineSeries(
+//                          dataSource: e.dataSource,
+//                          xValueMapper: e.xValueMapper,
+//                          yValueMapper: e.yValueMapper,
+//                        ))
+//                    .toList(),
+
+//                //*** below some values are changed per series, as we have access
+//                //    to the index :-)
+                series: List.generate(
+                  chartSlide.seriesSource.length,
+                  (i) {
+                    final series = chartSlide.seriesSource[i];
+                    return SplineSeries(
+                      name: series.name,
+                      dataSource: series.dataSource,
+                      xValueMapper: series.xValueMapper,
+                      yValueMapper: series.yValueMapper,
+                      dashArray: [10.0, 5.0, 2.0, 5.0],
+                      markerSettings: MarkerSettings(
+                        isVisible: true,
+                        height: 10.0,
+                        width: 10.0,
+                      ),
+                      color: ColorPalette.newChartColors[i],
+                      //width: (i * 2.0) + 1.0,
+                      legendIconType: LegendIconType.circle,
+                      //LegendIconType.values[i],
+                      enableTooltip: true,
+                    );
+                  },
+                ),
+                legend: Legend(
+                  isVisible: true,
+                  itemPadding: 10.0,
+                  position: LegendPosition.bottom,
+                  overflowMode: LegendItemOverflowMode.wrap,
+                ),
+                tooltipBehavior: TooltipBehavior(
+                  enable: true,
+                ),
+              ),
+            ),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            Text(
+              chartSlide.content ?? I18n.of(context).defaultChartSlideContent,
+              style: GoogleFonts.roboto(
+                fontSize: 13.0,
+                color: ColorPalette.secondaryTextColor,
+                height: 2.5,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -107,36 +161,39 @@ class ChartSlideEditWidget extends StatefulWidget {
 
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Repository repository;
+
   final nameController = TextEditingController();
   final contentController = TextEditingController();
   final nameFocusNode = FocusNode();
   final contentFocusNode = FocusNode();
-  final headerValueHolder = RowValueHolder(
-    firstValue: 'X',
-  );
-  final tableValueHolders = List<RowValueHolder>();
+
+  final headerValueHolder = RowValueHolder();
+  final rowValueHolders = List<RowValueHolder>();
 
   @override
   void initState() {
     nameController.text = widget.chartSlide.name.toUpperCase();
     nameFocusNode.selectAllOnFocus(nameController);
-    // fill header info (max 2 series)
-    String firstSeriesLabel = '';
-    String secondSeriesLabel = '';
-    if (widget.chartSlide.seriesLabels.length > 0) {
-      firstSeriesLabel = widget.chartSlide.seriesLabels[0];
-    }
-    if (widget.chartSlide.seriesLabels.length > 1) {
-      secondSeriesLabel = widget.chartSlide.seriesLabels[1];
-    }
-    headerValueHolder.secondValue = firstSeriesLabel;
-    headerValueHolder.thirdValue = secondSeriesLabel;
-    tableValueHolders.addAll(widget.chartSlide.chartValues.map(
-      (e) => RowValueHolder(
-          firstValue: e.xLabel,
-          secondValue: e.y1?.toString(),
-          thirdValue: e.y2?.toString()),
-    ));
+    contentController.text = widget.chartSlide.content;
+
+    widget.chartSlide.seriesLabels.forEach(
+      (value) => headerValueHolder.values.add(value),
+    );
+    headerValueHolder.addListener(() => _saveHeader());
+
+    widget.chartSlide.chartValues.forEach((chartValue) {
+      final values = chartValue.y
+          .map((e) => e.toString())
+          //.where((element) => element != 'NaN')
+          .toList();
+      rowValueHolders.add(
+        RowValueHolder(
+          label: chartValue.x,
+          values: values,
+        )..addListener(() => _saveRows()),
+      );
+    });
+
     super.initState();
   }
 
@@ -144,7 +201,7 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
-    headerValueHolder.firstValue = I18n.of(context).xAxis;
+    headerValueHolder.setLabel(I18n.of(context).xAxis, false);
   }
 
   @override
@@ -152,111 +209,176 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
     return KeyboardActions(
       config: KeyboardActionsConfig(
         keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
+        keyboardBarColor: iosKeyboardColor,
         actions: [
-          PppKeyboardAction(focusNode: nameFocusNode),
-          PppKeyboardAction(focusNode: contentFocusNode),
+          PppKeyboardAction(
+            context: context,
+            focusNode: contentFocusNode,
+          ),
         ],
       ),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding),
-            child: TextField(
-              textCapitalization: TextCapitalization.characters,
-              decoration: null,
-              controller: nameController,
-              focusNode: nameFocusNode,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.accentColor,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
               ),
-              onChanged: (newText) => repository.renameSlide(
-                widget.chartSlide,
-                newText,
+              child: TextField(
+                textCapitalization: TextCapitalization.characters,
+                decoration: null,
+                controller: nameController,
+                focusNode: nameFocusNode,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.accentColor,
+                ),
+                onChanged: (newText) => repository.renameSlide(
+                  widget.chartSlide,
+                  newText,
+                ),
+                maxLines: null,
+                textInputAction: TextInputAction.done,
               ),
             ),
-          ),
-          VerticalSpacer(28.0),
-          Row(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Flexible(
-                fit: FlexFit.tight,
-                child: Container(),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            _buildAddSeriesButtonRow(),
+            Stack(
+              children: [
+                _buildColumnSeparators(),
+                Column(
+                  children: [
+                    _buildTableHeader(),
+                    _buildTableRows(),
+                  ],
+                ),
+              ],
+            ),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
               ),
-              Flexible(
-                fit: FlexFit.tight,
-                child: Container(
-                  child: IconButton(
-                    icon: Icon(
-                      PppIcons.ui_row_delete,
-                      color: ColorPalette.accentColor,
-                    ),
-                    onPressed: () {},
+              child: TextField(
+                decoration: InputDecoration.collapsed(
+                  hintText: I18n.of(context).defaultTextSlideContent,
+                  hintStyle: GoogleFonts.roboto(
+                    color: ColorPalette.editableHintColor,
                   ),
                 ),
-              ),
-              Flexible(
-                fit: FlexFit.tight,
-                child: Container(
-                  child: IconButton(
-                    icon: Icon(
-                      PppIcons.ui_row_delete,
-                      color: ColorPalette.accentColor,
-                    ),
-                    onPressed: () {},
-                  ),
+                controller: contentController,
+                autocorrect: false,
+                enableSuggestions: false,
+                focusNode: contentFocusNode,
+                maxLines: 1000,
+                minLines: 5,
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                style: GoogleFonts.roboto(
+                  fontSize: 13.0,
+                  color: ColorPalette.accentColor,
+                  height: 2.5,
+                ),
+                onChanged: (text) => repository.updateSlideContentOf(
+                  widget.chartSlide,
+                  text,
                 ),
               ),
-            ],
-          ),
-          EntryRow(
-            rowValueHolder: headerValueHolder,
-            isHeader: true,
-          ),
-          _buildEntryTable(),
-          VerticalSpacer(24.0),
-          RaisedButton(
-            child: Text('SAVE'),
-            onPressed: () {
-              final slide = widget.chartSlide;
-              //final repo = Provider.of<Repository>(context, listen: false);
-
-              for (int i = 0; i < tableValueHolders.length; i = i + 1) {
-                slide.renameXAt(i, tableValueHolders[i].firstValue);
-                slide.setValue(
-                    seriesIndex: 0,
-                    xIndex: i,
-                    value: double.tryParse(tableValueHolders[i].secondValue) ??
-                        0.0);
-                slide.setValue(
-                    seriesIndex: 1,
-                    xIndex: i,
-                    value: double.tryParse(tableValueHolders[i].thirdValue) ??
-                        0.0);
-              }
-              repository.updateSlideDataOf(slide);
-
-              tableValueHolders.forEach((element) {
-                element.printContent();
-              });
-            },
-          )
-        ],
+            ),
+            //VerticalSpacer(kDoneBarHeight + 8.0),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildEntryTable() {
+  Widget _buildAddSeriesButtonRow() {
+    final currentNumberOfSeries = headerValueHolder.values.length;
+    final children = List<Widget>();
+    // add an empty Container above the x axis
+    children.add(
+      Flexible(
+        fit: FlexFit.tight,
+        child: Container(),
+      ),
+    );
+    for (int i = 0;
+        i <= currentNumberOfSeries && i < maximumNumberOfSeries;
+        i++) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(
+            child: _buildAddSeriesIcon(i),
+          ),
+        ),
+      );
+    }
+    while (children.length <= minimumNumberOfSeries) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      children: children,
+    );
+  }
+
+  Widget _buildAddSeriesIcon(int index) {
+    if (index < headerValueHolder.values.length) {
+      return IconButton(
+        icon: Icon(
+          PppIcons.ui_row_delete,
+          color: ColorPalette.accentColor,
+        ),
+        onPressed: () => _clearSeries(index),
+      );
+    }
+    if (index == headerValueHolder.values.length) {
+      return IconButton(
+        icon: Icon(
+          PppIcons.ui_row_add,
+          color: ColorPalette.accentColor,
+        ),
+        onPressed: () => _addSeries(),
+      );
+    }
+    return Container();
+  }
+
+  Widget _buildTableHeader() {
+    return Column(
+      children: [
+        EntryRow(
+          key: UniqueKey(),
+          rowValueHolder: headerValueHolder,
+          isHeader: true,
+        ),
+        Padding(
+          padding:
+              const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
+          child: Divider(
+            thickness: 0.8,
+            color: ColorPalette.accentColor,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTableRows() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ColumnBuilder(
-          itemCount: tableValueHolders.length,
+          itemCount: rowValueHolders.length,
           itemBuilder: (BuildContext context, int index) {
             return Dismissible(
               onDismissed: (_) => _deleteEntryRow(index),
@@ -264,78 +386,179 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
               background: PppDismissibleBackground(),
               key: UniqueKey(),
               child: EntryRow(
-                rowValueHolder: tableValueHolders[index],
+                rowValueHolder: rowValueHolders[index],
               ),
             );
           },
         ),
-        Row(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Flexible(
-              fit: FlexFit.tight,
-              child: IconButton(
-                icon: Icon(
-                  PppIcons.ui_row_add,
-                  color: ColorPalette.accentColor,
-                ),
-                onPressed: _addEntryRow,
-              ),
-            ),
-            Flexible(
-              fit: FlexFit.tight,
-              child: Container(),
-            ),
-            Flexible(
-              fit: FlexFit.tight,
-              child: Container(),
-            ),
-          ],
-        ),
+        _buildAddValuesButton(),
       ],
     );
   }
 
-  void _addEntryRow() {
-    widget.chartSlide.data.addX('');
-    repository.updateSlideDataOf(widget.chartSlide);
+  Widget _buildAddValuesButton() {
+    final currentNumberOfSeries = headerValueHolder.values.length;
+    final children = List<Widget>();
+    // add the + button
+    children.add(
+      Flexible(
+        fit: FlexFit.tight,
+        child: IconButton(
+          icon: Icon(
+            PppIcons.ui_row_add,
+            color: ColorPalette.accentColor,
+          ),
+          onPressed: _addEntryRow,
+        ),
+      ),
+    );
+    // add placeholders for each series to achieve the correct spacing
+    for (int i = 0;
+        i <= currentNumberOfSeries && i < maximumNumberOfSeries;
+        i++) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (children.length <= minimumNumberOfSeries) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      children: children,
+    );
+  }
 
+  Widget _buildColumnSeparators() {
+    final currentNumberOfSeries = headerValueHolder.values.length;
+    final children = List<Widget>();
+    children.add(Expanded(child: Container()));
+    for (int i = 0;
+        i <= currentNumberOfSeries && i < maximumNumberOfSeries;
+        i++) {
+      children.add(
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: ColorPalette.accentColor,
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (children.length <= minimumNumberOfSeries) {
+      children.add(
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: ColorPalette.accentColor,
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return Positioned.fill(
+      child: Row(
+        children: children,
+      ),
+    );
+  }
+
+  void _saveHeader() {
+    headerValueHolder.values.asMap().forEach((index, name) {
+      widget.chartSlide.renameSeriesAt(index, name);
+    });
+    repository?.updateSlideDataOf(widget.chartSlide);
+  }
+
+  void _saveRows() {
+    rowValueHolders.asMap().forEach((xIndex, rvh) {
+      widget.chartSlide.renameXAt(xIndex, rvh.label);
+      rvh.values.asMap().forEach((index, value) {
+        // fuck german keyboards and their commas for decimals
+        final correctedDecimalValue = value.replaceAll(',', '.');
+        widget.chartSlide.setValue(
+          seriesIndex: index,
+          xIndex: xIndex,
+          value: double.tryParse(correctedDecimalValue) ?? 0.0,
+        );
+      });
+    });
+    repository.updateSlideDataOf(widget.chartSlide);
+  }
+
+  void _addEntryRow() {
+    widget.chartSlide.addX('');
+    final numberOfSeries = headerValueHolder.values.length;
+    final values = List<String>();
+    while (values.length < numberOfSeries) {
+      values.add('');
+    }
     setState(() {
-      tableValueHolders.add(RowValueHolder());
+      rowValueHolders.add(
+        RowValueHolder(
+          label: '',
+          values: values,
+        )..addListener(() => _saveRows()),
+      );
     });
   }
 
   void _deleteEntryRow(int index) {
     widget.chartSlide.removeXAt(index);
-    repository.updateSlideDataOf(widget.chartSlide);
-    tableValueHolders.removeAt(index);
+    rowValueHolders.removeAt(index);
+    _saveRows();
   }
-}
 
-class RowValueHolder {
-  String firstValue;
-  String secondValue;
-  String thirdValue;
+  void _clearSeries(int index) {
+    widget.chartSlide.removeSeriesAt(index);
+    headerValueHolder.removeValueAt(index);
+    rowValueHolders.forEach((rvh) {
+      rvh.removeValueAt(index);
+    });
+    setState(() {});
+  }
 
-  RowValueHolder({
-    this.firstValue = '',
-    this.secondValue = '',
-    this.thirdValue = '',
-  });
-
-  void printContent() {
-    print('RowValueHolder: $firstValue | $secondValue | $thirdValue');
+  void _addSeries() {
+    widget.chartSlide.addSeries('');
+    headerValueHolder.addValue('');
+    rowValueHolders.forEach((rvh) {
+      rvh.addValue('');
+    });
+    setState(() {});
   }
 }
 
 class EntryRow extends StatefulWidget {
   final RowValueHolder rowValueHolder;
   final bool isHeader;
+  final Key key;
 
   EntryRow({
     @required this.rowValueHolder,
+    this.key,
     this.isHeader = false,
-  });
+  }) : super(key: key);
 
   @override
   _EntryRowState createState() => _EntryRowState();
@@ -343,95 +566,118 @@ class EntryRow extends StatefulWidget {
 
 class _EntryRowState extends State<EntryRow> {
   final labelController = TextEditingController();
-  final series1Controller = TextEditingController();
-  final series2Controller = TextEditingController();
+  final seriesControllers = List<TextEditingController>();
 
   final labelFN = FocusNode();
-  final series1FN = FocusNode();
-  final series2FN = FocusNode();
+  final seriesFocusNodes = List<FocusNode>();
 
   @override
   void initState() {
     super.initState();
-    labelController.text = widget.rowValueHolder.firstValue;
-    series1Controller.text = widget.rowValueHolder.secondValue;
-    series2Controller.text = widget.rowValueHolder.thirdValue;
+    labelController.text = widget.rowValueHolder.label;
+    widget.rowValueHolder.values.asMap().forEach((index, value) {
+      seriesControllers.add(
+        TextEditingController()..text = value,
+      );
+      seriesFocusNodes.add(
+        FocusNode()..selectAllOnFocus(seriesControllers[index]),
+      );
+    });
     labelFN.selectAllOnFocus(labelController);
-    series1FN.selectAllOnFocus(series1Controller);
-    series2FN.selectAllOnFocus(series2Controller);
   }
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: [
-        Expanded(
-          child: TextField(
-            enabled: !widget.isHeader,
-            decoration: InputDecoration.collapsed(
-                hintText: 'x label',
-                hintStyle: TextStyle(
-                  color: ColorPalette.editableHintColor,
-                )),
-            textAlign: TextAlign.center,
-            controller: labelController,
-            focusNode: labelFN,
-            onChanged: (text) => widget.rowValueHolder.firstValue = text,
-            style: GoogleFonts.roboto(
-              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-              color: widget.isHeader
-                  ? ColorPalette.primaryTextColor
-                  : ColorPalette.accentColor,
-            ),
-          ),
-        ),
-        Expanded(
-          child: TextField(
-            decoration: InputDecoration.collapsed(
-              hintText: widget.isHeader ? 'Series title' : 'x value',
-              hintStyle: TextStyle(
-                color: ColorPalette.editableHintColor,
-              ),
-            ),
-            textAlign: TextAlign.center,
-            controller: series1Controller,
-            focusNode: series1FN,
-            onChanged: (text) => widget.rowValueHolder.secondValue = text,
-            style: GoogleFonts.roboto(
-              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-              color: ColorPalette.accentColor,
-            ),
-          ),
-        ),
-        Expanded(
-          child: TextField(
-            decoration: InputDecoration.collapsed(
-              hintText: widget.isHeader ? 'Series title' : 'x value',
-              hintStyle: TextStyle(
-                color: ColorPalette.editableHintColor,
-              ),
-            ),
-            textAlign: TextAlign.center,
-            controller: series2Controller,
-            focusNode: series2FN,
-            onChanged: (text) => widget.rowValueHolder.thirdValue = text,
-            style: GoogleFonts.roboto(
-              fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-              color: ColorPalette.accentColor,
-            ),
-          ),
-        ),
-      ],
+      children: _buildChildren(),
     );
   }
 
   @override
   void dispose() {
     labelController.dispose();
-    series1Controller.dispose();
-    series2Controller.dispose();
+    labelFN.dispose();
+    seriesControllers.forEach((controller) => controller.dispose());
+    seriesFocusNodes.forEach((focusNode) => focusNode.dispose());
     super.dispose();
   }
-}
 
-class ChartSlideEditWidgetBloc {}
+  List<Widget> _buildChildren() {
+    final listOfWidgets = List<Widget>();
+    listOfWidgets.add(_buildLabel());
+    widget.rowValueHolder.values.asMap().forEach((index, value) {
+      listOfWidgets.add(_buildValue(index, value));
+    });
+
+    if (listOfWidgets.length <= minimumNumberOfSeries) {
+      // if the list of widgets is less than 3, let's fill up until we have 3
+      // so we have always at least 3 columns
+      while (listOfWidgets.length <= minimumNumberOfSeries) {
+        listOfWidgets.add(Expanded(child: Container()));
+      }
+    } else if (listOfWidgets.length <= maximumNumberOfSeries) {
+      // in other cases where we still have not reached the max number of series,
+      // we add 1 column so we can let the user enter more series
+      listOfWidgets.add(Expanded(child: Container()));
+    }
+
+    return listOfWidgets;
+  }
+
+  Widget _buildLabel() {
+    return Expanded(
+      child: TextField(
+        enabled: !widget.isHeader,
+        decoration: InputDecoration.collapsed(
+          hintText: 'x label',
+          hintStyle: TextStyle(
+            color: ColorPalette.editableHintColor,
+          ),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: TextAlign.center,
+        controller: labelController,
+        focusNode: labelFN,
+        onChanged: (text) => widget.rowValueHolder.setLabel(text),
+        style: GoogleFonts.roboto(
+          fontSize: 14.0,
+          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+          color: widget.isHeader
+              ? ColorPalette.primaryTextColor
+              : ColorPalette.accentColor,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildValue(int index, String value) {
+    return Expanded(
+      child: TextField(
+        keyboardType: widget.isHeader
+            ? TextInputType.text
+            : TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+        decoration: InputDecoration.collapsed(
+          hintText: widget.isHeader ? 'Series label' : 'x value',
+          hintStyle: GoogleFonts.roboto(
+            color: ColorPalette.editableHintColor,
+          ),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: TextAlign.center,
+        controller: seriesControllers[index],
+        focusNode: seriesFocusNodes[index],
+        onChanged: (text) => widget.rowValueHolder.setValueAt(text, index),
+        style: GoogleFonts.roboto(
+          fontSize: 14.0,
+          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+          color: ColorPalette.accentColor,
+        ),
+      ),
+    );
+  }
+}

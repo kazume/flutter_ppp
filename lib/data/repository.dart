@@ -52,12 +52,12 @@ class Repository {
             );
       case SlideType.Chart:
         final data = SlideData.chart([
-          'foo',
-          'bar',
-          'baz',
+          '2000',
+          '2001',
+          '2002',
         ], [
-          'one',
-          'two',
+          'series 1',
+          'series 2',
         ], [
           [1, 4, 6],
           [1, 8, 2],
@@ -67,8 +67,7 @@ class Repository {
           id,
           name,
           SlideType.Chart,
-          content: content ??
-              'This should nicely describe what the chart above shows you',
+          content: content,
           data: data,
         );
 

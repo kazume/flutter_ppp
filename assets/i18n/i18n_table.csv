@@ -15,13 +15,19 @@ cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
 chart,chart,Diagramm
-defaultChartSlideName,Chart slide,Diagramm-Slide
-defaultChartSlideContent,This is the content of the chart slide.\n\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Diagramm-Slide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultChartSlideName,Chart slide,Diagramm Slide
+defaultChartSlideContent,This is the content of the chart slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Diagramm-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultDonutSlideName,Donut slide, Donut Slide
+defaultDonutSlideContent,This is the content of the donut slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Donut-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultImagesSlideName,Images slide,Bilder Slide
+defaultImagesSlideContent,This is the content of the images slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultTextSlideName,Text slide,Text Slide
-defaultTextSlideContent,This is the content of the text slide.\n\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Textslide. Drücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultTextSlideContent,This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Textslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 donut,donut,Donut
 images,images,Bilder
+keyboardDoneButtonText,Done, Fertig
 manageSlides,manage slides,slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
+noSlidesSubtitle,No slides,Keine Slides
 text,text,text
 xAxis,X axis,X-Achse
