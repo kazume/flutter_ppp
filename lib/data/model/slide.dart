@@ -136,6 +136,7 @@ class SlideData {
   bool get hasTable => (tableRows != null);
 
   void moveRow({@required int from, @required int to}) {
+    if (tableRows.length == 1) return;
     final element = tableRows.removeAt(from);
     if (to < from) {
       tableRows.insert(to, element);
