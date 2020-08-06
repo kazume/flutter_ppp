@@ -1,16 +1,24 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_archive/flutter_archive.dart';
+import 'package:flutter_mailer/flutter_mailer.dart';
+import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
+import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:provider/provider.dart';
+import 'package:uuid/uuid.dart';
 
 class CsDebugScreen extends StatelessWidget {
   @override
@@ -106,7 +114,30 @@ class CsDebugScreen extends StatelessWidget {
                       }
                     },
                     child: Text('chart')),
-                RaisedButton(onPressed: () {}, child: Text('table')),
+                RaisedButton(
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final slide = await repository.addSlideForBriefing(
+                            briefings.first.id,
+                            SlideType.Funnel,
+                            'Fun with -nel',
+                            null);
+                        print('added $slide');
+
+                        if (slide is FunnelSlide) {
+                          slide.addStep('Come to website', 5000);
+                          slide.addStep('Visit product page', 0.5);
+                          slide.addStep('Configure product', 0.25);
+                          slide.addStep('Add to cart', 0.75);
+                          slide.addStep(
+                              'Checkout and successful payment', 0.85);
+
+                          repository.updateSlideDataOf(slide);
+                        }
+                      }
+                    },
+                    child: Text('funnel')),
               ],
             ),
             Text('some more debug actions...'),
@@ -119,9 +150,9 @@ class CsDebugScreen extends StatelessWidget {
                 RaisedButton(
                     onPressed: () => _addChartData(repository),
                     child: Text('chart w data')),
-                RaisedButton(
-                    onPressed: () => _addImageSlide(repository),
-                    child: Text('imgs')),
+//                RaisedButton(
+//                    onPressed: () => _addImageSlide(repository),
+//                    child: Text('imgs')),
               ],
             ),
             Divider(),
@@ -130,70 +161,195 @@ class CsDebugScreen extends StatelessWidget {
               children: <Widget>[
                 OutlineButton(
                     onPressed: () => _makeDonut(repository),
-                    child: Text('donut')),
-                OutlineButton(
-                  onPressed: () => _tryCloud(),
-                  child: Text('cloud...'),
-                ),
+                    child: Text('Replace slides in 1st Briefing with 1 donut')),
+//                OutlineButton(
+//                  onPressed: () => _tryCloud(),
+//                  child: Text('cloud...'),
+//                ),
               ],
             ),
             Divider(),
-            StreamBuilder<List<Slide>>(
-              stream: repository.watchAllSlidesForBriefing(3),
-              builder: (context, snapshot) {
-                if (!snapshot.hasData) return Container();
-                return Container(
-                  height: 500,
-                  child: ReorderableListView(
-                    onReorder: (oldPos, newPos) => repository.moveSlide(
-                        snapshot.data[oldPos], oldPos, newPos),
-                    children: snapshot.data
-                        .map((slide) => ListTile(
-                            key: ValueKey(slide.id),
-                            title: Text(slide.name),
-                            trailing: Text('${slide.sortPosition}')))
-                        .toList(),
-                  ),
-                );
-              },
+            Text('Dropbox'),
+            Wrap(
+              spacing: 2.0,
+              children: <Widget>[
+                OutlineButton(onPressed: _dbInit, child: Text('Init')),
+                OutlineButton(onPressed: _dbConnect, child: Text('Connect')),
+                OutlineButton(
+                    onPressed: () => _dbUpload(repository),
+                    child: Text('Upload')),
+                OutlineButton(onPressed: _dbDownload, child: Text('Download')),
+              ],
             ),
+            Divider(),
+            Row(
+              children: <Widget>[
+                MaterialButton(
+                  onPressed: () => _mailBackup(repository),
+                  child: Text('mail backup'),
+                ),
+              ],
+            ),
+            //_testReorderingUsing(repository),
           ],
         ),
       ),
     );
   }
 
-  _tryCloud() async {
-    print('_tryCloud()');
-
-//    final token = await Dropbox.getAccessToken();
-//    print('token = $token');
-//    if (token == null) {
-//      await Dropbox.authorize();
-//      print('authorized?');
-//    }
-//    final user = await Dropbox.getAccountName();
-//    print('user = $user');
-
-//    final tempDir = await getTemporaryDirectory();
-//    var filepath = '${tempDir.path}/test_download.png'; // for iOS only!!
-//    print(filepath);
-//
-//    final result = await Dropbox.download('/screenshot.png', filepath,
-//        (downloaded, total) {
-//      print('progress $downloaded / $total');
-//    });
-//
-//    print(result);
-//    print(File(filepath).statSync());
-
-//    final List<dynamic> list = await Dropbox.listFolder('');
-//    for (final item in list) {
-//      print('item = $item');
-//      print('type = ${item.runtimeType}');
-//      print('filename = ${item['name']}');
-//    }
+  void _mailBackup(Repository repository) async {
+    print('Mail Backup...');
+    final briefingName = (await repository.allBriefings()).first.name;
+    final backupFile = await _generateFile(repository);
+    final mailOptions = MailOptions(
+      subject: 'Your Backup of "$briefingName"',
+      body:
+          'Please find enclosed a backup file containing your work on $briefingName.',
+      attachments: [backupFile.path],
+    );
+    await FlutterMailer.send(mailOptions);
   }
+
+  void _dbInit() {
+    print('DropboxInit');
+    Dropbox.initDropbox();
+  }
+
+  void _dbConnect() {
+    print('DropboxConnect');
+    Dropbox.testLogin();
+  }
+
+  Future<File> _generateFile(Repository repository) async {
+    final allBriefings = await repository.allBriefings();
+    if (allBriefings.isNotEmpty) {
+      final allSlides =
+          await repository.getAllSlidesForBriefing(allBriefings.first.id);
+
+      final json = jsonEncode(allSlides);
+
+//      for (final slide in allSlides) {
+//        final json = jsonEncode(slide);
+      print(json);
+//      }
+
+      final briefingId = allBriefings.first.id;
+      final briefingName = allBriefings.first.name;
+
+      final documentsDir = await getApplicationDocumentsDirectory();
+      final briefingDir = Directory('${documentsDir.path}/$briefingId');
+      final slidesFile = File('${briefingDir.path}/slides.json');
+      slidesFile.writeAsStringSync(json);
+
+      final tempPath = await getTemporaryDirectory();
+
+      final zipFile = File('${tempPath.path}/$briefingName.ppp');
+      if (await zipFile.exists()) {
+        await zipFile.delete();
+      }
+      try {
+        await ZipFile.createFromDirectory(
+            sourceDir: briefingDir, zipFile: zipFile);
+        return zipFile;
+      } catch (e) {
+        print(e);
+      }
+    }
+
+    return null;
+  }
+
+  void _dbUpload(Repository repository) async {
+    print('DropboxUpload');
+
+    final fileToUpload = await _generateFile(repository);
+
+    final uploadResult = await Dropbox.testUpload(fileToUpload?.path);
+    print('uploadResult = $uploadResult');
+
+//    final tempPath = await getTemporaryDirectory();
+//    final tempFilename = '${tempPath.path}/myTempFile.txt';
+//    final tempFile = File(tempFilename);
+//    tempFile.writeAsStringSync('hello on the other side!');
+//    tempFile.writeAsStringSync('something else', mode: FileMode.append);
+//    final result = await Dropbox.testUpload(tempFile.path);
+//    print('testUpload result = $result');
+//
+//    final docPath = await getApplicationDocumentsDirectory();
+//    final databaseFilename = '${docPath.path}/ppp.db';
+//    //print('is DB at $databaseFilename ?');
+//    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
+//    print('dbUpload resulst = $dbUploadResult');
+  }
+
+  void _dbDownload() {
+    print('DropboxDownload');
+    Dropbox.testDownload();
+  }
+
+//  Widget _testReorderingUsing(Repository repository) =>
+//      StreamBuilder<List<Slide>>(
+//        initialData: [],
+//        stream: repository.watchAllSlidesForBriefing(1),
+//        builder: (context, snapshot) {
+//          if (!snapshot.hasData) {
+//            print('no data');
+//            return Container(
+//              child: Text('no data'),
+//            );
+//          }
+//          print(snapshot);
+//          repository
+//              .allBriefings()
+//              .then((value) => value.first.id)
+//              .then((value) => print('id = $value'));
+//          return Container(
+//            height: 300,
+//            child: ReorderableListView(
+//              onReorder: (oldPos, newPos) =>
+//                  repository.moveSlide(snapshot.data[oldPos], oldPos, newPos),
+//              children: snapshot.data
+//                  .map((slide) => ListTile(
+//                      key: ValueKey(slide.id),
+//                      title: Text(slide.name),
+//                      trailing: Text('${slide.sortPosition}')))
+//                  .toList(),
+//            ),
+//          );
+//        },
+//      );
+
+//  _tryCloud() async {
+//    print('_tryCloud()');
+//
+////    final token = await Dropbox.getAccessToken();
+////    print('token = $token');
+////    if (token == null) {
+////      await Dropbox.authorize();
+////      print('authorized?');
+////    }
+////    final user = await Dropbox.getAccountName();
+////    print('user = $user');
+//
+////    final tempDir = await getTemporaryDirectory();
+////    var filepath = '${tempDir.path}/test_download.png'; // for iOS only!!
+////    print(filepath);
+////
+////    final result = await Dropbox.download('/screenshot.png', filepath,
+////        (downloaded, total) {
+////      print('progress $downloaded / $total');
+////    });
+////
+////    print(result);
+////    print(File(filepath).statSync());
+//
+////    final List<dynamic> list = await Dropbox.listFolder('');
+////    for (final item in list) {
+////      print('item = $item');
+////      print('type = ${item.runtimeType}');
+////      print('filename = ${item['name']}');
+////    }
+//  }
 
   _makeDonut(Repository repo) async {
     final briefings = await repo.allBriefings();
@@ -272,44 +428,44 @@ class CsDebugScreen extends StatelessWidget {
     }
   }
 
-  _addImageSlide(Repository repository) async {
-    final briefings = await repository.allBriefings();
-    if (briefings.isNotEmpty) {
-      final briefing = briefings.first;
-      final slides = await repository.getAllSlidesForBriefing(briefing.id);
-      bool foundImage =
-          slides.any((element) => element.type == SlideType.Images);
-//      print('have image slide? $foundImage');
-      if (!foundImage) {
-        final slide = await repository.addSlideForBriefing(
-            briefing.id, SlideType.Images, 'new images slide', '');
-        print('new slide has id ${slide.id}');
-      }
-      for (Slide slide in slides) {
-//        print('slide id ${slide.id} has type ${slide.type}');
-//        print(slide);
-        if (slide is ImagesSlide) {
-          final list = slide.images;
-          print('we have ${list.length} images here.');
-          if (list.isEmpty) {
-            final imagePicker = ImagePicker();
-            final pickedFile =
-                await imagePicker.getImage(source: ImageSource.gallery);
-            print('pickedFile = $pickedFile');
-            if (pickedFile != null) {
-              slide.addImage(
-                  image: File(pickedFile.path), description: 'some image');
-              repository.updateSlideDataOf(slide);
-            }
-          } else {
-            for (ImageWithDescription iwd in list) {
-              print(iwd);
-            }
-          }
-        }
-      }
-    }
-  }
+//  _addImageSlide(Repository repository) async {
+//    final briefings = await repository.allBriefings();
+//    if (briefings.isNotEmpty) {
+//      final briefing = briefings.first;
+//      final slides = await repository.getAllSlidesForBriefing(briefing.id);
+//      bool foundImage =
+//          slides.any((element) => element.type == SlideType.Images);
+////      print('have image slide? $foundImage');
+//      if (!foundImage) {
+//        final slide = await repository.addSlideForBriefing(
+//            briefing.id, SlideType.Images, 'new images slide', '');
+//        print('new slide has id ${slide.id}');
+//      }
+//      for (Slide slide in slides) {
+////        print('slide id ${slide.id} has type ${slide.type}');
+////        print(slide);
+//        if (slide is ImagesSlide) {
+//          final list = slide.images;
+//          print('we have ${list.length} images here.');
+//          if (list.isEmpty) {
+//            final imagePicker = ImagePicker();
+//            final pickedFile =
+//                await imagePicker.getImage(source: ImageSource.gallery);
+//            print('pickedFile = $pickedFile');
+//            if (pickedFile != null) {
+//              slide.addImage(
+//                  image: File(pickedFile.path), description: 'some image');
+//              repository.updateSlideDataOf(slide);
+//            }
+//          } else {
+//            for (ImageWithDescription iwd in list) {
+//              print(iwd);
+//            }
+//          }
+//        }
+//      }
+//    }
+//  }
 
   _renameAt2(BuildContext context) {
     final repo = Provider.of<Repository>(context, listen: false);
@@ -480,16 +636,81 @@ class CsDebugScreen1 extends StatelessWidget {
 }
 
 class CsDebugScreen2 extends StatefulWidget {
+  final uuid = Uuid();
+  final briefingId = 1;
+  final slideId = 12;
+
   @override
   _CsDebugScreen2State createState() => _CsDebugScreen2State();
 }
 
 class _CsDebugScreen2State extends State<CsDebugScreen2> {
   File _image;
+//  Directory _thisTempDirectory;
   final imagePicker = ImagePicker();
 
   Future getImage() async {
+//    final repo = Provider.of<Repository>(context);
+//    final Slide slide = await repo.getSlideWithId(widget.slideId);
+
     final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      final documentsDir = await getApplicationDocumentsDirectory();
+      final uuid = widget.uuid.v4();
+      final ending =
+//          pickedFile.path.substring(1 + pickedFile.path.lastIndexOf('.'));
+          'png';
+      final filename = '$uuid.$ending';
+
+      final newPath =
+          p.join(documentsDir.path, widget.briefingId.toString(), filename);
+
+      final briefingDir =
+          Directory(p.join(documentsDir.path, widget.briefingId.toString()));
+      if (!await briefingDir.exists()) {
+        print('need to create the dir...');
+        await briefingDir.create(recursive: true);
+        print('done.');
+      } else {
+        print('the directory ${briefingDir.path} exists.');
+      }
+
+      final picked = File(pickedFile.path);
+//      _thisTempDirectory = picked.parent;
+
+      final image = img.decodeImage(await picked.readAsBytes());
+      print('image is of size ${image.width} x ${image.height}');
+
+      final resizedImage = (image.width > image.height)
+          ? img.copyResize(
+              image,
+              height: 300,
+            )
+          : img.copyResize(
+              image,
+              width: 300,
+            );
+
+      _image = await File(newPath).writeAsBytes(img.encodePng(resizedImage));
+
+//      _image = await picked.copy(newPath);
+      picked.delete();
+
+      print(_image);
+
+      final repo = Provider.of<Repository>(context, listen: false);
+      final slide = await repo.getSlideWithId(12);
+      if (slide is ImagesSlide) {
+        print('we got an images slide');
+        final fileName = _image.path;
+        final random =
+            fileName.substring(fileName.length - 8, fileName.length - 4);
+        slide.addImage(
+            image: filename, description: 'This is just an Image $random');
+        repo.updateSlideDataOf(slide);
+        print(slide);
+      }
+    }
 
     setState(() {
       _image = (pickedFile != null) ? File(pickedFile.path) : null;
@@ -501,6 +722,54 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
     return Scaffold(
       appBar: AppBar(
         title: Text('+2 CS Debug'),
+        actions: <Widget>[
+//          IconButton(
+//              icon: Icon(Icons.list),
+//              onPressed: () async {
+//                if (_thisTempDirectory != null) {
+//                  final files = _thisTempDirectory.listSync();
+//                  for (final file in files) {
+//                    final filename =
+//                        file.path.substring(1 + file.path.lastIndexOf('/'));
+//                    print('found $filename');
+//                  }
+//                } else {
+//                  print('dont know where to look');
+//                }
+//              }),
+//          IconButton(
+//              icon: Icon(Icons.delete_forever),
+//              onPressed: () async {
+//                if (_thisTempDirectory != null) {
+//                  final files = _thisTempDirectory.listSync();
+//                  for (final file in files) {
+//                    if (!FileSystemEntity.isDirectorySync(file.path)) {
+//                      file.deleteSync();
+//                    }
+//                  }
+//                }
+//              }),
+          IconButton(
+              icon: Icon(Icons.delete_sweep),
+              onPressed: () async {
+                final repo = Provider.of<Repository>(context, listen: false);
+                final slide = await repo.getSlideWithId(12);
+                if (slide is ImagesSlide) {
+                  var count = slide.images.length;
+                  while (count-- > 0) {
+                    slide.removeImageAt(0);
+                  }
+                  repo.updateSlideDataOf(slide);
+                }
+
+                final documentsDir = await getApplicationDocumentsDirectory();
+                final briefingDir =
+                    Directory('${documentsDir.path}/${widget.briefingId}');
+                briefingDir
+                    .delete(recursive: true)
+                    .then((value) => Directory(value.path).createSync());
+              }),
+        ],
       ),
       body: Column(
         children: <Widget>[
@@ -509,26 +778,59 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
           RaisedButton(
             onPressed: () async {
               await getImage();
-              if (_image != null) {
-                final tempPath = _image.absolute.parent;
-                for (final item in tempPath.listSync()) {
-                  print('${item.path.substring(item.path.lastIndexOf('/'))}');
-                }
-                final tempDir = await getTemporaryDirectory();
-                print(tempDir.absolute.path);
-                print('${_image.absolute.path}');
-              }
-              print('pressed.');
+//              if (_image != null) {
+//                final tempPath = _image.absolute.parent;
+//                for (final item in tempPath.listSync()) {
+//                  print('${item.path.substring(item.path.lastIndexOf('/'))}');
+//                }
+//                final tempDir = await getTemporaryDirectory();
+//                print(tempDir.absolute.path);
+//                print('${_image.absolute.path}');
+//              }
+              //print('pressed.');
             },
             child: Text('add Image'),
           ),
-          SizedBox(height: 16),
-          Expanded(
-              child: (_image == null)
-                  ? Text('no image selected')
-                  : Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Image.file(_image))),
+          SizedBox(height: 8, child: Container(color: Colors.grey)),
+          FutureBuilder<List<FileSystemEntity>>(
+            future: getApplicationDocumentsDirectory().then((value) =>
+                Directory('${value.path}/${widget.briefingId}/')
+                    .list()
+                    .toList()),
+//            future: getTemporaryDirectory().then((dir) => dir.list().toList()),
+            builder: (context, snapshot) {
+              //print('building...');
+              if (!snapshot.hasData)
+                return Center(child: Text('to be implemented'));
+              //print('there is some data.');
+              final imageFiles = snapshot.data
+                  .where((element) => element.path.endsWith('png'))
+                  .toList();
+              //print('should be ${imageFiles.length} files');
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Wrap(
+                  spacing: 20.0,
+//                  runSpacing: 20.0,
+                  children: imageFiles
+                      .map((e) => Image.file(
+                            e,
+                            height: 100.0,
+                            width: 100.0,
+                            //fit: BoxFit.cover,
+                          ))
+                      .toList(),
+                ),
+              );
+            },
+          ),
+//          SizedBox(height: 8, child: Container(color: Colors.grey)),
+//          Expanded(
+//              child: (_image == null)
+//                  ? Text('no image selected')
+//                  : Padding(
+//                      padding: const EdgeInsets.all(8.0),
+//                      child: Image.file(_image))),
         ],
       ),
     );

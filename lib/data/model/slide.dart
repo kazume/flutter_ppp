@@ -20,6 +20,7 @@ enum SlideType {
   Journey,
 }
 
+@j.JsonSerializable()
 class Slide {
   int id;
   int briefingId;
@@ -38,6 +39,10 @@ class Slide {
       @required this.name});
 
   String get editHint => null;
+
+  factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SlideToJson(this);
 }
 
 // Slide content
@@ -68,6 +73,7 @@ class SlideData {
 
   bool get hasChart =>
       (xAxisLabels != null && ySeriesNames != null && ySeries != null);
+
   void addX(String label) {
     if (xAxisLabels == null) {
       xAxisLabels = [label];
@@ -132,10 +138,10 @@ class SlideData {
 
   void moveRow({@required int from, @required int to}) {
     final element = tableRows.removeAt(from);
-    if (to < from) {
-      tableRows.insert(to, element);
-    } else {
+    if (to > from) {
       tableRows.insert(to - 1, element);
+    } else {
+      tableRows.insert(to, element);
     }
   }
 

@@ -41,6 +41,8 @@ class Repository {
   Future<List<Slide>> getAllSlidesForBriefing(int id) =>
       dataStore.getAllSlidesForBriefing(id);
 
+  Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
+
   Future<Slide> addSlideForBriefing(
       int id, SlideType type, String name, String content) {
     switch (type) {
@@ -87,6 +89,9 @@ class Repository {
         final donutSlide =
             dataStore.createSlide(id, name, type, content: content, data: data);
         return donutSlide;
+      case SlideType.Funnel:
+        final funnelSlide = dataStore.createSlide(id, name, type);
+        return funnelSlide;
       default:
         return null;
     }

@@ -42,6 +42,15 @@ class ColorPalette {
 
   static const chartColors = newChartColors; //[Color(0xFFFFE718)];
 
+  static final funnelColors = [
+    cheatSheet2,
+    cheatSheet10,
+    cheatSheet7,
+    cheatSheet9,
+    cheatSheet5,
+    ...newChartColors
+  ];
+
   static const newChartColors = [
     cheatSheet1,
     cheatSheet2,
