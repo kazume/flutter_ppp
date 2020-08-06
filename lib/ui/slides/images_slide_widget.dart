@@ -50,11 +50,11 @@ class ImagesSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (imagesSlide.images.isEmpty) {
-      print(
-          'empty image slide with id ${imagesSlide.id} of briefing ${imagesSlide.briefingId}');
-      return Center(child: Text('no images'));
-    }
+//    if (imagesSlide.images.isEmpty) {
+//      print(
+//          'empty image slide with id ${imagesSlide.id} of briefing ${imagesSlide.briefingId}');
+//      return Center(child: Text('no images'));
+//    }
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
