@@ -3,6 +3,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
+import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/images_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
 
@@ -52,6 +53,8 @@ class SlideWidgetFactory {
         return ImagesSlideWidgetBuilder();
       case SlideType.Donut:
         return DonutSlideWidgetBuilder();
+      case SlideType.Funnel:
+        return FunnelSlideWidgetBuilder();
       default:
         return DefaultSlideWidgetBuilder(type: type);
     }

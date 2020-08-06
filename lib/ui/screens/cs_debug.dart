@@ -13,6 +13,7 @@ import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
+import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -113,7 +114,30 @@ class CsDebugScreen extends StatelessWidget {
                       }
                     },
                     child: Text('chart')),
-                RaisedButton(onPressed: () {}, child: Text('table')),
+                RaisedButton(
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final slide = await repository.addSlideForBriefing(
+                            briefings.first.id,
+                            SlideType.Funnel,
+                            'Fun with -nel',
+                            null);
+                        print('added $slide');
+
+                        if (slide is FunnelSlide) {
+                          slide.addStep('Come to website', 5000);
+                          slide.addStep('Visit product page', 0.5);
+                          slide.addStep('Configure product', 0.25);
+                          slide.addStep('Add to cart', 0.75);
+                          slide.addStep(
+                              'Checkout and successful payment', 0.85);
+
+                          repository.updateSlideDataOf(slide);
+                        }
+                      }
+                    },
+                    child: Text('funnel')),
               ],
             ),
             Text('some more debug actions...'),
