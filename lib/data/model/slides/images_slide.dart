@@ -1,8 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:image/image.dart' as img;
+import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:uuid/uuid.dart';
 
 class ImagesSlide extends Slide {
   final Directory documentsDirectory;
@@ -56,14 +60,16 @@ class ImagesSlide extends Slide {
     data.tableRows[position].header = description;
   }
 
-  void setImageAt(int position, File image) {
+  void setImageAt(int position, String image) {
     final oldFilename = data.tableRows[position].content;
-    final oldFile = File(_fullFilePath(oldFilename));
-    oldFile.delete().then(
-          (value) => print('File $oldFile deleted.'),
-          onError: (err) => print('couldn\'t delete $oldFile, because $err'),
-        );
-    data.tableRows[position].content = image.absolute.path;
+    if (oldFilename != null) {
+      final oldFile = File(_fullFilePath(oldFilename));
+      oldFile.delete().then(
+            (value) => print('File $oldFile deleted.'),
+            onError: (err) => print('couldn\'t delete $oldFile, because $err'),
+          );
+    }
+    data.tableRows[position].content = image;
   }
 }
 
@@ -75,4 +81,54 @@ class ImageWithDescription {
 
   @override
   String toString() => 'ImageWithDescription($imageFile, $description)';
+}
+
+Future<String> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
+  final imagePicker = ImagePicker();
+  final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+  if (pickedFile != null) {
+    //var start = Timeline.now;
+    final documentsDirectory = await getApplicationDocumentsDirectory();
+    final uuid = Uuid().v4();
+
+    final briefingDirectoryName =
+        p.join(documentsDirectory.path, slide.briefingId.toString());
+    final briefingDirectory = Directory(briefingDirectoryName);
+    if (!await briefingDirectory.exists()) {
+      await briefingDirectory.create(recursive: true);
+    }
+    //print('dir set up ${Timeline.now - start} ms');
+    //start = Timeline.now;
+
+    final picked = File(pickedFile.path);
+    final image = img.decodeImage(await picked.readAsBytes());
+    //print('file read  ${Timeline.now - start} ms');
+    //start = Timeline.now;
+
+    final resizedImage = (image.width > image.height)
+        ? img.copyResize(
+            image,
+            height: 300,
+          )
+        : img.copyResize(
+            image,
+            width: 300,
+          );
+
+    //print('resized    ${Timeline.now - start} ms');
+    //start = Timeline.now;
+
+    final processedImagePath = p.join(briefingDirectoryName, '$uuid.png');
+    final processedImage = File(processedImagePath);
+    await processedImage.writeAsBytes(img.encodePng(resizedImage));
+
+    //print('written    ${Timeline.now - start} ms');
+    //start = Timeline.now;
+
+    picked.delete();
+
+    return p.basename(processedImagePath);
+  }
+
+  return null;
 }

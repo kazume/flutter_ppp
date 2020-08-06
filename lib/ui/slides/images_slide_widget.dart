@@ -64,8 +64,30 @@ class ImagesSlideWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               OutlineButton(
-                onPressed: () {
+                onPressed: () async {
                   // CONTINUE HERE !!!
+                  final repo = Provider.of<Repository>(context, listen: false);
+                  final insertPosition = imagesSlide.images.length;
+
+                  final insertFirstPickLater = false;
+
+                  if (insertFirstPickLater) {
+                    imagesSlide.addImage(image: null, description: 'new image');
+                    imagesSlide.moveImage(from: insertPosition, to: 0);
+                    repo.updateSlideDataOf(imagesSlide);
+                  }
+
+                  final imageFileName =
+                      await getNameOfPickedAndProcessedImageFor(imagesSlide);
+
+                  if (insertFirstPickLater) {
+                    imagesSlide.setImageAt(0, imageFileName);
+                  } else {
+                    imagesSlide.addImage(
+                        image: imageFileName, description: 'new image');
+                    imagesSlide.moveImage(from: insertPosition, to: 0);
+                  }
+                  await repo.updateSlideDataOf(imagesSlide);
                 },
                 child: Text('add image'),
               ),
