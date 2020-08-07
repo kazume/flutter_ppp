@@ -70,7 +70,10 @@ class SlideData {
   List<List<double>> ySeries;
 
   SlideData.chart(this.xAxisLabels, this.ySeriesNames, this.ySeries);
-  SlideData.emptyChart() : xAxisLabels = [], ySeriesNames = [], ySeries = [[]];
+  SlideData.emptyChart()
+      : xAxisLabels = [],
+        ySeriesNames = [],
+        ySeries = [[]];
 
   bool get hasChart =>
       (xAxisLabels != null && ySeriesNames != null && ySeries != null);
