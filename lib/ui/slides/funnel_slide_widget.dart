@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -19,7 +22,13 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) => ErrorContainer();
+  Widget buildSummaryWidget(BuildContext context, onTap) {
+    return SummaryWidget(
+      title: '🤪funnel',
+      iconData: PppIcons.add_slide_conversion,
+      onTap: onTap,
+    );
+  }
 
   @override
   Widget buildWidget(Slide slide) {

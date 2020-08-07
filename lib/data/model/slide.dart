@@ -51,8 +51,9 @@ class Slide {
 class HeaderAndContent {
   String header;
   String content;
+  int marker = 0;
 
-  HeaderAndContent(this.header, this.content);
+  HeaderAndContent(this.header, this.content, [this.marker]);
 
   factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
       _$HeaderAndContentFromJson(json);
@@ -137,6 +138,7 @@ class SlideData {
   // for type table :
   List<HeaderAndContent> tableRows;
   SlideData.table(this.tableRows);
+  SlideData.emptyTable() : tableRows = [];
 
   bool get hasTable => (tableRows != null);
 

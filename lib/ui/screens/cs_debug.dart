@@ -12,6 +12,7 @@ import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:provider/provider.dart';
@@ -51,7 +52,13 @@ class CsDebugScreen extends StatelessWidget {
           children: <Widget>[
             Padding(
               padding: const EdgeInsets.all(12.0),
-              child: Text('Debug Me! 🤪'),
+              child: Center(
+                child: Text(
+                  '🤪 Debug Me! 🤪',
+                  textScaleFactor: 2.0,
+//                textAlign: TextAlign.center,
+                ),
+              ),
             ),
 //            Padding(
 //              padding: const EdgeInsets.symmetric(horizontal: 12.0),
@@ -200,33 +207,77 @@ class CsDebugScreen extends StatelessWidget {
               ],
             ),
             Divider(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: MaterialButton(
-                onPressed: () async {
-                  final briefings = await repository.allBriefings();
-                  if (briefings.isNotEmpty) {
-                    final slide = await repository.addSlideForBriefing(
-                        briefings.first.id,
-                        SlideType.Checklist,
-                        'Che(e)cky List',
-                        null);
-                    print('added $slide');
-                    if (slide is ChecklistSlide) {
-                      slide.add('Do some thinking');
-                      slide.add('Change your mind');
-                      slide.toggleCheckedAt(1);
-                      slide.add('Change mind - again');
-                      slide.add('Think some more');
-                      slide.add('Come to a conclusion');
-                      repository.updateSlideDataOf(slide);
-                    }
-                  }
-                  Navigator.pop(context);
-                },
-                color: ColorPalette.cheatSheet7,
-                child: Text('Checklist'),
-              ),
+            Row(
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: MaterialButton(
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final slide = await repository.addSlideForBriefing(
+                            briefings.first.id,
+                            SlideType.Checklist,
+                            'Che(e)cky List',
+                            null);
+                        print('added $slide');
+                        if (slide is ChecklistSlide) {
+                          slide.add('Do some thinking');
+                          slide.add('Change your mind');
+                          slide.toggleCheckedAt(1);
+                          slide.add('Change mind - again');
+                          slide.add('Think some more');
+                          slide.add('Come to a conclusion');
+                          repository.updateSlideDataOf(slide);
+                        }
+                      }
+                      Navigator.pop(context);
+                    },
+                    color: ColorPalette.cheatSheet7,
+                    child: Text('Checklist'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: MaterialButton(
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final slide = await repository.addSlideForBriefing(
+                            briefings.first.id,
+                            SlideType.Personas,
+                            'who is who',
+                            null);
+                        print('added $slide');
+                        if (slide is PersonasSlide) {
+                          slide.addPersona(1, 'Ivan the Ignorant',
+                              'He never listens to anyone. Doesn\'t take advice. Thinks he knows everything he needs, and does not need anything else.');
+                          slide.addPersona(
+                              2, 'Beate the Bitch', 'Her name says it all....');
+                          slide.addPersona(6, 'Simon the Silent', '🤐');
+                          repository.updateSlideDataOf(slide);
+                        }
+                      }
+                      Navigator.pop(context);
+                    },
+                    color: ColorPalette.cheatSheet7,
+                    child: Text('Personas'),
+                  ),
+                ),
+              ],
+            ),
+            Divider(),
+            Wrap(
+              children: allPersonas
+                  .map((p) => Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Icon(
+                          p,
+                          size: 64.0,
+                          color: ColorPalette.primaryTextColor,
+                        ),
+                      ))
+                  .toList(),
             ),
             //_testReorderingUsing(repository),
           ],
