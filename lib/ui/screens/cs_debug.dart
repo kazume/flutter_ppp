@@ -27,27 +27,27 @@ class CsDebugScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        actions: <Widget>[
-          IconButton(
-              icon: Icon(Icons.exposure_plus_1),
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CsDebugScreen1(),
-                    ));
-              }),
-          IconButton(
-              icon: Icon(Icons.exposure_plus_2),
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CsDebugScreen2(),
-                    ));
-              }),
-        ],
-      ),
+//        actions: <Widget>[
+//          IconButton(
+//              icon: Icon(Icons.exposure_plus_1),
+//              onPressed: () {
+//                Navigator.push(
+//                    context,
+//                    MaterialPageRoute(
+//                      builder: (context) => CsDebugScreen1(),
+//                    ));
+//              }),
+//          IconButton(
+//              icon: Icon(Icons.exposure_plus_2),
+//              onPressed: () {
+//                Navigator.push(
+//                    context,
+//                    MaterialPageRoute(
+//                      builder: (context) => CsDebugScreen2(),
+//                    ));
+//              }),
+//        ],
+          ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,118 +56,118 @@ class CsDebugScreen extends StatelessWidget {
               padding: const EdgeInsets.all(12.0),
               child: Text('Debug Me! 🤪'),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: Text('A Few Buttons for Demo data...'),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                RaisedButton(
-                    onPressed: () async {
-                      final briefs = await repository.allBriefings();
-                      if (briefs.length > 0) {
-                        final briefingId = briefs[
-                                Random(DateTime.now().millisecondsSinceEpoch)
-                                    .nextInt(briefs.length)]
-                            .id;
-                        await repository.addSlideForBriefing(
-                            briefingId, SlideType.Text, 'new text slide', null);
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Text('text')),
-                RaisedButton(
-                    onPressed: () async {
-                      final briefs = await repository.allBriefings();
-                      if (briefs.length > 0) {
-                        final briefingId = briefs[
-                                Random(DateTime.now().millisecondsSinceEpoch)
-                                    .nextInt(briefs.length)]
-                            .id;
-                        Slide s = await repository.addSlideForBriefing(
-                            briefingId, SlideType.Chart, 'new chart slide', '');
-
-                        if (s == null) {
-                          print('couldn\'t create slide');
-                        }
-
-//                        final ySeriesNames = ['Austria'];
-//                        final xAxisLabels = [
-//                          '2000',
-//                          '2005',
-//                          '2010',
-//                          '2015',
-//                          '2020'
-//                        ];
-//                        final ySeries = [
-//                          List<double>.generate(xAxisLabels.length,
-//                              (i) => (14.0 * pow(1.7, i)).toDouble()),
-//                        ];
-
-//                        await repository.updateSlideData(
-//                            s.id,
-//                            SlideData.chart(
-//                                xAxisLabels, ySeriesNames, ySeries));
-
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Text('chart')),
-                RaisedButton(
-                    onPressed: () async {
-                      final briefings = await repository.allBriefings();
-                      if (briefings.isNotEmpty) {
-                        final slide = await repository.addSlideForBriefing(
-                            briefings.first.id,
-                            SlideType.Funnel,
-                            'Fun with -nel',
-                            null);
-                        print('added $slide');
-
-                        if (slide is FunnelSlide) {
-                          slide.addStep('Come to website', 5000);
-                          slide.addStep('Visit product page', 0.5);
-                          slide.addStep('Configure product', 0.25);
-                          slide.addStep('Add to cart', 0.75);
-                          slide.addStep(
-                              'Checkout and successful payment', 0.85);
-
-                          repository.updateSlideDataOf(slide);
-                        }
-                      }
-                    },
-                    child: Text('funnel')),
-              ],
-            ),
-            Text('some more debug actions...'),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                RaisedButton(
-                    onPressed: () => _renameAt2(context),
-                    child: Text('repair #3')),
-                RaisedButton(
-                    onPressed: () => _addChartData(repository),
-                    child: Text('chart w data')),
+//            Padding(
+//              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+//              child: Text('A Few Buttons for Demo data...'),
+//            ),
+//            Row(
+//              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//              children: <Widget>[
 //                RaisedButton(
-//                    onPressed: () => _addImageSlide(repository),
-//                    child: Text('imgs')),
-              ],
-            ),
-            Divider(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                OutlineButton(
-                    onPressed: () => _makeDonut(repository),
-                    child: Text('Replace slides in 1st Briefing with 1 donut')),
+//                    onPressed: () async {
+//                      final briefs = await repository.allBriefings();
+//                      if (briefs.length > 0) {
+//                        final briefingId = briefs[
+//                                Random(DateTime.now().millisecondsSinceEpoch)
+//                                    .nextInt(briefs.length)]
+//                            .id;
+//                        await repository.addSlideForBriefing(
+//                            briefingId, SlideType.Text, 'new text slide', null);
+//                        Navigator.pop(context);
+//                      }
+//                    },
+//                    child: Text('text')),
+//                RaisedButton(
+//                    onPressed: () async {
+//                      final briefs = await repository.allBriefings();
+//                      if (briefs.length > 0) {
+//                        final briefingId = briefs[
+//                                Random(DateTime.now().millisecondsSinceEpoch)
+//                                    .nextInt(briefs.length)]
+//                            .id;
+//                        Slide s = await repository.addSlideForBriefing(
+//                            briefingId, SlideType.Chart, 'new chart slide', '');
+//
+//                        if (s == null) {
+//                          print('couldn\'t create slide');
+//                        }
+//
+////                        final ySeriesNames = ['Austria'];
+////                        final xAxisLabels = [
+////                          '2000',
+////                          '2005',
+////                          '2010',
+////                          '2015',
+////                          '2020'
+////                        ];
+////                        final ySeries = [
+////                          List<double>.generate(xAxisLabels.length,
+////                              (i) => (14.0 * pow(1.7, i)).toDouble()),
+////                        ];
+//
+////                        await repository.updateSlideData(
+////                            s.id,
+////                            SlideData.chart(
+////                                xAxisLabels, ySeriesNames, ySeries));
+//
+//                        Navigator.pop(context);
+//                      }
+//                    },
+//                    child: Text('chart')),
+//                RaisedButton(
+//                    onPressed: () async {
+//                      final briefings = await repository.allBriefings();
+//                      if (briefings.isNotEmpty) {
+//                        final slide = await repository.addSlideForBriefing(
+//                            briefings.first.id,
+//                            SlideType.Funnel,
+//                            'Fun with -nel',
+//                            null);
+//                        print('added $slide');
+//
+//                        if (slide is FunnelSlide) {
+//                          slide.addStep('Come to website', 5000);
+//                          slide.addStep('Visit product page', 0.5);
+//                          slide.addStep('Configure product', 0.25);
+//                          slide.addStep('Add to cart', 0.75);
+//                          slide.addStep(
+//                              'Checkout and successful payment', 0.85);
+//
+//                          repository.updateSlideDataOf(slide);
+//                        }
+//                      }
+//                    },
+//                    child: Text('funnel')),
+//              ],
+//            ),
+//            Text('some more debug actions...'),
+//            Row(
+//              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//              children: <Widget>[
+//                RaisedButton(
+//                    onPressed: () => _renameAt2(context),
+//                    child: Text('repair #3')),
+//                RaisedButton(
+//                    onPressed: () => _addChartData(repository),
+//                    child: Text('chart w data')),
+////                RaisedButton(
+////                    onPressed: () => _addImageSlide(repository),
+////                    child: Text('imgs')),
+//              ],
+//            ),
+//            Divider(),
+//            Row(
+//              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//              children: <Widget>[
 //                OutlineButton(
-//                  onPressed: () => _tryCloud(),
-//                  child: Text('cloud...'),
-//                ),
-              ],
-            ),
+//                    onPressed: () => _makeDonut(repository),
+//                    child: Text('Replace slides in 1st Briefing with 1 donut')),
+////                OutlineButton(
+////                  onPressed: () => _tryCloud(),
+////                  child: Text('cloud...'),
+////                ),
+//              ],
+//            ),
             Divider(),
             Text('Dropbox'),
             Wrap(
@@ -184,12 +184,19 @@ class CsDebugScreen extends StatelessWidget {
             Divider(),
             Row(
               children: <Widget>[
-                MaterialButton(
-                  onPressed: () => _mailBackup(repository),
-                  child: Text('mail backup'),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: MaterialButton(
+                    elevation: 8.0,
+                    color: ColorPalette.cheatSheet5,
+                    onPressed: () => _mailBackup(repository),
+                    child: Text('mail backup',
+                        style: TextStyle(color: Colors.white)),
+                  ),
                 ),
               ],
             ),
+            Divider(),
             //_testReorderingUsing(repository),
           ],
         ),

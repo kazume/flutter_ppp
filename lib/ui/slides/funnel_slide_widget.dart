@@ -19,10 +19,7 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) {
-    // TODO: implement buildSummaryWidget
-    throw UnimplementedError();
-  }
+  Widget buildSummaryWidget(BuildContext context, onTap) => ErrorContainer();
 
   @override
   Widget buildWidget(Slide slide) {
