@@ -4,19 +4,19 @@ import 'package:json_annotation/json_annotation.dart' as j;
 part 'slide.g.dart';
 
 enum SlideType {
-  Text,
-  Chart,
-  Checklist,
-  Timeline,
-  Donut,
-  Images,
-  Table,
-  Bars,
+  Text, //
+  Chart, //
+  Checklist, //
+  Timeline, //
+  Donut, //
+  Images, //
+  Table, //
+  Bars, // ??? not in the XD
   SwotAnalysis,
   BusinessIdeaPlan,
-  MinimumViableProduct,
-  Personas,
-  Funnel,
+  MinimumViableProduct, //
+  Personas, //
+  Funnel, //
   Journey,
 }
 

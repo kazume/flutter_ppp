@@ -14,6 +14,7 @@ import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -339,6 +340,30 @@ class CsDebugScreen extends StatelessWidget {
                       print('why so serious?');
                     },
                     child: Text('M.V.P.'),
+                  ),
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id,
+                            SlideType.SwotAnalysis,
+                            'S(o)W(h)OT ?');
+                        if (s is SwotAnalysisSlide) {
+                          s.strengths = 'Unique Features\n\nEasy to understand';
+                          s.weaknesses = 'none :~>';
+                          s.opportunities = 'same as weaknesses';
+                          s.threats = 'this is a potential time-burner';
+
+                          repository.updateSlideDataOf(s);
+                        }
+                        Navigator.pop(context);
+                      }
+                      print('why so serious?');
+                    },
+                    child: Text('SWOT'),
                   ),
                 ],
               ),

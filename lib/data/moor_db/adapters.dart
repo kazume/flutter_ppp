@@ -9,6 +9,7 @@ import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
@@ -85,6 +86,10 @@ Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {
       break;
     case SlideType.MinimumViableProduct:
       s = MinimumViableProductSlide(
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.SwotAnalysis:
+      s = SwotAnalysisSlide(
           id: slide.id, briefingId: slide.briefing, name: slide.name);
       break;
     default:
