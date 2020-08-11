@@ -23,11 +23,10 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
       title: I18n.of(context).defaultImagesSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_image,
-      onTap: onTap,
     );
   }
 

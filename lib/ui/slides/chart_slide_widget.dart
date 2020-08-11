@@ -37,11 +37,10 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
       title: I18n.of(context).defaultChartSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_chart,
-      onTap: onTap,
     );
   }
 

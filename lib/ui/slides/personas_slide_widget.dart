@@ -29,12 +29,11 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     // TODO: implement buildSummaryWidget
     return SummaryWidget(
       title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
       iconData: Icons.people_outline,
-      onTap: onTap,
     );
   }
 

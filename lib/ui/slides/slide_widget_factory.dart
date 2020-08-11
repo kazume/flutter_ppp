@@ -16,7 +16,9 @@ class SlideWidgetFactory {
     @required VoidCallback onTap,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return slideWidgetBuilder.buildSummaryWidget(context, onTap);
+    return GestureDetector(
+      onTap: onTap,
+        child: slideWidgetBuilder.buildSummaryWidget(context));
   }
 
   static Widget getInfoWidgetFor({
@@ -83,7 +85,7 @@ abstract class SlideWidgetBuilder {
 
   Widget buildInfoWidget(BuildContext context);
 
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap);
+  Widget buildSummaryWidget(BuildContext context);
 
   String getDefaultName(BuildContext context);
 
@@ -107,7 +109,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return ErrorContainer('DefaultSummaryWidget for type $type');
   }
 
