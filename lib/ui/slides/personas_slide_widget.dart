@@ -32,7 +32,7 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   Widget buildSummaryWidget(BuildContext context, onTap) {
     // TODO: implement buildSummaryWidget
     return SummaryWidget(
-      title: 'Personas',
+      title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
       iconData: Icons.people_outline,
       onTap: onTap,
     );
@@ -40,7 +40,7 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultPersonasSlideName;
+    return I18n.of(context).defaultPersonasSlideName.toUpperCase();
   }
 
   @override

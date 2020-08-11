@@ -35,11 +35,14 @@ class I18n {
 
   String get cardinality10 => _getText("cardinality10");
 
-  String get chart => _getText("chart");
-
   String get defaultChartSlideName => _getText("defaultChartSlideName");
 
   String get defaultChartSlideContent => _getText("defaultChartSlideContent");
+
+  String get defaultChecklistSlideName => _getText("defaultChecklistSlideName");
+
+  String get defaultChecklistSlideContent =>
+      _getText("defaultChecklistSlideContent");
 
   String get defaultDonutSlideName => _getText("defaultDonutSlideName");
 
@@ -62,10 +65,6 @@ class I18n {
   String get defaultPersonasSlideContent =>
       _getText("defaultPersonasSlideContent");
 
-  String get donut => _getText("donut");
-
-  String get images => _getText("images");
-
   String get keyboardDoneButtonText => _getText("keyboardDoneButtonText");
 
   String get manageSlides => _getText("manageSlides");
@@ -73,8 +72,6 @@ class I18n {
   String get manageSlidesHint => _getText("manageSlidesHint");
 
   String get noSlidesSubtitle => _getText("noSlidesSubtitle");
-
-  String get text => _getText("text");
 
   String get xAxis => _getText("xAxis");
 
@@ -96,32 +93,31 @@ class I18n {
     "cardinality8": "eight",
     "cardinality9": "nine",
     "cardinality10": "ten",
-    "chart": "chart",
-    "defaultChartSlideName": "Chart slide",
+    "defaultChartSlideName": "Chart",
     "defaultChartSlideContent":
         "This is the content of the chart slide.\nClick the edit icon on the bottom to make changes to the slide.",
-    "defaultDonutSlideName": "Donut slide",
+    "defaultChecklistSlideName": "Checklist",
+    "defaultChecklistSlideContent":
+        "This is the content of the checklist slide.\nClick the edit icon on the bottom to make changes to the slide.",
+    "defaultDonutSlideName": "Donut",
     "defaultDonutSlideContent":
         "This is the content of the donut slide.\nClick the edit icon on the bottom to make changes to the slide.",
-    "defaultImagesSlideName": "Images slide",
+    "defaultImagesSlideName": "Images",
     "defaultImagesSlideContent":
         "This is the content of the images slide.\nClick the edit icon on the bottom to make changes to the slide.",
-    "defaultTextSlideName": "Text slide",
+    "defaultTextSlideName": "Text",
     "defaultTextSlideContent":
         "This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
-    "defaultFunnelSlideName": "Funnel slide",
+    "defaultFunnelSlideName": "Funnel",
     "defaultFunnelSlideContent":
         "This is the content of the funnel slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
-    "defaultPersonasSlideName": "Personas slide",
+    "defaultPersonasSlideName": "Personas",
     "defaultPersonasSlideContent":
         "This is the content of the personas slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
-    "donut": "donut",
-    "images": "images",
     "keyboardDoneButtonText": "Done",
     "manageSlides": "manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
     "noSlidesSubtitle": "No slides",
-    "text": "text",
     "xAxis": "X axis",
   };
 
@@ -129,7 +125,7 @@ class I18n {
     "addFirstSlideTitle": "füge die erste Slide hinzu",
     "addFirstSlideContent": "Drücke das \'+\' Symbol unten rechts.",
     "addSlideTitle": "slide hinzufügen",
-    "briefing": "briefing",
+    "briefing": "Briefing",
     "cardinality0": "null",
     "cardinality1": "ein",
     "cardinality2": "zwei",
@@ -141,32 +137,31 @@ class I18n {
     "cardinality8": "acht",
     "cardinality9": "neun",
     "cardinality10": "zehn",
-    "chart": "Diagramm",
-    "defaultChartSlideName": "Diagramm Slide",
+    "defaultChartSlideName": "Diagramm",
     "defaultChartSlideContent":
         "Dies ist der Inhalt der Diagramm-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultDonutSlideName": " Donut Slide",
+    "defaultChecklistSlideName": "Checkliste",
+    "defaultChecklistSlideContent":
+        "Dies ist der Inhalt der Checklisten-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+    "defaultDonutSlideName": "Donut",
     "defaultDonutSlideContent":
         "Dies ist der Inhalt der Donut-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultImagesSlideName": "Bilder Slide",
+    "defaultImagesSlideName": "Bilder",
     "defaultImagesSlideContent":
         "Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultTextSlideName": "Text Slide",
+    "defaultTextSlideName": "Text",
     "defaultTextSlideContent":
         "Dies ist der Inhalt der Text-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultFunnelSlideName": "Funnel Slide",
+    "defaultFunnelSlideName": "Funnel",
     "defaultFunnelSlideContent":
         "Dies ist der Inhalt der Funnel-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "defaultPersonasSlideName": "Personas Slide",
+    "defaultPersonasSlideName": "Personas",
     "defaultPersonasSlideContent":
         "Dies ist der Inhalt der Personas-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "donut": "Donut",
-    "images": "Bilder",
-    "keyboardDoneButtonText": " Fertig",
+    "keyboardDoneButtonText": "Fertig",
     "manageSlides": "slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
     "noSlidesSubtitle": "Keine Slides",
-    "text": "text",
     "xAxis": "X-Achse",
   };
 

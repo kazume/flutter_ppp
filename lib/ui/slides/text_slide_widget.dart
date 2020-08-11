@@ -32,7 +32,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
     return SummaryWidget(
-      title: I18n.of(context).text.toUpperCase(),
+      title: I18n.of(context).defaultTextSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_text,
       onTap: onTap,
     );
@@ -46,7 +46,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultTextSlideName;
+    return I18n.of(context).defaultTextSlideName.toUpperCase();
   }
 
   @override
