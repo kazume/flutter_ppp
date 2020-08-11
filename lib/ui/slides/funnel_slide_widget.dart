@@ -1,27 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     // TODO: implement buildEditWidget
-    throw UnimplementedError();
+    return ErrorContainer('EditWidget for type Funnel not yet implemented');
   }
 
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    throw UnimplementedError();
+    return ErrorContainer('InfoWidget for type Funnel not yet implemented');
   }
 
   @override
   Widget buildSummaryWidget(BuildContext context, onTap) {
-    // TODO: implement buildSummaryWidget
-    throw UnimplementedError();
+    return SummaryWidget(
+      title: 'Funnel',
+      iconData: PppIcons.add_slide_conversion,
+      onTap: onTap,
+    );
   }
 
   @override
@@ -32,8 +37,7 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    // TODO: implement getDefaultName
-    throw UnimplementedError();
+    return 'Funnel Slide';
   }
 }
 
