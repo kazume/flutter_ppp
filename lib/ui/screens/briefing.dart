@@ -103,12 +103,17 @@ class _BriefingScreenState extends State<BriefingScreen> {
               leftBottomBarIconButton: noSlidesSnapshot.data == false
                   ? IconButton(
                       icon: Icon(PppIcons.ui_manage_slides),
-                      onPressed: () => Navigator.of(context).push(
-                        FadingRoute(
-                          widget:
-                              ManageSlidesScreen(briefingId: widget.briefingId),
-                        ),
-                      ),
+                      onPressed: () async {
+                        final index = await Navigator.of(context).push(
+                          FadingRoute(
+                            widget: ManageSlidesScreen(
+                                briefingId: widget.briefingId),
+                          ),
+                        );
+                        if (index is int) {
+                          pageController.jumpToPage(index);
+                        }
+                      },
                     )
                   : null,
               rightBottomBarIconButton: IconButton(

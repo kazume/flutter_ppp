@@ -23,11 +23,10 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: I18n.of(context).donut,
+      title: I18n.of(context).defaultDonutSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_donut,
-      onTap: onTap,
     );
   }
 
@@ -39,7 +38,12 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultDonutSlideName;
+    return I18n.of(context).defaultDonutSlideName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }
 

@@ -2,7 +2,7 @@ keys,en,de
 addFirstSlideTitle,add your first slide,füge die erste Slide hinzu
 addFirstSlideContent,Press the \'+\' icon on the bottom right.,Drücke das \'+\' Symbol unten rechts.
 addSlideTitle,add slide,slide hinzufügen
-briefing,briefing,briefing
+briefing,briefing,Briefing
 cardinality0,zero,null
 cardinality1,one,ein
 cardinality2,two,zwei
@@ -14,24 +14,22 @@ cardinality7,seven,sieben
 cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
-chart,chart,Diagramm
-defaultChartSlideName,Chart slide,Diagramm Slide
+defaultChartSlideName,Chart,Diagramm
 defaultChartSlideContent,This is the content of the chart slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Diagramm-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-defaultDonutSlideName,Donut slide, Donut Slide
+defaultChecklistSlideName,Checklist,Checkliste
+defaultChecklistSlideContent,This is the content of the checklist slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Checklisten-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultDonutSlideName,Donut,Donut
 defaultDonutSlideContent,This is the content of the donut slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Donut-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-defaultImagesSlideName,Images slide,Bilder Slide
+defaultImagesSlideName,Images,Bilder
 defaultImagesSlideContent,This is the content of the images slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-defaultTextSlideName,Text slide,Text Slide
+defaultTextSlideName,Text,Text
 defaultTextSlideContent,This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Text-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-defaultFunnelSlideName,Funnel slide,Funnel Slide
+defaultFunnelSlideName,Funnel,Funnel
 defaultFunnelSlideContent,This is the content of the funnel slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Funnel-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-defaultPersonasSlideName,Personas slide,Personas Slide
+defaultPersonasSlideName,Personas,Personas
 defaultPersonasSlideContent,This is the content of the personas slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Personas-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-donut,donut,Donut
-images,images,Bilder
-keyboardDoneButtonText,Done, Fertig
+keyboardDoneButtonText,Done,Fertig
 manageSlides,manage slides,slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
 noSlidesSubtitle,No slides,Keine Slides
-text,text,text
 xAxis,X axis,X-Achse

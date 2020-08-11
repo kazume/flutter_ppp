@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
@@ -16,8 +19,10 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
       ErrorContainer('Checklist Info not yet implemented');
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) =>
-      ErrorContainer('Checklist Summary not yet implemented');
+  Widget buildSummaryWidget(BuildContext context) => SummaryWidget(
+        title: I18n.of(context).defaultChecklistSlideName.toUpperCase(),
+        iconData: PppIcons.add_slide_checklist,
+      );
 
   @override
   Widget buildWidget(Slide slide) {
@@ -26,7 +31,13 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  String getDefaultName(BuildContext context) => 'Checklist';
+  String getDefaultName(BuildContext context) =>
+      I18n.of(context).defaultChecklistSlideName.toUpperCase();
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class ChecklistSlideWidget extends StatelessWidget {

@@ -22,11 +22,10 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: I18n.of(context).defaultFunnelSlideName,
+      title: I18n.of(context).defaultFunnelSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_conversion,
-      onTap: onTap,
     );
   }
 
@@ -39,6 +38,11 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   String getDefaultName(BuildContext context) {
     return 'Funnel Slide';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }
 

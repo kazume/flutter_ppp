@@ -37,11 +37,10 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: I18n.of(context).chart.toUpperCase(),
+      title: I18n.of(context).defaultChartSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_chart,
-      onTap: onTap,
     );
   }
 
@@ -53,7 +52,12 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultChartSlideName;
+    return I18n.of(context).defaultChartSlideName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }
 

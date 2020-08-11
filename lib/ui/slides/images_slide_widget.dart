@@ -23,11 +23,10 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: I18n.of(context).images,
+      title: I18n.of(context).defaultImagesSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_image,
-      onTap: onTap,
     );
   }
 
@@ -39,7 +38,12 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultImagesSlideName;
+    return I18n.of(context).defaultImagesSlideName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }
 

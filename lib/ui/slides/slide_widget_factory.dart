@@ -19,7 +19,9 @@ class SlideWidgetFactory {
     @required VoidCallback onTap,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return slideWidgetBuilder.buildSummaryWidget(context, onTap);
+    return GestureDetector(
+      onTap: onTap,
+        child: slideWidgetBuilder.buildSummaryWidget(context));
   }
 
   static Widget getInfoWidgetFor({
@@ -46,6 +48,14 @@ class SlideWidgetFactory {
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
     return slideWidgetBuilder.getDefaultName(context);
+  }
+
+  static String getEditHintFor({
+    @required BuildContext context,
+    @required SlideType type,
+  }) {
+    final slideWidgetBuilder = _getSlideWidgetBuilder(type);
+    return slideWidgetBuilder.getEditHint(context);
   }
 
   static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType type) {
@@ -84,9 +94,11 @@ abstract class SlideWidgetBuilder {
 
   Widget buildInfoWidget(BuildContext context);
 
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap);
+  Widget buildSummaryWidget(BuildContext context);
 
   String getDefaultName(BuildContext context);
+
+  String getEditHint(BuildContext context);
 }
 
 /// Default Strategy implementation
@@ -106,7 +118,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return ErrorContainer('DefaultSummaryWidget for type $type');
   }
 
@@ -118,5 +130,10 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   String getDefaultName(BuildContext context) {
     return 'default name';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }
