@@ -51,9 +51,9 @@ class Slide {
 class HeaderAndContent {
   String header;
   String content;
-  int marker = 0;
+  int marker;
 
-  HeaderAndContent(this.header, this.content, [this.marker]);
+  HeaderAndContent(this.header, this.content, [this.marker = 0]);
 
   factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
       _$HeaderAndContentFromJson(json);

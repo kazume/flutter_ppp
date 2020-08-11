@@ -17,7 +17,7 @@ class ChecklistSlide extends Slide {
 
   List<ChecklistItemHolder> get items => (data?.tableRows != null)
       ? data.tableRows
-          .map((e) => ChecklistItemHolder(e.header, e.content != null))
+          .map((e) => ChecklistItemHolder(e.header, e.marker == 1))
           .toList()
       : [];
 
@@ -38,10 +38,10 @@ class ChecklistSlide extends Slide {
   }
 
   void toggleCheckedAt(int index) {
-    if (data.tableRows[index].content == null) {
-      data.tableRows[index].content = '';
+    if (data.tableRows[index].marker == 0) {
+      data.tableRows[index].marker = 1;
     } else {
-      data.tableRows[index].content = null;
+      data.tableRows[index].marker = 0;
     }
   }
 }
