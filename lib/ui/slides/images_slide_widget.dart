@@ -41,6 +41,11 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   String getDefaultName(BuildContext context) {
     return I18n.of(context).defaultImagesSlideName;
   }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class ImagesSlideWidget extends StatelessWidget {

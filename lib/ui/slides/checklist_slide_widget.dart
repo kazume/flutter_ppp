@@ -27,6 +27,11 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) => 'Checklist';
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class ChecklistSlideWidget extends StatelessWidget {

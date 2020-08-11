@@ -42,6 +42,11 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   String getDefaultName(BuildContext context) {
     return I18n.of(context).defaultPersonasSlideName;
   }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class PersonasSlideWidget extends StatefulWidget {

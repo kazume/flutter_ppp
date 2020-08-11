@@ -40,6 +40,11 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   String getDefaultName(BuildContext context) {
     return 'Funnel Slide';
   }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class FunnelSlideWidget extends StatelessWidget {

@@ -45,6 +45,14 @@ class SlideWidgetFactory {
     return slideWidgetBuilder.getDefaultName(context);
   }
 
+  static String getEditHintFor({
+    @required BuildContext context,
+    @required SlideType type,
+  }) {
+    final slideWidgetBuilder = _getSlideWidgetBuilder(type);
+    return slideWidgetBuilder.getEditHint(context);
+  }
+
   static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType type) {
     switch (type) {
       case SlideType.Text:
@@ -78,6 +86,8 @@ abstract class SlideWidgetBuilder {
   Widget buildSummaryWidget(BuildContext context, VoidCallback onTap);
 
   String getDefaultName(BuildContext context);
+
+  String getEditHint(BuildContext context);
 }
 
 /// Default Strategy implementation
@@ -109,5 +119,10 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   String getDefaultName(BuildContext context) {
     return 'default name';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }

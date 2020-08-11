@@ -48,6 +48,11 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   String getDefaultName(BuildContext context) {
     return I18n.of(context).defaultTextSlideName;
   }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class TextSlideWidget extends StatelessWidget {

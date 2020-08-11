@@ -41,6 +41,11 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   String getDefaultName(BuildContext context) {
     return I18n.of(context).defaultDonutSlideName;
   }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class DonutSlideWidget extends StatelessWidget {
