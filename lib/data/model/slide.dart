@@ -156,11 +156,11 @@ class SlideData {
     if (tableRows.isEmpty) tableRows = null;
   }
 
-  void addRow(String header, String content) {
+  void addRow(String header, String content, [int marker]) {
     if (!hasTable) {
       tableRows = [];
     }
-    tableRows.add(HeaderAndContent(header, content));
+    tableRows.add(HeaderAndContent(header, content, marker));
   }
 
   // for type images:

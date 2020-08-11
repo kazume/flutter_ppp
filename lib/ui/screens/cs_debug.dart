@@ -313,7 +313,26 @@ class CsDebugScreen extends StatelessWidget {
                       }
                       print('why so serious?');
                     },
-                    child: Text('Table/Timeline'),
+                    child: Text('Timeline'),
+                  ),
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id,
+                            SlideType.MinimumViableProduct,
+                            '(1) MVP');
+                        if (s is Slide) {
+                          repository.updateSlideDataOf(s);
+                        }
+                        Navigator.pop(context);
+                      }
+                      print('why so serious?');
+                    },
+                    child: Text('M.V.P.'),
                   ),
                 ],
               ),
