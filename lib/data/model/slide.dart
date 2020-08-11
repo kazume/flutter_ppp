@@ -4,19 +4,19 @@ import 'package:json_annotation/json_annotation.dart' as j;
 part 'slide.g.dart';
 
 enum SlideType {
-  Text,
-  Chart,
-  Checklist,
-  Timeline,
-  Donut,
-  Images,
-  Table,
-  Bars,
+  Text, //
+  Chart, //
+  Checklist, //
+  Timeline, //
+  Donut, //
+  Images, //
+  Table, //
+  Bars, // ??? not in the XD
   SwotAnalysis,
   BusinessIdeaPlan,
-  MinimumViableProduct,
-  Personas,
-  Funnel,
+  MinimumViableProduct, //
+  Personas, //
+  Funnel, //
   Journey,
 }
 
@@ -51,9 +51,9 @@ class Slide {
 class HeaderAndContent {
   String header;
   String content;
-  int marker = 0;
+  int marker;
 
-  HeaderAndContent(this.header, this.content, [this.marker]);
+  HeaderAndContent(this.header, this.content, [this.marker = 0]);
 
   factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
       _$HeaderAndContentFromJson(json);
@@ -156,11 +156,11 @@ class SlideData {
     if (tableRows.isEmpty) tableRows = null;
   }
 
-  void addRow(String header, String content) {
+  void addRow(String header, String content, [int marker]) {
     if (!hasTable) {
       tableRows = [];
     }
-    tableRows.add(HeaderAndContent(header, content));
+    tableRows.add(HeaderAndContent(header, content, marker));
   }
 
   // for type images:

@@ -43,8 +43,8 @@ class Repository {
 
   Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
 
-  Future<Slide> addSlideForBriefing(
-      int id, SlideType type, String name, String content) {
+  Future<Slide> addSlideForBriefing(int id, SlideType type, String name,
+      [String content]) {
     switch (type) {
       case SlideType.Text:
         return dataStore.createSlide(id, name, SlideType.Text,
@@ -95,6 +95,11 @@ class Repository {
 //      case SlideType.Checklist:
 //        final checklistSlide = dataStore.createSlide(id, name, type);
 //        return checklistSlide;
+      case SlideType.SwotAnalysis:
+        final swotSlide = dataStore.createSlide(id, name, type,
+            data: SlideData.table(
+                List.generate(4, (_) => HeaderAndContent('', null))));
+        return swotSlide;
       default:
         return dataStore.createSlide(id, name, type);
     }

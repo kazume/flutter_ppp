@@ -12,7 +12,10 @@ import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
+import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:provider/provider.dart';
@@ -22,6 +25,8 @@ class CsDebugScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final repository = Provider.of<Repository>(context);
+
+    final showMeThePersonaIcons = false;
 
     return Scaffold(
       appBar: AppBar(
@@ -267,17 +272,101 @@ class CsDebugScreen extends StatelessWidget {
               ],
             ),
             Divider(),
-            Wrap(
-              children: allPersonas
-                  .map((p) => Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Icon(
-                          p,
-                          size: 64.0,
-                          color: ColorPalette.primaryTextColor,
-                        ),
-                      ))
-                  .toList(),
+            if (showMeThePersonaIcons)
+              Wrap(
+                children: allPersonas
+                    .map((p) => Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Icon(
+                            p,
+                            size: 20.0,
+                            color: ColorPalette.primaryTextColor,
+                          ),
+                        ))
+                    .toList(),
+              ),
+            if (showMeThePersonaIcons) Divider(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Wrap(
+                spacing: 16.0,
+                children: [
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id, SlideType.Timeline, 'A Time Line');
+                        if (s is TimelineSlide) {
+                          s.add('FEB 2020', 'First Meetup @ Egon\'s place');
+                          s.add('AUG 2020',
+                              'EZ and CS are sweating while coding, while OO is on vacation...');
+
+                          repository.updateSlideDataOf(s);
+
+                          s.add('MAR 2020', 'WTF did just happen??????????');
+                          s.move(from: 2, to: 1);
+
+                          repository.updateSlideDataOf(s);
+                        }
+                        Navigator.pop(context);
+                      }
+                      print('why so serious?');
+                    },
+                    child: Text('Timeline'),
+                  ),
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id,
+                            SlideType.MinimumViableProduct,
+                            '(1) MVP');
+                        if (s is MinimumViableProductSlide) {
+                          s.add('Cloud Saving', true);
+                          s.add('Dark mode', false);
+                          s.add('Screen Keep alive', false);
+                          s.add('Mail Backup', true);
+
+                          repository.updateSlideDataOf(s);
+                        }
+                        Navigator.pop(context);
+                      }
+                      print('why so serious?');
+                    },
+                    child: Text('M.V.P.'),
+                  ),
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id,
+                            SlideType.SwotAnalysis,
+                            'S(o)W(h)OT ?');
+                        if (s is SwotAnalysisSlide) {
+                          s.strengths = 'Unique Features\n\nEasy to understand';
+                          s.weaknesses = 'none :~>';
+                          s.opportunities = 'same as weaknesses';
+                          s.threats = 'this is a potential time-burner';
+
+                          repository.updateSlideDataOf(s);
+                        }
+                        Navigator.pop(context);
+                      }
+                      print('why so serious?');
+                    },
+                    child: Text('SWOT'),
+                  ),
+                ],
+              ),
             ),
             //_testReorderingUsing(repository),
           ],
