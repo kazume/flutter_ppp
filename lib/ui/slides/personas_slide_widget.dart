@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
+import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
 
 class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -19,7 +22,10 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildEditWidget(Slide slide) {
-    return ErrorContainer('edit for Personas not yet implemented');
+    if (slide is PersonasSlide) {
+      return PersonasSlideEditWidget(slide);
+    }
+    return ErrorContainer('slide is not of type \"Personas\"');
   }
 
   @override
@@ -30,7 +36,6 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildSummaryWidget(BuildContext context) {
-    // TODO: implement buildSummaryWidget
     return SummaryWidget(
       title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
       iconData: Icons.people_outline,
@@ -48,16 +53,11 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
-class PersonasSlideWidget extends StatefulWidget {
+class PersonasSlideWidget extends StatelessWidget {
   final PersonasSlide slide;
 
   PersonasSlideWidget(this.slide);
 
-  @override
-  _PersonasSlideWidgetState createState() => _PersonasSlideWidgetState();
-}
-
-class _PersonasSlideWidgetState extends State<PersonasSlideWidget> {
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -67,15 +67,10 @@ class _PersonasSlideWidgetState extends State<PersonasSlideWidget> {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding/2,
+          horizontal: kHorizontalContentPadding / 2,
         ),
-        child: ReorderableListView(
-          onReorder: (int oldIndex, int newIndex) {
-            setState(() {
-              widget.slide.movePersona(from: oldIndex, to: newIndex);
-            });
-          },
-          children: widget.slide.personas
+        child: ListView(
+          children: slide.personas
               .map((e) => ExpansionTile(
                     key: ValueKey(e.name),
                     title: Text(e.name),
@@ -88,3 +83,39 @@ class _PersonasSlideWidgetState extends State<PersonasSlideWidget> {
     );
   }
 }
+
+class PersonasSlideEditWidget extends StatefulWidget {
+  final PersonasSlide personasSlide;
+
+  PersonasSlideEditWidget(this.personasSlide);
+
+  @override
+  _PersonasSlideEditWidgetState createState() => _PersonasSlideEditWidgetState();
+}
+
+class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
+  final nameController = TextEditingController();
+  final nameFocusNode = FocusNode();
+  final contentController = TextEditingController();
+  final contentFocusNode = FocusNode();
+  Repository repository;
+
+  @override
+  void initState() {
+    super.initState();
+    nameController.text = widget.personasSlide?.name?.toUpperCase() ?? '';
+    nameFocusNode.selectAllOnFocus(nameController);
+    contentController.text = widget.personasSlide?.content ?? '';
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    repository = Provider.of<Repository>(context);
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}
+

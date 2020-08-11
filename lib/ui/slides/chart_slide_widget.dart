@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart' show Slide;
@@ -9,10 +8,10 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
-import 'package:ppp/ui/common/ppp_keyboard_action.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holder.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/name_and_content_frame.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -166,20 +165,11 @@ class ChartSlideEditWidget extends StatefulWidget {
 class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
   Repository repository;
 
-  final nameController = TextEditingController();
-  final contentController = TextEditingController();
-  final nameFocusNode = FocusNode();
-  final contentFocusNode = FocusNode();
-
   final headerValueHolder = RowValueHolder();
   final rowValueHolders = List<RowValueHolder>();
 
   @override
   void initState() {
-    nameController.text = widget.chartSlide.name.toUpperCase();
-    nameFocusNode.selectAllOnFocus(nameController);
-    contentController.text = widget.chartSlide.content;
-
     widget.chartSlide.seriesLabels.forEach(
       (value) => headerValueHolder.values.add(value),
     );
@@ -197,7 +187,6 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
         )..addListener(() => _saveRows()),
       );
     });
-
     super.initState();
   }
 
@@ -210,91 +199,23 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return KeyboardActions(
-      config: KeyboardActionsConfig(
-        keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
-        keyboardBarColor: iosKeyboardColor,
-        actions: [
-          PppKeyboardAction(
-            context: context,
-            focusNode: contentFocusNode,
+    return NameAndContentFrame(
+      slide: widget.chartSlide,
+      child: Column(
+        children: [
+          _buildAddSeriesButtonRow(),
+          Stack(
+            children: [
+              _buildColumnSeparators(),
+              Column(
+                children: [
+                  _buildTableHeader(),
+                  _buildTableRows(),
+                ],
+              ),
+            ],
           ),
         ],
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding,
-              ),
-              child: TextField(
-                textCapitalization: TextCapitalization.characters,
-                decoration: null,
-                controller: nameController,
-                focusNode: nameFocusNode,
-                autocorrect: false,
-                enableSuggestions: false,
-                style: GoogleFonts.oswald(
-                  fontSize: 22.0,
-                  fontWeight: FontWeight.w300,
-                  color: ColorPalette.accentColor,
-                ),
-                onChanged: (newText) => repository.renameSlide(
-                  widget.chartSlide,
-                  newText,
-                ),
-                maxLines: null,
-                textInputAction: TextInputAction.done,
-              ),
-            ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            _buildAddSeriesButtonRow(),
-            Stack(
-              children: [
-                _buildColumnSeparators(),
-                Column(
-                  children: [
-                    _buildTableHeader(),
-                    _buildTableRows(),
-                  ],
-                ),
-              ],
-            ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding,
-              ),
-              child: TextField(
-                decoration: InputDecoration.collapsed(
-                  hintText: I18n.of(context).defaultTextSlideContent,
-                  hintStyle: GoogleFonts.roboto(
-                    color: ColorPalette.editableHintColor,
-                  ),
-                ),
-                controller: contentController,
-                autocorrect: false,
-                enableSuggestions: false,
-                focusNode: contentFocusNode,
-                maxLines: 1000,
-                minLines: 5,
-                keyboardType: TextInputType.multiline,
-                textInputAction: TextInputAction.newline,
-                style: GoogleFonts.roboto(
-                  fontSize: 13.0,
-                  color: ColorPalette.accentColor,
-                  height: 2.5,
-                ),
-                onChanged: (text) => repository.updateSlideContentOf(
-                  widget.chartSlide,
-                  text,
-                ),
-              ),
-            ),
-            //VerticalSpacer(kDoneBarHeight + 8.0),
-          ],
-        ),
       ),
     );
   }

@@ -57,7 +57,7 @@ class FunnelSlideWidget extends StatelessWidget {
   }
 
   Widget _myFunnel(BuildContext context) {
-    var weirdCounter = 0;
+    var colorCounter = 0;
 
     final generatedBars = slide.steps
         .expand((v) => [
@@ -67,12 +67,12 @@ class FunnelSlideWidget extends StatelessWidget {
                   v.name,
                   style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: ColorPalette.funnelColors[weirdCounter]),
+                      color: ColorPalette.funnelColors[colorCounter]),
                 ),
               ),
               Container(
                 alignment: Alignment.center,
-                color: ColorPalette.funnelColors[weirdCounter++],
+                color: ColorPalette.funnelColors[colorCounter++],
                 height: 48.0,
                 width: double.infinity,
                 child: Text(
