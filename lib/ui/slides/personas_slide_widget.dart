@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
@@ -54,20 +56,31 @@ class PersonasSlideWidget extends StatefulWidget {
 class _PersonasSlideWidgetState extends State<PersonasSlideWidget> {
   @override
   Widget build(BuildContext context) {
-    return ReorderableListView(
-      onReorder: (int oldIndex, int newIndex) {
-        setState(() {
-          widget.slide.movePersona(from: oldIndex, to: newIndex);
-        });
-      },
-      children: widget.slide.personas
-          .map((e) => ExpansionTile(
-                key: ValueKey(e.name),
-                title: Text(e.name),
-                leading: Icon(e.avatar),
-                children: <Widget>[Text(e.story)],
-              ))
-          .toList(),
+    return Theme(
+      data: Theme.of(context).copyWith(
+        accentColor: ColorPalette.primaryTextColor,
+        unselectedWidgetColor: ColorPalette.primaryTextColor,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding/2,
+        ),
+        child: ReorderableListView(
+          onReorder: (int oldIndex, int newIndex) {
+            setState(() {
+              widget.slide.movePersona(from: oldIndex, to: newIndex);
+            });
+          },
+          children: widget.slide.personas
+              .map((e) => ExpansionTile(
+                    key: ValueKey(e.name),
+                    title: Text(e.name),
+                    leading: Icon(e.avatar),
+                    children: <Widget>[Text(e.story)],
+                  ))
+              .toList(),
+        ),
+      ),
     );
   }
 }

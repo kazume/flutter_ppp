@@ -48,22 +48,27 @@ class ManageSlidesScreen extends StatelessWidget {
                 repo.deleteSlide(snapshot.data[index]);
               },
               key: Key('$index'),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kHorizontalContentPadding,
-                ),
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(0.0),
-                  key: Key('$index'),
-                  leading: Icon(
-                    PppIcons.ui_reorder,
-                    color: ColorPalette.primaryTextColor,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop(index);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: kHorizontalContentPadding,
                   ),
-                  title: Text(
-                    (snapshot.data[index].name ?? '').toUpperCase(),
-                    style: GoogleFonts.oswald(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.w500,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(0.0),
+                    key: Key('$index'),
+                    leading: Icon(
+                      PppIcons.ui_reorder,
+                      color: ColorPalette.primaryTextColor,
+                    ),
+                    title: Text(
+                      (snapshot.data[index].name ?? '').toUpperCase(),
+                      style: GoogleFonts.oswald(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
