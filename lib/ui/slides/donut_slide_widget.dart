@@ -21,7 +21,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
           minimumNumberOfDataColumns: 1,
           maximumNumberOfDataColumns: 1,
           slide: slide,
-          rowLabelGetter: () => ['values'],
+          seriesNameGetter: () => ['values'],
           valuesGetter: () => slide.slices
               .map((e) => ChartValuesHolder(e.name, [e.value]))
               .toList(),

@@ -31,7 +31,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
         minimumNumberOfDataColumns: 2,
         maximumNumberOfDataColumns: 3,
         slide: slide,
-        rowLabelGetter: () => slide.seriesLabels,
+        seriesNameGetter: () => slide.seriesLabels,
         valuesGetter: () => slide.chartValues,
         valueSetter: (series, index, value) {
           slide.setValue(seriesIndex: series, xIndex: index, value: value);

@@ -17,7 +17,7 @@ class EntryTable extends StatefulWidget {
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
   final Slide slide;
-  final List<String> Function() rowLabelGetter;
+  final List<String> Function() seriesNameGetter;
   final List<ChartValuesHolder> Function() valuesGetter;
   final void Function(int series, String name) seriesRenamer;
 
@@ -34,7 +34,7 @@ class EntryTable extends StatefulWidget {
     @required this.minimumNumberOfDataColumns,
     @required this.maximumNumberOfDataColumns,
     @required this.slide,
-    @required this.rowLabelGetter,
+    @required this.seriesNameGetter,
     @required this.valuesGetter,
     this.seriesRenamer,
     @required this.valueSetter,
@@ -58,7 +58,7 @@ class _EntryTableState extends State<EntryTable> {
   @override
   void initState() {
 //    widget.chartSlide.seriesLabels.forEach(
-    widget.rowLabelGetter().forEach(
+    widget.seriesNameGetter().forEach(
           (value) => headerValueHolder.values.add(value),
         );
     headerValueHolder.addListener(() => _saveHeader());
