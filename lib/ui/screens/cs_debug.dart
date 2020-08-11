@@ -12,6 +12,7 @@ import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -287,7 +288,7 @@ class CsDebugScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Wrap(
-                spacing: 8.0,
+                spacing: 16.0,
                 children: [
                   MaterialButton(
                     color: ColorPalette.cheatSheet7,
@@ -325,7 +326,12 @@ class CsDebugScreen extends StatelessWidget {
                             briefing.id,
                             SlideType.MinimumViableProduct,
                             '(1) MVP');
-                        if (s is Slide) {
+                        if (s is MinimumViableProductSlide) {
+                          s.add('Cloud Saving', true);
+                          s.add('Dark mode', false);
+                          s.add('Screen Keep alive', false);
+                          s.add('Mail Backup', true);
+
                           repository.updateSlideDataOf(s);
                         }
                         Navigator.pop(context);

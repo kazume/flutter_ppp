@@ -6,6 +6,7 @@ import 'package:ppp/ui/slides/checklist_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/images_slide_widget.dart';
+import 'package:ppp/ui/slides/minimum_viable_product_slide_widget.dart';
 import 'package:ppp/ui/slides/personas_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
 import 'package:ppp/ui/slides/timeline_slide_widget.dart';
@@ -64,6 +65,8 @@ class SlideWidgetFactory {
         return PersonasSlideWidgetBuilder();
       case SlideType.Timeline:
         return TimelineSlideWidgetBuilder();
+      case SlideType.MinimumViableProduct:
+        return MinimumViableProductSlideWidgetBuilder();
       default:
         return DefaultSlideWidgetBuilder(type: type);
     }

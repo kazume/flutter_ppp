@@ -44,6 +44,25 @@ class MinimumViableProductSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: slide.mustHaves.map((e) => Text(e)).toList(),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: slide.niceToHaves.map((e) => Text(e)).toList(),
+            ),
+          )
+        ],
+      ),
+    );
   }
 }
