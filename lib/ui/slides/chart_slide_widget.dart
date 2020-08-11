@@ -286,13 +286,9 @@ class _ChartSlideEditWidgetState extends State<ChartSlideEditWidget> {
           rowValueHolder: headerValueHolder,
           isHeader: true,
         ),
-        Padding(
-          padding:
-              const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
-          child: Divider(
-            thickness: 0.8,
-            color: ColorPalette.accentColor,
-          ),
+        Divider(
+          thickness: 0.8,
+          color: ColorPalette.accentColor,
         ),
       ],
     );
@@ -551,26 +547,29 @@ class _EntryRowState extends State<EntryRow> {
 
   Widget _buildLabel() {
     return Expanded(
-      child: TextField(
-        enabled: !widget.isHeader,
-        decoration: InputDecoration.collapsed(
-          hintText: 'x label',
-          hintStyle: TextStyle(
-            color: ColorPalette.editableHintColor,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12.0),
+        child: TextField(
+          enabled: !widget.isHeader,
+          decoration: InputDecoration.collapsed(
+            hintText: 'x label',
+            hintStyle: TextStyle(
+              color: ColorPalette.editableHintColor,
+            ),
           ),
-        ),
-        enableSuggestions: false,
-        autocorrect: false,
-        textAlign: TextAlign.center,
-        controller: labelController,
-        focusNode: labelFN,
-        onChanged: (text) => widget.rowValueHolder.setLabel(text),
-        style: GoogleFonts.roboto(
-          fontSize: 14.0,
-          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-          color: widget.isHeader
-              ? ColorPalette.primaryTextColor
-              : ColorPalette.accentColor,
+          enableSuggestions: false,
+          autocorrect: false,
+          textAlign: TextAlign.center,
+          controller: labelController,
+          focusNode: labelFN,
+          onChanged: (text) => widget.rowValueHolder.setLabel(text),
+          style: GoogleFonts.roboto(
+            fontSize: 14.0,
+            fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+            color: widget.isHeader
+                ? ColorPalette.primaryTextColor
+                : ColorPalette.accentColor,
+          ),
         ),
       ),
     );
