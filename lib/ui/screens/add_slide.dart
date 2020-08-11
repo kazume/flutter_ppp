@@ -52,8 +52,10 @@ class AddSlideScreen extends StatelessWidget {
               childAspectRatio: 0.75,
               mainAxisSpacing: 15.0,
               crossAxisSpacing: 25.0,
-              children:
-                  list.where((widget) => !(widget is ErrorContainer)).toList(),
+              children: list
+                  .where((widget) =>
+                      !((widget as GestureDetector).child is ErrorContainer))
+                  .toList(),
             ),
           ),
         ],
