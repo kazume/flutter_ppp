@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ffi';
 
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/briefing.dart';
@@ -99,7 +98,7 @@ class Repository {
       case SlideType.SwotAnalysis:
         final swotSlide = dataStore.createSlide(id, name, type,
             data: SlideData.table(
-                List.generate(4, (_) => HeaderAndContent(null, null))));
+                List.generate(4, (_) => HeaderAndContent('', null))));
         return swotSlide;
       default:
         return dataStore.createSlide(id, name, type);
