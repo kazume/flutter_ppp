@@ -110,8 +110,12 @@ class _BriefingScreenState extends State<BriefingScreen> {
                                 briefingId: widget.briefingId),
                           ),
                         );
+                        // TODO: page index is not updated when deleting the last item
+                        // while being on that item in the pageview
+                        print('index = $index');
                         if (index is int) {
                           pageController.jumpToPage(index);
+                          briefingBloc.setCurrentPageIndex(index);
                         }
                       },
                     )
