@@ -18,12 +18,14 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) {
+  Widget buildSummaryWidget(BuildContext context) {
     return SummaryWidget(
-      title: 'SWOT Analysis',
-      iconData: PppIcons.add_slide_swot,
-      onTap: onTap,
-    );
+        title: 'SWOT Analysis', iconData: PppIcons.add_slide_swot);
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return '🤔';
   }
 
   @override

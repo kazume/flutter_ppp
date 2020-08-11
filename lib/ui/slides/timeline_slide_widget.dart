@@ -18,8 +18,8 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) => SummaryWidget(
-      title: 'Timeline', iconData: PppIcons.add_slide_timeline, onTap: onTap);
+  Widget buildSummaryWidget(BuildContext context) =>
+      SummaryWidget(title: 'Timeline', iconData: PppIcons.add_slide_timeline);
 
   @override
   Widget buildWidget(Slide slide) {
@@ -27,6 +27,11 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
       return TimelineSlideWidget(slide);
     }
     return ErrorContainer('Slide is not of type "Timeline"');
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return '🤔';
   }
 
   @override

@@ -18,9 +18,8 @@ class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, onTap) {
-    return SummaryWidget(
-        title: 'MVP', iconData: PppIcons.add_slide_mvp, onTap: onTap);
+  Widget buildSummaryWidget(BuildContext context) {
+    return SummaryWidget(title: 'MVP', iconData: PppIcons.add_slide_mvp);
   }
 
   @override
@@ -34,6 +33,11 @@ class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   String getDefaultName(BuildContext context) {
     return 'M-V-P';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return '🤔';
   }
 }
 
@@ -49,6 +53,9 @@ class MinimumViableProductSlideWidget extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.max,
         children: [
+          RotatedBox(
+              child: Container(child: Text('MVP'), color: Colors.grey),
+              quarterTurns: 3),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
