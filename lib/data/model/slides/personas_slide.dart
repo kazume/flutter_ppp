@@ -32,7 +32,7 @@ class PersonasSlide extends Slide {
   @override
   String get editHint => 'tap\'n type, swipe to delete';
 
-  List<PersonaHolder> get personas => data.tableRows
+  List<PersonaHolder> get personas => (data?.tableRows == null) ? [] : data.tableRows
       .map((e) => PersonaHolder(allPersonas[e.marker], e.header, e.content))
       .toList();
 }

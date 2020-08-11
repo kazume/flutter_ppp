@@ -57,6 +57,11 @@ class I18n {
 
   String get defaultFunnelSlideContent => _getText("defaultFunnelSlideContent");
 
+  String get defaultPersonasSlideName => _getText("defaultPersonasSlideName");
+
+  String get defaultPersonasSlideContent =>
+      _getText("defaultPersonasSlideContent");
+
   String get donut => _getText("donut");
 
   String get images => _getText("images");
@@ -107,6 +112,9 @@ class I18n {
     "defaultFunnelSlideName": "Funnel slide",
     "defaultFunnelSlideContent":
         "This is the content of the funnel slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
+    "defaultPersonasSlideName": "Personas slide",
+    "defaultPersonasSlideContent":
+        "This is the content of the personas slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
     "donut": "donut",
     "images": "images",
     "keyboardDoneButtonText": "Done",
@@ -145,10 +153,13 @@ class I18n {
         "Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultTextSlideName": "Text Slide",
     "defaultTextSlideContent":
-        "Dies ist der Inhalt der Textslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Text-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "defaultFunnelSlideName": "Funnel Slide",
     "defaultFunnelSlideContent":
-        "Dies ist der Inhalt der Funnelslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+        "Dies ist der Inhalt der Funnel-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+    "defaultPersonasSlideName": "Personas Slide",
+    "defaultPersonasSlideContent":
+        "Dies ist der Inhalt der Personas-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "donut": "Donut",
     "images": "Bilder",
     "keyboardDoneButtonText": " Fertig",

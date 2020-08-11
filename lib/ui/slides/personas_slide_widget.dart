@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -27,13 +29,16 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, onTap) {
     // TODO: implement buildSummaryWidget
-    throw UnimplementedError();
+    return SummaryWidget(
+      title: 'Personas',
+      iconData: Icons.people_outline,
+      onTap: onTap,
+    );
   }
 
   @override
   String getDefaultName(BuildContext context) {
-    // TODO: implement getDefaultName
-    throw UnimplementedError();
+    return I18n.of(context).defaultPersonasSlideName;
   }
 }
 
