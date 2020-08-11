@@ -23,6 +23,8 @@ defaultImagesSlideName,Images slide,Bilder Slide
 defaultImagesSlideContent,This is the content of the images slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultTextSlideName,Text slide,Text Slide
 defaultTextSlideContent,This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Textslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultFunnelSlideName,Funnel slide,Funnel Slide
+defaultFunnelSlideContent,This is the content of the funnel slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Funnelslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 donut,donut,Donut
 images,images,Bilder
 keyboardDoneButtonText,Done, Fertig

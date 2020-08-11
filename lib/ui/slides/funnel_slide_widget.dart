@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -25,7 +24,7 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, onTap) {
     return SummaryWidget(
-      title: 'Funnel',
+      title: I18n.of(context).defaultFunnelSlideName,
       iconData: PppIcons.add_slide_conversion,
       onTap: onTap,
     );

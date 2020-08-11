@@ -53,6 +53,10 @@ class I18n {
 
   String get defaultTextSlideContent => _getText("defaultTextSlideContent");
 
+  String get defaultFunnelSlideName => _getText("defaultFunnelSlideName");
+
+  String get defaultFunnelSlideContent => _getText("defaultFunnelSlideContent");
+
   String get donut => _getText("donut");
 
   String get images => _getText("images");
@@ -100,6 +104,9 @@ class I18n {
     "defaultTextSlideName": "Text slide",
     "defaultTextSlideContent":
         "This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
+    "defaultFunnelSlideName": "Funnel slide",
+    "defaultFunnelSlideContent":
+        "This is the content of the funnel slide.\nClick the edit icon on the bottom to make changes to the  the slide.",
     "donut": "donut",
     "images": "images",
     "keyboardDoneButtonText": "Done",
@@ -139,6 +146,9 @@ class I18n {
     "defaultTextSlideName": "Text Slide",
     "defaultTextSlideContent":
         "Dies ist der Inhalt der Textslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
+    "defaultFunnelSlideName": "Funnel Slide",
+    "defaultFunnelSlideContent":
+        "Dies ist der Inhalt der Funnelslide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "donut": "Donut",
     "images": "Bilder",
     "keyboardDoneButtonText": " Fertig",
