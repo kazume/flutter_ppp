@@ -89,11 +89,14 @@ class Repository {
         final donutSlide =
             dataStore.createSlide(id, name, type, content: content, data: data);
         return donutSlide;
-      case SlideType.Funnel:
-        final funnelSlide = dataStore.createSlide(id, name, type);
-        return funnelSlide;
+//      case SlideType.Funnel:
+//        final funnelSlide = dataStore.createSlide(id, name, type);
+//        return funnelSlide;
+//      case SlideType.Checklist:
+//        final checklistSlide = dataStore.createSlide(id, name, type);
+//        return checklistSlide;
       default:
-        return null;
+        return dataStore.createSlide(id, name, type);
     }
   }
 

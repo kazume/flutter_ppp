@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/ui/colors.dart';

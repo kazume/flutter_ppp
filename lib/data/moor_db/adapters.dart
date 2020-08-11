@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
@@ -60,6 +62,14 @@ Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {
       break;
     case SlideType.Funnel:
       s = FunnelSlide(
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.Checklist:
+      s = ChecklistSlide(
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.Personas:
+      s = PersonasSlide(
           id: slide.id, briefingId: slide.briefing, name: slide.name);
       break;
     default:

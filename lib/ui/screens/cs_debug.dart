@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_archive/flutter_archive.dart';
@@ -11,10 +10,9 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:ppp/data/model/slides/chart_slide.dart';
-import 'package:ppp/data/model/slides/donut_slide.dart';
-import 'package:ppp/data/model/slides/funnel_slide.dart';
+import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:provider/provider.dart';
@@ -27,147 +25,153 @@ class CsDebugScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        actions: <Widget>[
-          IconButton(
-              icon: Icon(Icons.exposure_plus_1),
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CsDebugScreen1(),
-                    ));
-              }),
-          IconButton(
-              icon: Icon(Icons.exposure_plus_2),
-              onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CsDebugScreen2(),
-                    ));
-              }),
-        ],
-      ),
+//        actions: <Widget>[
+//          IconButton(
+//              icon: Icon(Icons.exposure_plus_1),
+//              onPressed: () {
+//                Navigator.push(
+//                    context,
+//                    MaterialPageRoute(
+//                      builder: (context) => CsDebugScreen1(),
+//                    ));
+//              }),
+//          IconButton(
+//              icon: Icon(Icons.exposure_plus_2),
+//              onPressed: () {
+//                Navigator.push(
+//                    context,
+//                    MaterialPageRoute(
+//                      builder: (context) => CsDebugScreen2(),
+//                    ));
+//              }),
+//        ],
+          ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Padding(
               padding: const EdgeInsets.all(12.0),
-              child: Text('Debug Me! 🤪'),
+              child: Center(
+                child: Text(
+                  '🤪 Debug Me! 🤪',
+                  textScaleFactor: 2.0,
+//                textAlign: TextAlign.center,
+                ),
+              ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: Text('A Few Buttons for Demo data...'),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                RaisedButton(
-                    onPressed: () async {
-                      final briefs = await repository.allBriefings();
-                      if (briefs.length > 0) {
-                        final briefingId = briefs[
-                                Random(DateTime.now().millisecondsSinceEpoch)
-                                    .nextInt(briefs.length)]
-                            .id;
-                        await repository.addSlideForBriefing(
-                            briefingId, SlideType.Text, 'new text slide', null);
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Text('text')),
-                RaisedButton(
-                    onPressed: () async {
-                      final briefs = await repository.allBriefings();
-                      if (briefs.length > 0) {
-                        final briefingId = briefs[
-                                Random(DateTime.now().millisecondsSinceEpoch)
-                                    .nextInt(briefs.length)]
-                            .id;
-                        Slide s = await repository.addSlideForBriefing(
-                            briefingId, SlideType.Chart, 'new chart slide', '');
-
-                        if (s == null) {
-                          print('couldn\'t create slide');
-                        }
-
-//                        final ySeriesNames = ['Austria'];
-//                        final xAxisLabels = [
-//                          '2000',
-//                          '2005',
-//                          '2010',
-//                          '2015',
-//                          '2020'
-//                        ];
-//                        final ySeries = [
-//                          List<double>.generate(xAxisLabels.length,
-//                              (i) => (14.0 * pow(1.7, i)).toDouble()),
-//                        ];
-
-//                        await repository.updateSlideData(
-//                            s.id,
-//                            SlideData.chart(
-//                                xAxisLabels, ySeriesNames, ySeries));
-
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: Text('chart')),
-                RaisedButton(
-                    onPressed: () async {
-                      final briefings = await repository.allBriefings();
-                      if (briefings.isNotEmpty) {
-                        final slide = await repository.addSlideForBriefing(
-                            briefings.first.id,
-                            SlideType.Funnel,
-                            'Fun with -nel',
-                            null);
-                        print('added $slide');
-
-                        if (slide is FunnelSlide) {
-                          slide.addStep('Come to website', 5000);
-                          slide.addStep('Visit product page', 0.5);
-                          slide.addStep('Configure product', 0.25);
-                          slide.addStep('Add to cart', 0.75);
-                          slide.addStep(
-                              'Checkout and successful payment', 0.85);
-
-                          repository.updateSlideDataOf(slide);
-                        }
-                      }
-                    },
-                    child: Text('funnel')),
-              ],
-            ),
-            Text('some more debug actions...'),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                RaisedButton(
-                    onPressed: () => _renameAt2(context),
-                    child: Text('repair #3')),
-                RaisedButton(
-                    onPressed: () => _addChartData(repository),
-                    child: Text('chart w data')),
+//            Padding(
+//              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+//              child: Text('A Few Buttons for Demo data...'),
+//            ),
+//            Row(
+//              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//              children: <Widget>[
 //                RaisedButton(
-//                    onPressed: () => _addImageSlide(repository),
-//                    child: Text('imgs')),
-              ],
-            ),
-            Divider(),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: <Widget>[
-                OutlineButton(
-                    onPressed: () => _makeDonut(repository),
-                    child: Text('Replace slides in 1st Briefing with 1 donut')),
+//                    onPressed: () async {
+//                      final briefs = await repository.allBriefings();
+//                      if (briefs.length > 0) {
+//                        final briefingId = briefs[
+//                                Random(DateTime.now().millisecondsSinceEpoch)
+//                                    .nextInt(briefs.length)]
+//                            .id;
+//                        await repository.addSlideForBriefing(
+//                            briefingId, SlideType.Text, 'new text slide', null);
+//                        Navigator.pop(context);
+//                      }
+//                    },
+//                    child: Text('text')),
+//                RaisedButton(
+//                    onPressed: () async {
+//                      final briefs = await repository.allBriefings();
+//                      if (briefs.length > 0) {
+//                        final briefingId = briefs[
+//                                Random(DateTime.now().millisecondsSinceEpoch)
+//                                    .nextInt(briefs.length)]
+//                            .id;
+//                        Slide s = await repository.addSlideForBriefing(
+//                            briefingId, SlideType.Chart, 'new chart slide', '');
+//
+//                        if (s == null) {
+//                          print('couldn\'t create slide');
+//                        }
+//
+////                        final ySeriesNames = ['Austria'];
+////                        final xAxisLabels = [
+////                          '2000',
+////                          '2005',
+////                          '2010',
+////                          '2015',
+////                          '2020'
+////                        ];
+////                        final ySeries = [
+////                          List<double>.generate(xAxisLabels.length,
+////                              (i) => (14.0 * pow(1.7, i)).toDouble()),
+////                        ];
+//
+////                        await repository.updateSlideData(
+////                            s.id,
+////                            SlideData.chart(
+////                                xAxisLabels, ySeriesNames, ySeries));
+//
+//                        Navigator.pop(context);
+//                      }
+//                    },
+//                    child: Text('chart')),
+//                RaisedButton(
+//                    onPressed: () async {
+//                      final briefings = await repository.allBriefings();
+//                      if (briefings.isNotEmpty) {
+//                        final slide = await repository.addSlideForBriefing(
+//                            briefings.first.id,
+//                            SlideType.Funnel,
+//                            'Fun with -nel',
+//                            null);
+//                        print('added $slide');
+//
+//                        if (slide is FunnelSlide) {
+//                          slide.addStep('Come to website', 5000);
+//                          slide.addStep('Visit product page', 0.5);
+//                          slide.addStep('Configure product', 0.25);
+//                          slide.addStep('Add to cart', 0.75);
+//                          slide.addStep(
+//                              'Checkout and successful payment', 0.85);
+//
+//                          repository.updateSlideDataOf(slide);
+//                        }
+//                      }
+//                    },
+//                    child: Text('funnel')),
+//              ],
+//            ),
+//            Text('some more debug actions...'),
+//            Row(
+//              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//              children: <Widget>[
+//                RaisedButton(
+//                    onPressed: () => _renameAt2(context),
+//                    child: Text('repair #3')),
+//                RaisedButton(
+//                    onPressed: () => _addChartData(repository),
+//                    child: Text('chart w data')),
+////                RaisedButton(
+////                    onPressed: () => _addImageSlide(repository),
+////                    child: Text('imgs')),
+//              ],
+//            ),
+//            Divider(),
+//            Row(
+//              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//              children: <Widget>[
 //                OutlineButton(
-//                  onPressed: () => _tryCloud(),
-//                  child: Text('cloud...'),
-//                ),
-              ],
-            ),
+//                    onPressed: () => _makeDonut(repository),
+//                    child: Text('Replace slides in 1st Briefing with 1 donut')),
+////                OutlineButton(
+////                  onPressed: () => _tryCloud(),
+////                  child: Text('cloud...'),
+////                ),
+//              ],
+//            ),
             Divider(),
             Text('Dropbox'),
             Wrap(
@@ -184,11 +188,96 @@ class CsDebugScreen extends StatelessWidget {
             Divider(),
             Row(
               children: <Widget>[
-                MaterialButton(
-                  onPressed: () => _mailBackup(repository),
-                  child: Text('mail backup'),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: MaterialButton(
+                    elevation: 8.0,
+                    color: ColorPalette.cheatSheet5,
+                    onPressed: () => _mailBackup(repository),
+                    child: Text('mail backup',
+                        style: TextStyle(color: Colors.white)),
+                  ),
+                ),
+                Flexible(
+                  child: Text(
+                    'this should open your default email app to send a zip file containing the repo\'s data',
+                    maxLines: 3,
+                  ),
                 ),
               ],
+            ),
+            Divider(),
+            Row(
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: MaterialButton(
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final slide = await repository.addSlideForBriefing(
+                            briefings.first.id,
+                            SlideType.Checklist,
+                            'Che(e)cky List',
+                            null);
+                        print('added $slide');
+                        if (slide is ChecklistSlide) {
+                          slide.add('Do some thinking');
+                          slide.add('Change your mind');
+                          slide.toggleCheckedAt(1);
+                          slide.add('Change mind - again');
+                          slide.add('Think some more');
+                          slide.add('Come to a conclusion');
+                          repository.updateSlideDataOf(slide);
+                        }
+                      }
+                      Navigator.pop(context);
+                    },
+                    color: ColorPalette.cheatSheet7,
+                    child: Text('Checklist'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: MaterialButton(
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final slide = await repository.addSlideForBriefing(
+                            briefings.first.id,
+                            SlideType.Personas,
+                            'who is who',
+                            null);
+                        print('added $slide');
+                        if (slide is PersonasSlide) {
+                          slide.addPersona(1, 'Ivan the Ignorant',
+                              'He never listens to anyone. Doesn\'t take advice. Thinks he knows everything he needs, and does not need anything else.');
+                          slide.addPersona(
+                              2, 'Beate the Bitch', 'Her name says it all....');
+                          slide.addPersona(6, 'Simon the Silent', '🤐');
+                          repository.updateSlideDataOf(slide);
+                        }
+                      }
+                      Navigator.pop(context);
+                    },
+                    color: ColorPalette.cheatSheet7,
+                    child: Text('Personas'),
+                  ),
+                ),
+              ],
+            ),
+            Divider(),
+            Wrap(
+              children: allPersonas
+                  .map((p) => Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Icon(
+                          p,
+                          size: 64.0,
+                          color: ColorPalette.primaryTextColor,
+                        ),
+                      ))
+                  .toList(),
             ),
             //_testReorderingUsing(repository),
           ],
@@ -351,131 +440,131 @@ class CsDebugScreen extends StatelessWidget {
 ////    }
 //  }
 
-  _makeDonut(Repository repo) async {
-    final briefings = await repo.allBriefings();
-    if (briefings.isEmpty) return;
-    final briefing = briefings.first;
-    for (Slide slide in await repo.getAllSlidesForBriefing(briefing.id)) {
-      repo.deleteSlide(slide);
-    }
-    final slide = await repo.addSlideForBriefing(
-        briefing.id,
-        SlideType.Donut,
-        'DoNut',
-        'Flights in EUROCONTROL airspace.\n\nThis is the total number of flights as seen by eurocontrol.int on July 16th. Mind you, this is after the full grounding/shutdown of quite a few carriers.\n\nIt will be years until this recovers to 2019 levels.');
-    if (slide is DonutSlide) {
-      while (slide.numberOfSlices > 0) {
-        slide.deleteSliceAt(index: 0);
-      }
-
-      slide.addSlice(name: 'Air France or whatever it is called', value: 374);
-      slide.addSlice(name: 'Easyjet', value: 374);
-      slide.addSlice(name: 'Lufthansa', value: 411);
-      slide.addSlice(name: 'Ryanair', value: 855);
-      slide.addSlice(name: 'SAS', value: 306);
-      slide.addSlice(name: 'Turkish', value: 613);
-      slide.addSlice(name: 'Vueling', value: 270);
-      slide.addSlice(name: 'Wideroe', value: 294);
-      slide.addSlice(name: 'Wizz Air', value: 448);
-      slide.addSlice(name: 'others', value: 2293.747);
-//      slide.addSlice(name: 'Pegasus', value: 251);
-//      slide.addSlice(name: 'others', value: 2043);
-
-//      print('add sleep...');
-//      slide.addSlice(name: 'sleep', value: 6.5);
-//      slide.deleteSliceAt(index: 1);
-//      slide.addSlice(name: 'be serious', value: 0.3);
-//      slide.renameSliceAt(index: 0, to: '\'at\' work');
-//      slide.changeValueAt(index: 0, to: slide.slices[0].value * 0.8);
-      final success = await repo.updateSlideDataOf(slide);
-      print('succes ? $success');
-    }
-  }
-
-  _addChartData(Repository repository) async {
-    final briefings = await repository.allBriefings();
-    if (briefings.isNotEmpty) {
-      final briefing = briefings.first;
-      final slides = await repository.getAllSlidesForBriefing(briefing.id);
-      for (var slide in slides) {
-        print('slide: $slide');
-        if (slide.type == SlideType.Chart) {
-          final chartSlide = slide as ChartSlide;
-
-          while (chartSlide.numberOfSeries > 0) {
-            chartSlide.removeSeriesAt(0);
-          }
-          while (chartSlide.numberOfXLabels > 0) {
-            chartSlide.removeXAt(0);
-          }
-          print('removed all data');
-
-          chartSlide.addSeries('productivity');
-          ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
-              .forEach((e) => chartSlide.addX(e));
-          chartSlide.setValue(seriesIndex: 0, xIndex: 0, value: 2.1);
-          chartSlide.setValue(seriesIndex: 0, xIndex: 1, value: 10.2);
-          chartSlide.setValue(seriesIndex: 0, xIndex: 2, value: 6.3);
-          chartSlide.setValue(seriesIndex: 0, xIndex: 3, value: 22.4);
-          chartSlide.setValue(seriesIndex: 0, xIndex: 4, value: 8.5);
-          chartSlide.setValue(seriesIndex: 0, xIndex: 5, value: 2.6);
-          chartSlide.setValue(seriesIndex: 0, xIndex: 6, value: 1.7);
-
-          repository.updateSlideDataOf(chartSlide);
-          return;
-        }
-      }
-    }
-  }
-
-//  _addImageSlide(Repository repository) async {
+//  _makeDonut(Repository repo) async {
+//    final briefings = await repo.allBriefings();
+//    if (briefings.isEmpty) return;
+//    final briefing = briefings.first;
+//    for (Slide slide in await repo.getAllSlidesForBriefing(briefing.id)) {
+//      repo.deleteSlide(slide);
+//    }
+//    final slide = await repo.addSlideForBriefing(
+//        briefing.id,
+//        SlideType.Donut,
+//        'DoNut',
+//        'Flights in EUROCONTROL airspace.\n\nThis is the total number of flights as seen by eurocontrol.int on July 16th. Mind you, this is after the full grounding/shutdown of quite a few carriers.\n\nIt will be years until this recovers to 2019 levels.');
+//    if (slide is DonutSlide) {
+//      while (slide.numberOfSlices > 0) {
+//        slide.deleteSliceAt(index: 0);
+//      }
+//
+//      slide.addSlice(name: 'Air France or whatever it is called', value: 374);
+//      slide.addSlice(name: 'Easyjet', value: 374);
+//      slide.addSlice(name: 'Lufthansa', value: 411);
+//      slide.addSlice(name: 'Ryanair', value: 855);
+//      slide.addSlice(name: 'SAS', value: 306);
+//      slide.addSlice(name: 'Turkish', value: 613);
+//      slide.addSlice(name: 'Vueling', value: 270);
+//      slide.addSlice(name: 'Wideroe', value: 294);
+//      slide.addSlice(name: 'Wizz Air', value: 448);
+//      slide.addSlice(name: 'others', value: 2293.747);
+////      slide.addSlice(name: 'Pegasus', value: 251);
+////      slide.addSlice(name: 'others', value: 2043);
+//
+////      print('add sleep...');
+////      slide.addSlice(name: 'sleep', value: 6.5);
+////      slide.deleteSliceAt(index: 1);
+////      slide.addSlice(name: 'be serious', value: 0.3);
+////      slide.renameSliceAt(index: 0, to: '\'at\' work');
+////      slide.changeValueAt(index: 0, to: slide.slices[0].value * 0.8);
+//      final success = await repo.updateSlideDataOf(slide);
+//      print('succes ? $success');
+//    }
+//  }
+//
+//  _addChartData(Repository repository) async {
 //    final briefings = await repository.allBriefings();
 //    if (briefings.isNotEmpty) {
 //      final briefing = briefings.first;
 //      final slides = await repository.getAllSlidesForBriefing(briefing.id);
-//      bool foundImage =
-//          slides.any((element) => element.type == SlideType.Images);
-////      print('have image slide? $foundImage');
-//      if (!foundImage) {
-//        final slide = await repository.addSlideForBriefing(
-//            briefing.id, SlideType.Images, 'new images slide', '');
-//        print('new slide has id ${slide.id}');
-//      }
-//      for (Slide slide in slides) {
-////        print('slide id ${slide.id} has type ${slide.type}');
-////        print(slide);
-//        if (slide is ImagesSlide) {
-//          final list = slide.images;
-//          print('we have ${list.length} images here.');
-//          if (list.isEmpty) {
-//            final imagePicker = ImagePicker();
-//            final pickedFile =
-//                await imagePicker.getImage(source: ImageSource.gallery);
-//            print('pickedFile = $pickedFile');
-//            if (pickedFile != null) {
-//              slide.addImage(
-//                  image: File(pickedFile.path), description: 'some image');
-//              repository.updateSlideDataOf(slide);
-//            }
-//          } else {
-//            for (ImageWithDescription iwd in list) {
-//              print(iwd);
-//            }
+//      for (var slide in slides) {
+//        print('slide: $slide');
+//        if (slide.type == SlideType.Chart) {
+//          final chartSlide = slide as ChartSlide;
+//
+//          while (chartSlide.numberOfSeries > 0) {
+//            chartSlide.removeSeriesAt(0);
 //          }
+//          while (chartSlide.numberOfXLabels > 0) {
+//            chartSlide.removeXAt(0);
+//          }
+//          print('removed all data');
+//
+//          chartSlide.addSeries('productivity');
+//          ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+//              .forEach((e) => chartSlide.addX(e));
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 0, value: 2.1);
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 1, value: 10.2);
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 2, value: 6.3);
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 3, value: 22.4);
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 4, value: 8.5);
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 5, value: 2.6);
+//          chartSlide.setValue(seriesIndex: 0, xIndex: 6, value: 1.7);
+//
+//          repository.updateSlideDataOf(chartSlide);
+//          return;
 //        }
 //      }
 //    }
 //  }
-
-  _renameAt2(BuildContext context) {
-    final repo = Provider.of<Repository>(context, listen: false);
-    repo.getAllSlidesForBriefing(3).then((slides) {
-      print('we have ${slides.length} slides');
-      for (final i in List<int>.generate(slides.length, (index) => index)) {
-        repo.renameSlide(slides[i], 'slide #$i');
-      }
-    });
-  }
+//
+////  _addImageSlide(Repository repository) async {
+////    final briefings = await repository.allBriefings();
+////    if (briefings.isNotEmpty) {
+////      final briefing = briefings.first;
+////      final slides = await repository.getAllSlidesForBriefing(briefing.id);
+////      bool foundImage =
+////          slides.any((element) => element.type == SlideType.Images);
+//////      print('have image slide? $foundImage');
+////      if (!foundImage) {
+////        final slide = await repository.addSlideForBriefing(
+////            briefing.id, SlideType.Images, 'new images slide', '');
+////        print('new slide has id ${slide.id}');
+////      }
+////      for (Slide slide in slides) {
+//////        print('slide id ${slide.id} has type ${slide.type}');
+//////        print(slide);
+////        if (slide is ImagesSlide) {
+////          final list = slide.images;
+////          print('we have ${list.length} images here.');
+////          if (list.isEmpty) {
+////            final imagePicker = ImagePicker();
+////            final pickedFile =
+////                await imagePicker.getImage(source: ImageSource.gallery);
+////            print('pickedFile = $pickedFile');
+////            if (pickedFile != null) {
+////              slide.addImage(
+////                  image: File(pickedFile.path), description: 'some image');
+////              repository.updateSlideDataOf(slide);
+////            }
+////          } else {
+////            for (ImageWithDescription iwd in list) {
+////              print(iwd);
+////            }
+////          }
+////        }
+////      }
+////    }
+////  }
+//
+//  _renameAt2(BuildContext context) {
+//    final repo = Provider.of<Repository>(context, listen: false);
+//    repo.getAllSlidesForBriefing(3).then((slides) {
+//      print('we have ${slides.length} slides');
+//      for (final i in List<int>.generate(slides.length, (index) => index)) {
+//        repo.renameSlide(slides[i], 'slide #$i');
+//      }
+//    });
+//  }
 }
 
 class SfChartData {
