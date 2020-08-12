@@ -31,6 +31,10 @@ class FunnelSlide extends Slide {
       ? List.generate(numberOfSteps,
           (i) => FunnelValueHolder(data.xAxisLabels[i], data.ySeries[0][i]))
       : [];
+
+  @override
+  // TODO: implement editHint
+  String get editHint => 'REFACTOR THIS!';
 }
 
 class FunnelValueHolder {

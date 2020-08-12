@@ -2,17 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
-    // TODO: implement buildEditWidget
-    return ErrorContainer('EditWidget for type Funnel not yet implemented');
+    if (slide is FunnelSlide) {
+      return EntryTable(
+          minimumNumberOfDataColumns: 1,
+          maximumNumberOfDataColumns: 1,
+          slide: slide,
+          seriesNameGetter: () => ['Estimate'],
+          valuesGetter: () => slide.steps
+              .map((e) => ChartValuesHolder(e.name, [e.estimate]))
+              .toList(),
+          valueSetter: (_, index, estimate) =>
+              slide.setEstimateAt(index, estimate),
+          xRenamer: (index, name) => slide.setNameAt(index, name),
+          xRemover: (index) => slide.removeStepAt(index),
+          xAdder: (name) => slide.addStep(name, 0.0),
+          seriesRemover: null,
+          seriesAdder: null);
+    }
+    return ErrorContainer('Slide is not of type Funnel');
   }
 
   @override
