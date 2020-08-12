@@ -4,20 +4,21 @@ import 'package:json_annotation/json_annotation.dart' as j;
 part 'slide.g.dart';
 
 enum SlideType {
-  Text, //
-  Chart, //
-  Checklist, //
-  Timeline, //
-  Donut, //
-  Images, //
-  Table, //
+  // and their status with respect to data model / database
+  Text, // done
+  Chart, // done
+  Checklist, // done
+  Timeline, // done
+  Donut, // done
+  Images, // done
+  Table, // done
   Bars, // ??? not in the XD
-  SwotAnalysis,
-  BusinessIdeaPlan,
-  MinimumViableProduct, //
-  Personas, //
-  Funnel, //
-  Journey,
+  SwotAnalysis, // done
+  BusinessIdeaPlan, // needs more info from OO, but trivial
+  MinimumViableProduct, // done
+  Personas, // done
+  Funnel, // done
+  Journey, // needs more info from OO, but trivial
 }
 
 @j.JsonSerializable()
