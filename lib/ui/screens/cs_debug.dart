@@ -365,6 +365,7 @@ class CsDebugScreen extends StatelessWidget {
                     },
                     child: Text('SWOT'),
                   ),
+                  Divider(),
                 ],
               ),
             ),
