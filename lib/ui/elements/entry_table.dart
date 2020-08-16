@@ -8,7 +8,6 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/value_holder.dart';
-import 'package:ppp/ui/elements/name_and_content_frame.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
@@ -112,24 +111,21 @@ class _EntryTableState extends State<EntryTable> {
 
   @override
   Widget build(BuildContext context) {
-    return NameAndContentFrame(
-      slide: widget.slide,
-      child: Column(
-        children: [
-          _buildAddSeriesButtonRow(),
-          Stack(
-            children: [
-              _buildColumnSeparators(),
-              Column(
-                children: [
-                  _buildTableHeader(),
-                  _buildTableRows(),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      children: [
+        _buildAddSeriesButtonRow(),
+        Stack(
+          children: [
+            _buildColumnSeparators(),
+            Column(
+              children: [
+                _buildTableHeader(),
+                _buildTableRows(),
+              ],
+            ),
+          ],
+        ),
+      ],
     );
   }
 
