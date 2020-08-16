@@ -142,7 +142,8 @@ class _EntryTableState extends State<EntryTable> {
               background: PppDismissibleBackground(),
               key: UniqueKey(),
               child: EntryRow(
-                entryTable: widget,
+                minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
+                maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
                 rowValueHolder: rowValueHolders[index],
               ),
             );
@@ -344,7 +345,8 @@ class _EntryTableState extends State<EntryTable> {
     return Column(
       children: [
         EntryRow(
-          entryTable: widget,
+          minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
+          maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
           key: UniqueKey(),
           rowValueHolder: headerValueHolder,
           isHeader: true,
@@ -359,13 +361,15 @@ class _EntryTableState extends State<EntryTable> {
 }
 
 class EntryRow extends StatefulWidget {
-  final EntryTable entryTable;
+  final int minimumNumberOfDataColumns;
+  final int maximumNumberOfDataColumns;
   final RowValueHolder rowValueHolder;
   final bool isHeader;
   final Key key;
 
   EntryRow({
-    @required this.entryTable,
+    @required this.minimumNumberOfDataColumns,
+    @required this.maximumNumberOfDataColumns,
     @required this.rowValueHolder,
     this.key,
     this.isHeader = false,
@@ -420,15 +424,13 @@ class _EntryRowState extends State<EntryRow> {
       listOfWidgets.add(_buildValue(index, value));
     });
 
-    if (listOfWidgets.length <= widget.entryTable.minimumNumberOfDataColumns) {
+    if (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
       // if the list of widgets is less than 3, let's fill up until we have 3
       // so we have always at least 3 columns
-      while (listOfWidgets.length <=
-          widget.entryTable.minimumNumberOfDataColumns) {
+      while (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
         listOfWidgets.add(Expanded(child: Container()));
       }
-    } else if (listOfWidgets.length <=
-        widget.entryTable.maximumNumberOfDataColumns) {
+    } else if (listOfWidgets.length <= widget.maximumNumberOfDataColumns) {
       // in other cases where we still have not reached the max number of series,
       // we add 1 column so we can let the user enter more series
       listOfWidgets.add(Expanded(child: Container()));

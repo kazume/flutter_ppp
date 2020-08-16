@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -9,6 +7,7 @@ import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
+import 'package:ppp/ui/elements/name_and_content_frame.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -17,22 +16,25 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     if (slide is DonutSlide) {
-      return EntryTable(
-          minimumNumberOfDataColumns: 1,
-          maximumNumberOfDataColumns: 1,
-          slide: slide,
-          seriesNameGetter: () => ['values'],
-          valuesGetter: () => slide.slices
-              .map((e) => ChartValuesHolder(e.name, [e.value]))
-              .toList(),
-          valueSetter: (_, index, value) =>
-              slide.changeValueAt(index: index, to: value),
-          xRenamer: (index, label) =>
-              slide.renameSliceAt(index: index, to: label),
-          xRemover: (index) => slide.deleteSliceAt(index: index),
-          xAdder: (label) => slide.addSlice(name: label, value: 0.0),
-          seriesRemover: null,
-          seriesAdder: null);
+      return NameAndContentFrame(
+        slide: slide,
+        child: EntryTable(
+            minimumNumberOfDataColumns: 1,
+            maximumNumberOfDataColumns: 1,
+            slide: slide,
+            seriesNameGetter: () => ['values'],
+            valuesGetter: () => slide.slices
+                .map((e) => ChartValuesHolder(e.name, [e.value]))
+                .toList(),
+            valueSetter: (_, index, value) =>
+                slide.changeValueAt(index: index, to: value),
+            xRenamer: (index, label) =>
+                slide.renameSliceAt(index: index, to: label),
+            xRemover: (index) => slide.deleteSliceAt(index: index),
+            xAdder: (label) => slide.addSlice(name: label, value: 0.0),
+            seriesRemover: null,
+            seriesAdder: null),
+      );
     }
     return ErrorContainer('Slide is not of type DonutSlide');
   }
