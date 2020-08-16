@@ -19,21 +19,18 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
       return NameAndContentFrame(
         slide: slide,
         child: EntryTable(
-            minimumNumberOfDataColumns: 1,
-            maximumNumberOfDataColumns: 1,
-            slide: slide,
-            seriesNameGetter: () => ['values'],
-            valuesGetter: () => slide.slices
-                .map((e) => ChartValuesHolder(e.name, [e.value]))
-                .toList(),
-            valueSetter: (_, index, value) =>
-                slide.changeValueAt(index: index, to: value),
-            xRenamer: (index, label) =>
-                slide.renameSliceAt(index: index, to: label),
-            xRemover: (index) => slide.deleteSliceAt(index: index),
-            xAdder: (label) => slide.addSlice(name: label, value: 0.0),
-            seriesRemover: null,
-            seriesAdder: null),
+          slide: slide,
+          seriesNameGetter: () => ['values'],
+          valuesGetter: () => slide.slices
+              .map((e) => ChartValuesHolder(e.name, [e.value]))
+              .toList(),
+          valueSetter: (_, index, value) =>
+              slide.changeValueAt(index: index, to: value),
+          xRenamer: (index, label) =>
+              slide.renameSliceAt(index: index, to: label),
+          xRemover: (index) => slide.deleteSliceAt(index: index),
+          xAdder: (label) => slide.addSlice(name: label, value: 0.0),
+        ),
       );
     }
     return ErrorContainer('Slide is not of type DonutSlide');

@@ -30,18 +30,18 @@ class EntryTable extends StatefulWidget {
   final void Function(String name) seriesAdder;
 
   EntryTable({
-    @required this.minimumNumberOfDataColumns,
-    @required this.maximumNumberOfDataColumns,
     @required this.slide,
     @required this.seriesNameGetter,
     @required this.valuesGetter,
-    this.seriesRenamer,
     @required this.valueSetter,
     @required this.xRenamer,
     @required this.xRemover,
     @required this.xAdder,
-    @required this.seriesRemover,
-    @required this.seriesAdder,
+    this.minimumNumberOfDataColumns = 1,
+    this.maximumNumberOfDataColumns = 1,
+    this.seriesRemover,
+    this.seriesAdder,
+    this.seriesRenamer,
   });
 
   @override
