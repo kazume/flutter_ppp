@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+
+class LabeledStrings extends LabeledValues<String> {
+  LabeledStrings({
+    String label = 'label',
+    List<String> strings,
+  }) : super(label, strings);
+
+  LabeledNumbers toLabeledNumbers() {
+    final numbers = List<num>();
+    _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
+    return LabeledNumbers(
+      label: _label,
+      numbers: numbers,
+    );
+  }
+}
+
+class LabeledNumbers extends LabeledValues<num> {
+  LabeledNumbers({
+    String label = 'label',
+    List<num> numbers,
+  }) : super(label, numbers);
+
+  LabeledStrings toLabeledStrings() {
+    final strings = List<String>();
+    _values.forEach((num) => strings.add(num.toString()));
+    return LabeledStrings(
+      label: _label,
+      strings: strings,
+    );
+  }
+}
+
+abstract class LabeledValues<T> with ChangeNotifier {
+  String _label;
+  final _values = List<T>();
+
+  LabeledValues(String label, List<T> values) {
+    _label = label;
+    if (values != null) {
+      _values.addAll(values);
+    }
+  }
+
+  String get label => _label;
+
+  set label(String newLabel) {
+    _label = newLabel;
+      notifyListeners();
+  }
+
+  List<T> get values => _values;
+
+  set values(List<T> newValues) {
+    _values.clear();
+    if (newValues != null) {
+      _values.addAll(newValues);
+    }
+    notifyListeners();
+  }
+
+  void setValueAt(int index, T value) {
+    _values[index] = value;
+    notifyListeners();
+  }
+
+  void addValue(T value) {
+    _values.add(value);
+    notifyListeners();
+  }
+
+  void removeValueAt(int index) {
+    _values.removeAt(index);
+    notifyListeners();
+  }
+
+  @override
+  String toString() {
+    StringBuffer sb = StringBuffer('ValueHolder:\n');
+    sb.write('$label');
+    values.forEach((value) => sb.write(' | $value'));
+    return sb.toString();
+  }
+}

@@ -1,23 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart' show Slide;
 import 'package:ppp/data/model/slides/chart_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
-import 'package:ppp/ui/common/spacers.dart';
-import 'package:ppp/ui/common/value_holder.dart';
-import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
-import 'package:ppp/ui/elements/name_and_content_frame.dart';
-import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
+import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
-import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 const maximumNumberOfSeries = 3;
@@ -27,23 +18,30 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     if (slide is ChartSlide) {
-      return EntryTable(
-        minimumNumberOfDataColumns: 2,
-        maximumNumberOfDataColumns: 3,
+      return EditableNameAndContentFrame(
         slide: slide,
-        seriesNameGetter: () => slide.seriesLabels,
-        seriesRenamer: (index, name) => slide.renameSeriesAt(index, name),
-        valuesGetter: () => slide.chartValues,
-        valueSetter: (series, index, value) {
-          slide.setValue(seriesIndex: series, xIndex: index, value: value);
-        },
-        xRenamer: (index, label) {
-          slide.renameXAt(index, label);
-        },
-        xRemover: (index) => slide.removeXAt(index),
-        xAdder: (name) => slide.addX(name),
-        seriesAdder: (name) => slide.addSeries(name),
-        seriesRemover: (index) => slide.removeSeriesAt(index),
+        child: EntryTable(
+          minimumNumberOfDataColumns: 2,
+          maximumNumberOfDataColumns: 2,
+          slide: slide,
+          initialSeriesNames: slide.seriesLabels,
+          initialValues: slide.chartValues,
+          onSetValue: (series, index, value) {
+            slide.setValue(
+              seriesIndex: series,
+              xIndex: index,
+              value: value,
+            );
+          },
+          onAddX: (name) => slide.addX(name),
+          onRenameX: (index, label) {
+            slide.renameXAt(index, label);
+          },
+          onRemoveX: (index) => slide.removeXAt(index),
+          onAddSeries: (name) => slide.addSeries(name),
+          onRenameSeries: (index, name) => slide.renameSeriesAt(index, name),
+          onRemoveSeries: (index) => slide.removeSeriesAt(index),
+        ),
       );
     }
     return ErrorContainer('Slide is not of type ChartSlide');
@@ -87,30 +85,15 @@ class ChartSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: kHorizontalContentPadding,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              chartSlide.name?.toUpperCase() ?? 'unexpected',
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.primaryTextColor,
-              ),
-            ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            AspectRatio(
-              aspectRatio: 1.5,
-              child: SfCartesianChart(
-                primaryXAxis: CategoryAxis(
-                  //majorTickLines: MajorTickLines(width: 0.0),
-                  majorGridLines: MajorGridLines(width: 0.0),
-                ),
+    return NameAndContentFrame(
+      slide: chartSlide,
+      child: AspectRatio(
+        aspectRatio: 1.5,
+        child: SfCartesianChart(
+          primaryXAxis: CategoryAxis(
+            //majorTickLines: MajorTickLines(width: 0.0),
+            majorGridLines: MajorGridLines(width: 0.0),
+          ),
 
 //                //*** below here ist the simple way of 'just' mapping
 //                series: chartSlide.seriesSource
@@ -123,50 +106,38 @@ class ChartSlideWidget extends StatelessWidget {
 
 //                //*** below some values are changed per series, as we have access
 //                //    to the index :-)
-                series: List.generate(
-                  chartSlide.seriesSource.length,
-                  (i) {
-                    final series = chartSlide.seriesSource[i];
-                    return SplineSeries(
-                      name: series.name,
-                      dataSource: series.dataSource,
-                      xValueMapper: series.xValueMapper,
-                      yValueMapper: series.yValueMapper,
-                      //dashArray: [10.0, 5.0, 2.0, 5.0],
-                      markerSettings: MarkerSettings(
-                        isVisible: false,
-                        //height: 10.0,
-                        //width: 10.0,
-                      ),
-                      color: ColorPalette.newChartColors[i],
-                      //width: (i * 2.0) + 1.0,
-                      legendIconType: LegendIconType.circle,
-                      //LegendIconType.values[i],
-                      enableTooltip: true,
-                    );
-                  },
+          series: List.generate(
+            chartSlide.seriesSource.length,
+            (i) {
+              final series = chartSlide.seriesSource[i];
+              return SplineSeries(
+                name: series.name,
+                dataSource: series.dataSource,
+                xValueMapper: series.xValueMapper,
+                yValueMapper: series.yValueMapper,
+                //dashArray: [10.0, 5.0, 2.0, 5.0],
+                markerSettings: MarkerSettings(
+                  isVisible: false,
+                  //height: 10.0,
+                  //width: 10.0,
                 ),
-                legend: Legend(
-                  isVisible: true,
-                  itemPadding: 10.0,
-                  position: LegendPosition.bottom,
-                  overflowMode: LegendItemOverflowMode.wrap,
-                ),
-                tooltipBehavior: TooltipBehavior(
-                  enable: true,
-                ),
-              ),
-            ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            Text(
-              chartSlide.content ?? I18n.of(context).defaultChartSlideContent,
-              style: GoogleFonts.roboto(
-                fontSize: 13.0,
-                color: ColorPalette.secondaryTextColor,
-                height: 2.5,
-              ),
-            ),
-          ],
+                color: ColorPalette.newChartColors[i],
+                //width: (i * 2.0) + 1.0,
+                legendIconType: LegendIconType.circle,
+                //LegendIconType.values[i],
+                enableTooltip: true,
+              );
+            },
+          ),
+          legend: Legend(
+            isVisible: true,
+            itemPadding: 10.0,
+            position: LegendPosition.bottom,
+            overflowMode: LegendItemOverflowMode.wrap,
+          ),
+          tooltipBehavior: TooltipBehavior(
+            enable: true,
+          ),
         ),
       ),
     );

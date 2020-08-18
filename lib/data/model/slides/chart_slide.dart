@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/ui/common/labeled_values.dart';
 
 class ChartSlide extends Slide {
   ChartSlide(
@@ -11,6 +12,7 @@ class ChartSlide extends Slide {
   String get editHint => 'tap & type, swipe to delete';
 
   int get numberOfSeries => data?.hasChart == true ? data.ySeries.length : 0;
+
   int get numberOfXLabels =>
       data?.hasChart == true ? data.xAxisLabels.length : 0;
 
@@ -19,14 +21,14 @@ class ChartSlide extends Slide {
 
   List<String> get xLabels => (numberOfXLabels > 0) ? data.xAxisLabels : [];
 
-  List<ChartValuesHolder> get chartValues => List.generate(
+  List<LabeledNumbers> get chartValues => List.generate(
         numberOfXLabels,
         (i) {
           final yValues = List.generate(
             numberOfSeries,
             (j) => valueAt(x: i, series: j),
           );
-          return ChartValuesHolder(xLabels[i], yValues);
+          return LabeledNumbers(label: xLabels[i], numbers: yValues);
         },
       );
 
@@ -40,10 +42,15 @@ class ChartSlide extends Slide {
   }
 
   void addX(String xLabel) => data.addX(xLabel);
+
   void removeXAt(int index) => data.removeX(index);
+
   void renameXAt(int index, String label) => data.renameX(index, label);
+
   void addSeries(String name) => data.addSeries(name);
+
   void removeSeriesAt(int index) => data.removeSeries(index);
+
   void renameSeriesAt(int index, String name) => data.renameSeries(index, name);
 
   void setValue(
@@ -58,12 +65,12 @@ class ChartSlide extends Slide {
           data.ySeriesNames[i], data.ySeries[i], data.xAxisLabels));
 }
 
-class ChartValuesHolder {
-  final String x;
-  final List<num> y;
-
-  ChartValuesHolder(this.x, this.y);
-}
+//class ChartValuesHolder {
+//  final String x;
+//  final List<num> y;
+//
+//  ChartValuesHolder(this.x, this.y);
+//}
 
 class ChartSeriesSourceData {
   final String name;
@@ -73,5 +80,6 @@ class ChartSeriesSourceData {
   ChartSeriesSourceData(this.name, this.dataSource, this.x);
 
   String xValueMapper(double value, int position) => x[position];
+
   num yValueMapper(double value, int position) => value;
 }

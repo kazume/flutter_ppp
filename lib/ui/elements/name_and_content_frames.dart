@@ -11,20 +11,68 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
 
-class NameAndContentFrame extends StatefulWidget {
+class NameAndContentFrame extends StatelessWidget {
   final Slide slide;
   final Widget child;
 
-  NameAndContentFrame({
+  NameAndContentFrame({@required this.slide, this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              slide.name?.toUpperCase() ?? 'unexpected',
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.primaryTextColor,
+              ),
+            ),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            child != null
+                ? Column(
+                    children: [
+                      child,
+                      VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+                    ],
+                  )
+                : Container(),
+            Text(
+              slide.content ?? I18n.of(context).defaultTextSlideContent,
+              style: GoogleFonts.roboto(
+                fontSize: 13.0,
+                color: ColorPalette.secondaryTextColor,
+                height: 2.5,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class EditableNameAndContentFrame extends StatefulWidget {
+  final Slide slide;
+  final Widget child;
+
+  EditableNameAndContentFrame({
     @required this.slide,
     this.child,
   });
 
   @override
-  _NameAndContentFrameState createState() => _NameAndContentFrameState();
+  _EditableNameAndContentFrameState createState() =>
+      _EditableNameAndContentFrameState();
 }
 
-class _NameAndContentFrameState extends State<NameAndContentFrame> {
+class _EditableNameAndContentFrameState
+    extends State<EditableNameAndContentFrame> {
   Repository repository;
   final nameController = TextEditingController();
   final nameFocusNode = FocusNode();
@@ -81,9 +129,6 @@ class _NameAndContentFrameState extends State<NameAndContentFrame> {
               ),
               widget.child ?? Container(),
               VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-//              widget.child != null
-//                  ? VerticalSpacer(kVerticalSpaceBetweenNameAndContent)
-//                  : Container(),
               TextField(
                 decoration: InputDecoration.collapsed(
                   hintText: I18n.of(context).defaultTextSlideContent,

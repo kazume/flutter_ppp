@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/common/labeled_values.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
-import 'package:ppp/ui/elements/name_and_content_frame.dart';
+import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -16,20 +16,20 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     if (slide is DonutSlide) {
-      return NameAndContentFrame(
+      return EditableNameAndContentFrame(
         slide: slide,
         child: EntryTable(
           slide: slide,
-          seriesNameGetter: () => ['values'],
-          valuesGetter: () => slide.slices
-              .map((e) => ChartValuesHolder(e.name, [e.value]))
+          initialSeriesNames: ['values'],
+          initialValues: slide.slices
+              .map((e) => LabeledNumbers(label: e.name, numbers: [e.value]))
               .toList(),
-          valueSetter: (_, index, value) =>
+          onSetValue: (_, index, value) =>
               slide.changeValueAt(index: index, to: value),
-          xRenamer: (index, label) =>
+          onRenameX: (index, label) =>
               slide.renameSliceAt(index: index, to: label),
-          xRemover: (index) => slide.deleteSliceAt(index: index),
-          xAdder: (label) => slide.addSlice(name: label, value: 0.0),
+          onRemoveX: (index) => slide.deleteSliceAt(index: index),
+          onAddX: (label) => slide.addSlice(name: label, value: 0.0),
         ),
       );
     }
@@ -74,43 +74,36 @@ class DonutSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        AspectRatio(
-          aspectRatio: 1.5,
-          child: SfCircularChart(
-            series: [
-              DoughnutSeries(
-                dataSource: slide.slices,
-                xValueMapper: (data, _) => (data.name.length > 11)
-                    ? '${data.name.substring(0, 10)}…'
-                    : data.name,
-                yValueMapper: (data, _) => data.value,
-                pointColorMapper: (data, index) =>
-                    (index < ColorPalette.chartColors.length)
-                        ? ColorPalette.chartColors[index]
-                        : ColorPalette.accentColor,
-              ),
-            ],
-            tooltipBehavior: TooltipBehavior(
-              enable: true,
-              //format: 'point.y series.name',
+    return NameAndContentFrame(
+      slide: slide,
+      child: AspectRatio(
+        aspectRatio: 1.5,
+        child: SfCircularChart(
+          series: [
+            DoughnutSeries(
+              dataSource: slide.slices,
+              xValueMapper: (data, _) => (data.name.length > 11)
+                  ? '${data.name.substring(0, 10)}…'
+                  : data.name,
+              yValueMapper: (data, _) => data.value,
+              pointColorMapper: (data, index) =>
+                  (index < ColorPalette.chartColors.length)
+                      ? ColorPalette.chartColors[index]
+                      : ColorPalette.accentColor,
             ),
-            legend: Legend(
-              isVisible: true,
-              itemPadding: 7.0,
-              position: LegendPosition.right,
-              overflowMode: LegendItemOverflowMode.wrap,
-            ),
+          ],
+          tooltipBehavior: TooltipBehavior(
+            enable: true,
+            //format: 'point.y series.name',
+          ),
+          legend: Legend(
+            isVisible: true,
+            itemPadding: 7.0,
+            position: LegendPosition.right,
+            overflowMode: LegendItemOverflowMode.wrap,
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: SingleChildScrollView(
-            child: Text(slide.content ?? ''),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

@@ -47,7 +47,7 @@ class SlideScreenHeader extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    editHint,
+                    editHint ?? 'error',
                     style: GoogleFonts.roboto(fontSize: 11.0),
                   ),
                 ],
