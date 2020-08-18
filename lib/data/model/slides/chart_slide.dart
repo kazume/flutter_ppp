@@ -21,6 +21,8 @@ class ChartSlide extends Slide {
 
   List<String> get xLabels => (numberOfXLabels > 0) ? data.xAxisLabels : [];
 
+  // TODO: check if we want to keep using the ChartValueHolder or the general
+  //  LabeledNumbers class
   List<LabeledNumbers> get chartValues => List.generate(
         numberOfXLabels,
         (i) {

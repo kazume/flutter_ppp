@@ -18,21 +18,19 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
       return EditableNameAndContentFrame(
         slide: slide,
         child: EntryTable(
-            minimumNumberOfDataColumns: 1,
-            maximumNumberOfDataColumns: 1,
-            slide: slide,
-            initialSeriesNames: ['Estimate'],
-            initialValues: slide.steps
-                .map(
-                    (e) => LabeledNumbers(label: e.name, numbers: [e.estimate]))
-                .toList(),
-            onSetValue: (_, index, estimate) =>
-                slide.setEstimateAt(index, estimate),
-            onRenameX: (index, name) => slide.setNameAt(index, name),
-            onRemoveX: (index) => slide.removeStepAt(index),
-            onAddX: (name) => slide.addStep(name, 0.0),
-            onRemoveSeries: null,
-            onAddSeries: null),
+          minimumNumberOfDataColumns: 1,
+          maximumNumberOfDataColumns: 1,
+          slide: slide,
+          initialSeriesNames: ['Estimate'],
+          initialValues: slide.steps
+              .map((e) => LabeledNumbers(label: e.name, numbers: [e.estimate]))
+              .toList(),
+          onSetValue: (_, index, estimate) =>
+              slide.setEstimateAt(index, estimate),
+          onRenameX: (index, name) => slide.setNameAt(index, name),
+          onRemoveX: (index) => slide.removeStepAt(index),
+          onAddX: (name) => slide.addStep(name, 0.0),
+        ),
       );
     }
     return ErrorContainer('Slide is not of type Funnel');
