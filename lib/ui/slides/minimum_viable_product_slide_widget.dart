@@ -51,8 +51,12 @@ class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
-    return SummaryWidget(title: 'MVP', iconData: PppIcons.add_slide_mvp);
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
+    return SummaryWidget(
+      title: 'MVP',
+      iconData: PppIcons.add_slide_mvp,
+      onCreateSlide: onCreateSlide,
+    );
   }
 
   @override

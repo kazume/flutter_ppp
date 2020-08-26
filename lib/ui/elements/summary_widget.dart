@@ -6,35 +6,40 @@ import 'package:ppp/ui/common/spacers.dart';
 class SummaryWidget extends StatelessWidget {
   final String title;
   final IconData iconData;
+  final VoidCallback onCreateSlide;
 
   SummaryWidget({
     @required this.title,
     @required this.iconData,
+    @required this.onCreateSlide,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: ColorPalette.evenBackgroundColor,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 26.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              title?.toUpperCase() ?? 'MISSING',
-              style: GoogleFonts.oswald(
-                fontSize: 16.0,
-                fontWeight: FontWeight.w500,
+    return GestureDetector(
+      onTap: onCreateSlide,
+      child: Card(
+        color: ColorPalette.evenBackgroundColor,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 26.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                title?.toUpperCase() ?? 'MISSING',
+                style: GoogleFonts.oswald(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-            ),
-            VerticalSpacer(30.0),
-            Icon(
-              iconData,
-              color: ColorPalette.accentColor,
-              size: 54.0,
-            )
-          ],
+              VerticalSpacer(30.0),
+              Icon(
+                iconData,
+                color: ColorPalette.accentColor,
+                size: 54.0,
+              )
+            ],
+          ),
         ),
       ),
     );

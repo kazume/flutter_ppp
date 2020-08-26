@@ -47,8 +47,12 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
-    return SummaryWidget(title: 'SWOT', iconData: PppIcons.add_slide_swot);
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
+    return SummaryWidget(
+      title: 'SWOT',
+      iconData: PppIcons.add_slide_swot,
+      onCreateSlide: onCreateSlide,
+    );
   }
 
   @override

@@ -5,7 +5,6 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
-import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -36,12 +35,11 @@ class AddSlideScreen extends StatelessWidget {
     return SlideWidgetFactory.getSummaryWidgetFor(
       context: context,
       type: type,
-      onTap: () {
+      onCreateSlide: () {
         repo.addSlideForBriefing(
           briefingId,
           type,
           SlideWidgetFactory.getDefaultNameFor(context: context, type: type),
-          null,
         );
         Navigator.of(context).pop(true);
       },
@@ -49,15 +47,11 @@ class AddSlideScreen extends StatelessWidget {
   }
 
   Widget _buildCards(BuildContext context) {
-    final list = SlideType.values
-        .map((e) => _buildCardFor(context, e))
-        .where((element) => (element as GestureDetector).child is SummaryWidget)
-        .toList();
-    list.sort(
-      (a, b) => ((a as GestureDetector).child as SummaryWidget)
-          .title
-          .compareTo(((b as GestureDetector).child as SummaryWidget).title),
-    );
+    final List<SummaryWidget> summaryWidgets = SlideType.values
+        .map((slideType) => _buildCardFor(context, slideType))
+        .where((element) => element is SummaryWidget)
+        .toList().cast();
+    summaryWidgets.sort((a, b) => a.title.compareTo(b.title));
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 40.0),
@@ -77,10 +71,7 @@ class AddSlideScreen extends StatelessWidget {
               childAspectRatio: 0.75,
               mainAxisSpacing: 15.0,
               crossAxisSpacing: 25.0,
-              children: list
-                  .where((widget) =>
-                      !((widget as GestureDetector).child is ErrorContainer))
-                  .toList(),
+              children: summaryWidgets,
             ),
           ),
         ],

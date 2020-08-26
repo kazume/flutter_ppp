@@ -33,8 +33,9 @@ class ChecklistSlideWidget extends StatelessWidget {
                 slide.toggleCheckedAt(index);
                 repo.updateSlideDataOf(slide);
               },
-              child: Icon(
-                  item.checked ? Icons.check_box : Icons.check_box_outline_blank),
+              child: Icon(item.checked
+                  ? Icons.check_box
+                  : Icons.check_box_outline_blank),
             ),
           );
         },
@@ -53,9 +54,11 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
       ErrorContainer('Checklist Info not yet implemented');
 
   @override
-  Widget buildSummaryWidget(BuildContext context) => SummaryWidget(
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) =>
+      SummaryWidget(
         title: I18n.of(context).defaultChecklistSlideName.toUpperCase(),
         iconData: PppIcons.add_slide_checklist,
+        onCreateSlide: onCreateSlide,
       );
 
   @override

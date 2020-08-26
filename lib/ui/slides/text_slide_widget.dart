@@ -44,10 +44,11 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
       title: I18n.of(context).defaultTextSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_text,
+      onCreateSlide: onCreateSlide,
     );
   }
 

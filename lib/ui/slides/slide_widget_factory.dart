@@ -29,7 +29,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return ErrorContainer('DefaultSummaryWidget for type $type');
   }
 
@@ -55,7 +55,7 @@ abstract class SlideWidgetBuilder {
 
   Widget buildInfoWidget(BuildContext context);
 
-  Widget buildSummaryWidget(BuildContext context);
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide);
 
   Widget buildWidget(Slide slide);
 
@@ -97,12 +97,10 @@ class SlideWidgetFactory {
   static Widget getSummaryWidgetFor({
     @required BuildContext context,
     @required SlideType type,
-    @required VoidCallback onTap,
+    @required VoidCallback onCreateSlide,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return GestureDetector(
-      onTap: onTap,
-        child: slideWidgetBuilder.buildSummaryWidget(context));
+    return slideWidgetBuilder.buildSummaryWidget(context, onCreateSlide);
   }
 
   static Widget getWidgetFor({@required Slide slide}) {

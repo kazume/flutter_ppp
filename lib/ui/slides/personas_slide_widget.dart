@@ -17,7 +17,8 @@ class PersonasSlideEditWidget extends StatefulWidget {
   PersonasSlideEditWidget(this.personasSlide);
 
   @override
-  _PersonasSlideEditWidgetState createState() => _PersonasSlideEditWidgetState();
+  _PersonasSlideEditWidgetState createState() =>
+      _PersonasSlideEditWidgetState();
 }
 
 class PersonasSlideWidget extends StatelessWidget {
@@ -67,10 +68,11 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
       title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
       iconData: Icons.people_outline,
+      onCreateSlide: onCreateSlide,
     );
   }
 
@@ -110,6 +112,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
   }
+
   @override
   void initState() {
     super.initState();
@@ -118,4 +121,3 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
     contentController.text = widget.personasSlide?.content ?? '';
   }
 }
-

@@ -133,10 +133,11 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
       title: I18n.of(context).defaultChartSlideName.toUpperCase(),
       iconData: PppIcons.add_slide_chart,
+      onCreateSlide: onCreateSlide,
     );
   }
 

@@ -55,8 +55,12 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context) =>
-      SummaryWidget(title: 'Timeline', iconData: PppIcons.add_slide_timeline);
+  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) =>
+      SummaryWidget(
+        title: 'Timeline',
+        iconData: PppIcons.add_slide_timeline,
+        onCreateSlide: onCreateSlide,
+      );
 
   @override
   Widget buildWidget(Slide slide) {
