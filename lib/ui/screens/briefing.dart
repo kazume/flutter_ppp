@@ -15,6 +15,7 @@ import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/slide_screen_header.dart';
 import 'package:ppp/ui/screens/add_slide.dart';
+import 'package:ppp/ui/screens/edit_briefing.dart';
 import 'package:ppp/ui/screens/edit_slide.dart';
 import 'package:ppp/ui/screens/manage_slides.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -84,9 +85,13 @@ class _BriefingScreenState extends State<BriefingScreen> {
               actions: [
                 IconButton(
                   icon: Icon(PppIcons.ui_settings),
-                  onPressed: () {
-                    // TODO: navigate to settings
-                  },
+                  onPressed: () => Navigator.of(context).push(
+                    FadingRoute(
+                      widget: EditBriefingScreen(
+                        briefing: briefingBloc.briefing.value,
+                      ),
+                    ),
+                  ),
                 )
               ],
             ),
