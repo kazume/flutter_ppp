@@ -49,8 +49,10 @@ class AddSlideScreen extends StatelessWidget {
   }
 
   Widget _buildCards(BuildContext context) {
-    final list =
-        SlideType.values.map((e) => _buildCardFor(context, e)).toList();
+    final list = SlideType.values
+        .map((e) => _buildCardFor(context, e))
+        .where((element) => (element as GestureDetector).child is SummaryWidget)
+        .toList();
     list.sort(
       (a, b) => ((a as GestureDetector).child as SummaryWidget)
           .title
