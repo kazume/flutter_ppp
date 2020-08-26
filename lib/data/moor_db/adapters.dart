@@ -26,16 +26,21 @@ Briefing fromDatabase(dynamic briefing) {
 }
 
 Briefing fromDatabaseBriefing(db.Briefing briefing) {
+  if (briefing == null) return null;
+
   var b =
       Briefing(id: briefing.id, name: briefing.name, starred: briefing.starred);
 
   b.lastEdit = briefing.created;
-
+  b.createdAt = briefing.created;
   return b;
 }
 
 Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefing) {
+  if (briefing == null) return null;
+
   var b = fromDatabaseBriefing(briefing.briefing);
+  if (b == null) return null;
 
   b.lastEdit = briefing.lastEdit ?? b.lastEdit;
   b.numberOfSlides = briefing.slidesCount;
