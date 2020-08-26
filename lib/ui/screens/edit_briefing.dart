@@ -91,7 +91,6 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 onTap: () async{
                   final isDeleted = await repo.deleteBriefing(widget.briefing.id);
                   if (isDeleted) {
-                    // TODO: prevent null call while popping
                     Navigator.of(context).popUntil((route) => route.isFirst);
                   }
                 },
