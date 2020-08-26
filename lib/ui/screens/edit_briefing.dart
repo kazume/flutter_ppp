@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_mailer/flutter_mailer.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/data/management/data_file.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -22,6 +26,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = Provider.of<Repository>(context);
+    final dateFormat = DateFormat.yMMMd().add_Hm();
+
     return FullscreenDialogFrame(
       title: 'BRIEFING SETTINGS',
       content: SingleChildScrollView(
@@ -41,13 +47,27 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     );
                   }),
               VerticalSpacer(16.0),
-              Text(
-                'started: ${widget.briefing.createdAt}',
-                style: GoogleFonts.roboto(fontSize: 12.0),
-              ),
-              Text(
-                'last edit: ${widget.briefing.lastEdit}',
-                style: GoogleFonts.roboto(fontSize: 12.0),
+              DefaultTextStyle(
+                style: GoogleFonts.roboto(fontSize: 12.0, color: Colors.black),
+                child: Row(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('started:'),
+                        Text('last edit:'),
+                      ],
+                    ),
+                    SizedBox(width: 6.0),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(dateFormat.format(widget.briefing.createdAt)),
+                        Text(dateFormat.format(widget.briefing.lastEdit)),
+                      ],
+                    )
+                  ],
+                ),
               ),
               VerticalSpacer(16.0),
               ListTile(
@@ -65,21 +85,54 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   }
                 },
               ),
-              ListTile(
-                contentPadding: EdgeInsets.all(0.0),
-                leading: Icon(
-                  PppIcons.ui_send,
-                  color: Colors.black,
+              Builder(
+                builder: (ctx) => ListTile(
+                  contentPadding: EdgeInsets.all(0.0),
+                  leading: Icon(
+                    PppIcons.ui_send,
+                    color: Colors.black,
+                  ),
+                  title: Text('E-Mail'),
+                  onTap: () async {
+                    print('generating file...');
+                    final file = await DataFile.generate(
+                        repository: repo, briefingId: widget.briefing.id);
+                    print('file complete - let\'s send it');
+                    final mailOptions = MailOptions(
+                      subject: 'Your PPP Briefing "${widget.briefing.name}"',
+                      body:
+                          'Please find attached a copy of your work on ${widget.briefing.name}',
+                      attachments: [file.path],
+                    );
+                    try {
+                      await FlutterMailer.send(mailOptions);
+                    } on PlatformException catch (e) {
+                      if ('UNAVAILABLE' == e.code) {
+                        Scaffold.of(ctx).showSnackBar(SnackBar(
+                          content: Text('no mailer found'),
+                          backgroundColor: ColorPalette.cheatSheet1,
+                        ));
+                      }
+                    }
+                  },
                 ),
-                title: Text('E-Mail'),
               ),
               ListTile(
                 contentPadding: EdgeInsets.all(0.0),
                 leading: Icon(
                   PppIcons.ui_share,
-                  color: Colors.black,
+                  color: Colors.grey,
                 ),
-                title: Text('Share'),
+                title: Text('Share', style: TextStyle(color: Colors.grey)),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.all(0.0),
+                leading: Icon(
+                  Icons.cloud_upload,
+                  color: Colors.grey,
+                ),
+                title: Text('Upload to DropBox',
+                    style: TextStyle(color: Colors.grey)),
               ),
               ListTile(
                 contentPadding: EdgeInsets.all(0.0),
@@ -88,8 +141,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   color: ColorPalette.accentColor,
                 ),
                 title: Text('Delete (without confirmation!)'),
-                onTap: () async{
-                  final isDeleted = await repo.deleteBriefing(widget.briefing.id);
+                onTap: () async {
+                  final isDeleted =
+                      await repo.deleteBriefing(widget.briefing.id);
                   if (isDeleted) {
                     Navigator.of(context).popUntil((route) => route.isFirst);
                   }
