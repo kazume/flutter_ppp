@@ -26,8 +26,8 @@ class MinimumViableProductSlide extends Slide {
   void makeOptionalAt(int index) => data.tableRows[index].marker = 0;
   void makeMustHaveAt(int index) => data.tableRows[index].marker = 1;
 
-  List<MVPHolder> get all => (data.hasTable)
-      ? data.tableRows.map((e) => MVPHolder(e.header, e.marker == 1)).toList()
+  List<MVPItem> get all => (data.hasTable)
+      ? data.tableRows.map((e) => MVPItem(e.header, e.marker == 1)).toList()
       : [];
 
   List<String> get mustHaves => (data.hasTable)
@@ -45,9 +45,9 @@ class MinimumViableProductSlide extends Slide {
       : [];
 }
 
-class MVPHolder {
+class MVPItem {
   final String what;
   final bool isMustHave;
 
-  MVPHolder(this.what, this.isMustHave);
+  MVPItem(this.what, this.isMustHave);
 }

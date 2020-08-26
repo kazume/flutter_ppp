@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:ppp/ui/common/labeled_values.dart';
 
 class ChartSlide extends Slide {
   ChartSlide(
@@ -21,16 +20,14 @@ class ChartSlide extends Slide {
 
   List<String> get xLabels => (numberOfXLabels > 0) ? data.xAxisLabels : [];
 
-  // TODO: check if we want to keep using the ChartValueHolder or the general
-  //  LabeledNumbers class
-  List<LabeledNumbers> get chartValues => List.generate(
+  List<ChartValues> get chartValues => List.generate(
         numberOfXLabels,
         (i) {
           final yValues = List.generate(
             numberOfSeries,
             (j) => valueAt(x: i, series: j),
           );
-          return LabeledNumbers(label: xLabels[i], numbers: yValues);
+          return ChartValues(xLabels[i], yValues);
         },
       );
 
@@ -67,12 +64,12 @@ class ChartSlide extends Slide {
           data.ySeriesNames[i], data.ySeries[i], data.xAxisLabels));
 }
 
-//class ChartValuesHolder {
-//  final String x;
-//  final List<num> y;
-//
-//  ChartValuesHolder(this.x, this.y);
-//}
+class ChartValues {
+  final String x;
+  final List<num> y;
+
+  ChartValues(this.x, this.y);
+}
 
 class ChartSeriesSourceData {
   final String name;

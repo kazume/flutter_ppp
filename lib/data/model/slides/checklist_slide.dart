@@ -15,9 +15,9 @@ class ChecklistSlide extends Slide {
   @override
   String get editHint => 'tap tip top';
 
-  List<ChecklistItemHolder> get items => (data?.tableRows != null)
+  List<ChecklistItem> get items => (data?.tableRows != null)
       ? data.tableRows
-          .map((e) => ChecklistItemHolder(e.header, e.marker == 1))
+          .map((e) => ChecklistItem(e.header, e.marker == 1))
           .toList()
       : [];
 
@@ -46,9 +46,9 @@ class ChecklistSlide extends Slide {
   }
 }
 
-class ChecklistItemHolder {
+class ChecklistItem {
   final String name;
   final bool checked;
 
-  ChecklistItemHolder(this.name, this.checked);
+  ChecklistItem(this.name, this.checked);
 }

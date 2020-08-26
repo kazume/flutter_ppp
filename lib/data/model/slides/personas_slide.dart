@@ -32,18 +32,18 @@ class PersonasSlide extends Slide {
   @override
   String get editHint => 'tap\'n type, swipe to delete';
 
-  List<PersonaHolder> get personas => (data?.tableRows == null) ? [] : data.tableRows
-      .map((e) => PersonaHolder(allPersonas[e.marker], e.header, e.content))
+  List<Persona> get personas => (data?.tableRows == null) ? [] : data.tableRows
+      .map((e) => Persona(allPersonas[e.marker], e.header, e.content))
       .toList();
 }
 
-class PersonaHolder {
+class Persona {
   final IconData
       avatar; // TODO: decouple this UI part from the data! (joint session ez/cs)
   final String name;
   final String story;
 
-  PersonaHolder(this.avatar, this.name, this.story);
+  Persona(this.avatar, this.name, this.story);
 }
 
 final allPersonas = [

@@ -4,9 +4,9 @@ import 'package:moor/moor.dart';
 import 'package:moor_ffi/moor_ffi.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:ppp/data/moor_db/adapters.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/moor_db/adapters.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
 class MoorDataStore {

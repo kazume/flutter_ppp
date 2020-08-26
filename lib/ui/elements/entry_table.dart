@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
-import 'package:ppp/ui/common/labeled_values.dart';
+import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -14,10 +13,11 @@ import 'package:provider/provider.dart';
 
 class EntryTable extends StatefulWidget {
   final Slide slide;
+  final String tableName;
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
   final List<String> initialSeriesNames;
-  final List<LabeledNumbers> initialValues;
+  final List<LabeledNumberList> initialValues;
   final void Function(int series, String name) onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
   final void Function(int xIndex, String label) onRenameX;
@@ -28,6 +28,7 @@ class EntryTable extends StatefulWidget {
 
   EntryTable({
     @required this.slide,
+    @required this.tableName,
     @required this.initialSeriesNames,
     @required this.initialValues,
     @required this.onSetValue,
@@ -47,8 +48,8 @@ class EntryTable extends StatefulWidget {
 
 class _EntryTableState extends State<EntryTable> {
   Repository repository;
-  final header = LabeledStrings();
-  final rows = List<LabeledStrings>();
+  final header = LabeledStringList();
+  final rows = List<LabeledStringList>();
 
   @override
   void initState() {
@@ -56,7 +57,7 @@ class _EntryTableState extends State<EntryTable> {
     header.addListener(() => _saveHeader());
 
     widget.initialValues.forEach((labeledNumber) {
-      final labeledStrings = labeledNumber.toLabeledStrings()
+      final labeledStrings = labeledNumber.toLabeledStringList()
         ..addListener(() => _saveRows());
       rows.add(labeledStrings);
     });
@@ -67,7 +68,7 @@ class _EntryTableState extends State<EntryTable> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
-    header.label = I18n.of(context).xAxis;
+    header.label = widget.tableName;
   }
 
   @override
@@ -291,7 +292,7 @@ class _EntryTableState extends State<EntryTable> {
     }
     setState(() {
       rows.add(
-        LabeledStrings(
+        LabeledStringList(
           label: '',
           strings: values,
         )..addListener(() => _saveRows()),
@@ -352,7 +353,7 @@ class _EntryTableState extends State<EntryTable> {
 class EntryRow extends StatefulWidget {
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
-  final LabeledStrings row;
+  final LabeledStringList row;
   final bool isHeader;
   final Key key;
 

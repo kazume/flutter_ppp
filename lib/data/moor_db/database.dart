@@ -1,8 +1,8 @@
 import 'package:moor/moor.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/briefings_dao.dart';
-import 'package:ppp/data/moor_db/type_converters.dart';
 import 'package:ppp/data/moor_db/slides_dao.dart';
+import 'package:ppp/data/moor_db/type_converters.dart';
 
 part 'database.g.dart';
 

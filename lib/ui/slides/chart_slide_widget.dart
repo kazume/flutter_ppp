@@ -5,6 +5,7 @@ import 'package:ppp/data/model/slide.dart' show Slide;
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -15,31 +16,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     if (slide is ChartSlide) {
-      return EditableNameAndContentFrame(
-        slide: slide,
-        child: EntryTable(
-          minimumNumberOfDataColumns: 2,
-          maximumNumberOfDataColumns: 2,
-          slide: slide,
-          initialSeriesNames: slide.seriesLabels,
-          initialValues: slide.chartValues,
-          onSetValue: (series, index, value) {
-            slide.setValue(
-              seriesIndex: series,
-              xIndex: index,
-              value: value,
-            );
-          },
-          onAddX: (name) => slide.addX(name),
-          onRenameX: (index, label) {
-            slide.renameXAt(index, label);
-          },
-          onRemoveX: (index) => slide.removeXAt(index),
-          onAddSeries: (name) => slide.addSeries(name),
-          onRenameSeries: (index, name) => slide.renameSeriesAt(index, name),
-          onRemoveSeries: (index) => slide.removeSeriesAt(index),
-        ),
-      );
+      return ChartSlideEditWidget(slide);
     }
     return ErrorContainer('Slide is not of type ChartSlide');
   }
@@ -139,4 +116,43 @@ class ChartSlideWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+class ChartSlideEditWidget extends StatelessWidget {
+  final ChartSlide chartSlide;
+
+  ChartSlideEditWidget(this.chartSlide);
+
+  @override
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(
+      slide: chartSlide,
+      child: EntryTable(
+        minimumNumberOfDataColumns: 2,
+        maximumNumberOfDataColumns: 2,
+        slide: chartSlide,
+        tableName: I18n.of(context).xAxis,
+        initialSeriesNames: chartSlide.seriesLabels,
+        initialValues: chartSlide.chartValues
+            .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
+            .toList(),
+        onSetValue: (series, index, value) {
+          chartSlide.setValue(
+            seriesIndex: series,
+            xIndex: index,
+            value: value,
+          );
+        },
+        onAddX: (name) => chartSlide.addX(name),
+        onRenameX: (index, label) {
+          chartSlide.renameXAt(index, label);
+        },
+        onRemoveX: (index) => chartSlide.removeXAt(index),
+        onAddSeries: (name) => chartSlide.addSeries(name),
+        onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
+        onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
+      ),
+    );
+  }
+  
 }

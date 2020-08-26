@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ppp/ui/common/labeled_values.dart';
+import 'package:ppp/ui/common/labeled_value_lists.dart';
 
 void main() {
-  final svh = LabeledStrings(label: 'label', strings: ['0', '1']);
+  final svh = LabeledStringList(label: 'label', strings: ['0', '1']);
   bool listenerFired = false;
 
   test('listener on label change', () async {
@@ -37,18 +37,18 @@ void main() {
 
   test('conversions', () async {
     // String -> num
-    final nvh = svh.toLabeledNumbers();
+    final nvh = svh.toLabeledNumberList();
     expect(nvh.values.first is num, true);
     expect(nvh.values.first is int, true);
     expect(nvh.values.last is double, true);
     // num -> String
-    final svh2 = nvh.toLabeledStrings();
+    final svh2 = nvh.toLabeledStringList();
     expect(svh2.values.first.runtimeType, String);
   });
 
   test('parsing error results in 0', () async {
     svh.addValue('not parsable');
-    final nvh = svh.toLabeledNumbers();
+    final nvh = svh.toLabeledNumberList();
     expect(nvh.values.last, 0);
   });
 }

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:ppp/data/model/briefing.dart';
-import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
@@ -11,8 +11,8 @@ import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
-import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
+import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
 Briefing fromDatabase(dynamic briefing) {

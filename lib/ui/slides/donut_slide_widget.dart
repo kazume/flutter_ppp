@@ -5,7 +5,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
-import 'package:ppp/ui/common/labeled_values.dart';
+import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -20,9 +20,10 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
         slide: slide,
         child: EntryTable(
           slide: slide,
+          tableName: 'I18n required',
           initialSeriesNames: ['values'],
           initialValues: slide.slices
-              .map((e) => LabeledNumbers(label: e.name, numbers: [e.value]))
+              .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
               .toList(),
           onSetValue: (_, index, value) =>
               slide.changeValueAt(index: index, to: value),

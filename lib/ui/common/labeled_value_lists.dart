@@ -1,42 +1,42 @@
 import 'package:flutter/material.dart';
 
-class LabeledStrings extends LabeledValues<String> {
-  LabeledStrings({
+class LabeledStringList extends LabeledValueList<String> {
+  LabeledStringList({
     String label = 'label',
     List<String> strings,
   }) : super(label, strings);
 
-  LabeledNumbers toLabeledNumbers() {
+  LabeledNumberList toLabeledNumberList() {
     final numbers = List<num>();
     _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
-    return LabeledNumbers(
+    return LabeledNumberList(
       label: _label,
       numbers: numbers,
     );
   }
 }
 
-class LabeledNumbers extends LabeledValues<num> {
-  LabeledNumbers({
+class LabeledNumberList extends LabeledValueList<num> {
+  LabeledNumberList({
     String label = 'label',
     List<num> numbers,
   }) : super(label, numbers);
 
-  LabeledStrings toLabeledStrings() {
+  LabeledStringList toLabeledStringList() {
     final strings = List<String>();
     _values.forEach((num) => strings.add(num.toString()));
-    return LabeledStrings(
+    return LabeledStringList(
       label: _label,
       strings: strings,
     );
   }
 }
 
-abstract class LabeledValues<T> with ChangeNotifier {
+abstract class LabeledValueList<T> with ChangeNotifier {
   String _label;
   final _values = List<T>();
 
-  LabeledValues(String label, List<T> values) {
+  LabeledValueList(String label, List<T> values) {
     _label = label;
     if (values != null) {
       _values.addAll(values);
