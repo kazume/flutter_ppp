@@ -89,8 +89,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 ),
                 title: Text('Delete (without confirmation!)'),
                 onTap: () async{
-                  final result = await repo.deleteBriefing(widget.briefing.id);
-                  if (result) {
+                  final isDeleted = await repo.deleteBriefing(widget.briefing.id);
+                  if (isDeleted) {
                     // TODO: prevent null call while popping
                     Navigator.of(context).popUntil((route) => route.isFirst);
                   }
