@@ -13,19 +13,6 @@ class MinimumViableProductSlide extends Slide {
           name: name,
         );
 
-  void add(String what, bool isMustHave) =>
-      data.addRow(what, null, isMustHave ? 1 : 0);
-
-  void deleteAt(int index) => data.deleteRow(index);
-
-  void move({@required int from, @required int to}) =>
-      data.moveRow(from: from, to: to);
-
-  void changeAt(int index, String what) => data.tableRows[index].header = what;
-
-  void makeOptionalAt(int index) => data.tableRows[index].marker = 0;
-  void makeMustHaveAt(int index) => data.tableRows[index].marker = 1;
-
   List<MVPItem> get all => (data.hasTable)
       ? data.tableRows.map((e) => MVPItem(e.header, e.marker == 1)).toList()
       : [];
@@ -43,6 +30,19 @@ class MinimumViableProductSlide extends Slide {
           .map((e) => e.header)
           .toList()
       : [];
+
+  void add(String what, bool isMustHave) =>
+      data.addRow(what, null, isMustHave ? 1 : 0);
+
+  void changeAt(int index, String what) => data.tableRows[index].header = what;
+  void deleteAt(int index) => data.deleteRow(index);
+
+  void makeMustHaveAt(int index) => data.tableRows[index].marker = 1;
+
+  void makeOptionalAt(int index) => data.tableRows[index].marker = 0;
+
+  void move({@required int from, @required int to}) =>
+      data.moveRow(from: from, to: to);
 }
 
 class MVPItem {

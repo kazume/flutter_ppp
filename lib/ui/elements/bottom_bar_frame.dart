@@ -15,16 +15,6 @@ class BottomBarFrame extends StatefulWidget {
   final PppBottomAppBar bottomAppBar;
   final Color _scaffoldBackgroundColor;
 
-  BottomBarFrame.white({
-    @required this.content,
-    this.fabAction,
-    this.fabIcon,
-    this.fabBackgroundColor,
-    this.appBar,
-    this.bottomAppBar,
-  }) : this._scaffoldBackgroundColor =
-            ColorPalette.primaryScaffoldBackgroundColor;
-
   BottomBarFrame.colored({
     this.content,
     this.fabAction,
@@ -35,23 +25,37 @@ class BottomBarFrame extends StatefulWidget {
   }) : this._scaffoldBackgroundColor =
             ColorPalette.secondaryScaffoldBackgroundColor;
 
+  BottomBarFrame.white({
+    @required this.content,
+    this.fabAction,
+    this.fabIcon,
+    this.fabBackgroundColor,
+    this.appBar,
+    this.bottomAppBar,
+  }) : this._scaffoldBackgroundColor =
+            ColorPalette.primaryScaffoldBackgroundColor;
+
   @override
   _BottomBarFrameState createState() => _BottomBarFrameState();
+}
+
+class BottomBarFrameBloc {
+  final _fabVisibility = BehaviorSubject.seeded(true);
+
+  ValueStream<bool> get isFabVisible => _fabVisibility.stream;
+
+  void dispose() {
+    _fabVisibility.close();
+  }
+
+  void setFabVisible(bool visible) {
+    _fabVisibility.add(visible);
+  }
 }
 
 class _BottomBarFrameState extends State<BottomBarFrame> {
   final bloc = BottomBarFrameBloc();
   int keyboardListenerId;
-
-  @override
-  void initState() {
-    super.initState();
-    keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
-      onChange: (bool visible) {
-        bloc.setFabVisible(!visible);
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +78,23 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
     );
   }
 
+  @override
+  void dispose() {
+    KeyboardVisibilityNotification().removeListener(keyboardListenerId);
+    bloc.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
+      onChange: (bool visible) {
+        bloc.setFabVisible(!visible);
+      },
+    );
+  }
+
   Widget _buildFab() {
     if (widget.fabIcon == null) return null;
     return StreamBuilder<bool>(
@@ -90,26 +111,5 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
         );
       },
     );
-  }
-
-  @override
-  void dispose() {
-    KeyboardVisibilityNotification().removeListener(keyboardListenerId);
-    bloc.dispose();
-    super.dispose();
-  }
-}
-
-class BottomBarFrameBloc {
-  final _fabVisibility = BehaviorSubject.seeded(true);
-
-  ValueStream<bool> get isFabVisible => _fabVisibility.stream;
-
-  void setFabVisible(bool visible) {
-    _fabVisibility.add(visible);
-  }
-
-  void dispose() {
-    _fabVisibility.close();
   }
 }

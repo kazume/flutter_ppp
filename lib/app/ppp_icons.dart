@@ -16,12 +16,11 @@
 import 'package:flutter/widgets.dart';
 
 class PppIcons {
-  PppIcons._();
-
   static const _kFontFam = 'PppIcons';
-  static const _kFontPkg = null;
 
+  static const _kFontPkg = null;
   static const IconData add_slide_bars = IconData(0xe800, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+
   static const IconData add_slide_businessplan = IconData(0xe801, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData add_slide_chart = IconData(0xe802, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData add_slide_checklist = IconData(0xe803, fontFamily: _kFontFam, fontPackage: _kFontPkg);
@@ -62,4 +61,5 @@ class PppIcons {
   static const IconData ui_settings = IconData(0xe826, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_share = IconData(0xe827, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_star_filled = IconData(0xe828, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  PppIcons._();
 }

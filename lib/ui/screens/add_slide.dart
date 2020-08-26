@@ -30,6 +30,23 @@ class AddSlideScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildCardFor(BuildContext context, SlideType type) {
+    final repo = Provider.of<Repository>(context);
+    return SlideWidgetFactory.getSummaryWidgetFor(
+      context: context,
+      type: type,
+      onTap: () {
+        repo.addSlideForBriefing(
+          briefingId,
+          type,
+          SlideWidgetFactory.getDefaultNameFor(context: context, type: type),
+          null,
+        );
+        Navigator.of(context).pop(true);
+      },
+    );
+  }
+
   Widget _buildCards(BuildContext context) {
     final list =
         SlideType.values.map((e) => _buildCardFor(context, e)).toList();
@@ -60,23 +77,6 @@ class AddSlideScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildCardFor(BuildContext context, SlideType type) {
-    final repo = Provider.of<Repository>(context);
-    return SlideWidgetFactory.getSummaryWidgetFor(
-      context: context,
-      type: type,
-      onTap: () {
-        repo.addSlideForBriefing(
-          briefingId,
-          type,
-          SlideWidgetFactory.getDefaultNameFor(context: context, type: type),
-          null,
-        );
-        Navigator.of(context).pop(true);
-      },
     );
   }
 }

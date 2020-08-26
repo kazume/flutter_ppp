@@ -21,12 +21,12 @@ class ColoredSafeArea extends StatelessWidget {
     );
   }
 
-  Widget _buildTop({@required Widget child}) {
-    if (_top) {
+  Widget _buildBottom({@required Widget child}) {
+    if (_bottom) {
       return Container(
-        color: topColor,
+        color: bottomColor,
         child: SafeArea(
-          bottom: false,
+          top: false,
           child: child,
         ),
       );
@@ -35,12 +35,12 @@ class ColoredSafeArea extends StatelessWidget {
     }
   }
 
-  Widget _buildBottom({@required Widget child}) {
-    if (_bottom) {
+  Widget _buildTop({@required Widget child}) {
+    if (_top) {
       return Container(
-        color: bottomColor,
+        color: topColor,
         child: SafeArea(
-          top: false,
+          bottom: false,
           child: child,
         ),
       );

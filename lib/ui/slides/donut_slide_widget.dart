@@ -12,6 +12,47 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
+class DonutSlideWidget extends StatelessWidget {
+  final DonutSlide slide;
+
+  DonutSlideWidget(this.slide);
+
+  @override
+  Widget build(BuildContext context) {
+    return NameAndContentFrame(
+      slide: slide,
+      child: AspectRatio(
+        aspectRatio: 1.5,
+        child: SfCircularChart(
+          series: [
+            DoughnutSeries(
+              dataSource: slide.slices,
+              xValueMapper: (data, _) => (data.name.length > 11)
+                  ? '${data.name.substring(0, 10)}…'
+                  : data.name,
+              yValueMapper: (data, _) => data.value,
+              pointColorMapper: (data, index) =>
+                  (index < ColorPalette.chartColors.length)
+                      ? ColorPalette.chartColors[index]
+                      : ColorPalette.accentColor,
+            ),
+          ],
+          tooltipBehavior: TooltipBehavior(
+            enable: true,
+            //format: 'point.y series.name',
+          ),
+          legend: Legend(
+            isVisible: true,
+            itemPadding: 7.0,
+            position: LegendPosition.right,
+            overflowMode: LegendItemOverflowMode.wrap,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
@@ -65,46 +106,5 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   String getEditHint(BuildContext context) {
     return 'edit hint';
-  }
-}
-
-class DonutSlideWidget extends StatelessWidget {
-  final DonutSlide slide;
-
-  DonutSlideWidget(this.slide);
-
-  @override
-  Widget build(BuildContext context) {
-    return NameAndContentFrame(
-      slide: slide,
-      child: AspectRatio(
-        aspectRatio: 1.5,
-        child: SfCircularChart(
-          series: [
-            DoughnutSeries(
-              dataSource: slide.slices,
-              xValueMapper: (data, _) => (data.name.length > 11)
-                  ? '${data.name.substring(0, 10)}…'
-                  : data.name,
-              yValueMapper: (data, _) => data.value,
-              pointColorMapper: (data, index) =>
-                  (index < ColorPalette.chartColors.length)
-                      ? ColorPalette.chartColors[index]
-                      : ColorPalette.accentColor,
-            ),
-          ],
-          tooltipBehavior: TooltipBehavior(
-            enable: true,
-            //format: 'point.y series.name',
-          ),
-          legend: Legend(
-            isVisible: true,
-            itemPadding: 7.0,
-            position: LegendPosition.right,
-            overflowMode: LegendItemOverflowMode.wrap,
-          ),
-        ),
-      ),
-    );
   }
 }

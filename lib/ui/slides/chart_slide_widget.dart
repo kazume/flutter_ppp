@@ -12,44 +12,43 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
-class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    if (slide is ChartSlide) {
-      return ChartSlideEditWidget(slide);
-    }
-    return ErrorContainer('Slide is not of type ChartSlide');
-  }
+class ChartSlideEditWidget extends StatelessWidget {
+  final ChartSlide chartSlide;
+
+  ChartSlideEditWidget(this.chartSlide);
 
   @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for ChartSlide not yet implemented');
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context) {
-    return SummaryWidget(
-      title: I18n.of(context).defaultChartSlideName.toUpperCase(),
-      iconData: PppIcons.add_slide_chart,
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(
+      slide: chartSlide,
+      child: EntryTable(
+        minimumNumberOfDataColumns: 2,
+        maximumNumberOfDataColumns: 2,
+        slide: chartSlide,
+        tableName: I18n.of(context).xAxis,
+        initialSeriesNames: chartSlide.seriesLabels,
+        initialValues: chartSlide.chartValues
+            .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
+            .toList(),
+        onSetValue: (series, index, value) {
+          chartSlide.setValue(
+            seriesIndex: series,
+            xIndex: index,
+            value: value,
+          );
+        },
+        onAddX: (name) => chartSlide.addX(name),
+        onRenameX: (index, label) {
+          chartSlide.renameXAt(index, label);
+        },
+        onRemoveX: (index) => chartSlide.removeXAt(index),
+        onAddSeries: (name) => chartSlide.addSeries(name),
+        onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
+        onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
+      ),
     );
   }
 
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is ChartSlide) return ChartSlideWidget(slide);
-    return ErrorContainer('Slide is not of type ChartSlide');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultChartSlideName.toUpperCase();
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
-  }
 }
 
 class ChartSlideWidget extends StatelessWidget {
@@ -118,41 +117,42 @@ class ChartSlideWidget extends StatelessWidget {
   }
 }
 
-class ChartSlideEditWidget extends StatelessWidget {
-  final ChartSlide chartSlide;
-
-  ChartSlideEditWidget(this.chartSlide);
+class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    if (slide is ChartSlide) {
+      return ChartSlideEditWidget(slide);
+    }
+    return ErrorContainer('Slide is not of type ChartSlide');
+  }
 
   @override
-  Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(
-      slide: chartSlide,
-      child: EntryTable(
-        minimumNumberOfDataColumns: 2,
-        maximumNumberOfDataColumns: 2,
-        slide: chartSlide,
-        tableName: I18n.of(context).xAxis,
-        initialSeriesNames: chartSlide.seriesLabels,
-        initialValues: chartSlide.chartValues
-            .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
-            .toList(),
-        onSetValue: (series, index, value) {
-          chartSlide.setValue(
-            seriesIndex: series,
-            xIndex: index,
-            value: value,
-          );
-        },
-        onAddX: (name) => chartSlide.addX(name),
-        onRenameX: (index, label) {
-          chartSlide.renameXAt(index, label);
-        },
-        onRemoveX: (index) => chartSlide.removeXAt(index),
-        onAddSeries: (name) => chartSlide.addSeries(name),
-        onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
-        onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
-      ),
+  Widget buildInfoWidget(BuildContext context) {
+    // TODO: implement buildInfoWidget
+    return ErrorContainer('InfoWidget for ChartSlide not yet implemented');
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context) {
+    return SummaryWidget(
+      title: I18n.of(context).defaultChartSlideName.toUpperCase(),
+      iconData: PppIcons.add_slide_chart,
     );
   }
-  
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is ChartSlide) return ChartSlideWidget(slide);
+    return ErrorContainer('Slide is not of type ChartSlide');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).defaultChartSlideName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }

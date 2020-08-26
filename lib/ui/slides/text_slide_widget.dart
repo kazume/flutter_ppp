@@ -8,41 +8,14 @@ import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
-class TextSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is TextSlide) return TextSlideWidget(slide);
-    return ErrorContainer('Slide is not of type TextSlide');
-  }
+class TextSlideEditWidget extends StatelessWidget {
+  final TextSlide textSlide;
+
+  TextSlideEditWidget(this.textSlide);
 
   @override
-  Widget buildEditWidget(Slide slide) {
-    if (slide is TextSlide) return TextSlideEditWidget(slide);
-    return ErrorContainer('Slide is not of type TextSlide');
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context) {
-    return SummaryWidget(
-      title: I18n.of(context).defaultTextSlideName.toUpperCase(),
-      iconData: PppIcons.add_slide_text,
-    );
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for TextSlide not yet implemented');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultTextSlideName.toUpperCase();
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(slide: textSlide);
   }
 }
 
@@ -57,13 +30,40 @@ class TextSlideWidget extends StatelessWidget {
   }
 }
 
-class TextSlideEditWidget extends StatelessWidget {
-  final TextSlide textSlide;
-
-  TextSlideEditWidget(this.textSlide);
+class TextSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    if (slide is TextSlide) return TextSlideEditWidget(slide);
+    return ErrorContainer('Slide is not of type TextSlide');
+  }
 
   @override
-  Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(slide: textSlide);
+  Widget buildInfoWidget(BuildContext context) {
+    // TODO: implement buildInfoWidget
+    return ErrorContainer('InfoWidget for TextSlide not yet implemented');
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context) {
+    return SummaryWidget(
+      title: I18n.of(context).defaultTextSlideName.toUpperCase(),
+      iconData: PppIcons.add_slide_text,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is TextSlide) return TextSlideWidget(slide);
+    return ErrorContainer('Slide is not of type TextSlide');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).defaultTextSlideName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }

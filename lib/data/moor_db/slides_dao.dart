@@ -10,14 +10,10 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   SlidesDao(Database db) : super(db);
 
   // helpers
-  Future<int> _maxSortPosition(int briefingId) async {
-    final lastPosition = slides.sortPosition.max();
-    return (selectOnly(slides)
-          ..addColumns([lastPosition])
-          ..where(slides.briefing.equals(briefingId)))
-        .map((r) => r.read(lastPosition))
-        .getSingle();
-  }
+  Future<bool> changeContent(int id, String to) async =>
+      1 ==
+      await (update(slides)..where((slide) => slide.id.equals(id))).write(
+          SlidesCompanion(content: Value(to), lastEdit: Value(DateTime.now())));
 
   Future<int> create(int briefingId, SlideType type, String name,
       {String content, SlideData data}) async {
@@ -39,72 +35,6 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     return into(slides).insert(insertCompanion);
   }
 
-  Future<Slide> get(int id) =>
-      (select(slides)..where((slide) => slide.id.equals(id))).getSingle();
-
-  Future<List<Slide>> getAllForBriefing(int id) => (select(slides)
-        ..where((slide) => slide.briefing.equals(id))
-        ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
-      .get();
-
-  Stream<List<Slide>> watchAllForBriefing(int id) => (select(slides)
-        ..where((slide) => slide.briefing.equals(id))
-        ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
-      .watch();
-
-  Future<bool> rename(int id, String to) async =>
-      1 ==
-      await (update(slides)..where((slide) => slide.id.equals(id))).write(
-          SlidesCompanion(name: Value(to), lastEdit: Value(DateTime.now())));
-
-  Future<bool> changeContent(int id, String to) async =>
-      1 ==
-      await (update(slides)..where((slide) => slide.id.equals(id))).write(
-          SlidesCompanion(content: Value(to), lastEdit: Value(DateTime.now())));
-
-  Future<bool> updateData(int id, SlideData data) async =>
-      1 ==
-      await (update(slides)..where((slide) => slide.id.equals(id)))
-          .write(SlidesCompanion(data: Value(data)));
-
-  Future<bool> remove(int id) async =>
-      1 == await (delete(slides)..where((slide) => slide.id.equals(id))).go();
-
-  // TODO: [cs] re-ordering of slides -- check the moor api on that
-  Future<void> move(
-      int briefingId, int slideId, int fromPosition, int toPosition) async {
-    print('move from $fromPosition to $toPosition');
-    final movePosition =
-        (fromPosition < toPosition) ? toPosition - 1 : toPosition;
-    final updateValue = (fromPosition < movePosition) ? -1 : 1;
-    final lowerBound =
-        (fromPosition < movePosition) ? fromPosition : movePosition;
-    final upperBound =
-        (fromPosition > movePosition) ? fromPosition : movePosition;
-    return transaction(() async {
-      await updateSlidePosition(
-          updateValue, briefingId, lowerBound, upperBound);
-      await (update(slides)..where((s) => s.id.equals(slideId)))
-          .write(SlidesCompanion(sortPosition: Value(movePosition)));
-    });
-  }
-
-  Future<void> setPosition(int id, int i) =>
-      (update(slides)..where((s) => s.id.equals(id)))
-          .write(SlidesCompanion(sortPosition: Value(i)));
-
-  Future<void> doBackup(int id) async {
-    Slide slide = await get(id);
-    var backup = SlideBackupsCompanion.insert(
-        slideId: Value(slide.id),
-        name: slide.name,
-        content:
-            (slide.content != null) ? Value(slide.content) : Value.absent(),
-        data: (slide.data != null) ? Value(slide.data) : Value.absent());
-    await into(slideBackups).insert(backup, mode: InsertMode.insertOrReplace);
-    debugPrint('slides_dao: made backup of Slide "${slide.name}"');
-  }
-
   Future<void> discardEdit(int id) async {
     transaction(() async {
       final backup = await (select(slideBackups)
@@ -124,5 +54,75 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       }
       await (delete(slideBackups)..where((s) => s.slideId.equals(id))).go();
     });
+  }
+
+  Future<void> doBackup(int id) async {
+    Slide slide = await get(id);
+    var backup = SlideBackupsCompanion.insert(
+        slideId: Value(slide.id),
+        name: slide.name,
+        content:
+            (slide.content != null) ? Value(slide.content) : Value.absent(),
+        data: (slide.data != null) ? Value(slide.data) : Value.absent());
+    await into(slideBackups).insert(backup, mode: InsertMode.insertOrReplace);
+    debugPrint('slides_dao: made backup of Slide "${slide.name}"');
+  }
+
+  Future<Slide> get(int id) =>
+      (select(slides)..where((slide) => slide.id.equals(id))).getSingle();
+
+  Future<List<Slide>> getAllForBriefing(int id) => (select(slides)
+        ..where((slide) => slide.briefing.equals(id))
+        ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
+      .get();
+
+  Future<void> move(
+      int briefingId, int slideId, int fromPosition, int toPosition) async {
+    print('move from $fromPosition to $toPosition');
+    final movePosition =
+        (fromPosition < toPosition) ? toPosition - 1 : toPosition;
+    final updateValue = (fromPosition < movePosition) ? -1 : 1;
+    final lowerBound =
+        (fromPosition < movePosition) ? fromPosition : movePosition;
+    final upperBound =
+        (fromPosition > movePosition) ? fromPosition : movePosition;
+    return transaction(() async {
+      await updateSlidePosition(
+          updateValue, briefingId, lowerBound, upperBound);
+      await (update(slides)..where((s) => s.id.equals(slideId)))
+          .write(SlidesCompanion(sortPosition: Value(movePosition)));
+    });
+  }
+
+  Future<bool> remove(int id) async =>
+      1 == await (delete(slides)..where((slide) => slide.id.equals(id))).go();
+
+  Future<bool> rename(int id, String to) async =>
+      1 ==
+      await (update(slides)..where((slide) => slide.id.equals(id))).write(
+          SlidesCompanion(name: Value(to), lastEdit: Value(DateTime.now())));
+
+  // TODO: [cs] re-ordering of slides -- check the moor api on that
+  Future<void> setPosition(int id, int i) =>
+      (update(slides)..where((s) => s.id.equals(id)))
+          .write(SlidesCompanion(sortPosition: Value(i)));
+
+  Future<bool> updateData(int id, SlideData data) async =>
+      1 ==
+      await (update(slides)..where((slide) => slide.id.equals(id)))
+          .write(SlidesCompanion(data: Value(data)));
+
+  Stream<List<Slide>> watchAllForBriefing(int id) => (select(slides)
+        ..where((slide) => slide.briefing.equals(id))
+        ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
+      .watch();
+
+  Future<int> _maxSortPosition(int briefingId) async {
+    final lastPosition = slides.sortPosition.max();
+    return (selectOnly(slides)
+          ..addColumns([lastPosition])
+          ..where(slides.briefing.equals(briefingId)))
+        .map((r) => r.read(lastPosition))
+        .getSingle();
   }
 }

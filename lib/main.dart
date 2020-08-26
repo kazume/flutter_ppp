@@ -28,6 +28,18 @@ void main() {
   );
 }
 
+void registerGoogleFontsLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString('assets/google_fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+  });
+  LicenseRegistry.addLicense(() async* {
+    final license =
+        await rootBundle.loadString('assets/google_fonts/LICENSE.txt');
+    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+  });
+}
+
 class AppProviders extends StatelessWidget {
   final MoorDataStore dataStore;
 
@@ -44,16 +56,4 @@ class AppProviders extends StatelessWidget {
       child: PppApp(),
     );
   }
-}
-
-void registerGoogleFontsLicenses() {
-  LicenseRegistry.addLicense(() async* {
-    final license = await rootBundle.loadString('assets/google_fonts/OFL.txt');
-    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
-  });
-  LicenseRegistry.addLicense(() async* {
-    final license =
-        await rootBundle.loadString('assets/google_fonts/LICENSE.txt');
-    yield LicenseEntryWithLineBreaks(['google_fonts'], license);
-  });
 }

@@ -11,6 +11,20 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
 
+class EditableNameAndContentFrame extends StatefulWidget {
+  final Slide slide;
+  final Widget child;
+
+  EditableNameAndContentFrame({
+    @required this.slide,
+    this.child,
+  });
+
+  @override
+  _EditableNameAndContentFrameState createState() =>
+      _EditableNameAndContentFrameState();
+}
+
 class NameAndContentFrame extends StatelessWidget {
   final Slide slide;
   final Widget child;
@@ -57,20 +71,6 @@ class NameAndContentFrame extends StatelessWidget {
   }
 }
 
-class EditableNameAndContentFrame extends StatefulWidget {
-  final Slide slide;
-  final Widget child;
-
-  EditableNameAndContentFrame({
-    @required this.slide,
-    this.child,
-  });
-
-  @override
-  _EditableNameAndContentFrameState createState() =>
-      _EditableNameAndContentFrameState();
-}
-
 class _EditableNameAndContentFrameState
     extends State<EditableNameAndContentFrame> {
   Repository repository;
@@ -78,20 +78,6 @@ class _EditableNameAndContentFrameState
   final nameFocusNode = FocusNode();
   final contentController = TextEditingController();
   final contentFocusNode = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-    nameController.text = widget.slide?.name?.toUpperCase() ?? '';
-    nameFocusNode.selectAllOnFocus(nameController);
-    contentController.text = widget.slide?.content ?? '';
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    repository = Provider.of<Repository>(context);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,10 +150,24 @@ class _EditableNameAndContentFrameState
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    repository = Provider.of<Repository>(context);
+  }
+
+  @override
   void dispose() {
     nameController.dispose();
     nameFocusNode.dispose();
     contentController.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    nameController.text = widget.slide?.name?.toUpperCase() ?? '';
+    nameFocusNode.selectAllOnFocus(nameController);
+    contentController.text = widget.slide?.content ?? '';
   }
 }

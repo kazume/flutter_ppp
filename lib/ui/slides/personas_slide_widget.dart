@@ -11,46 +11,13 @@ import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
-class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is PersonasSlide) {
-      return PersonasSlideWidget(slide);
-    }
-    return ErrorContainer('slide is not of type \"Personas\"');
-  }
+class PersonasSlideEditWidget extends StatefulWidget {
+  final PersonasSlide personasSlide;
+
+  PersonasSlideEditWidget(this.personasSlide);
 
   @override
-  Widget buildEditWidget(Slide slide) {
-    if (slide is PersonasSlide) {
-      return PersonasSlideEditWidget(slide);
-    }
-    return ErrorContainer('slide is not of type \"Personas\"');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    throw UnimplementedError();
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context) {
-    return SummaryWidget(
-      title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
-      iconData: Icons.people_outline,
-    );
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultPersonasSlideName.toUpperCase();
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
-  }
+  _PersonasSlideEditWidgetState createState() => _PersonasSlideEditWidgetState();
 }
 
 class PersonasSlideWidget extends StatelessWidget {
@@ -84,13 +51,46 @@ class PersonasSlideWidget extends StatelessWidget {
   }
 }
 
-class PersonasSlideEditWidget extends StatefulWidget {
-  final PersonasSlide personasSlide;
-
-  PersonasSlideEditWidget(this.personasSlide);
+class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    if (slide is PersonasSlide) {
+      return PersonasSlideEditWidget(slide);
+    }
+    return ErrorContainer('slide is not of type \"Personas\"');
+  }
 
   @override
-  _PersonasSlideEditWidgetState createState() => _PersonasSlideEditWidgetState();
+  Widget buildInfoWidget(BuildContext context) {
+    // TODO: implement buildInfoWidget
+    throw UnimplementedError();
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context) {
+    return SummaryWidget(
+      title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
+      iconData: Icons.people_outline,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is PersonasSlide) {
+      return PersonasSlideWidget(slide);
+    }
+    return ErrorContainer('slide is not of type \"Personas\"');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).defaultPersonasSlideName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
 }
 
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
@@ -101,11 +101,8 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   Repository repository;
 
   @override
-  void initState() {
-    super.initState();
-    nameController.text = widget.personasSlide?.name?.toUpperCase() ?? '';
-    nameFocusNode.selectAllOnFocus(nameController);
-    contentController.text = widget.personasSlide?.content ?? '';
+  Widget build(BuildContext context) {
+    return Container();
   }
 
   @override
@@ -114,8 +111,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
     repository = Provider.of<Repository>(context);
   }
   @override
-  Widget build(BuildContext context) {
-    return Container();
+  void initState() {
+    super.initState();
+    nameController.text = widget.personasSlide?.name?.toUpperCase() ?? '';
+    nameFocusNode.selectAllOnFocus(nameController);
+    contentController.text = widget.personasSlide?.content ?? '';
   }
 }
 

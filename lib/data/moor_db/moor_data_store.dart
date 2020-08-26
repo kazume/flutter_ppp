@@ -11,11 +11,11 @@ import 'package:ppp/data/moor_db/database.dart' as db;
 
 class MoorDataStore {
   // ignore: unused_element
-  MoorDataStore._() : enableDiscard = false;
-
   db.Database _db;
 
   Directory _documentsDir;
+
+  final bool enableDiscard;
 
   MoorDataStore.inMemory({bool logSql = false, this.enableDiscard}) {
 //    print('in memory DB');
@@ -26,46 +26,23 @@ class MoorDataStore {
     getApplicationDocumentsDirectory().then((value) => _documentsDir = value);
   }
 
-  LazyDatabase _openConnection(String fileName, {bool logStatements = false}) {
-    // the LazyDatabase util lets us find the right location for the file async.
-    return LazyDatabase(() async {
-      // put the database file, called db.sqlite here, into the documents folder
-      // for your app.
-      final dbFolder = await getApplicationDocumentsDirectory();
-      _documentsDir = dbFolder; // TODO: check if this is 'ok to do'
-      final file = File(p.join(dbFolder.path, fileName));
-      print('DB is at ${file.path}');
-      return VmDatabase(file, logStatements: logStatements);
-    });
-  }
-
-  final bool enableDiscard;
-
   MoorDataStore.withFile(String fileName,
       {bool logSql = false, this.enableDiscard = false}) {
     print('loading DB "$fileName"');
     _db = db.Database(_openConnection(fileName, logStatements: logSql));
   }
 
-  // Briefings
-  Stream<List<Briefing>> watchAllBriefings() {
-    final dbBriefings = _db.briefingsDao.watchAllWithStats();
-    final mapped =
-        dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
-    return mapped;
-  }
+  MoorDataStore._() : enableDiscard = false;
 
-  Stream<Briefing> watchBriefing(int id) {
-    return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
-  }
+  Future<bool> changeSlideContent(int id, String content) =>
+      _db.slidesDao.changeContent(id, content);
+
+  // Briefings
+  Future<void> cleanUpSlideBackups() => null;
+
+  Future<void> commitEditOfSlide(int id) => null;
 
   // TODO: update all briefing calls to include the stats!
-
-  Future<List<Briefing>> getAllBriefings() async {
-    final dbBriefings = await _db.briefingsDao.getAll();
-    final mapped = dbBriefings.map((e) => fromDatabase(e)).toList();
-    return mapped;
-  }
 
   Future<Briefing> createBriefing(String name) async {
     final insertedId = await _db.briefingsDao.create(name);
@@ -73,16 +50,6 @@ class MoorDataStore {
     return fromDatabase(dbBriefing);
   }
 
-  Future<Briefing> getBriefing(int id) async {
-    return fromDatabase(await _db.briefingsDao.get(id));
-  }
-
-  Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
-
-  Future<bool> renameBriefing(int id, String newName) =>
-      _db.briefingsDao.rename(id, newName);
-
-  // Slides
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
       {String content, SlideData data}) async {
 //    SlideData data;
@@ -110,38 +77,71 @@ class MoorDataStore {
     return slideFromDatabase(dbSlide, _documentsDir);
   }
 
-  Future<Slide> getSlide(int id) async =>
-      slideFromDatabase(await _db.slidesDao.get(id), _documentsDir);
-
-  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
-      _db.slidesDao.watchAllForBriefing(id).map((list) =>
-          list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
-
-  Future<bool> renameSlide(int id, String toName) =>
-      _db.slidesDao.rename(id, toName);
-
-  Future<bool> changeSlideContent(int id, String content) =>
-      _db.slidesDao.changeContent(id, content);
-
-  Future<bool> updateSlideData(int id, SlideData data) =>
-      _db.slidesDao.updateData(id, data);
+  Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
 
   Future<bool> deleteSlide(int id) => _db.slidesDao.remove(id);
+
+  Future<void> discardEditOfSlide(int id) =>
+      enableDiscard ? _db.slidesDao.discardEdit(id) : null;
+
+  // Slides
+  Future<List<Briefing>> getAllBriefings() async {
+    final dbBriefings = await _db.briefingsDao.getAll();
+    final mapped = dbBriefings.map((e) => fromDatabase(e)).toList();
+    return mapped;
+  }
 
   Future<List<Slide>> getAllSlidesForBriefing(int id) async {
     final dbSlides = await _db.slidesDao.getAllForBriefing(id);
     return dbSlides.map((s) => slideFromDatabase(s, _documentsDir)).toList();
   }
 
+  Future<Briefing> getBriefing(int id) async {
+    return fromDatabase(await _db.briefingsDao.get(id));
+  }
+
+  Future<Slide> getSlide(int id) async =>
+      slideFromDatabase(await _db.slidesDao.get(id), _documentsDir);
+
   Future<void> moveSlide(int briefingId, int slideId, int oldPos, int newPos) =>
       _db.slidesDao.move(briefingId, slideId, oldPos, newPos);
 
-  // simple commit/discard
+  Future<bool> renameBriefing(int id, String newName) =>
+      _db.briefingsDao.rename(id, newName);
+
+  Future<bool> renameSlide(int id, String toName) =>
+      _db.slidesDao.rename(id, toName);
+
   Future<void> startEditOfSlide(int id) => _db.slidesDao.doBackup(id);
-  Future<void> discardEditOfSlide(int id) =>
-      enableDiscard ? _db.slidesDao.discardEdit(id) : null;
-  Future<void> commitEditOfSlide(int id) => null;
+
+  Future<bool> updateSlideData(int id, SlideData data) =>
+      _db.slidesDao.updateData(id, data);
+
+  // simple commit/discard
+  Stream<List<Briefing>> watchAllBriefings() {
+    final dbBriefings = _db.briefingsDao.watchAllWithStats();
+    final mapped =
+        dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
+    return mapped;
+  }
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+      _db.slidesDao.watchAllForBriefing(id).map((list) =>
+          list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
+  Stream<Briefing> watchBriefing(int id) {
+    return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
+  }
 
   // housekeeping
-  Future<void> cleanUpSlideBackups() => null;
+  LazyDatabase _openConnection(String fileName, {bool logStatements = false}) {
+    // the LazyDatabase util lets us find the right location for the file async.
+    return LazyDatabase(() async {
+      // put the database file, called db.sqlite here, into the documents folder
+      // for your app.
+      final dbFolder = await getApplicationDocumentsDirectory();
+      _documentsDir = dbFolder; // TODO: check if this is 'ok to do'
+      final file = File(p.join(dbFolder.path, fileName));
+      print('DB is at ${file.path}');
+      return VmDatabase(file, logStatements: logStatements);
+    });
+  }
 }

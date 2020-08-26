@@ -5,25 +5,17 @@ class Dropbox {
   static String accessToken;
 
   // init dropbox client. (call only once!)
-  static Future<bool> initDropbox() async => drop.Dropbox.init(
-        '3timesP',
-        '16xcce5apq4o88n',
-        'b3nyhclqes742bo',
-      );
-
-  // this will run Dropbox app if possible, if not it will run authorization using a web browser.
-  static Future<void> testLogin() async => await drop.Dropbox.authorize();
-
   static Future<String> getAccessToken() async {
     accessToken = await drop.Dropbox.getAccessToken();
     return accessToken;
   }
 
-//  static Future<void> loginWithAccessToken() async =>
-//      drop.Dropbox.authorizeWithAccessToken(accessToken);
-
-//  // unlink removes authorization
-//  static Future<void> testLogout() async => drop.Dropbox.unlink();
+  // this will run Dropbox app if possible, if not it will run authorization using a web browser.
+  static Future<bool> initDropbox() async => drop.Dropbox.init(
+        '3timesP',
+        '16xcce5apq4o88n',
+        'b3nyhclqes742bo',
+      );
 
   static Future<bool> testDownload() async {
     final tempDir = await getTemporaryDirectory();
@@ -37,6 +29,14 @@ class Dropbox {
 
     return result == 1;
   }
+
+//  static Future<void> loginWithAccessToken() async =>
+//      drop.Dropbox.authorizeWithAccessToken(accessToken);
+
+//  // unlink removes authorization
+//  static Future<void> testLogout() async => drop.Dropbox.unlink();
+
+  static Future<void> testLogin() async => await drop.Dropbox.authorize();
 
   static Future<bool> testUpload(String pathToFile) async {
     if (pathToFile?.isNotEmpty != true) {

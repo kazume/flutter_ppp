@@ -11,37 +11,6 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
-class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) =>
-      ErrorContainer('Checklist Edit not yet implemented');
-
-  @override
-  Widget buildInfoWidget(BuildContext context) =>
-      ErrorContainer('Checklist Info not yet implemented');
-
-  @override
-  Widget buildSummaryWidget(BuildContext context) => SummaryWidget(
-        title: I18n.of(context).defaultChecklistSlideName.toUpperCase(),
-        iconData: PppIcons.add_slide_checklist,
-      );
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is ChecklistSlide) return ChecklistSlideWidget(slide);
-    return ErrorContainer('slide is not of type Checklist');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) =>
-      I18n.of(context).defaultChecklistSlideName.toUpperCase();
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
-  }
-}
-
 class ChecklistSlideWidget extends StatelessWidget {
   final ChecklistSlide slide;
 
@@ -71,5 +40,36 @@ class ChecklistSlideWidget extends StatelessWidget {
         },
       ),
     );
+  }
+}
+
+class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) =>
+      ErrorContainer('Checklist Edit not yet implemented');
+
+  @override
+  Widget buildInfoWidget(BuildContext context) =>
+      ErrorContainer('Checklist Info not yet implemented');
+
+  @override
+  Widget buildSummaryWidget(BuildContext context) => SummaryWidget(
+        title: I18n.of(context).defaultChecklistSlideName.toUpperCase(),
+        iconData: PppIcons.add_slide_checklist,
+      );
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is ChecklistSlide) return ChecklistSlideWidget(slide);
+    return ErrorContainer('slide is not of type Checklist');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) =>
+      I18n.of(context).defaultChecklistSlideName.toUpperCase();
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
   }
 }

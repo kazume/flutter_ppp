@@ -1,21 +1,5 @@
 import 'package:flutter/material.dart';
 
-class LabeledStringList extends LabeledValueList<String> {
-  LabeledStringList({
-    String label = 'label',
-    List<String> strings,
-  }) : super(label, strings);
-
-  LabeledNumberList toLabeledNumberList() {
-    final numbers = List<num>();
-    _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
-    return LabeledNumberList(
-      label: _label,
-      numbers: numbers,
-    );
-  }
-}
-
 class LabeledNumberList extends LabeledValueList<num> {
   LabeledNumberList({
     String label = 'label',
@@ -28,6 +12,22 @@ class LabeledNumberList extends LabeledValueList<num> {
     return LabeledStringList(
       label: _label,
       strings: strings,
+    );
+  }
+}
+
+class LabeledStringList extends LabeledValueList<String> {
+  LabeledStringList({
+    String label = 'label',
+    List<String> strings,
+  }) : super(label, strings);
+
+  LabeledNumberList toLabeledNumberList() {
+    final numbers = List<num>();
+    _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
+    return LabeledNumberList(
+      label: _label,
+      numbers: numbers,
     );
   }
 }
@@ -60,11 +60,6 @@ abstract class LabeledValueList<T> with ChangeNotifier {
     notifyListeners();
   }
 
-  void setValueAt(int index, T value) {
-    _values[index] = value;
-    notifyListeners();
-  }
-
   void addValue(T value) {
     _values.add(value);
     notifyListeners();
@@ -72,6 +67,11 @@ abstract class LabeledValueList<T> with ChangeNotifier {
 
   void removeValueAt(int index) {
     _values.removeAt(index);
+    notifyListeners();
+  }
+
+  void setValueAt(int index, T value) {
+    _values[index] = value;
     notifyListeners();
   }
 

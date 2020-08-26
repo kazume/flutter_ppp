@@ -18,14 +18,14 @@ class TableSlide extends Slide {
 
   void add(String title, String content) => data.addRow(title, content);
 
-  void move({@required int from, @required int to}) =>
-      data.moveRow(from: from, to: to);
-
-  void deleteAt(int index) => data.deleteRow(index);
+  void changeContentAt(int index, String newContent) =>
+      data.tableRows[index].content = newContent;
 
   void changeTitleAt(int index, String newTitle) =>
       data.tableRows[index].header = newTitle;
 
-  void changeContentAt(int index, String newContent) =>
-      data.tableRows[index].content = newContent;
+  void deleteAt(int index) => data.deleteRow(index);
+
+  void move({@required int from, @required int to}) =>
+      data.moveRow(from: from, to: to);
 }

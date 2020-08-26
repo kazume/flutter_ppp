@@ -21,6 +21,26 @@ import 'package:ppp/ui/colors.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+class ChristophClipper extends CustomClipper<Path> {
+  final double bottomWidth;
+
+  ChristophClipper(this.bottomWidth);
+
+  @override
+  Path getClip(Size size) {
+    var path = Path();
+
+    path.lineTo((size.width - bottomWidth) / 2.0, size.height);
+    path.lineTo(size.width - (size.width - bottomWidth) / 2.0, size.height);
+    path.lineTo(size.width, 0.0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
+}
+
 class CsDebugScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -376,17 +396,14 @@ class CsDebugScreen extends StatelessWidget {
     );
   }
 
-  void _mailBackup(Repository repository) async {
-    print('Mail Backup...');
-    final briefingName = (await repository.allBriefings()).first.name;
-    final backupFile = await _generateFile(repository);
-    final mailOptions = MailOptions(
-      subject: 'Your Backup of "$briefingName"',
-      body:
-          'Please find enclosed a backup file containing your work on $briefingName.',
-      attachments: [backupFile.path],
-    );
-    await FlutterMailer.send(mailOptions);
+  void _dbConnect() {
+    print('DropboxConnect');
+    Dropbox.testLogin();
+  }
+
+  void _dbDownload() {
+    print('DropboxDownload');
+    Dropbox.testDownload();
   }
 
   void _dbInit() {
@@ -394,9 +411,27 @@ class CsDebugScreen extends StatelessWidget {
     Dropbox.initDropbox();
   }
 
-  void _dbConnect() {
-    print('DropboxConnect');
-    Dropbox.testLogin();
+  void _dbUpload(Repository repository) async {
+    print('DropboxUpload');
+
+    final fileToUpload = await _generateFile(repository);
+
+    final uploadResult = await Dropbox.testUpload(fileToUpload?.path);
+    print('uploadResult = $uploadResult');
+
+//    final tempPath = await getTemporaryDirectory();
+//    final tempFilename = '${tempPath.path}/myTempFile.txt';
+//    final tempFile = File(tempFilename);
+//    tempFile.writeAsStringSync('hello on the other side!');
+//    tempFile.writeAsStringSync('something else', mode: FileMode.append);
+//    final result = await Dropbox.testUpload(tempFile.path);
+//    print('testUpload result = $result');
+//
+//    final docPath = await getApplicationDocumentsDirectory();
+//    final databaseFilename = '${docPath.path}/ppp.db';
+//    //print('is DB at $databaseFilename ?');
+//    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
+//    print('dbUpload resulst = $dbUploadResult');
   }
 
   Future<File> _generateFile(Repository repository) async {
@@ -438,32 +473,17 @@ class CsDebugScreen extends StatelessWidget {
     return null;
   }
 
-  void _dbUpload(Repository repository) async {
-    print('DropboxUpload');
-
-    final fileToUpload = await _generateFile(repository);
-
-    final uploadResult = await Dropbox.testUpload(fileToUpload?.path);
-    print('uploadResult = $uploadResult');
-
-//    final tempPath = await getTemporaryDirectory();
-//    final tempFilename = '${tempPath.path}/myTempFile.txt';
-//    final tempFile = File(tempFilename);
-//    tempFile.writeAsStringSync('hello on the other side!');
-//    tempFile.writeAsStringSync('something else', mode: FileMode.append);
-//    final result = await Dropbox.testUpload(tempFile.path);
-//    print('testUpload result = $result');
-//
-//    final docPath = await getApplicationDocumentsDirectory();
-//    final databaseFilename = '${docPath.path}/ppp.db';
-//    //print('is DB at $databaseFilename ?');
-//    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
-//    print('dbUpload resulst = $dbUploadResult');
-  }
-
-  void _dbDownload() {
-    print('DropboxDownload');
-    Dropbox.testDownload();
+  void _mailBackup(Repository repository) async {
+    print('Mail Backup...');
+    final briefingName = (await repository.allBriefings()).first.name;
+    final backupFile = await _generateFile(repository);
+    final mailOptions = MailOptions(
+      subject: 'Your Backup of "$briefingName"',
+      body:
+          'Please find enclosed a backup file containing your work on $briefingName.',
+      attachments: [backupFile.path],
+    );
+    await FlutterMailer.send(mailOptions);
   }
 
 //  Widget _testReorderingUsing(Repository repository) =>
@@ -657,13 +677,6 @@ class CsDebugScreen extends StatelessWidget {
 //  }
 }
 
-class SfChartData {
-  SfChartData(this.x, this.y, [this.color]);
-  final String x;
-  final double y;
-  final Color color;
-}
-
 class CsDebugScreen1 extends StatelessWidget {
   final bool makeFunnel;
 
@@ -678,6 +691,39 @@ class CsDebugScreen1 extends StatelessWidget {
       body: makeFunnel ? _myFunnel(context) : _body(context),
     );
   }
+
+  Widget _body(BuildContext context) {
+    bool isPortrait =
+        MediaQuery.of(context).orientation == Orientation.portrait;
+//    final textStyle = TextStyle(fontWeight: FontWeight.bold, fontSize: 60.0);
+    return Container(
+        padding: const EdgeInsets.all(12.0),
+//      height: 450.0,
+        child: GridView.count(
+          crossAxisSpacing: 12.0,
+          mainAxisSpacing: 12.0,
+          crossAxisCount: isPortrait ? 3 : 5,
+          children: SlideType.values
+              .map((e) => _demoBox(
+                  '${e.toString().substring(e.toString().indexOf('.') + 1)}'))
+              .toList(),
+          //List.generate(7, (index) => _demoBox('Widget #$index')),
+        ));
+  }
+
+  Widget _demoBox(String text) => SizedBox(
+        width: 100,
+        height: 100,
+        child: Container(
+          color: Colors.orange[100],
+          child: FittedBox(
+            child: Text(
+              text,
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+            ),
+          ),
+        ),
+      );
 
   Widget _myFunnel(BuildContext context) {
     final funnelBars = <Widget>[
@@ -779,39 +825,6 @@ class CsDebugScreen1 extends StatelessWidget {
       ),
     );
   }
-
-  Widget _body(BuildContext context) {
-    bool isPortrait =
-        MediaQuery.of(context).orientation == Orientation.portrait;
-//    final textStyle = TextStyle(fontWeight: FontWeight.bold, fontSize: 60.0);
-    return Container(
-        padding: const EdgeInsets.all(12.0),
-//      height: 450.0,
-        child: GridView.count(
-          crossAxisSpacing: 12.0,
-          mainAxisSpacing: 12.0,
-          crossAxisCount: isPortrait ? 3 : 5,
-          children: SlideType.values
-              .map((e) => _demoBox(
-                  '${e.toString().substring(e.toString().indexOf('.') + 1)}'))
-              .toList(),
-          //List.generate(7, (index) => _demoBox('Widget #$index')),
-        ));
-  }
-
-  Widget _demoBox(String text) => SizedBox(
-        width: 100,
-        height: 100,
-        child: Container(
-          color: Colors.orange[100],
-          child: FittedBox(
-            child: Text(
-              text,
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-            ),
-          ),
-        ),
-      );
 }
 
 class CsDebugScreen2 extends StatefulWidget {
@@ -823,78 +836,17 @@ class CsDebugScreen2 extends StatefulWidget {
   _CsDebugScreen2State createState() => _CsDebugScreen2State();
 }
 
+class SfChartData {
+  final String x;
+  final double y;
+  final Color color;
+  SfChartData(this.x, this.y, [this.color]);
+}
+
 class _CsDebugScreen2State extends State<CsDebugScreen2> {
   File _image;
 //  Directory _thisTempDirectory;
   final imagePicker = ImagePicker();
-
-  Future getImage() async {
-//    final repo = Provider.of<Repository>(context);
-//    final Slide slide = await repo.getSlideWithId(widget.slideId);
-
-    final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      final documentsDir = await getApplicationDocumentsDirectory();
-      final uuid = widget.uuid.v4();
-      final ending =
-//          pickedFile.path.substring(1 + pickedFile.path.lastIndexOf('.'));
-          'png';
-      final filename = '$uuid.$ending';
-
-      final newPath =
-          p.join(documentsDir.path, widget.briefingId.toString(), filename);
-
-      final briefingDir =
-          Directory(p.join(documentsDir.path, widget.briefingId.toString()));
-      if (!await briefingDir.exists()) {
-        print('need to create the dir...');
-        await briefingDir.create(recursive: true);
-        print('done.');
-      } else {
-        print('the directory ${briefingDir.path} exists.');
-      }
-
-      final picked = File(pickedFile.path);
-//      _thisTempDirectory = picked.parent;
-
-      final image = img.decodeImage(await picked.readAsBytes());
-      print('image is of size ${image.width} x ${image.height}');
-
-      final resizedImage = (image.width > image.height)
-          ? img.copyResize(
-              image,
-              height: 300,
-            )
-          : img.copyResize(
-              image,
-              width: 300,
-            );
-
-      _image = await File(newPath).writeAsBytes(img.encodePng(resizedImage));
-
-//      _image = await picked.copy(newPath);
-      picked.delete();
-
-      print(_image);
-
-      final repo = Provider.of<Repository>(context, listen: false);
-      final slide = await repo.getSlideWithId(12);
-      if (slide is ImagesSlide) {
-        print('we got an images slide');
-        final fileName = _image.path;
-        final random =
-            fileName.substring(fileName.length - 8, fileName.length - 4);
-        slide.addImage(
-            image: filename, description: 'This is just an Image $random');
-        repo.updateSlideDataOf(slide);
-        print(slide);
-      }
-    }
-
-    setState(() {
-      _image = (pickedFile != null) ? File(pickedFile.path) : null;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -1014,24 +966,72 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       ),
     );
   }
-}
 
-class ChristophClipper extends CustomClipper<Path> {
-  final double bottomWidth;
+  Future getImage() async {
+//    final repo = Provider.of<Repository>(context);
+//    final Slide slide = await repo.getSlideWithId(widget.slideId);
 
-  ChristophClipper(this.bottomWidth);
+    final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      final documentsDir = await getApplicationDocumentsDirectory();
+      final uuid = widget.uuid.v4();
+      final ending =
+//          pickedFile.path.substring(1 + pickedFile.path.lastIndexOf('.'));
+          'png';
+      final filename = '$uuid.$ending';
 
-  @override
-  Path getClip(Size size) {
-    var path = Path();
+      final newPath =
+          p.join(documentsDir.path, widget.briefingId.toString(), filename);
 
-    path.lineTo((size.width - bottomWidth) / 2.0, size.height);
-    path.lineTo(size.width - (size.width - bottomWidth) / 2.0, size.height);
-    path.lineTo(size.width, 0.0);
-    path.close();
-    return path;
+      final briefingDir =
+          Directory(p.join(documentsDir.path, widget.briefingId.toString()));
+      if (!await briefingDir.exists()) {
+        print('need to create the dir...');
+        await briefingDir.create(recursive: true);
+        print('done.');
+      } else {
+        print('the directory ${briefingDir.path} exists.');
+      }
+
+      final picked = File(pickedFile.path);
+//      _thisTempDirectory = picked.parent;
+
+      final image = img.decodeImage(await picked.readAsBytes());
+      print('image is of size ${image.width} x ${image.height}');
+
+      final resizedImage = (image.width > image.height)
+          ? img.copyResize(
+              image,
+              height: 300,
+            )
+          : img.copyResize(
+              image,
+              width: 300,
+            );
+
+      _image = await File(newPath).writeAsBytes(img.encodePng(resizedImage));
+
+//      _image = await picked.copy(newPath);
+      picked.delete();
+
+      print(_image);
+
+      final repo = Provider.of<Repository>(context, listen: false);
+      final slide = await repo.getSlideWithId(12);
+      if (slide is ImagesSlide) {
+        print('we got an images slide');
+        final fileName = _image.path;
+        final random =
+            fileName.substring(fileName.length - 8, fileName.length - 4);
+        slide.addImage(
+            image: filename, description: 'This is just an Image $random');
+        repo.updateSlideDataOf(slide);
+        print(slide);
+      }
+    }
+
+    setState(() {
+      _image = (pickedFile != null) ? File(pickedFile.path) : null;
+    });
   }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
 }

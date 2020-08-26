@@ -19,12 +19,6 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
   );
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
   Widget build(BuildContext context) {
     _specs?.apply();
     return MaterialApp(
@@ -55,13 +49,13 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void didChangeAppLifecycleState(AppLifecycleState state) {
     _specs?.apply();
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     _specs?.apply();
   }
 
@@ -69,5 +63,11 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
   }
 }

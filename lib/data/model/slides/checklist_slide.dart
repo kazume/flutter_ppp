@@ -1,6 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
 
+class ChecklistItem {
+  final String name;
+  final bool checked;
+
+  ChecklistItem(this.name, this.checked);
+}
+
 class ChecklistSlide extends Slide {
   ChecklistSlide({
     @required int id,
@@ -25,12 +32,12 @@ class ChecklistSlide extends Slide {
     data.addRow(item, null);
   }
 
-  void removeAt(int index) {
-    data.deleteRow(index);
-  }
-
   void move(int from, int to) {
     data.moveRow(from: from, to: to);
+  }
+
+  void removeAt(int index) {
+    data.deleteRow(index);
   }
 
   void renameAt(int index, String to) {
@@ -44,11 +51,4 @@ class ChecklistSlide extends Slide {
       data.tableRows[index].marker = 0;
     }
   }
-}
-
-class ChecklistItem {
-  final String name;
-  final bool checked;
-
-  ChecklistItem(this.name, this.checked);
 }

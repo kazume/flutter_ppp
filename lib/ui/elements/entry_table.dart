@@ -11,6 +11,25 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
 
+class EntryRow extends StatefulWidget {
+  final int minimumNumberOfDataColumns;
+  final int maximumNumberOfDataColumns;
+  final LabeledStringList row;
+  final bool isHeader;
+  final Key key;
+
+  EntryRow({
+    @required this.minimumNumberOfDataColumns,
+    @required this.maximumNumberOfDataColumns,
+    @required this.row,
+    this.key,
+    this.isHeader = false,
+  }) : super(key: key);
+
+  @override
+  _EntryRowState createState() => _EntryRowState();
+}
+
 class EntryTable extends StatefulWidget {
   final Slide slide;
   final String tableName;
@@ -46,30 +65,131 @@ class EntryTable extends StatefulWidget {
   _EntryTableState createState() => _EntryTableState();
 }
 
+class _EntryRowState extends State<EntryRow> {
+  final labelController = TextEditingController();
+  final seriesControllers = List<TextEditingController>();
+  final labelFN = FocusNode();
+  final seriesFocusNodes = List<FocusNode>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: _buildChildren(),
+    );
+  }
+
+  @override
+  void dispose() {
+    labelController.dispose();
+    labelFN.dispose();
+    seriesControllers.forEach((controller) => controller.dispose());
+    seriesFocusNodes.forEach((focusNode) => focusNode.dispose());
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    labelController.text = widget.row.label;
+    widget.row.values.asMap().forEach((index, value) {
+      seriesControllers.add(
+        TextEditingController()..text = value,
+      );
+      seriesFocusNodes.add(
+        FocusNode()..selectAllOnFocus(seriesControllers[index]),
+      );
+    });
+    labelFN.selectAllOnFocus(labelController);
+  }
+
+  List<Widget> _buildChildren() {
+    final listOfWidgets = List<Widget>();
+    listOfWidgets.add(_buildLabel());
+    widget.row.values.asMap().forEach((index, value) {
+      listOfWidgets.add(_buildValue(index, value));
+    });
+
+    if (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
+      // if the list of widgets is less than minimumNumberOfDataColumns, let's
+      // fill up until we have minimumNumberOfDataColumns so we have always at
+      // least minimumNumberOfDataColumns columns
+      while (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
+        listOfWidgets.add(Expanded(child: Container()));
+      }
+    } else if (listOfWidgets.length <= widget.maximumNumberOfDataColumns) {
+      // in other cases where we still have not reached the max number of series,
+      // we add 1 column so we can let the user enter more series
+      listOfWidgets.add(Expanded(child: Container()));
+    }
+
+    return listOfWidgets;
+  }
+
+  Widget _buildLabel() {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12.0),
+        child: TextField(
+          enabled: !widget.isHeader,
+          decoration: InputDecoration.collapsed(
+            hintText: 'x label',
+            hintStyle: TextStyle(
+              color: ColorPalette.editableHintColor,
+            ),
+          ),
+          enableSuggestions: false,
+          autocorrect: false,
+          textAlign: TextAlign.center,
+          controller: labelController,
+          focusNode: labelFN,
+          onChanged: (text) => widget.row.label = text,
+          style: GoogleFonts.roboto(
+            fontSize: 14.0,
+            fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+            color: widget.isHeader
+                ? ColorPalette.primaryTextColor
+                : ColorPalette.accentColor,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildValue(int index, String value) {
+    return Expanded(
+      child: TextField(
+        keyboardType: widget.isHeader
+            ? TextInputType.text
+            : TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+        decoration: InputDecoration.collapsed(
+          hintText: widget.isHeader ? 'Series label' : 'x value',
+          hintStyle: GoogleFonts.roboto(
+            color: ColorPalette.editableHintColor,
+          ),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: TextAlign.center,
+        controller: seriesControllers[index],
+        focusNode: seriesFocusNodes[index],
+        onChanged: (text) => widget.row.setValueAt(index, text),
+        style: GoogleFonts.roboto(
+          fontSize: 14.0,
+          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+          color: ColorPalette.accentColor,
+        ),
+      ),
+    );
+  }
+}
+
 class _EntryTableState extends State<EntryTable> {
   Repository repository;
   final header = LabeledStringList();
   final rows = List<LabeledStringList>();
-
-  @override
-  void initState() {
-    header.values = widget.initialSeriesNames;
-    header.addListener(() => _saveHeader());
-
-    widget.initialValues.forEach((labeledNumber) {
-      final labeledStrings = labeledNumber.toLabeledStringList()
-        ..addListener(() => _saveRows());
-      rows.add(labeledStrings);
-    });
-    super.initState();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    repository = Provider.of<Repository>(context);
-    header.label = widget.tableName;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +209,52 @@ class _EntryTableState extends State<EntryTable> {
         ),
       ],
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    repository = Provider.of<Repository>(context);
+    header.label = widget.tableName;
+  }
+
+  @override
+  void initState() {
+    header.values = widget.initialSeriesNames;
+    header.addListener(() => _saveHeader());
+
+    widget.initialValues.forEach((labeledNumber) {
+      final labeledStrings = labeledNumber.toLabeledStringList()
+        ..addListener(() => _saveRows());
+      rows.add(labeledStrings);
+    });
+    super.initState();
+  }
+
+  void _addEntryRow() {
+    widget.onAddX('');
+    final numberOfSeries = header.values.length;
+    final values = List<String>();
+    while (values.length < numberOfSeries) {
+      values.add('');
+    }
+    setState(() {
+      rows.add(
+        LabeledStringList(
+          label: '',
+          strings: values,
+        )..addListener(() => _saveRows()),
+      );
+    });
+  }
+
+  void _addSeries() {
+    widget.onAddSeries('');
+    header.addValue('');
+    rows.forEach((rvh) {
+      rvh.addValue('');
+    });
+    setState(() {});
   }
 
   Widget _buildAddSeriesButtons() {
@@ -130,47 +296,26 @@ class _EntryTableState extends State<EntryTable> {
     );
   }
 
-  Widget _buildTableHeader() {
-    return Column(
-      children: [
-        EntryRow(
-          minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
-          maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
-          key: UniqueKey(),
-          row: header,
-          isHeader: true,
-        ),
-        Divider(
-          thickness: 0.8,
+  Widget _buildAddSeriesIcon(int index) {
+    if (index < header.values.length) {
+      return IconButton(
+        icon: Icon(
+          PppIcons.ui_row_delete,
           color: ColorPalette.accentColor,
         ),
-      ],
-    );
-  }
-
-  Widget _buildTableRows() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ColumnBuilder(
-          itemCount: rows.length,
-          itemBuilder: (BuildContext context, int index) {
-            return Dismissible(
-              onDismissed: (_) => _deleteEntryRow(index),
-              direction: DismissDirection.endToStart,
-              background: PppDismissibleBackground(),
-              key: UniqueKey(),
-              child: EntryRow(
-                minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
-                maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
-                row: rows[index],
-              ),
-            );
-          },
+        onPressed: () => _clearSeries(index),
+      );
+    }
+    if (index == header.values.length) {
+      return IconButton(
+        icon: Icon(
+          PppIcons.ui_row_add,
+          color: ColorPalette.accentColor,
         ),
-        _buildAddValuesButton(),
-      ],
-    );
+        onPressed: () => _addSeries(),
+      );
+    }
+    return Container();
   }
 
   Widget _buildAddValuesButton() {
@@ -261,49 +406,47 @@ class _EntryTableState extends State<EntryTable> {
     );
   }
 
-  Widget _buildAddSeriesIcon(int index) {
-    if (index < header.values.length) {
-      return IconButton(
-        icon: Icon(
-          PppIcons.ui_row_delete,
+  Widget _buildTableHeader() {
+    return Column(
+      children: [
+        EntryRow(
+          minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
+          maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
+          key: UniqueKey(),
+          row: header,
+          isHeader: true,
+        ),
+        Divider(
+          thickness: 0.8,
           color: ColorPalette.accentColor,
         ),
-        onPressed: () => _clearSeries(index),
-      );
-    }
-    if (index == header.values.length) {
-      return IconButton(
-        icon: Icon(
-          PppIcons.ui_row_add,
-          color: ColorPalette.accentColor,
+      ],
+    );
+  }
+
+  Widget _buildTableRows() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ColumnBuilder(
+          itemCount: rows.length,
+          itemBuilder: (BuildContext context, int index) {
+            return Dismissible(
+              onDismissed: (_) => _deleteEntryRow(index),
+              direction: DismissDirection.endToStart,
+              background: PppDismissibleBackground(),
+              key: UniqueKey(),
+              child: EntryRow(
+                minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
+                maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
+                row: rows[index],
+              ),
+            );
+          },
         ),
-        onPressed: () => _addSeries(),
-      );
-    }
-    return Container();
-  }
-
-  void _addEntryRow() {
-    widget.onAddX('');
-    final numberOfSeries = header.values.length;
-    final values = List<String>();
-    while (values.length < numberOfSeries) {
-      values.add('');
-    }
-    setState(() {
-      rows.add(
-        LabeledStringList(
-          label: '',
-          strings: values,
-        )..addListener(() => _saveRows()),
-      );
-    });
-  }
-
-  void _deleteEntryRow(int index) {
-    widget.onRemoveX(index);
-    rows.removeAt(index);
-    _saveRows();
+        _buildAddValuesButton(),
+      ],
+    );
   }
 
   void _clearSeries(int index) {
@@ -315,13 +458,10 @@ class _EntryTableState extends State<EntryTable> {
     setState(() {});
   }
 
-  void _addSeries() {
-    widget.onAddSeries('');
-    header.addValue('');
-    rows.forEach((rvh) {
-      rvh.addValue('');
-    });
-    setState(() {});
+  void _deleteEntryRow(int index) {
+    widget.onRemoveX(index);
+    rows.removeAt(index);
+    _saveRows();
   }
 
   void _saveHeader() {
@@ -347,145 +487,5 @@ class _EntryTableState extends State<EntryTable> {
       });
     });
     repository.updateSlideDataOf(widget.slide);
-  }
-}
-
-class EntryRow extends StatefulWidget {
-  final int minimumNumberOfDataColumns;
-  final int maximumNumberOfDataColumns;
-  final LabeledStringList row;
-  final bool isHeader;
-  final Key key;
-
-  EntryRow({
-    @required this.minimumNumberOfDataColumns,
-    @required this.maximumNumberOfDataColumns,
-    @required this.row,
-    this.key,
-    this.isHeader = false,
-  }) : super(key: key);
-
-  @override
-  _EntryRowState createState() => _EntryRowState();
-}
-
-class _EntryRowState extends State<EntryRow> {
-  final labelController = TextEditingController();
-  final seriesControllers = List<TextEditingController>();
-  final labelFN = FocusNode();
-  final seriesFocusNodes = List<FocusNode>();
-
-  @override
-  void initState() {
-    super.initState();
-    labelController.text = widget.row.label;
-    widget.row.values.asMap().forEach((index, value) {
-      seriesControllers.add(
-        TextEditingController()..text = value,
-      );
-      seriesFocusNodes.add(
-        FocusNode()..selectAllOnFocus(seriesControllers[index]),
-      );
-    });
-    labelFN.selectAllOnFocus(labelController);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: _buildChildren(),
-    );
-  }
-
-  @override
-  void dispose() {
-    labelController.dispose();
-    labelFN.dispose();
-    seriesControllers.forEach((controller) => controller.dispose());
-    seriesFocusNodes.forEach((focusNode) => focusNode.dispose());
-    super.dispose();
-  }
-
-  List<Widget> _buildChildren() {
-    final listOfWidgets = List<Widget>();
-    listOfWidgets.add(_buildLabel());
-    widget.row.values.asMap().forEach((index, value) {
-      listOfWidgets.add(_buildValue(index, value));
-    });
-
-    if (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
-      // if the list of widgets is less than minimumNumberOfDataColumns, let's
-      // fill up until we have minimumNumberOfDataColumns so we have always at
-      // least minimumNumberOfDataColumns columns
-      while (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
-        listOfWidgets.add(Expanded(child: Container()));
-      }
-    } else if (listOfWidgets.length <= widget.maximumNumberOfDataColumns) {
-      // in other cases where we still have not reached the max number of series,
-      // we add 1 column so we can let the user enter more series
-      listOfWidgets.add(Expanded(child: Container()));
-    }
-
-    return listOfWidgets;
-  }
-
-  Widget _buildLabel() {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12.0),
-        child: TextField(
-          enabled: !widget.isHeader,
-          decoration: InputDecoration.collapsed(
-            hintText: 'x label',
-            hintStyle: TextStyle(
-              color: ColorPalette.editableHintColor,
-            ),
-          ),
-          enableSuggestions: false,
-          autocorrect: false,
-          textAlign: TextAlign.center,
-          controller: labelController,
-          focusNode: labelFN,
-          onChanged: (text) => widget.row.label = text,
-          style: GoogleFonts.roboto(
-            fontSize: 14.0,
-            fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-            color: widget.isHeader
-                ? ColorPalette.primaryTextColor
-                : ColorPalette.accentColor,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildValue(int index, String value) {
-    return Expanded(
-      child: TextField(
-        keyboardType: widget.isHeader
-            ? TextInputType.text
-            : TextInputType.numberWithOptions(
-                decimal: true,
-                signed: true,
-              ),
-        decoration: InputDecoration.collapsed(
-          hintText: widget.isHeader ? 'Series label' : 'x value',
-          hintStyle: GoogleFonts.roboto(
-            color: ColorPalette.editableHintColor,
-          ),
-        ),
-        enableSuggestions: false,
-        autocorrect: false,
-        textAlign: TextAlign.center,
-        controller: seriesControllers[index],
-        focusNode: seriesFocusNodes[index],
-        onChanged: (text) => widget.row.setValueAt(index, text),
-        style: GoogleFonts.roboto(
-          fontSize: 14.0,
-          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-          color: ColorPalette.accentColor,
-        ),
-      ),
-    );
   }
 }

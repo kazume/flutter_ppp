@@ -3,44 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/cs_debug.dart';
 
-class PppBottomAppBar extends StatelessWidget {
-  final Color bottomBarColor;
-  final IconButton leftBottomBarIconButton;
-  final IconButton rightBottomBarIconButton;
-
-  PppBottomAppBar.white({
-    this.leftBottomBarIconButton,
-    this.rightBottomBarIconButton,
-  }) : this.bottomBarColor = ColorPalette.primaryBottomBarColor;
-
-  PppBottomAppBar.colored({
-    this.leftBottomBarIconButton,
-    this.rightBottomBarIconButton,
-  }) : this.bottomBarColor = ColorPalette.secondaryBottomBarColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return BottomAppBar(
-      elevation: 0.0,
-      shape: CircularNotchedRectangle(),
-      color: bottomBarColor,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 2.0),
-            child: leftBottomBarIconButton,
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 2.0),
-            child: rightBottomBarIconButton,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
   final Icon leadingIcon;
@@ -54,6 +16,9 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leadingAction,
     this.actions,
   }) : super(key: key);
+
+  @override
+  Size get preferredSize => Size(double.infinity, kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +60,42 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
       },
     );
   }
+}
+
+class PppBottomAppBar extends StatelessWidget {
+  final Color bottomBarColor;
+  final IconButton leftBottomBarIconButton;
+  final IconButton rightBottomBarIconButton;
+
+  PppBottomAppBar.colored({
+    this.leftBottomBarIconButton,
+    this.rightBottomBarIconButton,
+  }) : this.bottomBarColor = ColorPalette.secondaryBottomBarColor;
+
+  PppBottomAppBar.white({
+    this.leftBottomBarIconButton,
+    this.rightBottomBarIconButton,
+  }) : this.bottomBarColor = ColorPalette.primaryBottomBarColor;
 
   @override
-  Size get preferredSize => Size(double.infinity, kToolbarHeight);
+  Widget build(BuildContext context) {
+    return BottomAppBar(
+      elevation: 0.0,
+      shape: CircularNotchedRectangle(),
+      color: bottomBarColor,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 2.0),
+            child: leftBottomBarIconButton,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 2.0),
+            child: rightBottomBarIconButton,
+          ),
+        ],
+      ),
+    );
+  }
 }

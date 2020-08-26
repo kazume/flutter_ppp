@@ -20,20 +20,25 @@ class HomeScreen extends StatefulWidget {
   _HomeScreenState createState() => _HomeScreenState();
 }
 
+class HomeScreenBloc {
+  final _briefings = BehaviorSubject<List<Briefing>>();
+  final Repository repository;
+
+  HomeScreenBloc(this.repository) {
+    repository
+        .watchAllBriefings()
+        .listen((briefingList) => _briefings.add(briefingList));
+  }
+
+  ValueStream<List<Briefing>> get briefings => _briefings.stream;
+
+  void dispose() {
+    _briefings.close();
+  }
+}
+
 class _HomeScreenState extends State<HomeScreen> {
   HomeScreenBloc _overviewBloc;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _overviewBloc = HomeScreenBloc(Provider.of<Repository>(context));
-  }
-
-  @override
-  void dispose() {
-    _overviewBloc.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +106,18 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _overviewBloc = HomeScreenBloc(Provider.of<Repository>(context));
+  }
+
+  @override
+  void dispose() {
+    _overviewBloc.dispose();
+    super.dispose();
   }
 
   Widget _buildBriefingTile(Briefing briefing, int index) {
@@ -259,22 +276,5 @@ class _HomeScreenState extends State<HomeScreen> {
         );
       },
     );
-  }
-}
-
-class HomeScreenBloc {
-  final _briefings = BehaviorSubject<List<Briefing>>();
-  final Repository repository;
-
-  HomeScreenBloc(this.repository) {
-    repository
-        .watchAllBriefings()
-        .listen((briefingList) => _briefings.add(briefingList));
-  }
-
-  ValueStream<List<Briefing>> get briefings => _briefings.stream;
-
-  void dispose() {
-    _briefings.close();
   }
 }

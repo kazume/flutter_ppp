@@ -32,6 +32,21 @@ class SystemUIOverlaySpecifications {
         this.systemNavigationBarColor = Colors.white.withOpacity(0.0),
         this.systemNavigationBarIconBrightness = Brightness.dark;
 
+  void apply() {
+    if (Platform.isAndroid) {
+      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: statusBarColor,
+        statusBarIconBrightness: statusBarIconBrightness,
+        systemNavigationBarColor: systemNavigationBarColor,
+        systemNavigationBarIconBrightness: systemNavigationBarIconBrightness,
+      ));
+    } else if (Platform.isIOS) {
+      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarBrightness: statusBarBrightness,
+      ));
+    }
+  }
+
   SystemUIOverlaySpecifications copyWith({
     Color statusBarColor,
     Brightness statusBarBrightness,
@@ -47,20 +62,5 @@ class SystemUIOverlaySpecifications {
       systemNavigationBarIconBrightness:
           systemNavigationBarIconBrightness ?? this.systemNavigationBarIconBrightness,
     );
-  }
-
-  void apply() {
-    if (Platform.isAndroid) {
-      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-        statusBarColor: statusBarColor,
-        statusBarIconBrightness: statusBarIconBrightness,
-        systemNavigationBarColor: systemNavigationBarColor,
-        systemNavigationBarIconBrightness: systemNavigationBarIconBrightness,
-      ));
-    } else if (Platform.isIOS) {
-      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-        statusBarBrightness: statusBarBrightness,
-      ));
-    }
   }
 }
