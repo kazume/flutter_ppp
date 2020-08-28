@@ -30,7 +30,7 @@ class FullscreenDialogFrame extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
                 child: Text(
-                  (title ?? 'title').toUpperCase(),
+                  title.toUpperCase(),
                   style: GoogleFonts.oswald(
                     fontWeight: FontWeight.w500,
                     fontSize: 26.0
