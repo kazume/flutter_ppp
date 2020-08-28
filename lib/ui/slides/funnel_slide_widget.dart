@@ -111,24 +111,7 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     if (slide is FunnelSlide) {
-      return EditableNameAndContentFrame(
-        slide: slide,
-        child: EntryTable(
-          minimumNumberOfDataColumns: 1,
-          maximumNumberOfDataColumns: 1,
-          tableName: 'I18n required',
-          slide: slide,
-          initialSeriesNames: ['Estimate'],
-          initialValues: slide.steps
-              .map((e) => LabeledNumberList(label: e.name, numbers: [e.estimate]))
-              .toList(),
-          onSetValue: (_, index, estimate) =>
-              slide.setEstimateAt(index, estimate),
-          onRenameX: (index, name) => slide.setNameAt(index, name),
-          onRemoveX: (index) => slide.removeStepAt(index),
-          onAddX: (name) => slide.addStep(name, 0.0),
-        ),
-      );
+      return FunnelSlideEditWidget(slide);
     }
     return ErrorContainer('Slide is not of type Funnel');
   }
@@ -162,5 +145,34 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   String getEditHint(BuildContext context) {
     return 'edit hint';
+  }
+}
+
+class FunnelSlideEditWidget extends StatelessWidget {
+  final FunnelSlide slide;
+
+  FunnelSlideEditWidget(this.slide);
+
+  @override
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(
+      slide: slide,
+      child: EntryTable(
+        minimumNumberOfDataColumns: 1,
+        maximumNumberOfDataColumns: 1,
+        tableName: I18n.of(context).funnelEntryTableName,
+        slide: slide,
+        initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
+        initialValues: slide.steps
+            .map((e) => LabeledNumberList(label: e.name, numbers: [e.estimate]))
+            .toList(),
+        isSeriesHeaderEditable: false,
+        onSetValue: (_, index, estimate) =>
+            slide.setEstimateAt(index, estimate),
+        onRenameX: (index, name) => slide.setNameAt(index, name),
+        onRemoveX: (index) => slide.removeStepAt(index),
+        onAddX: (name) => slide.addStep(name, 0.0),
+      ),
+    );
   }
 }

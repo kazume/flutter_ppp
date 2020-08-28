@@ -14,22 +14,23 @@ cardinality7,seven,sieben
 cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
+chartEntryTableName,X axis,X-Achse
 defaultChartSlideName,Chart,Diagramm
-defaultChartSlideContent,This is the content of the chart slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Diagramm-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultChecklistSlideName,Checklist,Checkliste
-defaultChecklistSlideContent,This is the content of the checklist slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Checklisten-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultDonutSlideName,Donut,Donut
-defaultDonutSlideContent,This is the content of the donut slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Donut-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultImagesSlideName,Images,Bilder
-defaultImagesSlideContent,This is the content of the images slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Bilder-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultTextSlideName,Text,Text
-defaultTextSlideContent,This is the content of the text slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Text-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultFunnelSlideName,Funnel,Funnel
-defaultFunnelSlideContent,This is the content of the funnel slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Funnel-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 defaultPersonasSlideName,Personas,Personas
-defaultPersonasSlideContent,This is the content of the personas slide.\nClick the edit icon on the bottom to make changes to the  the slide.,Dies ist der Inhalt der Personas-Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+donutEntryTableName,Label, Name
+donutEntryTableSeriesLabel,Value,Wert
+funnelEntryTableName,Label, Name
+funnelEntryTableSeriesLabel,Value,Wert
+entryTableSeriesLabelHint,Series label, Series name
+entryTableValueHint,value,Wert
+entryTableXLabelHint,X label,X-Name
 keyboardDoneButtonText,Done,Fertig
 manageSlides,manage slides,slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
 noSlidesSubtitle,No slides,Keine Slides
-xAxis,X axis,X-Achse

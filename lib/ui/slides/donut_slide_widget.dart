@@ -57,23 +57,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     if (slide is DonutSlide) {
-      return EditableNameAndContentFrame(
-        slide: slide,
-        child: EntryTable(
-          slide: slide,
-          tableName: 'I18n required',
-          initialSeriesNames: ['values'],
-          initialValues: slide.slices
-              .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
-              .toList(),
-          onSetValue: (_, index, value) =>
-              slide.changeValueAt(index: index, to: value),
-          onRenameX: (index, label) =>
-              slide.renameSliceAt(index: index, to: label),
-          onRemoveX: (index) => slide.deleteSliceAt(index: index),
-          onAddX: (label) => slide.addSlice(name: label, value: 0.0),
-        ),
-      );
+      return DonutSlideEditWidget(slide);
     }
     return ErrorContainer('Slide is not of type DonutSlide');
   }
@@ -108,4 +92,33 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   String getEditHint(BuildContext context) {
     return 'edit hint';
   }
+}
+
+class DonutSlideEditWidget extends StatelessWidget {
+  final DonutSlide slide;
+
+  DonutSlideEditWidget(this.slide);
+
+  @override
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(
+      slide: slide,
+      child: EntryTable(
+        slide: slide,
+        tableName: I18n.of(context).donutEntryTableName,
+        initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
+        initialValues: slide.slices
+            .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
+            .toList(),
+        isSeriesHeaderEditable: false,
+        onSetValue: (_, index, value) =>
+            slide.changeValueAt(index: index, to: value),
+        onRenameX: (index, label) =>
+            slide.renameSliceAt(index: index, to: label),
+        onRemoveX: (index) => slide.deleteSliceAt(index: index),
+        onAddX: (label) => slide.addSlice(name: label, value: 0.0),
+      ),
+    );
+  }
+
 }

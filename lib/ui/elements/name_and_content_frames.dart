@@ -57,7 +57,7 @@ class NameAndContentFrame extends StatelessWidget {
                   )
                 : Container(),
             Text(
-              slide.content ?? I18n.of(context).defaultTextSlideContent,
+              slide.content ?? I18n.of(context).defaultSlideContent,
               style: GoogleFonts.roboto(
                 fontSize: 13.0,
                 color: ColorPalette.secondaryTextColor,
@@ -117,7 +117,7 @@ class _EditableNameAndContentFrameState
               VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
               TextField(
                 decoration: InputDecoration.collapsed(
-                  hintText: I18n.of(context).defaultTextSlideContent,
+                  hintText: I18n.of(context).defaultSlideContent,
                   hintStyle: GoogleFonts.roboto(
                     fontSize: 13.0,
                     color: ColorPalette.accentColor,
