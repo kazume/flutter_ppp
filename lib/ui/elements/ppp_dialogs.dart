@@ -108,7 +108,7 @@ class PppAlterDialog {
   });
 
   Future<bool> show(BuildContext context) async {
-    showDialog(
+    return await showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(

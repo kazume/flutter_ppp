@@ -164,12 +164,21 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   PppIcons.ui_delete,
                   color: ColorPalette.accentColor,
                 ),
-                title: Text('Delete (without confirmation!)'),
+                title: Text('Delete'),
                 onTap: () async {
-                  final isDeleted =
-                      await repo.deleteBriefing(widget.briefing.id);
-                  if (isDeleted) {
-                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  final shouldBeDeleted = await PppAlterDialog(
+                          title: 'Really delete briefing?',
+                          positiveButtonText: 'DELETE',
+                          negativeButtonText: 'CANCEL',
+                          contentText:
+                              'The entire content (including all slides) will be lost.')
+                      .show(context);
+                  if (shouldBeDeleted) {
+                    final isDeleted =
+                        await repo.deleteBriefing(widget.briefing.id);
+                    if (isDeleted) {
+                      Navigator.of(context).popUntil((route) => route.isFirst);
+                    }
                   }
                 },
               ),
@@ -177,7 +186,6 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
           ),
         ),
       ),
-      subtitle: '', // TODO make non-required?
     );
   }
 }

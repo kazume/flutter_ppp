@@ -13,7 +13,7 @@ class FullscreenDialogFrame extends StatelessWidget {
   FullscreenDialogFrame({
     @required this.content,
     @required this.title,
-    @required this.subtitle,
+    this.subtitle = '',
   });
 
   @override
