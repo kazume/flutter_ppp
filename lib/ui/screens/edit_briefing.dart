@@ -11,7 +11,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
-import 'package:ppp/ui/elements/ppp_entry_dialog.dart';
+import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:provider/provider.dart';
 
 class EditBriefingScreen extends StatefulWidget {

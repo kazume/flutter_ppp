@@ -93,3 +93,68 @@ class PppEntryDialog {
     );
   }
 }
+
+class PppAlterDialog {
+  final String title;
+  final String contentText;
+  final String negativeButtonText;
+  final String positiveButtonText;
+
+  PppAlterDialog({
+    this.title = 'no title?',
+    this.contentText = 'Forgot text?',
+    this.negativeButtonText = 'CANCEL',
+    this.positiveButtonText = 'GO',
+  });
+
+  Future<bool> show(BuildContext context) async {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(
+            title,
+            style: GoogleFonts.roboto(
+              textStyle: TextStyle(
+                fontSize: 20.0,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          content: Theme(
+            data: Theme.of(context).copyWith(primaryColor: Colors.black26),
+            child: Text(contentText ?? 'error'),
+          ),
+          actions: [
+            FlatButton(
+              child: Text(
+                negativeButtonText,
+                style: GoogleFonts.roboto(
+                  textStyle: TextStyle(
+                    color: ColorPalette.secondaryTextColor,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              onPressed: () => Navigator.of(context).pop(false),
+            ),
+            FlatButton(
+              child: Text(
+                positiveButtonText,
+                style: GoogleFonts.roboto(
+                  textStyle: TextStyle(
+                    color: ColorPalette.accentColor,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              onPressed: () => Navigator.of(context).pop(true),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

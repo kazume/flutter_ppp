@@ -10,7 +10,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
-import 'package:ppp/ui/elements/ppp_entry_dialog.dart';
+import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
