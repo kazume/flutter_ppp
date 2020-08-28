@@ -8,9 +8,9 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/fading_route.dart';
-import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
+import 'package:ppp/ui/elements/ppp_entry_dialog.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
@@ -84,7 +84,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       fabBackgroundColor: ColorPalette.primaryFloatingActionButtonColor,
       fabAction: () async {
-        final name = await _showAddDialog();
+        final name = await PppEntryDialog(
+          title: 'New briefing',
+          hint: 'MY AWESOME NAME',
+          positiveButtonText: 'CREATE',
+          negativeButtonText: 'CANCEL',
+        ).show(context);
         if (name != null) {
           _overviewBloc.repository.createBriefing(name);
         }
@@ -135,8 +140,8 @@ class _HomeScreenState extends State<HomeScreen> {
           //  Navigator.of(context).push(
           //      FadingRoute(widget: AddSlideScreen(briefingId: briefing.id)));
           //} else {
-            Navigator.of(context).push(
-                FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
+          Navigator.of(context).push(
+              FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
           //}
         },
         child: Container(
@@ -209,72 +214,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-    );
-  }
-
-  Future<String> _showAddDialog() async {
-    return await showDialog(
-      context: context,
-      builder: (context) {
-        final textFieldController = TextEditingController();
-        return AlertDialog(
-          shape: pppDialogShape,
-          title: Text(
-            'New briefing',
-            style: GoogleFonts.roboto(
-              textStyle: TextStyle(
-                fontSize: 20.0,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          content: Theme(
-            data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "MY AWESOME NAME",
-              ),
-              textCapitalization: TextCapitalization.characters,
-              style: GoogleFonts.oswald(
-                textStyle: TextStyle(
-                  fontSize: 16.0,
-                ),
-              ),
-              controller: textFieldController,
-              autofocus: true,
-            ),
-          ),
-          actions: [
-            FlatButton(
-              child: Text(
-                'CANCEL',
-                style: GoogleFonts.roboto(
-                  textStyle: TextStyle(
-                    color: ColorPalette.secondaryTextColor,
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-            FlatButton(
-              child: Text(
-                'CREATE',
-                style: GoogleFonts.roboto(
-                  textStyle: TextStyle(
-                    color: ColorPalette.accentColor,
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              onPressed: () =>
-                  Navigator.of(context).pop(textFieldController.text),
-            ),
-          ],
-        );
-      },
     );
   }
 }
