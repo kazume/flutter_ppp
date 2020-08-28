@@ -68,16 +68,20 @@ class _BriefingScreenState extends State<BriefingScreen> {
                                 briefingId: widget.briefingId),
                           ),
                         );
-                        print('index = $index');
+                        // if index is an int, the user pushed to navigate to a
+                        // specific page index
                         if (index is int) {
                           pageController.jumpToPage(index);
                           briefingBloc.setCurrentPageIndex(index);
-                        } else if (briefingBloc.numberOfSlides <=
-                            briefingBloc.currentPageIndex.value) {
-                          int lastPageIndex = briefingBloc.numberOfSlides - 1;
-                          pageController.jumpToPage(lastPageIndex);
-                          briefingBloc.setCurrentPageIndex(lastPageIndex);
                         }
+                        // if slides got deleted, make sure the current page index
+                        // is not set to one of those deleted slides
+                        //else if (briefingBloc.numberOfSlides <=
+                        //    briefingBloc.currentPageIndex.value) {
+                        //  int lastPageIndex = briefingBloc.numberOfSlides - 1;
+                        //  //pageController.jumpToPage(lastPageIndex);
+                        //  briefingBloc.setCurrentPageIndex(lastPageIndex);
+                        //}
                       },
                     )
                   : null,
@@ -121,17 +125,24 @@ class _BriefingScreenState extends State<BriefingScreen> {
       // leave numberOfSlides null if list is null to ignore change from initial
       // loading
       final newNumberOfSlides = list?.length;
-      if (briefingBloc.numberOfSlides == null) {
+      final prevNumberOfSlides = briefingBloc.numberOfSlides;
+      final currentPageIndex = briefingBloc.currentPageIndex.value;
+      if (prevNumberOfSlides == null) {
         briefingBloc.numberOfSlides = newNumberOfSlides;
       } else {
-        final lastPageIndex = (briefingBloc.slides?.value?.length ?? 1) - 1;
-        print('last page index = $lastPageIndex');
-        // slide added - go to last page
+        final lastPageIndex = briefingBloc.lastPageIndex.value;
         if (newNumberOfSlides > briefingBloc.numberOfSlides) {
+          // slide added - go to last page
           if (pageController.hasClients) {
             pageController.jumpToPage(lastPageIndex);
           }
           briefingBloc.setCurrentPageIndex(lastPageIndex);
+        } else if (newNumberOfSlides < prevNumberOfSlides) {
+          // slide deleted - check if currentPageIndex valid
+          if (prevNumberOfSlides >= currentPageIndex) {
+            // if not: set to last page
+            briefingBloc.setCurrentPageIndex(lastPageIndex);
+          }
         }
         briefingBloc.numberOfSlides = newNumberOfSlides;
       }
@@ -190,8 +201,6 @@ class _BriefingScreenState extends State<BriefingScreen> {
             return StreamBuilder<int>(
               stream: briefingBloc.currentPageIndex,
               builder: (context, pageIndexSnapshot) {
-                print(
-                    'building header with page index = ${pageIndexSnapshot.data}');
                 String subtitle =
                     I18n.of(context).noSlidesSubtitle?.toUpperCase() ??
                         'NO SLIDES';
@@ -243,6 +252,7 @@ class BriefingScreenBloc {
   final _briefing = BehaviorSubject<Briefing>();
   final _slides = BehaviorSubject<List<Slide>>();
   final _currentPageIndex = BehaviorSubject.seeded(0);
+  final _lastPageIndex = BehaviorSubject.seeded(0);
   StreamSubscription _briefingWatcher;
   StreamSubscription _slidesWatcher;
 
@@ -257,12 +267,15 @@ class BriefingScreenBloc {
     _slidesWatcher =
         repository.watchAllSlidesForBriefing(briefingId).listen((slides) {
       _slides.add(slides);
+      _lastPageIndex.add(slides.length - 1);
     });
   }
 
   ValueStream<Briefing> get briefing => _briefing.stream;
 
   ValueStream<int> get currentPageIndex => _currentPageIndex.stream;
+
+  ValueStream<int> get lastPageIndex => _lastPageIndex.stream;
 
   ValueStream<List<Slide>> get slides => _slides.stream;
 
@@ -272,6 +285,7 @@ class BriefingScreenBloc {
     _briefing.close();
     _slides.close();
     _currentPageIndex.close();
+    _lastPageIndex.close();
   }
 
   void setCurrentPageIndex(int index) => _currentPageIndex.add(index);
