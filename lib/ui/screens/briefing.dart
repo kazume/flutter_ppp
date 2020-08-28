@@ -46,13 +46,18 @@ class _BriefingScreenState extends State<BriefingScreen> {
             actions: [
               IconButton(
                 icon: Icon(PppIcons.ui_settings),
-                onPressed: () => Navigator.of(context).push(
-                  FadingRoute(
-                    widget: EditBriefingScreen(
-                      briefing: briefingBloc.briefing.value,
-                    ),
-                  ),
-                ),
+                onPressed: () {
+                  final briefingId = briefingBloc.briefing.value?.id;
+                  if (briefingId != null) {
+                    Navigator.of(context).push(
+                      FadingRoute(
+                        widget: EditBriefingScreen(briefingId: briefingId),
+                      ),
+                    );
+                  } else {
+                    throw Exception('briefingId can\'t be null');
+                  }
+                },
               )
             ],
           ),

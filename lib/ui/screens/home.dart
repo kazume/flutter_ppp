@@ -130,87 +130,77 @@ class _HomeScreenState extends State<HomeScreen> {
         ? ColorPalette.evenBackgroundColor
         : ColorPalette.oddBackgroundColor;
     final slidesWord = briefing.numberOfSlides == 1 ? 'SLIDE' : 'SLIDES';
-    // TODO: remove dismissible
-    return Dismissible(
-      onDismissed: (_) => _overviewBloc.repository.deleteBriefing(briefing.id),
-      key: Key(briefing.id.toString()),
-      child: GestureDetector(
-        onTap: () {
-          //if (briefing.numberOfSlides == 0) {
-          //  Navigator.of(context).push(
-          //      FadingRoute(widget: AddSlideScreen(briefingId: briefing.id)));
-          //} else {
-          Navigator.of(context).push(
-              FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
-          //}
-        },
-        child: Container(
-          height: 210,
-          color: backgroundColor,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 36),
-                  child: Text(
-                    briefing.name.toUpperCase(),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 2,
-                    style: GoogleFonts.oswald(
-                      textStyle: TextStyle(
-                        fontSize: 30.0,
-                        fontWeight: FontWeight.w300,
-                      ),
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(
+            FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
+      },
+      child: Container(
+        height: 210,
+        color: backgroundColor,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 36),
+                child: Text(
+                  briefing.name.toUpperCase(),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  style: GoogleFonts.oswald(
+                    textStyle: TextStyle(
+                      fontSize: 30.0,
+                      fontWeight: FontWeight.w300,
                     ),
                   ),
                 ),
-                Positioned(
-                  child: Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 27.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '${briefing.numberOfSlides} $slidesWord',
-                            style: GoogleFonts.oswald(
-                              textStyle: TextStyle(
-                                fontSize: 16.0,
-                                fontWeight: FontWeight.w500,
-                              ),
+              ),
+              Positioned(
+                child: Align(
+                  alignment: Alignment.bottomLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 27.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${briefing.numberOfSlides} $slidesWord',
+                          style: GoogleFonts.oswald(
+                            textStyle: TextStyle(
+                              fontSize: 16.0,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
-                          Row(
-                            children: <Widget>[
-                              Text(
-                                'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
-                                style: GoogleFonts.roboto(
-                                  textStyle: TextStyle(
-                                    fontSize: 12.0,
-                                    //fontWeight: FontWeight.w300,
-                                  ),
+                        ),
+                        Row(
+                          children: <Widget>[
+                            Text(
+                              'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
+                              style: GoogleFonts.roboto(
+                                textStyle: TextStyle(
+                                  fontSize: 12.0,
+                                  //fontWeight: FontWeight.w300,
                                 ),
                               ),
-                              SizedBox(width: 10.0),
-                              Icon(
-                                briefing.starred == true
-                                    ? Icons.star
-                                    : Icons.star_border,
-                                size: 14.0,
-                                color: ColorPalette.secondaryTextColor,
-                              )
-                            ],
-                          ),
-                        ],
-                      ),
+                            ),
+                            SizedBox(width: 10.0),
+                            Icon(
+                              briefing.starred == true
+                                  ? Icons.star
+                                  : Icons.star_border,
+                              size: 14.0,
+                              color: ColorPalette.secondaryTextColor,
+                            )
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

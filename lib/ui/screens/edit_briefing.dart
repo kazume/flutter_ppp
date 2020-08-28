@@ -15,9 +15,9 @@ import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:provider/provider.dart';
 
 class EditBriefingScreen extends StatefulWidget {
-  final Briefing briefing;
+  final int briefingId;
 
-  EditBriefingScreen({@required this.briefing});
+  EditBriefingScreen({@required this.briefingId});
 
   @override
   _EditBriefingScreenState createState() => _EditBriefingScreenState();
@@ -39,7 +39,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
             children: [
               StreamBuilder<String>(
                   stream: repo
-                      .watchBriefing(widget.briefing.id)
+                      .watchBriefing(widget.briefingId)
                       .map((briefing) => briefing.name),
                   builder: (context, snapshot) {
                     return Text(
@@ -64,23 +64,23 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       ],
                     ),
                     SizedBox(width: 6.0),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(dateFormat.format(widget.briefing.createdAt)),
-                        VerticalSpacer(4.0),
-                        StreamBuilder<DateTime>(
-                          stream: repo
-                              .watchBriefing(widget.briefing.id)
-                              .map((briefing) => briefing.lastEdit),
-                          builder: (context, snapshot) {
-                            return Text(snapshot.hasData
-                                ? dateFormat.format(snapshot.data)
-                                : '-');
-                          },
-                        ),
-                      ],
-                    )
+                    StreamBuilder<Briefing>(
+                        stream: repo.watchBriefing(widget.briefingId),
+                        builder: (context, briefingSnapshot) {
+                          final briefing = briefingSnapshot.data;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(briefing != null
+                                  ? dateFormat.format(briefing.createdAt)
+                                  : '-'),
+                              VerticalSpacer(4.0),
+                              Text(briefing != null
+                                  ? dateFormat.format(briefing.lastEdit)
+                                  : '-'),
+                            ],
+                          );
+                        })
                   ],
                 ),
               ),
@@ -94,7 +94,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 title: Text('Rename'),
                 onTap: () async {
                   final currentName = await repo
-                      .getBriefing(widget.briefing.id)
+                      .getBriefing(widget.briefingId)
                       .then((briefing) => briefing.name);
                   final newName = await PppEntryDialog(
                     title: 'New name',
@@ -104,7 +104,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     positiveButtonText: 'RENAME',
                   ).show(context);
                   if (newName != null && newName != '') {
-                    repo.renameBriefing(widget.briefing.id, newName);
+                    repo.renameBriefing(widget.briefingId, newName);
                   }
                 },
               ),
@@ -119,12 +119,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   onTap: () async {
                     print('generating file...');
                     final file = await DataFile.generate(
-                        repository: repo, briefingId: widget.briefing.id);
+                        repository: repo, briefingId: widget.briefingId);
+                    final briefing = await repo.getBriefing(widget.briefingId);
                     print('file complete - let\'s send it');
                     final mailOptions = MailOptions(
-                      subject: 'Your PPP Briefing "${widget.briefing.name}"',
+                      subject: 'Your PPP Briefing "${briefing.name}"',
                       body:
-                          'Please find attached a copy of your work on ${widget.briefing.name}',
+                          'Please find attached a copy of your work on ${briefing.name}',
                       attachments: [file.path],
                     );
                     try {
@@ -181,7 +182,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       .show(context);
                   if (shouldBeDeleted) {
                     final isDeleted =
-                        await repo.deleteBriefing(widget.briefing.id);
+                        await repo.deleteBriefing(widget.briefingId);
                     if (isDeleted) {
                       Navigator.of(context).popUntil((route) => route.isFirst);
                     }
