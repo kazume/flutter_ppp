@@ -93,9 +93,12 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 ),
                 title: Text('Rename'),
                 onTap: () async {
+                  final currentName = await repo
+                      .getBriefing(widget.briefing.id)
+                      .then((briefing) => briefing.name);
                   final newName = await PppEntryDialog(
                     title: 'New name',
-                    currentValue: widget.briefing.name,
+                    currentValue: currentName,
                     hint: 'MY AWESOME NAME',
                     negativeButtonText: 'CANCEL',
                     positiveButtonText: 'RENAME',
