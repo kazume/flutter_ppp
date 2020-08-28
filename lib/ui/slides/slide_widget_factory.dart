@@ -12,50 +12,13 @@ import 'package:ppp/ui/slides/swot_analysis_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
 import 'package:ppp/ui/slides/timeline_slide_widget.dart';
 
-/// Default Strategy implementation
-class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
-  final SlideType type;
-
-  DefaultSlideWidgetBuilder({this.type});
-
-  @override
-  Widget buildEditWidget(Slide slide) {
-    return ErrorContainer('DefaultEditWidget for type $type');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    return ErrorContainer('DefaultInfoWidget for type $type');
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
-    return ErrorContainer('DefaultSummaryWidget for type $type');
-  }
-
-  @override
-  Widget buildWidget(Slide slide) {
-    return ErrorContainer('DefaultWidget for type $type');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return 'default name';
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
-  }
-}
-
 /// build strategy interface
 abstract class SlideWidgetBuilder {
   Widget buildEditWidget(Slide slide);
 
   Widget buildInfoWidget(BuildContext context);
 
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide);
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide);
 
   Widget buildWidget(Slide slide);
 
@@ -97,10 +60,10 @@ class SlideWidgetFactory {
   static Widget getSummaryWidgetFor({
     @required BuildContext context,
     @required SlideType type,
-    @required VoidCallback onCreateSlide,
+    @required VoidCallback onTap,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
-    return slideWidgetBuilder.buildSummaryWidget(context, onCreateSlide);
+    return slideWidgetBuilder.buildSummaryWidget(context, onTap);
   }
 
   static Widget getWidgetFor({@required Slide slide}) {
@@ -133,5 +96,42 @@ class SlideWidgetFactory {
       default:
         return DefaultSlideWidgetBuilder(type: type);
     }
+  }
+}
+
+/// Default Strategy implementation
+class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
+  final SlideType type;
+
+  DefaultSlideWidgetBuilder({this.type});
+
+  @override
+  Widget buildEditWidget(Slide slide) {
+    return ErrorContainer('DefaultEditWidget for type $type');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    return ErrorContainer('DefaultInfoWidget for type $type');
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return ErrorContainer('DefaultSummaryWidget for type $type');
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    return ErrorContainer('DefaultWidget for type $type');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return 'default name';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hints';
   }
 }

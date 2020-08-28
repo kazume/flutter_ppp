@@ -6,6 +6,45 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
+class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    return ErrorContainer('edit not yet implemented');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    return ErrorContainer();
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: 'MVP',
+      iconData: PppIcons.add_slide_mvp,
+      onTap: createSlide,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is MinimumViableProductSlide) {
+      return MinimumViableProductSlideWidget(slide);
+    }
+    return ErrorContainer('slide is not of type \'MVP\'');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return 'M-V-P';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return '🤔';
+  }
+}
+
 class MinimumViableProductSlideWidget extends StatelessWidget {
   final MinimumViableProductSlide slide;
 
@@ -36,44 +75,5 @@ class MinimumViableProductSlideWidget extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    return ErrorContainer('edit not yet implemented');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    return ErrorContainer();
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
-    return SummaryWidget(
-      title: 'MVP',
-      iconData: PppIcons.add_slide_mvp,
-      onCreateSlide: onCreateSlide,
-    );
-  }
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is MinimumViableProductSlide) {
-      return MinimumViableProductSlideWidget(slide);
-    }
-    return ErrorContainer('slide is not of type \'MVP\'');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return 'M-V-P';
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return '🤔';
   }
 }

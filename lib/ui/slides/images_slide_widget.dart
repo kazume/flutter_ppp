@@ -9,6 +9,45 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
+class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    // TODO: implement buildEditWidget
+    return ErrorContainer('EditWidget for ImagesSlide not yet implemented');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    // TODO: implement buildInfoWidget
+    return ErrorContainer('InfoWidget for ImagesSlide not yet implemented');
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
+      iconData: PppIcons.add_slide_image,
+      onTap: createSlide,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is ImagesSlide) return ImagesSlideWidget(slide);
+    return ErrorContainer('Slide is not of type ImagesSlide');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).imagesSlideDefaultName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
+}
+
 class ImagesSlideWidget extends StatelessWidget {
   final ImagesSlide imagesSlide;
 
@@ -122,44 +161,5 @@ class ImagesSlideWidget extends StatelessWidget {
 //        Flexible(child: Image.file(imagesSlide.images.first.imageFile)),
 //      ]),
     );
-  }
-}
-
-class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    // TODO: implement buildEditWidget
-    return ErrorContainer('EditWidget for ImagesSlide not yet implemented');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for ImagesSlide not yet implemented');
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
-    return SummaryWidget(
-      title: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
-      iconData: PppIcons.add_slide_image,
-      onCreateSlide: onCreateSlide,
-    );
-  }
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is ImagesSlide) return ImagesSlideWidget(slide);
-    return ErrorContainer('Slide is not of type ImagesSlide');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return I18n.of(context).imagesSlideDefaultName.toUpperCase();
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
   }
 }

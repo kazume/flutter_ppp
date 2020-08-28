@@ -12,6 +12,47 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
+class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    if (slide is ChartSlide) {
+      return ChartSlideEditWidget(slide);
+    }
+    return ErrorContainer('Slide is not of type ChartSlide');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    // TODO: implement buildInfoWidget
+    return ErrorContainer('InfoWidget for ChartSlide not yet implemented');
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: I18n.of(context).chartSlideDefaultName.toUpperCase(),
+      iconData: PppIcons.add_slide_chart,
+      onTap: createSlide,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is ChartSlide) return ChartSlideWidget(slide);
+    return ErrorContainer('Slide is not of type ChartSlide');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).chartSlideDefaultName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
+}
+
 class ChartSlideEditWidget extends StatelessWidget {
   final ChartSlide chartSlide;
 
@@ -114,46 +155,5 @@ class ChartSlideWidget extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    if (slide is ChartSlide) {
-      return ChartSlideEditWidget(slide);
-    }
-    return ErrorContainer('Slide is not of type ChartSlide');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for ChartSlide not yet implemented');
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
-    return SummaryWidget(
-      title: I18n.of(context).chartSlideDefaultName.toUpperCase(),
-      iconData: PppIcons.add_slide_chart,
-      onCreateSlide: onCreateSlide,
-    );
-  }
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is ChartSlide) return ChartSlideWidget(slide);
-    return ErrorContainer('Slide is not of type ChartSlide');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return I18n.of(context).chartSlideDefaultName.toUpperCase();
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
   }
 }

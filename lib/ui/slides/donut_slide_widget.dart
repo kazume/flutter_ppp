@@ -69,11 +69,11 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback oreateSlide) {
     return SummaryWidget(
       title: I18n.of(context).donutSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_donut,
-      onCreateSlide: onCreateSlide,
+      onTap: oreateSlide,
     );
   }
 

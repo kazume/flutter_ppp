@@ -6,6 +6,45 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
+class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    return ErrorContainer('Edit not yet built.');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    return ErrorContainer();
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: 'SWOT',
+      iconData: PppIcons.add_slide_swot,
+      onTap: createSlide,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is SwotAnalysisSlide) {
+      return SwotAnalysisSlideWidget(slide);
+    }
+    return ErrorContainer('Slide is not of type \'SWOT\'.');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return 'SWoooooooT';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return '🤔';
+  }
+}
+
 class SwotAnalysisSlideWidget extends StatelessWidget {
   final SwotAnalysisSlide slide;
 
@@ -32,44 +71,5 @@ class SwotAnalysisSlideWidget extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    return ErrorContainer('Edit not yet built.');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    return ErrorContainer();
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
-    return SummaryWidget(
-      title: 'SWOT',
-      iconData: PppIcons.add_slide_swot,
-      onCreateSlide: onCreateSlide,
-    );
-  }
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is SwotAnalysisSlide) {
-      return SwotAnalysisSlideWidget(slide);
-    }
-    return ErrorContainer('Slide is not of type \'SWOT\'.');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return 'SWoooooooT';
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return '🤔';
   }
 }

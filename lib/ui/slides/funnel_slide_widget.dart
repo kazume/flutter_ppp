@@ -11,6 +11,47 @@ import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
+class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    if (slide is FunnelSlide) {
+      return FunnelSlideEditWidget(slide);
+    }
+    return ErrorContainer('Slide is not of type Funnel');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    // TODO: implement buildInfoWidget
+    return ErrorContainer('InfoWidget for type Funnel not yet implemented');
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: I18n.of(context).funnelSlideDefaultName.toUpperCase(),
+      iconData: PppIcons.add_slide_conversion,
+      onTap: createSlide,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is FunnelSlide) return FunnelSlideWidget(slide);
+    return ErrorContainer('slide is not of type Funnel');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return 'Funnel Slide';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return 'edit hint';
+  }
+}
+
 class FunnelClipper extends CustomClipper<Path> {
   final double bottomWidth;
 
@@ -104,47 +145,6 @@ class FunnelSlideWidget extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    if (slide is FunnelSlide) {
-      return FunnelSlideEditWidget(slide);
-    }
-    return ErrorContainer('Slide is not of type Funnel');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for type Funnel not yet implemented');
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
-    return SummaryWidget(
-      title: I18n.of(context).funnelSlideDefaultName.toUpperCase(),
-      iconData: PppIcons.add_slide_conversion,
-      onCreateSlide: onCreateSlide,
-    );
-  }
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is FunnelSlide) return FunnelSlideWidget(slide);
-    return ErrorContainer('slide is not of type Funnel');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return 'Funnel Slide';
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return 'edit hint';
   }
 }
 

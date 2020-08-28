@@ -6,6 +6,44 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
+class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    return ErrorContainer('edit widget for Timeline isn\'t implemented yet');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) {
+    return ErrorContainer();
+  }
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) =>
+      SummaryWidget(
+        title: 'Timeline',
+        iconData: PppIcons.add_slide_timeline,
+        onTap: createSlide,
+      );
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is TimelineSlide) {
+      return TimelineSlideWidget(slide);
+    }
+    return ErrorContainer('Slide is not of type "Timeline"');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return 'Time Line';
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return '🤔';
+  }
+}
+
 class TimelineSlideWidget extends StatelessWidget {
   final TimelineSlide slide;
 
@@ -40,43 +78,5 @@ class TimelineSlideWidget extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
-  @override
-  Widget buildEditWidget(Slide slide) {
-    return ErrorContainer('edit widget for Timeline isn\'t implemented yet');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    return ErrorContainer();
-  }
-
-  @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) =>
-      SummaryWidget(
-        title: 'Timeline',
-        iconData: PppIcons.add_slide_timeline,
-        onCreateSlide: onCreateSlide,
-      );
-
-  @override
-  Widget buildWidget(Slide slide) {
-    if (slide is TimelineSlide) {
-      return TimelineSlideWidget(slide);
-    }
-    return ErrorContainer('Slide is not of type "Timeline"');
-  }
-
-  @override
-  String getDefaultName(BuildContext context) {
-    return 'Time Line';
-  }
-
-  @override
-  String getEditHint(BuildContext context) {
-    return '🤔';
   }
 }

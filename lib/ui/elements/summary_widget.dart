@@ -6,18 +6,18 @@ import 'package:ppp/ui/common/spacers.dart';
 class SummaryWidget extends StatelessWidget {
   final String title;
   final IconData iconData;
-  final VoidCallback onCreateSlide;
+  final VoidCallback onTap;
 
   SummaryWidget({
     @required this.title,
     @required this.iconData,
-    @required this.onCreateSlide,
+    @required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onCreateSlide,
+      onTap: onTap,
       child: Card(
         color: ColorPalette.evenBackgroundColor,
         child: Padding(

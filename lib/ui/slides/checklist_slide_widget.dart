@@ -54,11 +54,11 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
       ErrorContainer('Checklist Info not yet implemented');
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) =>
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) =>
       SummaryWidget(
         title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
         iconData: PppIcons.add_slide_checklist,
-        onCreateSlide: onCreateSlide,
+        onTap: createSlide,
       );
 
   @override
