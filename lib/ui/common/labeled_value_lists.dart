@@ -48,7 +48,7 @@ abstract class LabeledValueList<T> with ChangeNotifier {
 
   @override
   String toString() {
-    StringBuffer sb = StringBuffer('ValueHolder:\n');
+    StringBuffer sb = StringBuffer('LabeledValueList:\n');
     sb.write('$label');
     values.forEach((value) => sb.write(' | $value'));
     return sb.toString();
