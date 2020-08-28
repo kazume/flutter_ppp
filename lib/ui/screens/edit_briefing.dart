@@ -11,6 +11,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
+import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:provider/provider.dart';
 
 class EditBriefingScreen extends StatefulWidget {
@@ -43,10 +44,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   builder: (context, snapshot) {
                     return Text(
                       snapshot.data ?? 'null',
-                      style: GoogleFonts.oswald(fontSize: 30.0),
+                      style: GoogleFonts.oswald(
+                        fontWeight: FontWeight.w300,
+                        fontSize: 30.0,
+                      ),
                     );
                   }),
-              VerticalSpacer(16.0),
+              VerticalSpacer(24.0),
               DefaultTextStyle(
                 style: GoogleFonts.roboto(fontSize: 12.0, color: Colors.black),
                 child: Row(
@@ -55,6 +59,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('started:'),
+                        VerticalSpacer(4.0),
                         Text('last edit:'),
                       ],
                     ),
@@ -63,13 +68,23 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(dateFormat.format(widget.briefing.createdAt)),
-                        Text(dateFormat.format(widget.briefing.lastEdit)),
+                        VerticalSpacer(4.0),
+                        StreamBuilder<DateTime>(
+                          stream: repo
+                              .watchBriefing(widget.briefing.id)
+                              .map((briefing) => briefing.lastEdit),
+                          builder: (context, snapshot) {
+                            return Text(snapshot.hasData
+                                ? dateFormat.format(snapshot.data)
+                                : '-');
+                          },
+                        ),
                       ],
                     )
                   ],
                 ),
               ),
-              VerticalSpacer(16.0),
+              VerticalSpacer(30.0),
               ListTile(
                 contentPadding: EdgeInsets.all(0.0),
                 leading: Icon(
@@ -78,8 +93,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 ),
                 title: Text('Rename'),
                 onTap: () async {
-                  final newName = await _showRenameDialog();
-                  // TODO: disable rename button for these cases
+                  final newName = await PppEntryDialog(
+                    title: 'New name',
+                    currentValue: widget.briefing.name,
+                    hint: 'MY AWESOME NAME',
+                    negativeButtonText: 'CANCEL',
+                    positiveButtonText: 'RENAME',
+                  ).show(context);
                   if (newName != null && newName != '') {
                     repo.renameBriefing(widget.briefing.id, newName);
                   }
@@ -121,7 +141,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 contentPadding: EdgeInsets.all(0.0),
                 leading: Icon(
                   PppIcons.ui_share,
-                  color: Colors.grey,
+                  color: Theme.of(context).disabledColor,
                 ),
                 title: Text('Share', style: TextStyle(color: Colors.grey)),
               ),
@@ -129,10 +149,14 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 contentPadding: EdgeInsets.all(0.0),
                 leading: Icon(
                   Icons.cloud_upload,
-                  color: Colors.grey,
+                  color: Theme.of(context).disabledColor,
                 ),
-                title: Text('Upload to DropBox',
-                    style: TextStyle(color: Colors.grey)),
+                title: Text(
+                  'Upload to DropBox',
+                  style: TextStyle(
+                    color: Theme.of(context).disabledColor,
+                  ),
+                ),
               ),
               ListTile(
                 contentPadding: EdgeInsets.all(0.0),
@@ -140,12 +164,21 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   PppIcons.ui_delete,
                   color: ColorPalette.accentColor,
                 ),
-                title: Text('Delete (without confirmation!)'),
+                title: Text('Delete'),
                 onTap: () async {
-                  final isDeleted =
-                      await repo.deleteBriefing(widget.briefing.id);
-                  if (isDeleted) {
-                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  final shouldBeDeleted = await PppAlterDialog(
+                          title: 'Really delete briefing?',
+                          positiveButtonText: 'DELETE',
+                          negativeButtonText: 'CANCEL',
+                          contentText:
+                              'The entire content (including all slides) will be lost.')
+                      .show(context);
+                  if (shouldBeDeleted) {
+                    final isDeleted =
+                        await repo.deleteBriefing(widget.briefing.id);
+                    if (isDeleted) {
+                      Navigator.of(context).popUntil((route) => route.isFirst);
+                    }
                   }
                 },
               ),
@@ -153,74 +186,6 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
           ),
         ),
       ),
-      subtitle: '', // TODO make non-required?
-    );
-  }
-
-  // TODO: generalise method
-  Future<String> _showRenameDialog() async {
-    return await showDialog(
-      context: context,
-      builder: (context) {
-        final textFieldController = TextEditingController();
-        return AlertDialog(
-          shape: pppDialogShape,
-          title: Text(
-            'New name',
-            style: GoogleFonts.roboto(
-              textStyle: TextStyle(
-                fontSize: 20.0,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          content: Theme(
-            data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: "MY AWESOME NAME",
-              ),
-              textCapitalization: TextCapitalization.characters,
-              style: GoogleFonts.oswald(
-                textStyle: TextStyle(
-                  fontSize: 16.0,
-                ),
-              ),
-              controller: textFieldController,
-              autofocus: true,
-            ),
-          ),
-          actions: [
-            FlatButton(
-              child: Text(
-                'CANCEL',
-                style: GoogleFonts.roboto(
-                  textStyle: TextStyle(
-                    color: ColorPalette.secondaryTextColor,
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-            FlatButton(
-              child: Text(
-                'RENAME',
-                style: GoogleFonts.roboto(
-                  textStyle: TextStyle(
-                    color: ColorPalette.accentColor,
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              onPressed: () =>
-                  Navigator.of(context).pop(textFieldController.text),
-            ),
-          ],
-        );
-      },
     );
   }
 }
