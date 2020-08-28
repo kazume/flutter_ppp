@@ -21,7 +21,7 @@ defaultSlideContent,This is the content of the slide.\nClick the edit icon on th
 donutSlideDefaultName,Donut,Donut
 donutEntryTableName,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
-entryTableSeriesLabelHint,Series label,Series name
+entryTableSeriesLabelHint,Series label,Series Name
 entryTableValueHint,value,Wert
 entryTableXLabelHint,X label,X-Name
 funnelSlideDefaultName,Funnel,Funnel
@@ -29,7 +29,7 @@ funnelEntryTableName,Label,Name
 funnelEntryTableSeriesLabel,Value,Wert
 imagesSlideDefaultName,Images,Bilder
 keyboardDoneButtonText,Done,Fertig
-manageSlides,manage slides,slides verwalten
+manageSlides,Manage slides,Slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
 noSlidesSubtitle,No slides,Keine Slides
 personasSlideDefaultName,Personas,Personas
