@@ -11,10 +11,10 @@ class PppConfirmationDialog {
   final String positiveButtonText;
 
   PppConfirmationDialog({
-    this.title = 'no title?',
-    this.contentText = 'Forgot text?',
-    this.negativeButtonText = 'CANCEL',
-    this.positiveButtonText = 'GO',
+    @required this.title,
+    @required this.negativeButtonText,
+    @required this.positiveButtonText,
+    this.contentText = '',
   });
 
   Future<bool> show(BuildContext context) async {
@@ -33,7 +33,7 @@ class PppConfirmationDialog {
           ),
           content: Theme(
             data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-            child: Text(contentText ?? 'error'),
+            child: Text(contentText),
           ),
           actions: [
             FlatButton(
@@ -77,11 +77,11 @@ class PppEntryDialog {
   final String positiveButtonText;
 
   PppEntryDialog({
-    this.title = 'no title?',
+    @required this.title,
+    @required this.negativeButtonText,
+    @required this.positiveButtonText,
     this.currentValue = '',
     this.hint = '',
-    this.negativeButtonText = 'CANCEL',
-    this.positiveButtonText = 'GO',
   });
 
   Future<String> show(BuildContext context) async {

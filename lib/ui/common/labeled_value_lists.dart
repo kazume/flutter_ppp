@@ -1,37 +1,8 @@
 import 'package:flutter/material.dart';
 
-class LabeledNumberList extends LabeledValueList<num> {
-  LabeledNumberList({
-    String label = 'label',
-    List<num> numbers,
-  }) : super(label, numbers);
-
-  LabeledStringList toLabeledStringList() {
-    final strings = List<String>();
-    _values.forEach((num) => strings.add(num.toString()));
-    return LabeledStringList(
-      label: _label,
-      strings: strings,
-    );
-  }
-}
-
-class LabeledStringList extends LabeledValueList<String> {
-  LabeledStringList({
-    String label = 'label',
-    List<String> strings,
-  }) : super(label, strings);
-
-  LabeledNumberList toLabeledNumberList() {
-    final numbers = List<num>();
-    _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
-    return LabeledNumberList(
-      label: _label,
-      numbers: numbers,
-    );
-  }
-}
-
+/// Abstract class containing a String label and List of T.
+/// The ChangeNotifier allows you to attach listeners and get notified when
+/// label or values are changed.
 abstract class LabeledValueList<T> with ChangeNotifier {
   String _label;
   final _values = List<T>();
@@ -47,7 +18,7 @@ abstract class LabeledValueList<T> with ChangeNotifier {
 
   set label(String newLabel) {
     _label = newLabel;
-      notifyListeners();
+    notifyListeners();
   }
 
   List<T> get values => _values;
@@ -81,5 +52,37 @@ abstract class LabeledValueList<T> with ChangeNotifier {
     sb.write('$label');
     values.forEach((value) => sb.write(' | $value'));
     return sb.toString();
+  }
+}
+
+class LabeledNumberList extends LabeledValueList<num> {
+  LabeledNumberList({
+    String label = 'label',
+    List<num> numbers,
+  }) : super(label, numbers);
+
+  LabeledStringList toLabeledStringList() {
+    final strings = List<String>();
+    _values.forEach((num) => strings.add(num.toString()));
+    return LabeledStringList(
+      label: _label,
+      strings: strings,
+    );
+  }
+}
+
+class LabeledStringList extends LabeledValueList<String> {
+  LabeledStringList({
+    String label = 'label',
+    List<String> strings,
+  }) : super(label, strings);
+
+  LabeledNumberList toLabeledNumberList() {
+    final numbers = List<num>();
+    _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
+    return LabeledNumberList(
+      label: _label,
+      numbers: numbers,
+    );
   }
 }

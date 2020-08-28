@@ -43,7 +43,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       .map((briefing) => briefing.name),
                   builder: (context, snapshot) {
                     return Text(
-                      snapshot.data ?? 'null',
+                      snapshot.data ?? '',
                       style: GoogleFonts.oswald(
                         fontWeight: FontWeight.w300,
                         fontSize: 30.0,

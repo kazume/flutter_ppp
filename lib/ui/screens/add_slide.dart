@@ -50,8 +50,11 @@ class AddSlideScreen extends StatelessWidget {
     final List<SummaryWidget> summaryWidgets = SlideType.values
         .map((slideType) => _buildCardFor(context, slideType))
         .where((element) => element is SummaryWidget)
-        .toList().cast();
-    summaryWidgets.sort((a, b) => a.title.compareTo(b.title));
+        .toList()
+        .cast();
+    summaryWidgets.sort((summaryWidgetA, summaryWidgetB) {
+      return summaryWidgetA.title.compareTo(summaryWidgetB.title);
+    });
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 40.0),

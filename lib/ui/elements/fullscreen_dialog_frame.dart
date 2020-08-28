@@ -39,7 +39,7 @@ class FullscreenDialogFrame extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
-                child: Text((subtitle ?? 'subtitle').toLowerCase(),
+                child: Text(subtitle.toLowerCase(),
                     style: GoogleFonts.roboto(
                         fontSize: 12.0
                     )),

@@ -26,7 +26,7 @@ class SummaryWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                title?.toUpperCase() ?? 'MISSING',
+                title?.toUpperCase() ?? 'title is null',
                 style: GoogleFonts.oswald(
                   fontSize: 16.0,
                   fontWeight: FontWeight.w500,

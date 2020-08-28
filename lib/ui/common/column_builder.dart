@@ -29,7 +29,9 @@ class ColumnBuilder extends StatelessWidget {
       textDirection: textDirection,
       verticalDirection: verticalDirection,
       children: List.generate(
-          this.itemCount, (index) => this.itemBuilder(context, index)).toList(),
+        this.itemCount,
+        (index) => this.itemBuilder(context, index),
+      ).toList(),
     );
   }
 }
