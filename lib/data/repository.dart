@@ -13,6 +13,36 @@ class Repository {
   Repository({@required this.dataStore});
 
   // Briefings
+  Future<List<Briefing>> allBriefings() => dataStore.getAllBriefings();
+
+  ValueStream<List<Briefing>> watchAllBriefings() {
+    final stream = dataStore.watchAllBriefings();
+    final valueStream = ValueConnectableStream(stream);
+    _streamSubscriptions.add(valueStream.connect());
+    return valueStream;
+  }
+
+  Future<Briefing> createBriefing(String name) =>
+      dataStore.createBriefing(name);
+
+  Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
+
+  Stream<Briefing> watchBriefing(int id) => dataStore.watchBriefing(id);
+
+  Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
+
+  Future<bool> renameBriefing(int id, String newName) =>
+      dataStore.renameBriefing(id, newName);
+
+  // Slides
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+      dataStore.watchAllSlidesForBriefing(id);
+
+  Future<List<Slide>> getAllSlidesForBriefing(int id) =>
+      dataStore.getAllSlidesForBriefing(id);
+
+  Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
+
   Future<Slide> addSlideForBriefing(int id, SlideType type, String name,
       [String content]) {
     switch (type) {
@@ -75,55 +105,11 @@ class Repository {
     }
   }
 
-  Future<List<Briefing>> allBriefings() => dataStore.getAllBriefings();
-
-  Future<void> commitEditOfSlide(Slide slide) =>
-      dataStore.commitEditOfSlide(slide.id);
-
-  Future<Briefing> createBriefing(String name) =>
-      dataStore.createBriefing(name);
-
-  Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
-
-  Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
-
-  Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
-
-  // Slides
-  Future<void> discardEditOfSlide(Slide slide) =>
-      dataStore.discardEditOfSlide(slide.id);
-
-  void dispose() {
-    for (final subscription in _streamSubscriptions) {
-      subscription.cancel();
-    }
-  }
-
-  Future<void> doDatabaseHousekeeping() async {
-    await dataStore.cleanUpSlideBackups();
-  }
-
-  Future<List<Slide>> getAllSlidesForBriefing(int id) =>
-      dataStore.getAllSlidesForBriefing(id);
-
-  Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
-
-  Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
-
-  Future<void> moveSlide(Slide slide, int from, int to) =>
-      dataStore.moveSlide(slide.briefingId, slide.id, from, to);
-
-  Future<bool> renameBriefing(int id, String newName) =>
-      dataStore.renameBriefing(id, newName);
-
-  Future<bool> renameSlide(Slide slide, String to) =>
-      dataStore.renameSlide(slide.id, to);
-
   Future<bool> renameSlideWithId(int id, String to) =>
       dataStore.renameSlide(id, to);
 
-  Future<void> startEditOfSlide(Slide slide) =>
-      dataStore.startEditOfSlide(slide.id);
+  Future<bool> renameSlide(Slide slide, String to) =>
+      dataStore.renameSlide(slide.id, to);
 
   Future<bool> updateSlideContent(int id, String to) =>
       dataStore.changeSlideContent(id, to);
@@ -131,24 +117,38 @@ class Repository {
   Future<bool> updateSlideContentOf(Slide slide, String to) =>
       dataStore.changeSlideContent(slide.id, to);
 
-  // possible discard (undo 'light')
   Future<bool> updateSlideData(int id, SlideData data) =>
       dataStore.updateSlideData(id, data);
 
   Future<bool> updateSlideDataOf(Slide slide) =>
       dataStore.updateSlideData(slide.id, slide.data);
 
-  ValueStream<List<Briefing>> watchAllBriefings() {
-    final stream = dataStore.watchAllBriefings();
-    final valueStream = ValueConnectableStream(stream);
-    _streamSubscriptions.add(valueStream.connect());
-    return valueStream;
-  }
+  Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
+
+  Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
+
+  Future<void> moveSlide(Slide slide, int from, int to) =>
+      dataStore.moveSlide(slide.briefingId, slide.id, from, to);
+
+  // possible discard (undo 'light')
+  Future<void> startEditOfSlide(Slide slide) =>
+      dataStore.startEditOfSlide(slide.id);
+
+  Future<void> discardEditOfSlide(Slide slide) =>
+      dataStore.discardEditOfSlide(slide.id);
+
+  Future<void> commitEditOfSlide(Slide slide) =>
+      dataStore.commitEditOfSlide(slide.id);
 
   // housekeeping
-  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
-      dataStore.watchAllSlidesForBriefing(id);
+  Future<void> doDatabaseHousekeeping() async {
+    await dataStore.cleanUpSlideBackups();
+  }
 
   // cleanup
-  Stream<Briefing> watchBriefing(int id) => dataStore.watchBriefing(id);
+  void dispose() {
+    for (final subscription in _streamSubscriptions) {
+      subscription.cancel();
+    }
+  }
 }
