@@ -49,6 +49,7 @@ class SlideBackups extends Table {
   TextColumn get name => text()();
   TextColumn get content => text().nullable()();
   TextColumn get data => text().map(const SlideDataConverter()).nullable()();
+  DateTimeColumn get lastEdit => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {slideId};
@@ -62,7 +63,7 @@ class Database extends _$Database {
   Database(QueryExecutor e) : super(e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -72,6 +73,9 @@ class Database extends _$Database {
         onUpgrade: (Migrator m, from, to) async {
           if (from == 1) {
             await m.addColumn(briefings, briefings.lastEdit);
+          }
+          if (from == 2) {
+            await m.addColumn(slideBackups, slideBackups.lastEdit);
           }
         },
       );

@@ -9,7 +9,6 @@ part 'slides_dao.g.dart';
 class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   SlidesDao(Database db) : super(db);
 
-  // helpers
   Future<bool> changeContent(int id, String to) async =>
       1 ==
       await (update(slides)..where((slide) => slide.id.equals(id))).write(
@@ -46,6 +45,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
         content:
             (backup.content != null) ? Value(backup.content) : Value.absent(),
         data: (backup.data != null) ? Value(backup.data) : Value.absent(),
+        lastEdit: Value(backup.lastEdit),
       ));
       if (rowCount != 1) {
         debugPrint('something wrong with restoring backup of slide');
@@ -59,11 +59,12 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   Future<void> doBackup(int id) async {
     Slide slide = await get(id);
     var backup = SlideBackupsCompanion.insert(
-        slideId: Value(slide.id),
-        name: slide.name,
-        content:
-            (slide.content != null) ? Value(slide.content) : Value.absent(),
-        data: (slide.data != null) ? Value(slide.data) : Value.absent());
+      slideId: Value(slide.id),
+      name: slide.name,
+      content: (slide.content != null) ? Value(slide.content) : Value.absent(),
+      data: (slide.data != null) ? Value(slide.data) : Value.absent(),
+      lastEdit: Value(slide.lastEdit),
+    );
     await into(slideBackups).insert(backup, mode: InsertMode.insertOrReplace);
     debugPrint('slides_dao: made backup of Slide "${slide.name}"');
   }
@@ -91,11 +92,21 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
           updateValue, briefingId, lowerBound, upperBound);
       await (update(slides)..where((s) => s.id.equals(slideId)))
           .write(SlidesCompanion(sortPosition: Value(movePosition)));
+      //TODO: should slide reordering reflect in 'lastEdit'?
     });
   }
 
-  Future<bool> remove(int id) async =>
-      1 == await (delete(slides)..where((slide) => slide.id.equals(id))).go();
+  Future<bool> remove(int id) async {
+    final deletedSlide = await get(id);
+    final deleteSuccessful = (1 ==
+        await (delete(slides)..where((slide) => slide.id.equals(id))).go());
+    if (deleteSuccessful) {
+      await (update(briefings)
+            ..where((briefing) => briefing.id.equals(deletedSlide.id)))
+          .write(BriefingsCompanion(lastEdit: Value(DateTime.now())));
+    }
+    return deleteSuccessful;
+  }
 
   Future<bool> rename(int id, String to) async =>
       1 ==

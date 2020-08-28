@@ -42,6 +42,10 @@ Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefingWithStats) {
   var briefing = fromDatabaseBriefing(briefingWithStats.briefing);
   if (briefing == null) return null;
 
+  if (briefingWithStats.lastEdit.millisecondsSinceEpoch >
+      briefing.lastEdit.millisecondsSinceEpoch) {
+    briefing.lastEdit = briefingWithStats.lastEdit;
+  }
   briefing.numberOfSlides = briefingWithStats.slidesCount;
 
   return briefing;
