@@ -71,7 +71,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
-      title: I18n.of(context).defaultDonutSlideName.toUpperCase(),
+      title: I18n.of(context).donutSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_donut,
       onCreateSlide: onCreateSlide,
     );
@@ -85,7 +85,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultDonutSlideName.toUpperCase();
+    return I18n.of(context).donutSlideDefaultName.toUpperCase();
   }
 
   @override

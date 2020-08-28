@@ -135,7 +135,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
-      title: I18n.of(context).defaultChartSlideName.toUpperCase(),
+      title: I18n.of(context).chartSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_chart,
       onCreateSlide: onCreateSlide,
     );
@@ -149,7 +149,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultChartSlideName.toUpperCase();
+    return I18n.of(context).chartSlideDefaultName.toUpperCase();
   }
 
   @override

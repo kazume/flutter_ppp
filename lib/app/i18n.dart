@@ -37,37 +37,33 @@ class I18n {
 
   String get chartEntryTableName => _getText("chartEntryTableName");
 
-  String get defaultChartSlideName => _getText("defaultChartSlideName");
+  String get chartSlideDefaultName => _getText("chartSlideDefaultName");
 
-  String get defaultChecklistSlideName => _getText("defaultChecklistSlideName");
-
-  String get defaultDonutSlideName => _getText("defaultDonutSlideName");
-
-  String get defaultImagesSlideName => _getText("defaultImagesSlideName");
-
-  String get defaultTextSlideName => _getText("defaultTextSlideName");
-
-  String get defaultFunnelSlideName => _getText("defaultFunnelSlideName");
-
-  String get defaultPersonasSlideName => _getText("defaultPersonasSlideName");
+  String get checklistSlideDefaultName => _getText("checklistSlideDefaultName");
 
   String get defaultSlideContent => _getText("defaultSlideContent");
+
+  String get donutSlideDefaultName => _getText("donutSlideDefaultName");
 
   String get donutEntryTableName => _getText("donutEntryTableName");
 
   String get donutEntryTableSeriesLabel =>
       _getText("donutEntryTableSeriesLabel");
 
-  String get funnelEntryTableName => _getText("funnelEntryTableName");
-
-  String get funnelEntryTableSeriesLabel =>
-      _getText("funnelEntryTableSeriesLabel");
-
   String get entryTableSeriesLabelHint => _getText("entryTableSeriesLabelHint");
 
   String get entryTableValueHint => _getText("entryTableValueHint");
 
   String get entryTableXLabelHint => _getText("entryTableXLabelHint");
+
+  String get funnelSlideDefaultName => _getText("funnelSlideDefaultName");
+
+  String get funnelEntryTableName => _getText("funnelEntryTableName");
+
+  String get funnelEntryTableSeriesLabel =>
+      _getText("funnelEntryTableSeriesLabel");
+
+  String get imagesSlideDefaultName => _getText("imagesSlideDefaultName");
 
   String get keyboardDoneButtonText => _getText("keyboardDoneButtonText");
 
@@ -77,13 +73,17 @@ class I18n {
 
   String get noSlidesSubtitle => _getText("noSlidesSubtitle");
 
+  String get personasSlideDefaultName => _getText("personasSlideDefaultName");
+
+  String get textSlideDefaultName => _getText("textSlideDefaultName");
+
   static Map<String, String> _localizedValues;
 
   static Map<String, String> _enValues = {
-    "addFirstSlideTitle": "add your first slide",
+    "addFirstSlideTitle": "Add your first slide",
     "addFirstSlideContent": "Press the \'+\' icon on the bottom right.",
-    "addSlideTitle": "add slide",
-    "briefing": "briefing",
+    "addSlideTitle": "Add slide",
+    "briefing": "Briefing",
     "cardinality0": "zero",
     "cardinality1": "one",
     "cardinality2": "two",
@@ -96,32 +96,32 @@ class I18n {
     "cardinality9": "nine",
     "cardinality10": "ten",
     "chartEntryTableName": "X axis",
-    "defaultChartSlideName": "Chart",
-    "defaultChecklistSlideName": "Checklist",
-    "defaultDonutSlideName": "Donut",
-    "defaultImagesSlideName": "Images",
-    "defaultTextSlideName": "Text",
-    "defaultFunnelSlideName": "Funnel",
-    "defaultPersonasSlideName": "Personas",
+    "chartSlideDefaultName": "Chart",
+    "checklistSlideDefaultName": "Checklist",
     "defaultSlideContent":
         "This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.",
+    "donutSlideDefaultName": "Donut",
     "donutEntryTableName": "Label",
     "donutEntryTableSeriesLabel": "Value",
-    "funnelEntryTableName": "Label",
-    "funnelEntryTableSeriesLabel": "Value",
     "entryTableSeriesLabelHint": "Series label",
     "entryTableValueHint": "value",
     "entryTableXLabelHint": "X label",
+    "funnelSlideDefaultName": "Funnel",
+    "funnelEntryTableName": "Label",
+    "funnelEntryTableSeriesLabel": "Value",
+    "imagesSlideDefaultName": "Images",
     "keyboardDoneButtonText": "Done",
     "manageSlides": "manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
     "noSlidesSubtitle": "No slides",
+    "personasSlideDefaultName": "Personas",
+    "textSlideDefaultName": "Text",
   };
 
   static Map<String, String> _deValues = {
-    "addFirstSlideTitle": "füge die erste Slide hinzu",
+    "addFirstSlideTitle": "Füge die erste Slide hinzu",
     "addFirstSlideContent": "Drücke das \'+\' Symbol unten rechts.",
-    "addSlideTitle": "slide hinzufügen",
+    "addSlideTitle": "Slide hinzufügen",
     "briefing": "Briefing",
     "cardinality0": "null",
     "cardinality1": "ein",
@@ -135,26 +135,26 @@ class I18n {
     "cardinality9": "neun",
     "cardinality10": "zehn",
     "chartEntryTableName": "X-Achse",
-    "defaultChartSlideName": "Diagramm",
-    "defaultChecklistSlideName": "Checkliste",
-    "defaultDonutSlideName": "Donut",
-    "defaultImagesSlideName": "Bilder",
-    "defaultTextSlideName": "Text",
-    "defaultFunnelSlideName": "Funnel",
-    "defaultPersonasSlideName": "Personas",
+    "chartSlideDefaultName": "Diagramm",
+    "checklistSlideDefaultName": "Checkliste",
     "defaultSlideContent":
         "Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "donutEntryTableName": " Name",
+    "donutSlideDefaultName": "Donut",
+    "donutEntryTableName": "Name",
     "donutEntryTableSeriesLabel": "Wert",
-    "funnelEntryTableName": " Name",
-    "funnelEntryTableSeriesLabel": "Wert",
-    "entryTableSeriesLabelHint": " Series name",
+    "entryTableSeriesLabelHint": "Series name",
     "entryTableValueHint": "Wert",
     "entryTableXLabelHint": "X-Name",
+    "funnelSlideDefaultName": "Funnel",
+    "funnelEntryTableName": "Name",
+    "funnelEntryTableSeriesLabel": "Wert",
+    "imagesSlideDefaultName": "Bilder",
     "keyboardDoneButtonText": "Fertig",
     "manageSlides": "slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
     "noSlidesSubtitle": "Keine Slides",
+    "personasSlideDefaultName": "Personas",
+    "textSlideDefaultName": "Text",
   };
 
   static Map<String, Map<String, String>> _allValues = {

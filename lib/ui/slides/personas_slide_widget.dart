@@ -70,7 +70,7 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
-      title: I18n.of(context).defaultPersonasSlideName.toUpperCase(),
+      title: I18n.of(context).personasSlideDefaultName.toUpperCase(),
       iconData: Icons.people_outline,
       onCreateSlide: onCreateSlide,
     );
@@ -86,7 +86,7 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultPersonasSlideName.toUpperCase();
+    return I18n.of(context).personasSlideDefaultName.toUpperCase();
   }
 
   @override

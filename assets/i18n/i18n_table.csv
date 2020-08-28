@@ -1,8 +1,8 @@
 keys,en,de
-addFirstSlideTitle,add your first slide,füge die erste Slide hinzu
+addFirstSlideTitle,Add your first slide,Füge die erste Slide hinzu
 addFirstSlideContent,Press the \'+\' icon on the bottom right.,Drücke das \'+\' Symbol unten rechts.
-addSlideTitle,add slide,slide hinzufügen
-briefing,briefing,Briefing
+addSlideTitle,Add slide,Slide hinzufügen
+briefing,Briefing,Briefing
 cardinality0,zero,null
 cardinality1,one,ein
 cardinality2,two,zwei
@@ -15,22 +15,22 @@ cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
 chartEntryTableName,X axis,X-Achse
-defaultChartSlideName,Chart,Diagramm
-defaultChecklistSlideName,Checklist,Checkliste
-defaultDonutSlideName,Donut,Donut
-defaultImagesSlideName,Images,Bilder
-defaultTextSlideName,Text,Text
-defaultFunnelSlideName,Funnel,Funnel
-defaultPersonasSlideName,Personas,Personas
+chartSlideDefaultName,Chart,Diagramm
+checklistSlideDefaultName,Checklist,Checkliste
 defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-donutEntryTableName,Label, Name
+donutSlideDefaultName,Donut,Donut
+donutEntryTableName,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
-funnelEntryTableName,Label, Name
-funnelEntryTableSeriesLabel,Value,Wert
-entryTableSeriesLabelHint,Series label, Series name
+entryTableSeriesLabelHint,Series label,Series name
 entryTableValueHint,value,Wert
 entryTableXLabelHint,X label,X-Name
+funnelSlideDefaultName,Funnel,Funnel
+funnelEntryTableName,Label,Name
+funnelEntryTableSeriesLabel,Value,Wert
+imagesSlideDefaultName,Images,Bilder
 keyboardDoneButtonText,Done,Fertig
 manageSlides,manage slides,slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
 noSlidesSubtitle,No slides,Keine Slides
+personasSlideDefaultName,Personas,Personas
+textSlideDefaultName,Text,Text

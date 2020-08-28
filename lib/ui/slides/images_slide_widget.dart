@@ -141,7 +141,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) {
     return SummaryWidget(
-      title: I18n.of(context).defaultImagesSlideName.toUpperCase(),
+      title: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_image,
       onCreateSlide: onCreateSlide,
     );
@@ -155,7 +155,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).defaultImagesSlideName.toUpperCase();
+    return I18n.of(context).imagesSlideDefaultName.toUpperCase();
   }
 
   @override

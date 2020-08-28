@@ -56,7 +56,7 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback onCreateSlide) =>
       SummaryWidget(
-        title: I18n.of(context).defaultChecklistSlideName.toUpperCase(),
+        title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
         iconData: PppIcons.add_slide_checklist,
         onCreateSlide: onCreateSlide,
       );
@@ -69,7 +69,7 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) =>
-      I18n.of(context).defaultChecklistSlideName.toUpperCase();
+      I18n.of(context).checklistSlideDefaultName.toUpperCase();
 
   @override
   String getEditHint(BuildContext context) {
