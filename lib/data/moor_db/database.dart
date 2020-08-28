@@ -71,10 +71,10 @@ class Database extends _$Database {
           await customStatement('PRAGMA foreign_keys = ON;');
         },
         onUpgrade: (Migrator m, from, to) async {
-          if (from == 1) {
+          if (from <= 1) {
             await m.addColumn(briefings, briefings.lastEdit);
           }
-          if (from == 2) {
+          if (from <= 2) {
             await m.addColumn(slideBackups, slideBackups.lastEdit);
           }
         },

@@ -102,7 +102,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
         await (delete(slides)..where((slide) => slide.id.equals(id))).go());
     if (deleteSuccessful) {
       await (update(briefings)
-            ..where((briefing) => briefing.id.equals(deletedSlide.id)))
+            ..where((briefing) => briefing.id.equals(deletedSlide.briefing)))
           .write(BriefingsCompanion(lastEdit: Value(DateTime.now())));
     }
     return deleteSuccessful;

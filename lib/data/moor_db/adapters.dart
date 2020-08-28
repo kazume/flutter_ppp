@@ -42,7 +42,7 @@ Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefingWithStats) {
   var briefing = fromDatabaseBriefing(briefingWithStats.briefing);
   if (briefing == null) return null;
 
-  if (briefingWithStats.lastEdit.millisecondsSinceEpoch >
+  if ((briefingWithStats.lastEdit?.millisecondsSinceEpoch ?? 0) >
       briefing.lastEdit.millisecondsSinceEpoch) {
     briefing.lastEdit = briefingWithStats.lastEdit;
   }
