@@ -20,6 +20,7 @@ class FullscreenDialogFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColoredSafeArea(
       topColor: Colors.white,
+      bottomColor: Colors.white,
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
         child: Scaffold(

@@ -131,10 +131,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       await FlutterMailer.send(mailOptions);
                     } on PlatformException catch (e) {
                       if ('UNAVAILABLE' == e.code) {
-                        Scaffold.of(ctx).showSnackBar(SnackBar(
-                          content: Text('no mailer found'),
-                          backgroundColor: ColorPalette.cheatSheet1,
-                        ));
+                        Scaffold.of(ctx).showSnackBar(
+                          SnackBar(
+                            content: Text('no mailer found'),
+                            backgroundColor: ColorPalette.accentColor,
+                            behavior: SnackBarBehavior.floating,
+                          ),
+                        );
                       }
                     }
                   },

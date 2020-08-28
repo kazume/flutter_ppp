@@ -20,6 +20,7 @@ class AddSlideScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColoredSafeArea(
       topColor: ColorPalette.primaryColor,
+      bottomColor: ColorPalette.primaryColor,
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
         child: Scaffold(
