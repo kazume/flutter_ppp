@@ -6,55 +6,6 @@ part of 'slide.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-const _$SlideTypeEnumMap = {
-  SlideType.Text: 'Text',
-  SlideType.Chart: 'Chart',
-  SlideType.Checklist: 'Checklist',
-  SlideType.Timeline: 'Timeline',
-  SlideType.Donut: 'Donut',
-  SlideType.Images: 'Images',
-  SlideType.Table: 'Table',
-  SlideType.Bars: 'Bars',
-  SlideType.SwotAnalysis: 'SwotAnalysis',
-  SlideType.BusinessIdeaPlan: 'BusinessIdeaPlan',
-  SlideType.MinimumViableProduct: 'MinimumViableProduct',
-  SlideType.Personas: 'Personas',
-  SlideType.Funnel: 'Funnel',
-  SlideType.Journey: 'Journey',
-};
-
-T _$enumDecode<T>(
-  Map<T, dynamic> enumValues,
-  dynamic source, {
-  T unknownValue,
-}) {
-  if (source == null) {
-    throw ArgumentError('A value must be provided. Supported values: '
-        '${enumValues.values.join(', ')}');
-  }
-
-  final value = enumValues.entries
-      .singleWhere((e) => e.value == source, orElse: () => null)
-      ?.key;
-
-  if (value == null && unknownValue == null) {
-    throw ArgumentError('`$source` is not one of the supported values: '
-        '${enumValues.values.join(', ')}');
-  }
-  return value ?? unknownValue;
-}
-
-T _$enumDecodeNullable<T>(
-  Map<T, dynamic> enumValues,
-  dynamic source, {
-  T unknownValue,
-}) {
-  if (source == null) {
-    return null;
-  }
-  return _$enumDecode<T>(enumValues, source, unknownValue: unknownValue);
-}
-
 HeaderAndContent _$HeaderAndContentFromJson(Map<String, dynamic> json) {
   return HeaderAndContent(
     json['header'] as String,
@@ -75,37 +26,6 @@ Map<String, dynamic> _$HeaderAndContentToJson(HeaderAndContent instance) {
   writeNotNull('header', instance.header);
   writeNotNull('content', instance.content);
   writeNotNull('marker', instance.marker);
-  return val;
-}
-
-SlideData _$SlideDataFromJson(Map<String, dynamic> json) {
-  return SlideData(
-    (json['xAxisLabels'] as List)?.map((e) => e as String)?.toList(),
-    (json['ySeriesNames'] as List)?.map((e) => e as String)?.toList(),
-    (json['ySeries'] as List)
-        ?.map((e) => (e as List)?.map((e) => (e as num)?.toDouble())?.toList())
-        ?.toList(),
-    (json['tableRows'] as List)
-        ?.map((e) => e == null
-            ? null
-            : HeaderAndContent.fromJson(e as Map<String, dynamic>))
-        ?.toList(),
-  );
-}
-
-Map<String, dynamic> _$SlideDataToJson(SlideData instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('xAxisLabels', instance.xAxisLabels);
-  writeNotNull('ySeriesNames', instance.ySeriesNames);
-  writeNotNull('ySeries', instance.ySeries);
-  writeNotNull('tableRows', instance.tableRows);
   return val;
 }
 
@@ -143,5 +63,85 @@ Map<String, dynamic> _$SlideToJson(Slide instance) {
   writeNotNull('data', instance.data);
   writeNotNull('lastEdit', instance.lastEdit?.toIso8601String());
   writeNotNull('sortPosition', instance.sortPosition);
+  return val;
+}
+
+T _$enumDecode<T>(
+  Map<T, dynamic> enumValues,
+  dynamic source, {
+  T unknownValue,
+}) {
+  if (source == null) {
+    throw ArgumentError('A value must be provided. Supported values: '
+        '${enumValues.values.join(', ')}');
+  }
+
+  final value = enumValues.entries
+      .singleWhere((e) => e.value == source, orElse: () => null)
+      ?.key;
+
+  if (value == null && unknownValue == null) {
+    throw ArgumentError('`$source` is not one of the supported values: '
+        '${enumValues.values.join(', ')}');
+  }
+  return value ?? unknownValue;
+}
+
+T _$enumDecodeNullable<T>(
+  Map<T, dynamic> enumValues,
+  dynamic source, {
+  T unknownValue,
+}) {
+  if (source == null) {
+    return null;
+  }
+  return _$enumDecode<T>(enumValues, source, unknownValue: unknownValue);
+}
+
+const _$SlideTypeEnumMap = {
+  SlideType.Text: 'Text',
+  SlideType.Chart: 'Chart',
+  SlideType.Checklist: 'Checklist',
+  SlideType.Timeline: 'Timeline',
+  SlideType.Donut: 'Donut',
+  SlideType.Images: 'Images',
+  SlideType.Table: 'Table',
+  SlideType.Bars: 'Bars',
+  SlideType.SwotAnalysis: 'SwotAnalysis',
+  SlideType.BusinessIdeaPlan: 'BusinessIdeaPlan',
+  SlideType.MinimumViableProduct: 'MinimumViableProduct',
+  SlideType.Personas: 'Personas',
+  SlideType.Funnel: 'Funnel',
+  SlideType.Journey: 'Journey',
+};
+
+SlideData _$SlideDataFromJson(Map<String, dynamic> json) {
+  return SlideData(
+    (json['xAxisLabels'] as List)?.map((e) => e as String)?.toList(),
+    (json['ySeriesNames'] as List)?.map((e) => e as String)?.toList(),
+    (json['ySeries'] as List)
+        ?.map((e) => (e as List)?.map((e) => (e as num)?.toDouble())?.toList())
+        ?.toList(),
+    (json['tableRows'] as List)
+        ?.map((e) => e == null
+            ? null
+            : HeaderAndContent.fromJson(e as Map<String, dynamic>))
+        ?.toList(),
+  );
+}
+
+Map<String, dynamic> _$SlideDataToJson(SlideData instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('xAxisLabels', instance.xAxisLabels);
+  writeNotNull('ySeriesNames', instance.ySeriesNames);
+  writeNotNull('ySeries', instance.ySeries);
+  writeNotNull('tableRows', instance.tableRows);
   return val;
 }

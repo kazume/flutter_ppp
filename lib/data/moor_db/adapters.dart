@@ -31,21 +31,20 @@ Briefing fromDatabaseBriefing(db.Briefing briefing) {
   var b =
       Briefing(id: briefing.id, name: briefing.name, starred: briefing.starred);
 
-  b.lastEdit = briefing.created;
+  b.lastEdit = briefing.lastEdit ?? briefing.created;
   b.createdAt = briefing.created;
   return b;
 }
 
-Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefing) {
+Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefingWithStats) {
+  if (briefingWithStats == null) return null;
+
+  var briefing = fromDatabaseBriefing(briefingWithStats.briefing);
   if (briefing == null) return null;
 
-  var b = fromDatabaseBriefing(briefing.briefing);
-  if (b == null) return null;
+  briefing.numberOfSlides = briefingWithStats.slidesCount;
 
-  b.lastEdit = briefing.lastEdit ?? b.lastEdit;
-  b.numberOfSlides = briefing.slidesCount;
-
-  return b;
+  return briefing;
 }
 
 Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {

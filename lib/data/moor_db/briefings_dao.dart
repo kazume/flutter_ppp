@@ -17,6 +17,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
 
     return into(briefings).insert(insertCompanion);
   }
+
   Future<Briefing> get(int id) =>
       (select(briefings)..where((briefing) => briefing.id.equals(id)))
           .getSingle();
@@ -35,10 +36,16 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
         .go();
     return numberDeleted == 1;
   }
+
   Future<bool> rename(int id, String to) async {
+    final updatedValue = BriefingsCompanion(
+      name: Value(to),
+      lastEdit: Value(DateTime.now()),
+    );
+
     return 1 ==
         await (update(briefings)..where((briefing) => briefing.id.equals(id)))
-            .write(BriefingsCompanion(name: Value(to)));
+            .write(updatedValue);
   }
 
   Stream<Briefing> watch(int id) =>
