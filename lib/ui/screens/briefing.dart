@@ -39,68 +39,69 @@ class _BriefingScreenState extends State<BriefingScreen> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<bool>(
-        stream: briefingBloc.slides.map((list) => list.length == 0),
-        builder: (context, noSlidesSnapshot) {
-          return BottomBarFrame.colored(
-            appBar: PppAppBar(
-              actions: [
-                IconButton(
-                  icon: Icon(PppIcons.ui_settings),
-                  onPressed: () => Navigator.of(context).push(
-                    FadingRoute(
-                      widget: EditBriefingScreen(
-                        briefing: briefingBloc.briefing.value,
-                      ),
-                    ),
-                  ),
-                )
-              ],
-            ),
-            content: _buildContent(),
-            bottomAppBar: PppBottomAppBar.colored(
-              leftBottomBarIconButton: noSlidesSnapshot.data == false
-                  ? IconButton(
-                      icon: Icon(PppIcons.ui_manage_slides),
-                      onPressed: () async {
-                        final goToIndex = await Navigator.of(context).push(
-                          FadingRoute(
-                            widget: ManageSlidesScreen(
-                                briefingId: widget.briefingId),
-                          ),
-                        );
-                        // if index is an int, the user pushed to navigate to a
-                        // specific page index
-                        if (goToIndex is int) {
-                          pageController.jumpToPage(goToIndex);
-                          briefingBloc.setCurrentPageIndex(goToIndex);
-                        }
-                      },
-                    )
-                  : null,
-              rightBottomBarIconButton: IconButton(
-                icon: Icon(PppIcons.ui_add),
+      stream: briefingBloc.slides.map((list) => list.length == 0),
+      builder: (context, noSlidesSnapshot) {
+        return BottomBarFrame.colored(
+          appBar: PppAppBar(
+            actions: [
+              IconButton(
+                icon: Icon(PppIcons.ui_settings),
                 onPressed: () => Navigator.of(context).push(
                   FadingRoute(
-                    widget: AddSlideScreen(briefingId: widget.briefingId),
+                    widget: EditBriefingScreen(
+                      briefing: briefingBloc.briefing.value,
+                    ),
                   ),
+                ),
+              )
+            ],
+          ),
+          content: _buildContent(),
+          bottomAppBar: PppBottomAppBar.colored(
+            leftBottomBarIconButton: noSlidesSnapshot.data == false
+                ? IconButton(
+                    icon: Icon(PppIcons.ui_manage_slides),
+                    onPressed: () async {
+                      final goToIndex = await Navigator.of(context).push(
+                        FadingRoute(
+                          widget:
+                              ManageSlidesScreen(briefingId: widget.briefingId),
+                        ),
+                      );
+                      // if index is an int, the user pushed to navigate to a
+                      // specific page index
+                      if (goToIndex is int) {
+                        pageController.jumpToPage(goToIndex);
+                        briefingBloc.setCurrentPageIndex(goToIndex);
+                      }
+                    },
+                  )
+                : null,
+            rightBottomBarIconButton: IconButton(
+              icon: Icon(PppIcons.ui_add),
+              onPressed: () => Navigator.of(context).push(
+                FadingRoute(
+                  widget: AddSlideScreen(briefingId: widget.briefingId),
                 ),
               ),
             ),
-            fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
-            fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
-            fabAction: () async {
-              final currentIndex = briefingBloc.currentPageIndex.value;
-              final slide = briefingBloc.slides?.value[currentIndex];
-              if (slide == null) return;
-              await repository.startEditOfSlide(slide);
-              Navigator.of(context).push(
-                FadingRoute(
-                  widget: EditSlideScreen(slide: slide),
-                ),
-              );
-            },
-          );
-        });
+          ),
+          fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
+          fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
+          fabAction: () async {
+            final currentIndex = briefingBloc.currentPageIndex.value;
+            final slide = briefingBloc.slides?.value[currentIndex];
+            if (slide == null) return;
+            await repository.startEditOfSlide(slide);
+            Navigator.of(context).push(
+              FadingRoute(
+                widget: EditSlideScreen(slide: slide),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   @override
