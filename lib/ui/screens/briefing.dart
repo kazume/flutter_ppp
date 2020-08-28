@@ -31,49 +31,10 @@ class BriefingScreen extends StatefulWidget {
   _BriefingScreenState createState() => _BriefingScreenState();
 }
 
-class BriefingScreenBloc {
-  final Repository repository;
-  final _briefing = BehaviorSubject<Briefing>();
-  final _slides = BehaviorSubject<List<Slide>>();
-  final _currentPageIndex = BehaviorSubject.seeded(0);
-  StreamSubscription _briefingWatcher;
-  StreamSubscription _slidesWatcher;
-
-  BriefingScreenBloc({@required this.repository, @required int briefingId}) {
-    _briefingWatcher = repository
-        .watchBriefing(briefingId)
-        .listen((briefing) => _briefing.add(briefing));
-    _slidesWatcher =
-        repository.watchAllSlidesForBriefing(briefingId).listen((slides) {
-      _slides.add(slides);
-    });
-  }
-
-  ValueStream<Briefing> get briefing => _briefing.stream;
-
-  ValueStream<int> get currentPageIndex => _currentPageIndex.stream;
-
-  ValueStream<List<Slide>> get slides => _slides.stream;
-
-  void dispose() {
-    _briefingWatcher.cancel();
-    _slidesWatcher.cancel();
-    _briefing.close();
-    _slides.close();
-    _currentPageIndex.close();
-  }
-
-  void setCurrentPageIndex(int index) => _currentPageIndex.add(index);
-}
-
 class _BriefingScreenState extends State<BriefingScreen> {
   final pageController = PageController();
   Repository repository;
   BriefingScreenBloc briefingBloc;
-
-  // track number of slides to detect whether a slide got added or not
-  // when the BLoC's slide number changes
-  int numberOfSlides;
 
   @override
   Widget build(BuildContext context) {
@@ -107,12 +68,15 @@ class _BriefingScreenState extends State<BriefingScreen> {
                                 briefingId: widget.briefingId),
                           ),
                         );
-                        // TODO: page index is not updated when deleting the last item
-                        // while being on that item in the pageview
                         print('index = $index');
                         if (index is int) {
                           pageController.jumpToPage(index);
                           briefingBloc.setCurrentPageIndex(index);
+                        } else if (briefingBloc.numberOfSlides <=
+                            briefingBloc.currentPageIndex.value) {
+                          int lastPageIndex = briefingBloc.numberOfSlides - 1;
+                          pageController.jumpToPage(lastPageIndex);
+                          briefingBloc.setCurrentPageIndex(lastPageIndex);
                         }
                       },
                     )
@@ -157,18 +121,19 @@ class _BriefingScreenState extends State<BriefingScreen> {
       // leave numberOfSlides null if list is null to ignore change from initial
       // loading
       final newNumberOfSlides = list?.length;
-      if (numberOfSlides == null) {
-        numberOfSlides = newNumberOfSlides;
+      if (briefingBloc.numberOfSlides == null) {
+        briefingBloc.numberOfSlides = newNumberOfSlides;
       } else {
         final lastPageIndex = (briefingBloc.slides?.value?.length ?? 1) - 1;
+        print('last page index = $lastPageIndex');
         // slide added - go to last page
-        if (newNumberOfSlides > numberOfSlides) {
+        if (newNumberOfSlides > briefingBloc.numberOfSlides) {
           if (pageController.hasClients) {
             pageController.jumpToPage(lastPageIndex);
           }
           briefingBloc.setCurrentPageIndex(lastPageIndex);
         }
-        numberOfSlides = newNumberOfSlides;
+        briefingBloc.numberOfSlides = newNumberOfSlides;
       }
     });
   }
@@ -225,6 +190,8 @@ class _BriefingScreenState extends State<BriefingScreen> {
             return StreamBuilder<int>(
               stream: briefingBloc.currentPageIndex,
               builder: (context, pageIndexSnapshot) {
+                print(
+                    'building header with page index = ${pageIndexSnapshot.data}');
                 String subtitle =
                     I18n.of(context).noSlidesSubtitle?.toUpperCase() ??
                         'NO SLIDES';
@@ -269,4 +236,43 @@ class _BriefingScreenState extends State<BriefingScreen> {
       ),
     );
   }
+}
+
+class BriefingScreenBloc {
+  final Repository repository;
+  final _briefing = BehaviorSubject<Briefing>();
+  final _slides = BehaviorSubject<List<Slide>>();
+  final _currentPageIndex = BehaviorSubject.seeded(0);
+  StreamSubscription _briefingWatcher;
+  StreamSubscription _slidesWatcher;
+
+  // track number of slides to detect whether a slide got added or not
+  // when the BLoC's slide number changes
+  int numberOfSlides;
+
+  BriefingScreenBloc({@required this.repository, @required int briefingId}) {
+    _briefingWatcher = repository
+        .watchBriefing(briefingId)
+        .listen((briefing) => _briefing.add(briefing));
+    _slidesWatcher =
+        repository.watchAllSlidesForBriefing(briefingId).listen((slides) {
+      _slides.add(slides);
+    });
+  }
+
+  ValueStream<Briefing> get briefing => _briefing.stream;
+
+  ValueStream<int> get currentPageIndex => _currentPageIndex.stream;
+
+  ValueStream<List<Slide>> get slides => _slides.stream;
+
+  void dispose() {
+    _briefingWatcher.cancel();
+    _slidesWatcher.cancel();
+    _briefing.close();
+    _slides.close();
+    _currentPageIndex.close();
+  }
+
+  void setCurrentPageIndex(int index) => _currentPageIndex.add(index);
 }
