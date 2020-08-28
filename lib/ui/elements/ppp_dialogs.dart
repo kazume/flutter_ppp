@@ -94,13 +94,13 @@ class PppEntryDialog {
   }
 }
 
-class PppAlterDialog {
+class PppConfirmationDialog {
   final String title;
   final String contentText;
   final String negativeButtonText;
   final String positiveButtonText;
 
-  PppAlterDialog({
+  PppConfirmationDialog({
     this.title = 'no title?',
     this.contentText = 'Forgot text?',
     this.negativeButtonText = 'CANCEL',

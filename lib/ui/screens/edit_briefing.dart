@@ -166,7 +166,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 ),
                 title: Text('Delete'),
                 onTap: () async {
-                  final shouldBeDeleted = await PppAlterDialog(
+                  final shouldBeDeleted = await PppConfirmationDialog(
                           title: 'Really delete briefing?',
                           positiveButtonText: 'DELETE',
                           negativeButtonText: 'CANCEL',
