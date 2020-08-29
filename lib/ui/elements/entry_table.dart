@@ -17,11 +17,13 @@ class EntryTable extends StatefulWidget {
   final String seriesLabelHint;
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
+  final int firstColumnFlex;
   final List<String> initialSeriesNames;
   final List<LabeledNumberList> initialValues;
   final List<String> xLabelHints;
   final List<String> valueLabelHints;
   final bool isSeriesHeaderEditable;
+  final bool alignFirstColumnLeft;
   final void Function(int series, String name) onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
   final void Function(int xIndex, String label) onRenameX;
@@ -42,9 +44,11 @@ class EntryTable extends StatefulWidget {
     @required this.seriesLabelHint,
     @required this.xLabelHints,
     @required this.valueLabelHints,
+    this.alignFirstColumnLeft = false,
     this.isSeriesHeaderEditable = true,
     this.minimumNumberOfDataColumns = 1,
     this.maximumNumberOfDataColumns = 1,
+    this.firstColumnFlex = 1,
     this.onRemoveSeries,
     this.onAddSeries,
     this.onRenameSeries,
@@ -135,6 +139,7 @@ class _EntryTableState extends State<EntryTable> {
     children.add(
       Flexible(
         fit: FlexFit.tight,
+        flex: widget.firstColumnFlex,
         child: Container(),
       ),
     );
@@ -193,12 +198,18 @@ class _EntryTableState extends State<EntryTable> {
     children.add(
       Flexible(
         fit: FlexFit.tight,
-        child: IconButton(
-          icon: Icon(
-            PppIcons.ui_row_add,
-            color: ColorPalette.accentColor,
+        flex: widget.firstColumnFlex,
+        child: Align(
+          alignment: widget.alignFirstColumnLeft
+              ? Alignment.centerLeft
+              : Alignment.center,
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: _addEntryRow,
           ),
-          onPressed: _addEntryRow,
         ),
       ),
     );
@@ -231,7 +242,10 @@ class _EntryTableState extends State<EntryTable> {
   Widget _buildColumnSeparators() {
     final currentNumberOfSeries = header.values.length;
     final children = List<Widget>();
-    children.add(Expanded(child: Container()));
+    children.add(Flexible(
+      flex: widget.firstColumnFlex,
+      child: Container(),
+    ));
     for (int i = 0;
         i <= currentNumberOfSeries && i < widget.maximumNumberOfDataColumns;
         i++) {
@@ -280,6 +294,8 @@ class _EntryTableState extends State<EntryTable> {
         EntryRow(
           minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
           maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
+          firstColumnFlex: widget.firstColumnFlex,
+          alignFirstColumnLeft: widget.alignFirstColumnLeft,
           key: UniqueKey(),
           row: header,
           isHeader: true,
@@ -316,6 +332,8 @@ class _EntryTableState extends State<EntryTable> {
               child: EntryRow(
                 minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
                 maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
+                firstColumnFlex: widget.firstColumnFlex,
+                alignFirstColumnLeft: widget.alignFirstColumnLeft,
                 row: rows[index],
                 xLabelHint: xLabelHint,
                 valueLabelHint: valueLabelHint,
@@ -372,18 +390,22 @@ class _EntryTableState extends State<EntryTable> {
 class EntryRow extends StatefulWidget {
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
+  final int firstColumnFlex;
   final LabeledStringList row;
   final String seriesLabelHint;
   final String xLabelHint;
   final String valueLabelHint;
   final bool isHeader;
   final bool isSeriesLabelEditable;
+  final bool alignFirstColumnLeft;
   final Key key;
 
   EntryRow({
     @required this.minimumNumberOfDataColumns,
     @required this.maximumNumberOfDataColumns,
     @required this.row,
+    @required this.firstColumnFlex,
+    @required this.alignFirstColumnLeft,
     this.seriesLabelHint = '',
     this.xLabelHint,
     this.valueLabelHint,
@@ -462,7 +484,8 @@ class _EntryRowState extends State<EntryRow> {
   }
 
   Widget _buildLabel() {
-    return Expanded(
+    return Flexible(
+      flex: widget.firstColumnFlex,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12.0),
         child: TextField(
@@ -475,7 +498,8 @@ class _EntryRowState extends State<EntryRow> {
           ),
           enableSuggestions: false,
           autocorrect: false,
-          textAlign: TextAlign.center,
+          textAlign:
+              widget.alignFirstColumnLeft ? TextAlign.start : TextAlign.center,
           controller: labelController,
           focusNode: labelFN,
           onChanged: (text) => widget.row.label = text,

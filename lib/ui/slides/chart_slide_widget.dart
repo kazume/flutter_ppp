@@ -86,10 +86,11 @@ class ChartSlideEditWidget extends StatelessWidget {
         onAddSeries: (name) => chartSlide.addSeries(name),
         onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
         onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
+        seriesLabelHint: 'Series label', // TODO: I18n
+        xLabelHints: ['x label'], valueLabelHints: ['value'],
       ),
     );
   }
-
 }
 
 class ChartSlideWidget extends StatelessWidget {

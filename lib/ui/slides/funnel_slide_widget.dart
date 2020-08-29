@@ -182,6 +182,8 @@ class FunnelSlideEditWidget extends StatelessWidget {
       child: EntryTable(
         minimumNumberOfDataColumns: 1,
         maximumNumberOfDataColumns: 1,
+        firstColumnFlex: 2,
+        alignFirstColumnLeft: true,
         topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
         slide: slide,
         initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
@@ -194,7 +196,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRenameX: (index, name) => slide.setNameAt(index, name),
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
-        seriesLabelHint: 'Test',
+        seriesLabelHint: 'Test', // TODO: I18n
         xLabelHints: ['Beschreibung Ausgangswert', 'Stufe'],
         valueLabelHints: ['Ausgangswert', '%'],
       ),
