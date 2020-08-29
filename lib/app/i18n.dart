@@ -39,16 +39,22 @@ class I18n {
 
   String get chartSlideDefaultName => _getText("chartSlideDefaultName");
 
+  String get chartSlideEditHint => _getText("chartSlideEditHint");
+
   String get checklistSlideDefaultName => _getText("checklistSlideDefaultName");
 
-  String get defaultSlideContent => _getText("defaultSlideContent");
+  String get checklistSlideEditHint => _getText("checklistSlideEditHint");
 
-  String get donutSlideDefaultName => _getText("donutSlideDefaultName");
+  String get defaultSlideContent => _getText("defaultSlideContent");
 
   String get donutEntryTableName => _getText("donutEntryTableName");
 
   String get donutEntryTableSeriesLabel =>
       _getText("donutEntryTableSeriesLabel");
+
+  String get donutSlideDefaultName => _getText("donutSlideDefaultName");
+
+  String get donutSlideEditHint => _getText("donutSlideEditHint");
 
   String get entryTableSeriesLabelHint => _getText("entryTableSeriesLabelHint");
 
@@ -56,14 +62,18 @@ class I18n {
 
   String get entryTableXLabelHint => _getText("entryTableXLabelHint");
 
-  String get funnelSlideDefaultName => _getText("funnelSlideDefaultName");
-
   String get funnelEntryTableName => _getText("funnelEntryTableName");
 
   String get funnelEntryTableSeriesLabel =>
       _getText("funnelEntryTableSeriesLabel");
 
+  String get funnelSlideDefaultName => _getText("funnelSlideDefaultName");
+
+  String get funnelSlideEditHint => _getText("funnelSlideEditHint");
+
   String get imagesSlideDefaultName => _getText("imagesSlideDefaultName");
+
+  String get imagesSlideEditHint => _getText("imagesSlideEditHint");
 
   String get keyboardDoneButtonText => _getText("keyboardDoneButtonText");
 
@@ -71,11 +81,27 @@ class I18n {
 
   String get manageSlidesHint => _getText("manageSlidesHint");
 
+  String get mpvSlideDefaultName => _getText("mpvSlideDefaultName");
+
+  String get mpvSlideEditHint => _getText("mpvSlideEditHint");
+
   String get noSlidesSubtitle => _getText("noSlidesSubtitle");
 
   String get personasSlideDefaultName => _getText("personasSlideDefaultName");
 
+  String get personasSlideEditHint => _getText("personasSlideEditHint");
+
+  String get swotSlideDefaultName => _getText("swotSlideDefaultName");
+
+  String get swotSlideEditHint => _getText("swotSlideEditHint");
+
   String get textSlideDefaultName => _getText("textSlideDefaultName");
+
+  String get textSlideEditHint => _getText("textSlideEditHint");
+
+  String get timelineSlideDefaultName => _getText("timelineSlideDefaultName");
+
+  String get timelideSlideEditHint => _getText("timelideSlideEditHint");
 
   static Map<String, String> _localizedValues;
 
@@ -97,25 +123,38 @@ class I18n {
     "cardinality10": "ten",
     "chartEntryTableName": "X axis",
     "chartSlideDefaultName": "Chart",
+    "chartSlideEditHint": "tap & type, swipe to delete",
     "checklistSlideDefaultName": "Checklist",
+    "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
     "defaultSlideContent":
         "This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.",
-    "donutSlideDefaultName": "Donut",
     "donutEntryTableName": "Label",
     "donutEntryTableSeriesLabel": "Value",
+    "donutSlideDefaultName": "Donut",
+    "donutSlideEditHint": "tap & type, swipe to delete",
     "entryTableSeriesLabelHint": "Series label",
     "entryTableValueHint": "value",
     "entryTableXLabelHint": "X label",
-    "funnelSlideDefaultName": "Funnel",
     "funnelEntryTableName": "Label",
     "funnelEntryTableSeriesLabel": "Value",
+    "funnelSlideDefaultName": "Funnel",
+    "funnelSlideEditHint": "tap & type, swipe to delete",
     "imagesSlideDefaultName": "Images",
+    "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
     "keyboardDoneButtonText": "Done",
     "manageSlides": "Manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
+    "mpvSlideDefaultName": "MVP",
+    "mpvSlideEditHint": "missing",
     "noSlidesSubtitle": "No slides",
     "personasSlideDefaultName": "Personas",
+    "personasSlideEditHint": "tap & type, swipe to delete",
+    "swotSlideDefaultName": "Swot",
+    "swotSlideEditHint": "tap & type, swipe to delete",
     "textSlideDefaultName": "Text",
+    "textSlideEditHint": "tap & type",
+    "timelineSlideDefaultName": "Timeline",
+    "timelideSlideEditHint": "arange, tap & type, swipe to delete",
   };
 
   static Map<String, String> _deValues = {
@@ -136,25 +175,39 @@ class I18n {
     "cardinality10": "zehn",
     "chartEntryTableName": "X-Achse",
     "chartSlideDefaultName": "Diagramm",
+    "chartSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "checklistSlideDefaultName": "Checkliste",
+    "checklistSlideEditHint":
+        "arrange, tap to rename, swipe to delete auf deutsch",
     "defaultSlideContent":
         "Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "donutSlideDefaultName": "Donut",
     "donutEntryTableName": "Name",
     "donutEntryTableSeriesLabel": "Wert",
+    "donutSlideDefaultName": "Donut",
+    "donutSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "entryTableSeriesLabelHint": "Series Name",
     "entryTableValueHint": "Wert",
     "entryTableXLabelHint": "X-Name",
-    "funnelSlideDefaultName": "Funnel",
     "funnelEntryTableName": "Name",
     "funnelEntryTableSeriesLabel": "Wert",
+    "funnelSlideDefaultName": "Funnel",
+    "funnelSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "imagesSlideDefaultName": "Bilder",
+    "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
     "keyboardDoneButtonText": "Fertig",
     "manageSlides": "Slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
+    "mpvSlideDefaultName": "MVP",
+    "mpvSlideEditHint": "missing auf deutsch",
     "noSlidesSubtitle": "Keine Slides",
     "personasSlideDefaultName": "Personas",
+    "personasSlideEditHint": "tap & type, swipe to delete auf deutch",
+    "swotSlideDefaultName": " Swot",
+    "swotSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "textSlideDefaultName": "Text",
+    "textSlideEditHint": " tap & type auf deutsch",
+    "timelineSlideDefaultName": "Timeline",
+    "timelideSlideEditHint": "arange, tap & type, swipe to delete",
   };
 
   static Map<String, Map<String, String>> _allValues = {

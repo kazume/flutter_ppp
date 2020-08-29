@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
-import 'package:ppp/ui/slides/checklist_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/checklist_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/images_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/minimum_viable_product_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/personas_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/swot_analysis_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/timeline_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
-import 'package:ppp/ui/slides/images_slide_widget.dart';
-import 'package:ppp/ui/slides/minimum_viable_product_slide_widget.dart';
-import 'package:ppp/ui/slides/personas_slide_widget.dart';
-import 'package:ppp/ui/slides/swot_analysis_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
-import 'package:ppp/ui/slides/timeline_slide_widget.dart';
 
 /// build strategy interface
 abstract class SlideWidgetBuilder {

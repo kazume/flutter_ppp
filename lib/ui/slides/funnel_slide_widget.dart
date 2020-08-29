@@ -43,12 +43,12 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return 'Funnel Slide';
+    return I18n.of(context).funnelSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return 'edit hint';
+    return I18n.of(context).funnelSlideEditHint.toLowerCase();
   }
 }
 

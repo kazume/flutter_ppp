@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
@@ -20,7 +21,7 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) =>
       SummaryWidget(
-        title: 'Timeline',
+        title: I18n.of(context).timelineSlideDefaultName.toUpperCase(),
         iconData: PppIcons.add_slide_timeline,
         onTap: createSlide,
       );

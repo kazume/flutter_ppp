@@ -49,7 +49,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getEditHint(BuildContext context) {
-    return 'edit hint';
+    return I18n.of(context).chartSlideEditHint.toLowerCase();
   }
 }
 

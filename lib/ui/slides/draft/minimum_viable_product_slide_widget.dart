@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
@@ -36,12 +37,12 @@ class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return 'M-V-P';
+    return I18n.of(context).mpvSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return '🤔';
+    return I18n.of(context).mpvSlideEditHint.toLowerCase();
   }
 }
 

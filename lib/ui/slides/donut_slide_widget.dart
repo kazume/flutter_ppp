@@ -69,11 +69,11 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback oreateSlide) {
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
       title: I18n.of(context).donutSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_donut,
-      onTap: oreateSlide,
+      onTap: createSlide,
     );
   }
 
@@ -90,7 +90,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getEditHint(BuildContext context) {
-    return 'edit hint';
+    return I18n.of(context).donutSlideEditHint.toLowerCase();
   }
 }
 

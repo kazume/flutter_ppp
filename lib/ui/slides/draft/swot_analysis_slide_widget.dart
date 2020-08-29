@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
@@ -36,12 +37,12 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return 'SWoooooooT';
+    return I18n.of(context).swotSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return '🤔';
+    return I18n.of(context).swotSlideEditHint.toLowerCase();
   }
 }
 

@@ -54,12 +54,13 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
       ErrorContainer('Checklist Info not yet implemented');
 
   @override
-  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) =>
-      SummaryWidget(
-        title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
-        iconData: PppIcons.add_slide_checklist,
-        onTap: createSlide,
-      );
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
+      iconData: PppIcons.add_slide_checklist,
+      onTap: createSlide,
+    );
+  }
 
   @override
   Widget buildWidget(Slide slide) {
@@ -68,11 +69,12 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  String getDefaultName(BuildContext context) =>
-      I18n.of(context).checklistSlideDefaultName.toUpperCase();
+  String getDefaultName(BuildContext context) {
+    I18n.of(context).checklistSlideDefaultName.toUpperCase();
+  }
 
   @override
   String getEditHint(BuildContext context) {
-    return 'edit hint';
+    return I18n.of(context).checklistSlideEditHint.toLowerCase();
   }
 }

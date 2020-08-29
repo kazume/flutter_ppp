@@ -16,21 +16,34 @@ cardinality9,nine,neun
 cardinality10,ten,zehn
 chartEntryTableName,X axis,X-Achse
 chartSlideDefaultName,Chart,Diagramm
+chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 checklistSlideDefaultName,Checklist,Checkliste
+checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
 defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-donutSlideDefaultName,Donut,Donut
 donutEntryTableName,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
+donutSlideDefaultName,Donut,Donut
+donutSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 entryTableSeriesLabelHint,Series label,Series Name
 entryTableValueHint,value,Wert
 entryTableXLabelHint,X label,X-Name
-funnelSlideDefaultName,Funnel,Funnel
 funnelEntryTableName,Label,Name
 funnelEntryTableSeriesLabel,Value,Wert
+funnelSlideDefaultName,Funnel,Funnel
+funnelSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 imagesSlideDefaultName,Images,Bilder
+imagesSlideEditHint,"arrange, tap to type, swipe to delete","arrange, tap to type, swipe to delete"
 keyboardDoneButtonText,Done,Fertig
 manageSlides,Manage slides,Slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
+mpvSlideDefaultName,MVP,MVP
+mpvSlideEditHint,missing,missing auf deutsch
 noSlidesSubtitle,No slides,Keine Slides
 personasSlideDefaultName,Personas,Personas
+personasSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutch"
+swotSlideDefaultName,Swot, Swot
+swotSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 textSlideDefaultName,Text,Text
+textSlideEditHint,tap & type, tap & type auf deutsch
+timelineSlideDefaultName,Timeline,Timeline
+timelideSlideEditHint,"arange, tap & type, swipe to delete","arange, tap & type, swipe to delete"
