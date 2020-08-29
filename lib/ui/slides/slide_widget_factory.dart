@@ -3,12 +3,6 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
-import 'package:ppp/ui/slides/draft/checklist_slide_widget.dart';
-import 'package:ppp/ui/slides/draft/images_slide_widget.dart';
-import 'package:ppp/ui/slides/draft/minimum_viable_product_slide_widget.dart';
-import 'package:ppp/ui/slides/draft/personas_slide_widget.dart';
-import 'package:ppp/ui/slides/draft/swot_analysis_slide_widget.dart';
-import 'package:ppp/ui/slides/draft/timeline_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
 
@@ -77,22 +71,22 @@ class SlideWidgetFactory {
         return TextSlideWidgetBuilder();
       case SlideType.Chart:
         return ChartSlideWidgetBuilder();
-      case SlideType.Images:
-        return ImagesSlideWidgetBuilder();
+      //case SlideType.Images:
+      //  return ImagesSlideWidgetBuilder();
       case SlideType.Donut:
         return DonutSlideWidgetBuilder();
       case SlideType.Funnel:
         return FunnelSlideWidgetBuilder();
-      case SlideType.Checklist:
-        return ChecklistSlideWidgetBuilder();
-      case SlideType.Personas:
-        return PersonasSlideWidgetBuilder();
-      case SlideType.Timeline:
-        return TimelineSlideWidgetBuilder();
-      case SlideType.MinimumViableProduct:
-        return MinimumViableProductSlideWidgetBuilder();
-      case SlideType.SwotAnalysis:
-        return SwotAnalysisSlideWidgetBuilder();
+      //case SlideType.Checklist:
+      //  return ChecklistSlideWidgetBuilder();
+      //case SlideType.Personas:
+      //  return PersonasSlideWidgetBuilder();
+      //case SlideType.Timeline:
+      //  return TimelineSlideWidgetBuilder();
+      //case SlideType.MinimumViableProduct:
+      //  return MinimumViableProductSlideWidgetBuilder();
+      //case SlideType.SwotAnalysis:
+      //  return SwotAnalysisSlideWidgetBuilder();
       default:
         return DefaultSlideWidgetBuilder(type: type);
     }
