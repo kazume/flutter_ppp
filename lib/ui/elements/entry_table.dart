@@ -14,7 +14,7 @@ import 'package:provider/provider.dart';
 
 class EntryTable extends StatefulWidget {
   final Slide slide;
-  final String tableName;
+  final String topLeftLabel;
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
   final List<String> initialSeriesNames;
@@ -30,7 +30,7 @@ class EntryTable extends StatefulWidget {
 
   EntryTable({
     @required this.slide,
-    @required this.tableName,
+    @required this.topLeftLabel,
     @required this.initialSeriesNames,
     @required this.initialValues,
     @required this.onSetValue,
@@ -78,7 +78,7 @@ class _EntryTableState extends State<EntryTable> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     repository = Provider.of<Repository>(context);
-    header.label = widget.tableName;
+    header.label = widget.topLeftLabel;
   }
 
   @override

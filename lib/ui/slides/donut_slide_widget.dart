@@ -105,7 +105,7 @@ class DonutSlideEditWidget extends StatelessWidget {
       slide: slide,
       child: EntryTable(
         slide: slide,
-        tableName: I18n.of(context).donutEntryTableName,
+        topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
         initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
         initialValues: slide.slices
             .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))

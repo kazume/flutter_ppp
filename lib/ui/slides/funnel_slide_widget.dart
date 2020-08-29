@@ -52,26 +52,6 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
-class FunnelClipper extends CustomClipper<Path> {
-  final double bottomWidth;
-
-  FunnelClipper(this.bottomWidth);
-
-  @override
-  Path getClip(Size size) {
-    var path = Path();
-
-    path.lineTo((size.width - bottomWidth) / 2.0, size.height);
-    path.lineTo(size.width - (size.width - bottomWidth) / 2.0, size.height);
-    path.lineTo(size.width, 0.0);
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
-}
-
 class FunnelSlideWidget extends StatelessWidget {
   final FunnelSlide slide;
 
@@ -125,7 +105,7 @@ class FunnelSlideWidget extends StatelessWidget {
       child: Column(
         children: <Widget>[
           ClipPath(
-            clipper: FunnelClipper(70.0),
+            clipper: _FunnelClipper(70.0),
             child: Container(
               //color: Colors.grey[200],
               child: Column(
@@ -160,7 +140,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
       child: EntryTable(
         minimumNumberOfDataColumns: 1,
         maximumNumberOfDataColumns: 1,
-        tableName: I18n.of(context).funnelEntryTableName,
+        topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
         slide: slide,
         initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
         initialValues: slide.steps
@@ -175,4 +155,24 @@ class FunnelSlideEditWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+class _FunnelClipper extends CustomClipper<Path> {
+  final double bottomWidth;
+
+  _FunnelClipper(this.bottomWidth);
+
+  @override
+  Path getClip(Size size) {
+    var path = Path();
+
+    path.lineTo((size.width - bottomWidth) / 2.0, size.height);
+    path.lineTo(size.width - (size.width - bottomWidth) / 2.0, size.height);
+    path.lineTo(size.width, 0.0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => true;
 }

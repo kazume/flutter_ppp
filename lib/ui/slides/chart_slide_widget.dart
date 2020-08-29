@@ -66,7 +66,7 @@ class ChartSlideEditWidget extends StatelessWidget {
         minimumNumberOfDataColumns: 2,
         maximumNumberOfDataColumns: 2,
         slide: chartSlide,
-        tableName: I18n.of(context).chartEntryTableName,
+        topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
         initialSeriesNames: chartSlide.seriesLabels,
         initialValues: chartSlide.chartValues
             .map((e) => LabeledNumberList(label: e.x, numbers: e.y))

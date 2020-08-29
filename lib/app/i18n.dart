@@ -35,7 +35,8 @@ class I18n {
 
   String get cardinality10 => _getText("cardinality10");
 
-  String get chartEntryTableName => _getText("chartEntryTableName");
+  String get chartEntryTableTopLeftLabel =>
+      _getText("chartEntryTableTopLeftLabel");
 
   String get chartSlideDefaultName => _getText("chartSlideDefaultName");
 
@@ -47,7 +48,8 @@ class I18n {
 
   String get defaultSlideContent => _getText("defaultSlideContent");
 
-  String get donutEntryTableName => _getText("donutEntryTableName");
+  String get donutEntryTableTopLeftLabel =>
+      _getText("donutEntryTableTopLeftLabel");
 
   String get donutEntryTableSeriesLabel =>
       _getText("donutEntryTableSeriesLabel");
@@ -62,7 +64,8 @@ class I18n {
 
   String get entryTableXLabelHint => _getText("entryTableXLabelHint");
 
-  String get funnelEntryTableName => _getText("funnelEntryTableName");
+  String get funnelEntryTableTopLeftLabel =>
+      _getText("funnelEntryTableTopLeftLabel");
 
   String get funnelEntryTableSeriesLabel =>
       _getText("funnelEntryTableSeriesLabel");
@@ -121,21 +124,21 @@ class I18n {
     "cardinality8": "eight",
     "cardinality9": "nine",
     "cardinality10": "ten",
-    "chartEntryTableName": "X axis",
+    "chartEntryTableTopLeftLabel": "X axis",
     "chartSlideDefaultName": "Chart",
     "chartSlideEditHint": "tap & type, swipe to delete",
     "checklistSlideDefaultName": "Checklist",
     "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
     "defaultSlideContent":
         "This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.",
-    "donutEntryTableName": "Label",
+    "donutEntryTableTopLeftLabel": "Label",
     "donutEntryTableSeriesLabel": "Value",
     "donutSlideDefaultName": "Donut",
     "donutSlideEditHint": "tap & type, swipe to delete",
     "entryTableSeriesLabelHint": "Series label",
     "entryTableValueHint": "value",
     "entryTableXLabelHint": "X label",
-    "funnelEntryTableName": "Label",
+    "funnelEntryTableTopLeftLabel": "Label",
     "funnelEntryTableSeriesLabel": "Value",
     "funnelSlideDefaultName": "Funnel",
     "funnelSlideEditHint": "tap & type, swipe to delete",
@@ -173,7 +176,7 @@ class I18n {
     "cardinality8": "acht",
     "cardinality9": "neun",
     "cardinality10": "zehn",
-    "chartEntryTableName": "X-Achse",
+    "chartEntryTableTopLeftLabel": "X-Achse",
     "chartSlideDefaultName": "Diagramm",
     "chartSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "checklistSlideDefaultName": "Checkliste",
@@ -181,14 +184,14 @@ class I18n {
         "arrange, tap to rename, swipe to delete auf deutsch",
     "defaultSlideContent":
         "Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
-    "donutEntryTableName": "Name",
+    "donutEntryTableTopLeftLabel": "Name",
     "donutEntryTableSeriesLabel": "Wert",
     "donutSlideDefaultName": "Donut",
     "donutSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "entryTableSeriesLabelHint": "Series Name",
     "entryTableValueHint": "Wert",
     "entryTableXLabelHint": "X-Name",
-    "funnelEntryTableName": "Name",
+    "funnelEntryTableTopLeftLabel": "Name",
     "funnelEntryTableSeriesLabel": "Wert",
     "funnelSlideDefaultName": "Funnel",
     "funnelSlideEditHint": "tap & type, swipe to delete auf deutsch",

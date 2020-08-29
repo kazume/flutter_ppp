@@ -14,20 +14,20 @@ cardinality7,seven,sieben
 cardinality8,eight,acht
 cardinality9,nine,neun
 cardinality10,ten,zehn
-chartEntryTableName,X axis,X-Achse
+chartEntryTableTopLeftLabel,X axis,X-Achse
 chartSlideDefaultName,Chart,Diagramm
 chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 checklistSlideDefaultName,Checklist,Checkliste
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
 defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
-donutEntryTableName,Label,Name
+donutEntryTableTopLeftLabel,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
 donutSlideDefaultName,Donut,Donut
 donutSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 entryTableSeriesLabelHint,Series label,Series Name
 entryTableValueHint,value,Wert
 entryTableXLabelHint,X label,X-Name
-funnelEntryTableName,Label,Name
+funnelEntryTableTopLeftLabel,Label,Name
 funnelEntryTableSeriesLabel,Value,Wert
 funnelSlideDefaultName,Funnel,Funnel
 funnelSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
