@@ -27,8 +27,8 @@ donutSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete au
 entryTableSeriesLabelHint,Series label,Series Name
 entryTableValueHint,value,Wert
 entryTableXLabelHint,X label,X-Name
-funnelEntryTableTopLeftLabel,Label,Name
-funnelEntryTableSeriesLabel,Value,Wert
+funnelEntryTableTopLeftLabel,Steps,Stufen
+funnelEntryTableSeriesLabel,value,Wert
 funnelSlideDefaultName,Funnel,Funnel
 funnelSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 imagesSlideDefaultName,Images,Bilder

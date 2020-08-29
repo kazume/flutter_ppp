@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -15,10 +14,13 @@ import 'package:provider/provider.dart';
 class EntryTable extends StatefulWidget {
   final Slide slide;
   final String topLeftLabel;
+  final String seriesLabelHint;
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
   final List<String> initialSeriesNames;
   final List<LabeledNumberList> initialValues;
+  final List<String> xLabelHints;
+  final List<String> valueLabelHints;
   final bool isSeriesHeaderEditable;
   final void Function(int series, String name) onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
@@ -37,6 +39,9 @@ class EntryTable extends StatefulWidget {
     @required this.onRenameX,
     @required this.onRemoveX,
     @required this.onAddX,
+    @required this.seriesLabelHint,
+    @required this.xLabelHints,
+    @required this.valueLabelHints,
     this.isSeriesHeaderEditable = true,
     this.minimumNumberOfDataColumns = 1,
     this.maximumNumberOfDataColumns = 1,
@@ -278,6 +283,7 @@ class _EntryTableState extends State<EntryTable> {
           key: UniqueKey(),
           row: header,
           isHeader: true,
+          seriesLabelHint: widget.seriesLabelHint,
           isSeriesLabelEditable: widget.isSeriesHeaderEditable,
         ),
         Divider(
@@ -295,6 +301,13 @@ class _EntryTableState extends State<EntryTable> {
         ColumnBuilder(
           itemCount: rows.length,
           itemBuilder: (BuildContext context, int index) {
+            print('${widget.xLabelHints}');
+            final xLabelHint = index < widget.xLabelHints.length
+                ? widget.xLabelHints[index]
+                : widget.xLabelHints.last;
+            final valueLabelHint = index < widget.valueLabelHints.length
+                ? widget.valueLabelHints[index]
+                : widget.valueLabelHints.last;
             return Dismissible(
               onDismissed: (_) => _deleteEntryRow(index),
               direction: DismissDirection.endToStart,
@@ -304,6 +317,8 @@ class _EntryTableState extends State<EntryTable> {
                 minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
                 maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
                 row: rows[index],
+                xLabelHint: xLabelHint,
+                valueLabelHint: valueLabelHint,
               ),
             );
           },
@@ -358,6 +373,9 @@ class EntryRow extends StatefulWidget {
   final int minimumNumberOfDataColumns;
   final int maximumNumberOfDataColumns;
   final LabeledStringList row;
+  final String seriesLabelHint;
+  final String xLabelHint;
+  final String valueLabelHint;
   final bool isHeader;
   final bool isSeriesLabelEditable;
   final Key key;
@@ -366,10 +384,18 @@ class EntryRow extends StatefulWidget {
     @required this.minimumNumberOfDataColumns,
     @required this.maximumNumberOfDataColumns,
     @required this.row,
+    this.seriesLabelHint = '',
+    this.xLabelHint,
+    this.valueLabelHint,
     this.isSeriesLabelEditable = true,
     this.key,
     this.isHeader = false,
-  }) : super(key: key);
+  }) : super(key: key) {
+    if (!this.isHeader) {
+      assert(xLabelHint != null);
+      assert(valueLabelHint != null);
+    }
+  }
 
   @override
   _EntryRowState createState() => _EntryRowState();
@@ -442,7 +468,7 @@ class _EntryRowState extends State<EntryRow> {
         child: TextField(
           enabled: !widget.isHeader,
           decoration: InputDecoration.collapsed(
-            hintText: I18n.of(context).entryTableXLabelHint,
+            hintText: widget.xLabelHint,
             hintStyle: TextStyle(
               color: ColorPalette.editableHintColor,
             ),
@@ -476,12 +502,9 @@ class _EntryRowState extends State<EntryRow> {
                 signed: true,
               ),
         decoration: InputDecoration.collapsed(
-          hintText: widget.isHeader
-              ? I18n.of(context).entryTableSeriesLabelHint
-              : I18n.of(context).entryTableValueHint,
-          hintStyle: GoogleFonts.roboto(
-            color: ColorPalette.editableHintColor,
-          ),
+          hintText:
+              widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
+          hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),
         ),
         enableSuggestions: false,
         autocorrect: false,

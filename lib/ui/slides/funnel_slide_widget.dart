@@ -70,7 +70,7 @@ class FunnelSlideWidget extends StatelessWidget {
   }
 
   Widget _myFunnel(BuildContext context) {
-    final textContainerHeight = 30.0;
+    final textContainerHeight = 28.0;
     final barContainerHeight = 48.0;
     int nameColorCounter = 0;
     int barColorCounter = 0;
@@ -81,11 +81,14 @@ class FunnelSlideWidget extends StatelessWidget {
                 height: textContainerHeight,
                 child: Align(
                   alignment: Alignment.center,
-                  child: Text(
-                    funnelValue.name,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: ColorPalette.funnelColors[nameColorCounter++],
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 2.0),
+                    child: Text(
+                      funnelValue.name,
+                      style: GoogleFonts.oswald(
+                        fontWeight: FontWeight.w500,
+                        color: ColorPalette.funnelColors[nameColorCounter++],
+                      ),
                     ),
                   ),
                 ),
@@ -131,24 +134,37 @@ class FunnelSlideWidget extends StatelessWidget {
           children: [
             Column(children: names),
             ClipPath(
-              clipper: _FunnelClipper(70.0),
+              clipper: _FunnelClipper(),
               child: Column(children: coloredBars),
             ),
           ],
         ),
-        VerticalSpacer(8.0),
-        Transform.rotate(
-          angle: pi / 2,
-          child: Icon(PppIcons.ui_arrow),
-        ),
-        VerticalSpacer(2.0),
-        Text(
-          resultString,
-          style: GoogleFonts.roboto(
-            fontSize: 20.0,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        slide.steps.isNotEmpty
+            ? Column(
+                children: [
+                  VerticalSpacer(8.0),
+                  Transform.rotate(
+                    angle: pi / 2,
+                    child: Icon(PppIcons.ui_arrow),
+                  ),
+                  VerticalSpacer(2.0),
+                  Text(
+                    resultString,
+                    style: GoogleFonts.roboto(
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  )
+                ],
+              )
+            : Align(
+                alignment: Alignment.center,
+                child: Icon(
+                  PppIcons.add_slide_conversion,
+                  size: MediaQuery.of(context).size.width / 3,
+                  color: ColorPalette.funnelColors[3],
+                ),
+              ),
       ],
     );
   }
@@ -178,23 +194,44 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRenameX: (index, name) => slide.setNameAt(index, name),
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
+        seriesLabelHint: 'Test',
+        xLabelHints: ['Beschreibung Ausgangswert', 'Stufe'],
+        valueLabelHints: ['Ausgangswert', '%'],
       ),
     );
   }
 }
 
 class _FunnelClipper extends CustomClipper<Path> {
+  final double topWidth;
   final double bottomWidth;
+  final double angle;
 
-  _FunnelClipper(this.bottomWidth);
+  _FunnelClipper({
+    this.bottomWidth = 70.0,
+    this.angle = pi / 8,
+    this.topWidth,
+  });
 
   @override
   Path getClip(Size size) {
-    var path = Path();
+    final path = Path();
+    double actualTopWidth = size.width;
+    double actualBottomWidth = min(bottomWidth, size.width / 5);
+    if (topWidth != null) {
+      actualTopWidth = min(topWidth, size.width);
+    } else {
+      actualTopWidth =
+          min(size.width, bottomWidth + 2 * size.height * tan(angle));
+    }
 
-    path.lineTo((size.width - bottomWidth) / 2.0, size.height);
-    path.lineTo(size.width - (size.width - bottomWidth) / 2.0, size.height);
-    path.lineTo(size.width, 0.0);
+    double topMargin = (size.width - actualTopWidth) / 2;
+    double bottomMargin = (size.width - actualBottomWidth) / 2;
+
+    path.moveTo(topMargin, 0.0);
+    path.lineTo((size.width - actualBottomWidth) / 2.0, size.height);
+    path.lineTo(size.width - bottomMargin, size.height);
+    path.lineTo(size.width - topMargin, 0.0);
     path.close();
     return path;
   }
