@@ -363,7 +363,6 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   void _deleteEntryRow(int index) {
-    print('deleting row with index $index');
     widget.onRemoveX(index);
     rows.removeAt(index);
     // set state to ensure remaining indexes are correct after deleting
