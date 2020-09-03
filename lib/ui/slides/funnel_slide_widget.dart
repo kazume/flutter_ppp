@@ -13,6 +13,7 @@ import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
+import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
 class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -105,9 +106,9 @@ class FunnelSlideWidget extends StatelessWidget {
                 height: barContainerHeight,
                 width: double.infinity,
                 child: Text(
-                  (funnelValue.estimate > 1.0)
-                      ? funnelValue.estimate.toInt().toString()
-                      : '${(funnelValue.estimate * 100.0).toInt()}%',
+                  (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
+                      ? funnelValue.estimate.toString().dropDecimalsIfZero(2)
+                      : '${funnelValue.estimate.toString().asPercentage()}',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -196,6 +197,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
+        usePercentageValues: true,
         valueLabelHints: [
           I18n.of(context).funnelSlideInitialValueHint,
           I18n.of(context).funnelSlideStepValueHint,

@@ -23,6 +23,7 @@ class EntryTable extends StatefulWidget {
   final List<String> xLabelHints;
   final List<String> valueLabelHints;
   final bool alignFirstColumnLeft;
+  final bool usePercentageValues;
   final void Function(int series, String name) onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
   final void Function(int xIndex, String label) onRenameX;
@@ -44,6 +45,7 @@ class EntryTable extends StatefulWidget {
     @required this.valueLabelHints,
     this.seriesLabelHint = '',
     this.alignFirstColumnLeft = false,
+    this.usePercentageValues = false,
     this.minimumNumberOfDataColumns = 1,
     this.maximumNumberOfDataColumns = 1,
     this.firstColumnFlex = 1,
@@ -118,6 +120,8 @@ class _EntryTableState extends State<EntryTable> {
         )..addListener(() => _saveRows()),
       );
     });
+    // force it in the DB right away
+    _saveRows();
   }
 
   void _addSeries() {
@@ -127,6 +131,9 @@ class _EntryTableState extends State<EntryTable> {
       rvh.addValue('');
     });
     setState(() {});
+    // force it in the DB right away
+    _saveHeader();
+    _saveRows();
   }
 
   Widget _buildAddSeriesButtons() {
@@ -317,7 +324,6 @@ class _EntryTableState extends State<EntryTable> {
         ColumnBuilder(
           itemCount: rows.length,
           itemBuilder: (BuildContext context, int index) {
-            // print('${widget.xLabelHints}');
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
                 : widget.xLabelHints.last;
@@ -334,6 +340,7 @@ class _EntryTableState extends State<EntryTable> {
                 maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
                 firstColumnFlex: widget.firstColumnFlex,
                 alignFirstColumnLeft: widget.alignFirstColumnLeft,
+                usePercentageValue: index != 0 && widget.usePercentageValues,
                 row: rows[index],
                 xLabelHint: xLabelHint,
                 valueLabelHint: valueLabelHint,
@@ -356,6 +363,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   void _deleteEntryRow(int index) {
+    if (index >= rows.length) return;
     widget.onRemoveX(index);
     rows.removeAt(index);
     _saveRows();
@@ -398,6 +406,7 @@ class EntryRow extends StatefulWidget {
   final bool isHeader;
   final bool isSeriesLabelEditable;
   final bool alignFirstColumnLeft;
+  final bool usePercentageValue;
   final Key key;
 
   EntryRow({
@@ -412,6 +421,7 @@ class EntryRow extends StatefulWidget {
     this.isSeriesLabelEditable = true,
     this.key,
     this.isHeader = false,
+    this.usePercentageValue = false,
   }) : super(key: key) {
     if (!this.isHeader) {
       assert(xLabelHint != null);
@@ -450,12 +460,35 @@ class _EntryRowState extends State<EntryRow> {
     super.initState();
     labelController.text = widget.row.label;
     widget.row.values.asMap().forEach((index, value) {
-      seriesControllers.add(
-        TextEditingController()..text = value,
-      );
-      seriesFocusNodes.add(
-        FocusNode()..selectAllOnFocus(seriesControllers[index]),
-      );
+      final seriesController = TextEditingController()..text = value;
+      if (value != '') {
+        if (widget.usePercentageValue && value != '') {
+          seriesController.text = value.asPercentage();
+        } else if (!widget.isHeader){
+          seriesController.text = value.dropDecimalsIfZero(2);
+        }
+      }
+      seriesControllers.add(seriesController);
+      final focusNode = FocusNode();
+      if (widget.usePercentageValue) {
+        focusNode.doOnFocus(() {
+          seriesControllers[index].text =
+              seriesControllers[index].text.removePercentage();
+          if (focusNode.hasFocus) {
+            seriesController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: seriesController.text.length,
+            );
+          }
+        });
+        focusNode.doOnFocusLost(() {
+          seriesControllers[index].text =
+              seriesControllers[index].text.addPercentage();
+        });
+      } else {
+        focusNode.selectAllOnFocus(seriesController);
+      }
+      seriesFocusNodes.add(focusNode);
     });
     labelFN.selectAllOnFocus(labelController);
   }
@@ -535,7 +568,14 @@ class _EntryRowState extends State<EntryRow> {
         textAlign: TextAlign.center,
         controller: seriesControllers[index],
         focusNode: seriesFocusNodes[index],
-        onChanged: (text) => widget.row.setValueAt(index, text),
+        onChanged: (text) {
+          if (widget.usePercentageValue) {
+            text = text.fromPercentage();
+          } else {
+            text = text.dropDecimalsIfZero(2);
+          }
+          widget.row.setValueAt(index, text);
+        },
         style: GoogleFonts.roboto(
           fontSize: 14.0,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
