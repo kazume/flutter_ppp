@@ -220,7 +220,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
 
 /// when providing topWidth, the provided angle will be ignored
 class _FunnelClipper extends CustomClipper<Path> {
-  final cornerRadius = 5.0;
+  final bottomCornerRadius;
   final double topWidth;
   final double bottomWidth;
   final double angle;
@@ -229,6 +229,7 @@ class _FunnelClipper extends CustomClipper<Path> {
     this.bottomWidth = 70.0,
     this.angle = pi / 8,
     this.topWidth,
+    this.bottomCornerRadius = 5.0,
   });
 
   @override
@@ -258,11 +259,11 @@ class _FunnelClipper extends CustomClipper<Path> {
       size.height,
     );
     final startOfLeftBottomArc = Point(
-      controlPointLeftBottomArc.x - sin(actualAngle) * cornerRadius,
-      controlPointLeftBottomArc.y - cos(actualAngle) * cornerRadius,
+      controlPointLeftBottomArc.x - sin(actualAngle) * bottomCornerRadius,
+      controlPointLeftBottomArc.y - cos(actualAngle) * bottomCornerRadius,
     );
     final endOfLeftBottomArc = Point(
-      controlPointLeftBottomArc.x + cornerRadius,
+      controlPointLeftBottomArc.x + bottomCornerRadius,
       controlPointLeftBottomArc.y,
     );
     final controlPointRightBottomArc = Point(
@@ -270,12 +271,12 @@ class _FunnelClipper extends CustomClipper<Path> {
       size.height,
     );
     final startOfRightBottomArc = Point(
-      controlPointRightBottomArc.x - cornerRadius,
+      controlPointRightBottomArc.x - bottomCornerRadius,
       controlPointRightBottomArc.y,
     );
     final endOfRightBottomArc = Point(
-      controlPointRightBottomArc.x + sin(actualAngle) * cornerRadius,
-      controlPointRightBottomArc.y - cos(actualAngle) * cornerRadius,
+      controlPointRightBottomArc.x + sin(actualAngle) * bottomCornerRadius,
+      controlPointRightBottomArc.y - cos(actualAngle) * bottomCornerRadius,
     );
     final topRight = Point(size.width - topMargin, 0.0);
 
