@@ -73,14 +73,8 @@ class Repository {
           content: content,
         );
       case SlideType.Donut:
-        final data = SlideData.chart([
-          'work',
-          'play'
-        ], [
-          'donut'
-        ], [
-          [8, 3]
-        ]);
+      // TODO: do we need a SlideData.emptyDonut()?
+        final data = SlideData.emptyChart();
         final donutSlide = dataStore.createSlide(
           id,
           name,
