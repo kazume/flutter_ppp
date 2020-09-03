@@ -88,7 +88,7 @@ class ChartSlideEditWidget extends StatelessWidget {
         onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
         seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
         xLabelHints: [I18n.of(context).chartSlideXLabelHint],
-        valueLabelHints: [I18n.of(context).chartSlideValueHint],
+        valueHints: [I18n.of(context).chartSlideValueHint],
       ),
     );
   }
@@ -152,18 +152,11 @@ class ChartSlideWidget extends StatelessWidget {
           )
         : Align(
             alignment: Alignment.center,
-            child: Container(
-              decoration: BoxDecoration(border: Border.all(color: Colors.red[800])),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text('a cool chart preview icon'),
-              ),
+            child: Icon(
+              PppIcons.add_slide_chart,
+              size: MediaQuery.of(context).size.width / 3,
+              color: ColorPalette.funnelColors[3],
             ),
-            //child: Icon(
-            //  PppIcons.add_slide_chart,
-            //  size: MediaQuery.of(context).size.width / 3,
-            //  color: ColorPalette.funnelColors[3],
-            //),
           );
   }
 }

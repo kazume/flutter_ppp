@@ -25,6 +25,8 @@ checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap t
 defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
 donutEntryTableTopLeftLabel,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
+donutSlideXLabelHint,Label,Name
+donutSlideValueHint,Value,Wert
 donutSlideDefaultName,Donut,Donut
 donutSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 entryTableSeriesLabelHint,Series label,Series Name

@@ -60,6 +60,10 @@ class I18n {
   String get donutEntryTableSeriesLabel =>
       _getText("donutEntryTableSeriesLabel");
 
+  String get donutSlideXLabelHint => _getText("donutSlideXLabelHint");
+
+  String get donutSlideValueHint => _getText("donutSlideValueHint");
+
   String get donutSlideDefaultName => _getText("donutSlideDefaultName");
 
   String get donutSlideEditHint => _getText("donutSlideEditHint");
@@ -155,6 +159,8 @@ class I18n {
         "This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.",
     "donutEntryTableTopLeftLabel": "Label",
     "donutEntryTableSeriesLabel": "Value",
+    "donutSlideXLabelHint": "Label",
+    "donutSlideValueHint": "Value",
     "donutSlideDefaultName": "Donut",
     "donutSlideEditHint": "tap & type, swipe to delete",
     "entryTableSeriesLabelHint": "Series label",
@@ -216,6 +222,8 @@ class I18n {
         "Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.",
     "donutEntryTableTopLeftLabel": "Name",
     "donutEntryTableSeriesLabel": "Wert",
+    "donutSlideXLabelHint": "Name",
+    "donutSlideValueHint": "Wert",
     "donutSlideDefaultName": "Donut",
     "donutSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "entryTableSeriesLabelHint": "Series Name",

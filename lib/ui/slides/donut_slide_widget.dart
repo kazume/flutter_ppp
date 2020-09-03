@@ -12,47 +12,6 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
-class DonutSlideWidget extends StatelessWidget {
-  final DonutSlide slide;
-
-  DonutSlideWidget(this.slide);
-
-  @override
-  Widget build(BuildContext context) {
-    return NameAndContentFrame(
-      slide: slide,
-      child: AspectRatio(
-        aspectRatio: 1.5,
-        child: SfCircularChart(
-          series: [
-            DoughnutSeries(
-              dataSource: slide.slices,
-              xValueMapper: (data, _) => (data.name.length > 11)
-                  ? '${data.name.substring(0, 10)}…'
-                  : data.name,
-              yValueMapper: (data, _) => data.value,
-              pointColorMapper: (data, index) =>
-                  (index < ColorPalette.chartColors.length)
-                      ? ColorPalette.chartColors[index]
-                      : ColorPalette.accentColor,
-            ),
-          ],
-          tooltipBehavior: TooltipBehavior(
-            enable: true,
-            //format: 'point.y series.name',
-          ),
-          legend: Legend(
-            isVisible: true,
-            itemPadding: 7.0,
-            position: LegendPosition.right,
-            overflowMode: LegendItemOverflowMode.wrap,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
@@ -94,6 +53,54 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
+class DonutSlideWidget extends StatelessWidget {
+  final DonutSlide slide;
+
+  DonutSlideWidget(this.slide);
+
+  @override
+  Widget build(BuildContext context) {
+    return NameAndContentFrame(
+      slide: slide,
+      child: slide.data.ySeriesNames.isNotEmpty ? AspectRatio(
+        aspectRatio: 1.5,
+        child: SfCircularChart(
+          series: [
+            DoughnutSeries(
+              dataSource: slide.slices,
+              xValueMapper: (data, _) => (data.name.length > 11)
+                  ? '${data.name.substring(0, 10)}…'
+                  : data.name,
+              yValueMapper: (data, _) => data.value,
+              pointColorMapper: (data, index) =>
+              (index < ColorPalette.chartColors.length)
+                  ? ColorPalette.chartColors[index]
+                  : ColorPalette.accentColor,
+            ),
+          ],
+          tooltipBehavior: TooltipBehavior(
+            enable: true,
+            //format: 'point.y series.name',
+          ),
+          legend: Legend(
+            isVisible: true,
+            itemPadding: 7.0,
+            position: LegendPosition.right,
+            overflowMode: LegendItemOverflowMode.wrap,
+          ),
+        ),
+      ) : Align(
+        alignment: Alignment.center,
+        child: Icon(
+          PppIcons.add_slide_donut,
+          size: MediaQuery.of(context).size.width / 3,
+          color: ColorPalette.funnelColors[3],
+        ),
+      ),
+    );
+  }
+}
+
 class DonutSlideEditWidget extends StatelessWidget {
   final DonutSlide slide;
 
@@ -116,8 +123,8 @@ class DonutSlideEditWidget extends StatelessWidget {
             slide.renameSliceAt(index: index, to: label),
         onRemoveX: (index) => slide.deleteSliceAt(index: index),
         onAddX: (label) => slide.addSlice(name: label, value: 0.0),
-        xLabelHints: ['label'],// TODO: I18n
-        valueLabelHints: ['value'],
+        xLabelHints: [I18n.of(context).donutSlideXLabelHint],
+        valueHints: [I18n.of(context).donutSlideValueHint],
       ),
     );
   }

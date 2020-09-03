@@ -21,7 +21,7 @@ class EntryTable extends StatefulWidget {
   final List<String> initialSeriesNames;
   final List<LabeledNumberList> initialValues;
   final List<String> xLabelHints;
-  final List<String> valueLabelHints;
+  final List<String> valueHints;
   final bool alignFirstColumnLeft;
   final bool usePercentageValues;
   final void Function(int series, String name) onRenameSeries;
@@ -42,7 +42,7 @@ class EntryTable extends StatefulWidget {
     @required this.onRemoveX,
     @required this.onAddX,
     @required this.xLabelHints,
-    @required this.valueLabelHints,
+    @required this.valueHints,
     this.seriesLabelHint = '',
     this.alignFirstColumnLeft = false,
     this.usePercentageValues = false,
@@ -327,9 +327,9 @@ class _EntryTableState extends State<EntryTable> {
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
                 : widget.xLabelHints.last;
-            final valueLabelHint = index < widget.valueLabelHints.length
-                ? widget.valueLabelHints[index]
-                : widget.valueLabelHints.last;
+            final valueLabelHint = index < widget.valueHints.length
+                ? widget.valueHints[index]
+                : widget.valueHints.last;
             return Dismissible(
               onDismissed: (_) => _deleteEntryRow(index),
               direction: DismissDirection.endToStart,

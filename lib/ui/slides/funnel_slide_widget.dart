@@ -198,7 +198,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
         usePercentageValues: true,
-        valueLabelHints: [
+        valueHints: [
           I18n.of(context).funnelSlideInitialValueHint,
           I18n.of(context).funnelSlideStepValueHint,
         ],
