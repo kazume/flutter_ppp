@@ -139,7 +139,7 @@ class FunnelSlideWidget extends StatelessWidget {
             ),
           ],
         ),
-        slide.steps.isNotEmpty
+        slide.steps?.isNotEmpty ?? false
             ? Column(
                 children: [
                   VerticalSpacer(8.0),
@@ -196,11 +196,21 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRenameX: (index, name) => slide.setNameAt(index, name),
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
-        seriesLabelHint: 'Test', // TODO: I18n
-        xLabelHints: ['Beschreibung Ausgangswert', 'Stufe'],
+        xLabelHints: _createXLabelHints(context),
         valueLabelHints: ['Ausgangswert', '%'],
       ),
     );
+  }
+
+  List<String> _createXLabelHints(BuildContext context) {
+    final list = List<String>();
+    list.add('Beschreibung Ausgangswert');
+    for (int i = 0; i < 20; i++) {
+      list.add('${I18n.of(context).funnelEntryTableTopLeftLabel} ${i + 1}');
+    }
+    // add fall-back
+    list.add('Next ${I18n.of(context).funnelEntryTableTopLeftLabel.toLowerCase()}');
+    return list;
   }
 }
 

@@ -41,9 +41,9 @@ class EntryTable extends StatefulWidget {
     @required this.onRenameX,
     @required this.onRemoveX,
     @required this.onAddX,
-    @required this.seriesLabelHint,
     @required this.xLabelHints,
     @required this.valueLabelHints,
+    this.seriesLabelHint = '',
     this.alignFirstColumnLeft = false,
     this.isSeriesHeaderEditable = true,
     this.minimumNumberOfDataColumns = 1,
@@ -317,7 +317,7 @@ class _EntryTableState extends State<EntryTable> {
         ColumnBuilder(
           itemCount: rows.length,
           itemBuilder: (BuildContext context, int index) {
-            print('${widget.xLabelHints}');
+            // print('${widget.xLabelHints}');
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
                 : widget.xLabelHints.last;
