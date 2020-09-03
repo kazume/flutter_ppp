@@ -34,6 +34,12 @@ funnelEntryTableTopLeftLabel,Step,Schritt
 funnelEntryTableSeriesLabel,value,Wert
 funnelSlideDefaultName,Funnel,Funnel
 funnelSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
+funnelSlideInitialXLabelHint,'Initial value','Ausgangswert'
+funnelSlideInitialValueHint,
+funnelSlideStepXLabelHint,
+funnelSlideStepValueHint,
+funnelSlideLastStepXLabelHint,
+funnelSlideLastStepValueHint,
 imagesSlideDefaultName,Images,Bilder
 imagesSlideEditHint,"arrange, tap to type, swipe to delete","arrange, tap to type, swipe to delete"
 keyboardDoneButtonText,Done,Fertig

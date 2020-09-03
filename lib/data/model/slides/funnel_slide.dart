@@ -24,7 +24,7 @@ class FunnelSlide extends Slide {
       : [];
   void addStep(String name, double estimate) {
     if (!(data?.hasChart == true)) {
-      data = SlideData.emptyChart();
+      data = SlideData.emptyFunnel();
     }
     data.addX(name);
     data.setYValue(0, numberOfSteps - 1, estimate);

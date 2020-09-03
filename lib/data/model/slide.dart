@@ -63,6 +63,11 @@ class SlideData {
         ySeriesNames = [],
         ySeries = [];
 
+  SlideData.emptyFunnel()
+      : xAxisLabels = [],
+        ySeriesNames = [],
+        ySeries = [[]];
+
   SlideData.emptyTable() : tableRows = [];
 
   factory SlideData.fromJson(Map<String, dynamic> json) =>
