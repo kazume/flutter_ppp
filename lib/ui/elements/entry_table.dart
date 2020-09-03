@@ -371,7 +371,6 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   void _saveRows() {
-    print('saveRows()');
     rows.asMap().forEach((xIndex, rvh) {
       widget.onRenameX(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
