@@ -116,8 +116,7 @@ class DonutSlideEditWidget extends StatelessWidget {
             slide.renameSliceAt(index: index, to: label),
         onRemoveX: (index) => slide.deleteSliceAt(index: index),
         onAddX: (label) => slide.addSlice(name: label, value: 0.0),
-        seriesLabelHint: '', // TODO: I18n
-        xLabelHints: ['label'],
+        xLabelHints: ['label'],// TODO: I18n
         valueLabelHints: ['value'],
       ),
     );

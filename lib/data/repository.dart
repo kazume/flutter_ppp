@@ -47,23 +47,14 @@ class Repository {
       [String content]) {
     switch (type) {
       case SlideType.Text:
-        return dataStore.createSlide(id, name, SlideType.Text,
-            content:
-                content /*??
-                '${LoremText().paragraph(20)}\n\n${LoremText().paragraph(30)}'*/
-            );
+        return dataStore.createSlide(
+          id,
+          name,
+          SlideType.Text,
+          content: content,
+        );
       case SlideType.Chart:
-        final data = SlideData.chart([
-          '2000',
-          '2001',
-          '2002',
-        ], [
-          'series 1',
-          'series 2',
-        ], [
-          [1, 4, 6],
-          [1, 8, 2],
-        ]);
+        final data = SlideData.emptyChart();
 
         final chartSlide = dataStore.createSlide(
           id,
@@ -75,8 +66,12 @@ class Repository {
 
         return chartSlide;
       case SlideType.Images:
-        return dataStore.createSlide(id, name, SlideType.Images,
-            content: content ?? '');
+        return dataStore.createSlide(
+          id,
+          name,
+          SlideType.Images,
+          content: content,
+        );
       case SlideType.Donut:
         final data = SlideData.chart([
           'work',
@@ -86,8 +81,13 @@ class Repository {
         ], [
           [8, 3]
         ]);
-        final donutSlide =
-            dataStore.createSlide(id, name, type, content: content, data: data);
+        final donutSlide = dataStore.createSlide(
+          id,
+          name,
+          type,
+          content: content,
+          data: data,
+        );
         return donutSlide;
 //      case SlideType.Funnel:
 //        final funnelSlide = dataStore.createSlide(id, name, type);

@@ -40,6 +40,12 @@ class I18n {
 
   String get chartSlideDefaultName => _getText("chartSlideDefaultName");
 
+  String get chartSlideSeriesLabelHint => _getText("chartSlideSeriesLabelHint");
+
+  String get chartSlideXLabelHint => _getText("chartSlideXLabelHint");
+
+  String get chartSlideValueHint => _getText("chartSlideValueHint");
+
   String get chartSlideEditHint => _getText("chartSlideEditHint");
 
   String get checklistSlideDefaultName => _getText("checklistSlideDefaultName");
@@ -126,6 +132,9 @@ class I18n {
     "cardinality10": "ten",
     "chartEntryTableTopLeftLabel": "X axis",
     "chartSlideDefaultName": "Chart",
+    "chartSlideSeriesLabelHint": "Series label",
+    "chartSlideXLabelHint": "x label",
+    "chartSlideValueHint": "value",
     "chartSlideEditHint": "tap & type, swipe to delete",
     "checklistSlideDefaultName": "Checklist",
     "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
@@ -178,6 +187,9 @@ class I18n {
     "cardinality10": "zehn",
     "chartEntryTableTopLeftLabel": "X-Achse",
     "chartSlideDefaultName": "Diagramm",
+    "chartSlideSeriesLabelHint": "Kurvenname",
+    "chartSlideXLabelHint": "X-Name",
+    "chartSlideValueHint": "Wert",
     "chartSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "checklistSlideDefaultName": "Checkliste",
     "checklistSlideEditHint":

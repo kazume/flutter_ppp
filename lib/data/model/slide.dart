@@ -61,7 +61,7 @@ class SlideData {
   SlideData.emptyChart()
       : xAxisLabels = [],
         ySeriesNames = [],
-        ySeries = [[]];
+        ySeries = [];
 
   SlideData.emptyTable() : tableRows = [];
 

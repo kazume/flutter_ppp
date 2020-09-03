@@ -42,9 +42,13 @@ class ChartSlide extends Slide {
       (numberOfSeries > 0) ? data.ySeriesNames : [];
 
   List<ChartSeriesSourceData> get seriesSource => List.generate(
-      numberOfSeries,
-      (i) => ChartSeriesSourceData(
-          data.ySeriesNames[i], data.ySeries[i], data.xAxisLabels));
+        numberOfSeries,
+        (i) {
+          print("generate series # $i, num = $numberOfSeries");
+          return ChartSeriesSourceData(
+            data.ySeriesNames[i], data.ySeries[i], data.xAxisLabels);
+        },
+      );
 
   List<String> get xLabels => (numberOfXLabels > 0) ? data.xAxisLabels : [];
 

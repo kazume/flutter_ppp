@@ -16,6 +16,9 @@ cardinality9,nine,neun
 cardinality10,ten,zehn
 chartEntryTableTopLeftLabel,X axis,X-Achse
 chartSlideDefaultName,Chart,Diagramm
+chartSlideSeriesLabelHint,Series label,Kurvenname
+chartSlideXLabelHint,x label,X-Name
+chartSlideValueHint,value,Wert
 chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 checklistSlideDefaultName,Checklist,Checkliste
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
