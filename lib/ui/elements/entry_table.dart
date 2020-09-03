@@ -22,7 +22,6 @@ class EntryTable extends StatefulWidget {
   final List<LabeledNumberList> initialValues;
   final List<String> xLabelHints;
   final List<String> valueLabelHints;
-  final bool isSeriesHeaderEditable;
   final bool alignFirstColumnLeft;
   final void Function(int series, String name) onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
@@ -45,7 +44,6 @@ class EntryTable extends StatefulWidget {
     @required this.valueLabelHints,
     this.seriesLabelHint = '',
     this.alignFirstColumnLeft = false,
-    this.isSeriesHeaderEditable = true,
     this.minimumNumberOfDataColumns = 1,
     this.maximumNumberOfDataColumns = 1,
     this.firstColumnFlex = 1,
@@ -53,6 +51,8 @@ class EntryTable extends StatefulWidget {
     this.onAddSeries,
     this.onRenameSeries,
   });
+
+  bool get isSeriesHeaderEditable => onRenameSeries != null;
 
   @override
   _EntryTableState createState() => _EntryTableState();

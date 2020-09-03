@@ -190,7 +190,6 @@ class FunnelSlideEditWidget extends StatelessWidget {
         initialValues: slide.steps
             .map((e) => LabeledNumberList(label: e.name, numbers: [e.estimate]))
             .toList(),
-        isSeriesHeaderEditable: false,
         onSetValue: (_, index, estimate) =>
             slide.setEstimateAt(index, estimate),
         onRenameX: (index, name) => slide.setNameAt(index, name),

@@ -110,7 +110,6 @@ class DonutSlideEditWidget extends StatelessWidget {
         initialValues: slide.slices
             .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
             .toList(),
-        isSeriesHeaderEditable: false,
         onSetValue: (_, index, value) =>
             slide.changeValueAt(index: index, to: value),
         onRenameX: (index, label) =>
