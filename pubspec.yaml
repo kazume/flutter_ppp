@@ -50,8 +50,8 @@ dependencies:
   receive_sharing_intent: ^1.4.0+2
   rxdart: ^0.24.1
   shared_preferences: ^0.5.7+3
-  syncfusion_flutter_core: ^18.2.46+1
-  syncfusion_flutter_charts: ^18.1.56
+  syncfusion_flutter_core: ^18.2.56
+  syncfusion_flutter_charts: ^18.2.56
   uuid: ^2.2.0
   #zefyr: ^0.11.0
 
