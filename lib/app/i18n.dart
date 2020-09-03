@@ -80,6 +80,19 @@ class I18n {
 
   String get funnelSlideEditHint => _getText("funnelSlideEditHint");
 
+  String get funnelSlideInitialXLabelHint =>
+      _getText("funnelSlideInitialXLabelHint");
+
+  String get funnelSlideInitialValueHint =>
+      _getText("funnelSlideInitialValueHint");
+
+  String get funnelSlideStepXLabelHint => _getText("funnelSlideStepXLabelHint");
+
+  String get funnelSlideStepValueHint => _getText("funnelSlideStepValueHint");
+
+  String get funnelSlideFallbackXLabelHint =>
+      _getText("funnelSlideFallbackXLabelHint");
+
   String get imagesSlideDefaultName => _getText("imagesSlideDefaultName");
 
   String get imagesSlideEditHint => _getText("imagesSlideEditHint");
@@ -151,6 +164,11 @@ class I18n {
     "funnelEntryTableSeriesLabel": "value",
     "funnelSlideDefaultName": "Funnel",
     "funnelSlideEditHint": "tap & type, swipe to delete",
+    "funnelSlideInitialXLabelHint": "Initial text",
+    "funnelSlideInitialValueHint": "Initial value",
+    "funnelSlideStepXLabelHint": "Text step",
+    "funnelSlideStepValueHint": "value in %",
+    "funnelSlideFallbackXLabelHint": "Text next step",
     "imagesSlideDefaultName": "Images",
     "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
     "keyboardDoneButtonText": "Done",
@@ -207,6 +225,11 @@ class I18n {
     "funnelEntryTableSeriesLabel": "Wert",
     "funnelSlideDefaultName": "Funnel",
     "funnelSlideEditHint": "tap & type, swipe to delete auf deutsch",
+    "funnelSlideInitialXLabelHint": "Ausgangstext",
+    "funnelSlideInitialValueHint": "Ausgangswert",
+    "funnelSlideStepXLabelHint": "Text Schritt",
+    "funnelSlideStepValueHint": "Wert in %",
+    "funnelSlideFallbackXLabelHint": "Text nächster Schritt",
     "imagesSlideDefaultName": "Bilder",
     "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
     "keyboardDoneButtonText": "Fertig",

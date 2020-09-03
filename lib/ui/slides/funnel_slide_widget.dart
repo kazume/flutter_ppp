@@ -196,19 +196,22 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
-        valueLabelHints: ['Ausgangswert', '%'],
+        valueLabelHints: [
+          I18n.of(context).funnelSlideInitialValueHint,
+          I18n.of(context).funnelSlideStepValueHint,
+        ],
       ),
     );
   }
 
   List<String> _createXLabelHints(BuildContext context) {
     final list = List<String>();
-    list.add('Beschreibung Ausgangswert');
+    list.add(I18n.of(context).funnelSlideInitialXLabelHint);
     for (int i = 0; i < 20; i++) {
-      list.add('${I18n.of(context).funnelEntryTableTopLeftLabel} ${i + 1}');
+      list.add('${I18n.of(context).funnelSlideStepXLabelHint} ${i + 1}');
     }
     // add fall-back
-    list.add('Next ${I18n.of(context).funnelEntryTableTopLeftLabel.toLowerCase()}');
+    list.add(I18n.of(context).funnelSlideFallbackXLabelHint);
     return list;
   }
 }
