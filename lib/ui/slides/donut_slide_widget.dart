@@ -62,7 +62,7 @@ class DonutSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: slide.data.ySeriesNames.isNotEmpty ? AspectRatio(
+      child: slide.slices.isNotEmpty ? AspectRatio(
         aspectRatio: 1.5,
         child: SfCircularChart(
           series: [

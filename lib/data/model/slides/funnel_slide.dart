@@ -22,6 +22,7 @@ class FunnelSlide extends Slide {
       ? List.generate(numberOfSteps,
           (i) => FunnelValue(data.xAxisLabels[i], data.ySeries[0][i]))
       : [];
+
   void addStep(String name, double estimate) {
     if (!(data?.hasChart == true)) {
       data = SlideData.emptyFunnel();

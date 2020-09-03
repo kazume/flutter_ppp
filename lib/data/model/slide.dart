@@ -46,7 +46,8 @@ class Slide {
 
 @j.JsonSerializable()
 class SlideData {
-  List<String> xAxisLabels; // TODO: rework accessors to set to null if empty and create lists on the fly
+  List<String>
+      xAxisLabels; // TODO: rework accessors to set to null if empty and create lists on the fly
 
   // for type chart:
   List<String> ySeriesNames;
@@ -54,6 +55,7 @@ class SlideData {
   List<HeaderAndContent> tableRows;
 
   SlideData(this.xAxisLabels, this.ySeriesNames, this.ySeries, this.tableRows);
+
   SlideData.chart(this.xAxisLabels, this.ySeriesNames, this.ySeries);
 
   SlideData.empty();
@@ -67,6 +69,8 @@ class SlideData {
       : xAxisLabels = [],
         ySeriesNames = [],
         ySeries = [[]];
+
+  SlideData.emptyDonut() : this.emptyFunnel();
 
   SlideData.emptyTable() : tableRows = [];
 
@@ -92,6 +96,7 @@ class SlideData {
     ySeriesNames.add(name);
     ySeries.add(List.generate(xAxisLabels.length, (_) => 0.0));
   }
+
   void addX(String label) {
     if (xAxisLabels == null) {
       xAxisLabels = [label];
@@ -108,6 +113,7 @@ class SlideData {
       }
     }
   }
+
   void deleteRow(int index) {
     tableRows.removeAt(index);
     if (tableRows.isEmpty) tableRows = null;

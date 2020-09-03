@@ -22,7 +22,7 @@ chartSlideValueHint,value,Wert
 chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 checklistSlideDefaultName,Checklist,Checkliste
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
-defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen vorzunehmen.
 donutEntryTableTopLeftLabel,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
 donutSlideXLabelHint,Label,Name
