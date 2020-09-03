@@ -218,7 +218,9 @@ class FunnelSlideEditWidget extends StatelessWidget {
   }
 }
 
+/// when providing topWidth, the provided angle will be ignored
 class _FunnelClipper extends CustomClipper<Path> {
+  final cornerRadius = 5.0;
   final double topWidth;
   final double bottomWidth;
   final double angle;
@@ -234,20 +236,67 @@ class _FunnelClipper extends CustomClipper<Path> {
     final path = Path();
     double actualTopWidth = size.width;
     double actualBottomWidth = min(bottomWidth, size.width / 5);
+    double actualAngle = angle;
+
     if (topWidth != null) {
       actualTopWidth = min(topWidth, size.width);
     } else {
       actualTopWidth =
           min(size.width, bottomWidth + 2 * size.height * tan(angle));
     }
+    // recalculate angle to match with the actual top width
+    actualAngle =
+        atan((actualTopWidth - actualBottomWidth) / (2 * size.height));
 
     double topMargin = (size.width - actualTopWidth) / 2;
     double bottomMargin = (size.width - actualBottomWidth) / 2;
 
-    path.moveTo(topMargin, 0.0);
-    path.lineTo((size.width - actualBottomWidth) / 2.0, size.height);
-    path.lineTo(size.width - bottomMargin, size.height);
-    path.lineTo(size.width - topMargin, 0.0);
+    // coordinates
+    final topLeft = Point(topMargin, 0.0);
+    final controlPointLeftBottomArc = Point(
+      (size.width - actualBottomWidth) / 2.0,
+      size.height,
+    );
+    final startOfLeftBottomArc = Point(
+      controlPointLeftBottomArc.x - sin(actualAngle) * cornerRadius,
+      controlPointLeftBottomArc.y - cos(actualAngle) * cornerRadius,
+    );
+    final endOfLeftBottomArc = Point(
+      controlPointLeftBottomArc.x + cornerRadius,
+      controlPointLeftBottomArc.y,
+    );
+    final controlPointRightBottomArc = Point(
+      size.width - bottomMargin,
+      size.height,
+    );
+    final startOfRightBottomArc = Point(
+      controlPointRightBottomArc.x - cornerRadius,
+      controlPointRightBottomArc.y,
+    );
+    final endOfRightBottomArc = Point(
+      controlPointRightBottomArc.x + sin(actualAngle) * cornerRadius,
+      controlPointRightBottomArc.y - cos(actualAngle) * cornerRadius,
+    );
+    final topRight = Point(size.width - topMargin, 0.0);
+
+    path.moveTo(topLeft.x, topLeft.y);
+    path.lineTo(startOfLeftBottomArc.x, startOfLeftBottomArc.y);
+    path.quadraticBezierTo(
+      controlPointLeftBottomArc.x,
+      controlPointLeftBottomArc.y,
+      endOfLeftBottomArc.x,
+      endOfLeftBottomArc.y,
+    );
+    //path.lineTo(endOfLeftBottomArc.x, endOfLeftBottomArc.y);
+    path.lineTo(startOfRightBottomArc.x, startOfRightBottomArc.y);
+    path.quadraticBezierTo(
+      controlPointRightBottomArc.x,
+      controlPointRightBottomArc.y,
+      endOfRightBottomArc.x,
+      endOfRightBottomArc.y,
+    );
+    //path.lineTo(endOfRightBottomArc.x, endOfRightBottomArc.y);
+    path.lineTo(topRight.x, topRight.y);
     path.close();
     return path;
   }
