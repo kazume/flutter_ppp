@@ -570,10 +570,12 @@ class _EntryRowState extends State<EntryRow> {
         controller: seriesControllers[index],
         focusNode: seriesFocusNodes[index],
         onChanged: (text) {
-          if (widget.usePercentageValue) {
-            text = text.fromPercentage();
-          } else {
-            text = text.dropDecimalsIfZero(2);
+          if (!widget.isHeader) {
+            if (widget.usePercentageValue) {
+              text = text.fromPercentage();
+            } else {
+              text = text.dropDecimalsIfZero(2);
+            }
           }
           widget.row.setValueAt(index, text);
         },
