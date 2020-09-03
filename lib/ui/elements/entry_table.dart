@@ -363,9 +363,11 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   void _deleteEntryRow(int index) {
-    if (index >= rows.length) return;
+    print('deleting row with index $index');
     widget.onRemoveX(index);
     rows.removeAt(index);
+    // set state to ensure remaining indexes are correct after deleting
+    setState(() {});
     _saveRows();
   }
 
@@ -464,7 +466,7 @@ class _EntryRowState extends State<EntryRow> {
       if (value != '') {
         if (widget.usePercentageValue && value != '') {
           seriesController.text = value.asPercentage();
-        } else if (!widget.isHeader){
+        } else if (!widget.isHeader) {
           seriesController.text = value.dropDecimalsIfZero(2);
         }
       }
