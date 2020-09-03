@@ -65,11 +65,11 @@ class FunnelSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: _myFunnel(context),
+      child: _buildFunnel(context),
     );
   }
 
-  Widget _myFunnel(BuildContext context) {
+  Widget _buildFunnel(BuildContext context) {
     final textContainerHeight = 28.0;
     final barContainerHeight = 48.0;
     int nameColorCounter = 0;

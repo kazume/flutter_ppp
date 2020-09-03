@@ -103,59 +103,67 @@ class ChartSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: chartSlide,
-      child: AspectRatio(
-        aspectRatio: 1.5,
-        child: SfCartesianChart(
-          primaryXAxis: CategoryAxis(
-            //majorTickLines: MajorTickLines(width: 0.0),
-            majorGridLines: MajorGridLines(width: 0.0),
-          ),
-
-//                //*** below here ist the simple way of 'just' mapping
-//                series: chartSlide.seriesSource
-//                    .map((e) => SplineSeries(
-//                          dataSource: e.dataSource,
-//                          xValueMapper: e.xValueMapper,
-//                          yValueMapper: e.yValueMapper,
-//                        ))
-//                    .toList(),
-
-//                //*** below some values are changed per series, as we have access
-//                //    to the index :-)
-          series: List.generate(
-            chartSlide.seriesSource.length,
-            (i) {
-              final series = chartSlide.seriesSource[i];
-              return SplineSeries(
-                name: series.name,
-                dataSource: series.dataSource,
-                xValueMapper: series.xValueMapper,
-                yValueMapper: series.yValueMapper,
-                //dashArray: [10.0, 5.0, 2.0, 5.0],
-                markerSettings: MarkerSettings(
-                  isVisible: false,
-                  //height: 10.0,
-                  //width: 10.0,
-                ),
-                color: ColorPalette.newChartColors[i],
-                //width: (i * 2.0) + 1.0,
-                legendIconType: LegendIconType.circle,
-                //LegendIconType.values[i],
-                enableTooltip: true,
-              );
-            },
-          ),
-          legend: Legend(
-            isVisible: true,
-            itemPadding: 10.0,
-            position: LegendPosition.bottom,
-            overflowMode: LegendItemOverflowMode.wrap,
-          ),
-          tooltipBehavior: TooltipBehavior(
-            enable: true,
-          ),
-        ),
-      ),
+      child: _buildChart(context),
     );
+  }
+
+  Widget _buildChart(BuildContext context) {
+    return chartSlide.numberOfSeries > 0
+        ? AspectRatio(
+            aspectRatio: 1.5,
+            child: SfCartesianChart(
+              primaryXAxis: CategoryAxis(
+                //majorTickLines: MajorTickLines(width: 0.0),
+                majorGridLines: MajorGridLines(width: 0.0),
+              ),
+              series: List.generate(
+                chartSlide.seriesSource.length,
+                (i) {
+                  final series = chartSlide.seriesSource[i];
+                  return SplineSeries(
+                    name: series.name,
+                    dataSource: series.dataSource,
+                    xValueMapper: series.xValueMapper,
+                    yValueMapper: series.yValueMapper,
+                    //dashArray: [10.0, 5.0, 2.0, 5.0],
+                    markerSettings: MarkerSettings(
+                      isVisible: false,
+                      //height: 10.0,
+                      //width: 10.0,
+                    ),
+                    color: ColorPalette.newChartColors[i],
+                    //width: (i * 2.0) + 1.0,
+                    legendIconType: LegendIconType.circle,
+                    //LegendIconType.values[i],
+                    enableTooltip: true,
+                  );
+                },
+              ),
+              legend: Legend(
+                isVisible: true,
+                itemPadding: 10.0,
+                position: LegendPosition.bottom,
+                overflowMode: LegendItemOverflowMode.wrap,
+              ),
+              tooltipBehavior: TooltipBehavior(
+                enable: true,
+              ),
+            ),
+          )
+        : Align(
+            alignment: Alignment.center,
+            child: Container(
+              decoration: BoxDecoration(border: Border.all(color: Colors.red[800])),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text('a cool chart preview icon'),
+              ),
+            ),
+            //child: Icon(
+            //  PppIcons.add_slide_chart,
+            //  size: MediaQuery.of(context).size.width / 3,
+            //  color: ColorPalette.funnelColors[3],
+            //),
+          );
   }
 }
