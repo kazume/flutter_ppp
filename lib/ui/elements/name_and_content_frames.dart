@@ -73,11 +73,11 @@ class NameAndContentFrame extends StatelessWidget {
 
 class _EditableNameAndContentFrameState
     extends State<EditableNameAndContentFrame> {
-  Repository repository;
-  final nameController = TextEditingController();
-  final nameFocusNode = FocusNode();
-  final contentController = TextEditingController();
-  final contentFocusNode = FocusNode();
+  Repository _repository;
+  final _nameController = TextEditingController();
+  final _nameFocusNode = FocusNode();
+  final _contentController = TextEditingController();
+  final _contentFocusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +85,7 @@ class _EditableNameAndContentFrameState
       config: KeyboardActionsConfig(
         keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
         actions: [
-          PppKeyboardAction(focusNode: contentFocusNode, context: context),
+          PppKeyboardAction(focusNode: _contentFocusNode, context: context),
         ],
       ),
       child: SingleChildScrollView(
@@ -99,8 +99,8 @@ class _EditableNameAndContentFrameState
               TextField(
                 textCapitalization: TextCapitalization.characters,
                 decoration: null,
-                controller: nameController,
-                focusNode: nameFocusNode,
+                controller: _nameController,
+                focusNode: _nameFocusNode,
                 autocorrect: false,
                 enableSuggestions: false,
                 style: GoogleFonts.oswald(
@@ -108,7 +108,7 @@ class _EditableNameAndContentFrameState
                   fontWeight: FontWeight.w300,
                   color: ColorPalette.accentColor,
                 ),
-                onChanged: (newText) => repository.renameSlide(
+                onChanged: (newText) => _repository.renameSlide(
                   widget.slide,
                   newText,
                 ),
@@ -124,8 +124,8 @@ class _EditableNameAndContentFrameState
                     height: 2.5,
                   ),
                 ),
-                controller: contentController,
-                focusNode: contentFocusNode,
+                controller: _contentController,
+                focusNode: _contentFocusNode,
                 maxLines: 1000,
                 minLines: 5,
                 keyboardType: TextInputType.multiline,
@@ -137,7 +137,7 @@ class _EditableNameAndContentFrameState
                   color: ColorPalette.accentColor,
                   height: 2.5,
                 ),
-                onChanged: (newText) => repository.updateSlideContentOf(
+                onChanged: (newText) => _repository.updateSlideContentOf(
                   widget.slide,
                   newText,
                 ),
@@ -152,22 +152,22 @@ class _EditableNameAndContentFrameState
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    repository = Provider.of<Repository>(context);
+    _repository = Provider.of<Repository>(context);
   }
 
   @override
   void dispose() {
-    nameController.dispose();
-    nameFocusNode.dispose();
-    contentController.dispose();
+    _nameController.dispose();
+    _nameFocusNode.dispose();
+    _contentController.dispose();
     super.dispose();
   }
 
   @override
   void initState() {
     super.initState();
-    nameController.text = widget.slide?.name?.toUpperCase() ?? '';
-    nameFocusNode.selectAllOnFocus(nameController);
-    contentController.text = widget.slide?.content ?? '';
+    _nameController.text = widget.slide?.name?.toUpperCase() ?? '';
+    _nameFocusNode.selectAllOnFocus(_nameController);
+    _contentController.text = widget.slide?.content ?? '';
   }
 }
