@@ -1,18 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
 
-class ChartSeriesSourceData {
-  final String name;
-  final List<double> dataSource;
-  final List<String> x;
-
-  ChartSeriesSourceData(this.name, this.dataSource, this.x);
-
-  String xValueMapper(double value, int position) => x[position];
-
-  num yValueMapper(double value, int position) => value;
-}
-
 class ChartSlide extends Slide {
   ChartSlide(
       {@required int id, @required int briefingId, @required String name})
@@ -72,6 +60,18 @@ class ChartSlide extends Slide {
     }
     return double.nan;
   }
+}
+
+class ChartSeriesSourceData {
+  final String name;
+  final List<double> dataSource;
+  final List<String> x;
+
+  ChartSeriesSourceData(this.name, this.dataSource, this.x);
+
+  String xValueMapper(double value, int position) => x[position];
+
+  num yValueMapper(double value, int position) => value;
 }
 
 class ChartValues {
