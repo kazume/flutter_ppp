@@ -47,17 +47,6 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
-class TextSlideEditWidget extends StatelessWidget {
-  final TextSlide textSlide;
-
-  TextSlideEditWidget(this.textSlide);
-
-  @override
-  Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(slide: textSlide);
-  }
-}
-
 class TextSlideWidget extends StatelessWidget {
   final TextSlide textSlide;
 
@@ -66,5 +55,16 @@ class TextSlideWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NameAndContentFrame(slide: textSlide);
+  }
+}
+
+class TextSlideEditWidget extends StatelessWidget {
+  final TextSlide textSlide;
+
+  TextSlideEditWidget(this.textSlide);
+
+  @override
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(slide: textSlide);
   }
 }

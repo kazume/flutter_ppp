@@ -53,6 +53,73 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
+class ChartSlideWidget extends StatelessWidget {
+  final ChartSlide chartSlide;
+
+  ChartSlideWidget(this.chartSlide);
+
+  @override
+  Widget build(BuildContext context) {
+    return NameAndContentFrame(
+      slide: chartSlide,
+      child: _buildChart(context),
+    );
+  }
+
+  Widget _buildChart(BuildContext context) {
+    return chartSlide.numberOfSeries > 0
+        ? AspectRatio(
+      aspectRatio: 1.5,
+      child: SfCartesianChart(
+        primaryXAxis: CategoryAxis(
+          //majorTickLines: MajorTickLines(width: 0.0),
+          majorGridLines: MajorGridLines(width: 0.0),
+        ),
+        series: List.generate(
+          chartSlide.seriesSource.length,
+              (i) {
+            final series = chartSlide.seriesSource[i];
+            return SplineSeries(
+              name: series.name,
+              dataSource: series.dataSource,
+              xValueMapper: series.xValueMapper,
+              yValueMapper: series.yValueMapper,
+              //dashArray: [10.0, 5.0, 2.0, 5.0],
+              markerSettings: MarkerSettings(
+                isVisible: false,
+                //height: 10.0,
+                //width: 10.0,
+              ),
+              color: ColorPalette.newChartColors[i],
+              //width: (i * 2.0) + 1.0,
+              legendIconType: LegendIconType.circle,
+              //LegendIconType.values[i],
+              enableTooltip: true,
+            );
+          },
+        ),
+        legend: Legend(
+          isVisible: true,
+          itemPadding: 10.0,
+          position: LegendPosition.bottom,
+          overflowMode: LegendItemOverflowMode.wrap,
+        ),
+        tooltipBehavior: TooltipBehavior(
+          enable: true,
+        ),
+      ),
+    )
+        : Align(
+      alignment: Alignment.center,
+      child: Icon(
+        PppIcons.add_slide_chart,
+        size: MediaQuery.of(context).size.width / 3,
+        color: ColorPalette.funnelColors[3],
+      ),
+    );
+  }
+}
+
 class ChartSlideEditWidget extends StatelessWidget {
   final ChartSlide chartSlide;
 
@@ -91,72 +158,5 @@ class ChartSlideEditWidget extends StatelessWidget {
         valueHints: [I18n.of(context).chartSlideValueHint],
       ),
     );
-  }
-}
-
-class ChartSlideWidget extends StatelessWidget {
-  final ChartSlide chartSlide;
-
-  ChartSlideWidget(this.chartSlide);
-
-  @override
-  Widget build(BuildContext context) {
-    return NameAndContentFrame(
-      slide: chartSlide,
-      child: _buildChart(context),
-    );
-  }
-
-  Widget _buildChart(BuildContext context) {
-    return chartSlide.numberOfSeries > 0
-        ? AspectRatio(
-            aspectRatio: 1.5,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(
-                //majorTickLines: MajorTickLines(width: 0.0),
-                majorGridLines: MajorGridLines(width: 0.0),
-              ),
-              series: List.generate(
-                chartSlide.seriesSource.length,
-                (i) {
-                  final series = chartSlide.seriesSource[i];
-                  return SplineSeries(
-                    name: series.name,
-                    dataSource: series.dataSource,
-                    xValueMapper: series.xValueMapper,
-                    yValueMapper: series.yValueMapper,
-                    //dashArray: [10.0, 5.0, 2.0, 5.0],
-                    markerSettings: MarkerSettings(
-                      isVisible: false,
-                      //height: 10.0,
-                      //width: 10.0,
-                    ),
-                    color: ColorPalette.newChartColors[i],
-                    //width: (i * 2.0) + 1.0,
-                    legendIconType: LegendIconType.circle,
-                    //LegendIconType.values[i],
-                    enableTooltip: true,
-                  );
-                },
-              ),
-              legend: Legend(
-                isVisible: true,
-                itemPadding: 10.0,
-                position: LegendPosition.bottom,
-                overflowMode: LegendItemOverflowMode.wrap,
-              ),
-              tooltipBehavior: TooltipBehavior(
-                enable: true,
-              ),
-            ),
-          )
-        : Align(
-            alignment: Alignment.center,
-            child: Icon(
-              PppIcons.add_slide_chart,
-              size: MediaQuery.of(context).size.width / 3,
-              color: ColorPalette.funnelColors[3],
-            ),
-          );
   }
 }
