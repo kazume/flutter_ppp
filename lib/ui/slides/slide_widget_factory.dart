@@ -71,25 +71,22 @@ class SlideWidgetFactory {
         return TextSlideWidgetBuilder();
       case SlideType.Chart:
         return ChartSlideWidgetBuilder();
-      //case SlideType.Images:
-      //  return ImagesSlideWidgetBuilder();
       case SlideType.Donut:
         return DonutSlideWidgetBuilder();
       case SlideType.Funnel:
         return FunnelSlideWidgetBuilder();
-      //case SlideType.Checklist:
-      //  return ChecklistSlideWidgetBuilder();
-      //case SlideType.Personas:
-      //  return PersonasSlideWidgetBuilder();
-      //case SlideType.Timeline:
-      //  return TimelineSlideWidgetBuilder();
-      //case SlideType.MinimumViableProduct:
-      //  return MinimumViableProductSlideWidgetBuilder();
-      //case SlideType.SwotAnalysis:
-      //  return SwotAnalysisSlideWidgetBuilder();
-      default:
-        return DefaultSlideWidgetBuilder(type: type);
+      case SlideType.Checklist:
+      case SlideType.Timeline:
+      case SlideType.Images:
+      case SlideType.Table:
+      case SlideType.Bars:
+      case SlideType.SwotAnalysis:
+      case SlideType.BusinessIdeaPlan:
+      case SlideType.MinimumViableProduct:
+      case SlideType.Personas:
+      case SlideType.Journey:
     }
+    return DefaultSlideWidgetBuilder(type: type);
   }
 }
 
