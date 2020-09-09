@@ -67,7 +67,8 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       fabBackgroundColor: ColorPalette.primaryFloatingActionButtonColor,
       fabAction: () async {
-        final name = await PppEntryDialog( //TODO i18n
+        final name = await PppEntryDialog(
+          //TODO i18n
           title: 'New briefing',
           hint: 'MY AWESOME NAME',
           positiveButtonText: 'CREATE',
@@ -112,7 +113,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final backgroundColor = index.isEven
         ? ColorPalette.evenBackgroundColor
         : ColorPalette.oddBackgroundColor;
-    final slidesWord = briefing.numberOfSlides == 1 ? 'SLIDE' : 'SLIDES'; //TODO i18n
+    final slidesWord =
+        briefing.numberOfSlides == 1 ? 'SLIDE' : 'SLIDES'; //TODO i18n
     return GestureDetector(
       onTap: () {
         Navigator.of(context)
