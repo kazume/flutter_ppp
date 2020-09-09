@@ -25,52 +25,6 @@ class EditableNameAndContentFrame extends StatefulWidget {
       _EditableNameAndContentFrameState();
 }
 
-class NameAndContentFrame extends StatelessWidget {
-  final Slide slide;
-  final Widget child;
-
-  NameAndContentFrame({@required this.slide, this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              slide.name?.toUpperCase() ?? 'unexpected',
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.primaryTextColor,
-              ),
-            ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            child != null
-                ? Column(
-                    children: [
-                      child,
-                      VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-                    ],
-                  )
-                : Container(),
-            Text(
-              slide.content ?? I18n.of(context).defaultSlideContent,
-              style: GoogleFonts.roboto(
-                fontSize: 13.0,
-                color: ColorPalette.secondaryTextColor,
-                height: 2.5,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _EditableNameAndContentFrameState
     extends State<EditableNameAndContentFrame> {
   Repository _repository;
@@ -169,5 +123,51 @@ class _EditableNameAndContentFrameState
     _nameController.text = widget.slide?.name?.toUpperCase() ?? '';
     _nameFocusNode.selectAllOnFocus(_nameController);
     _contentController.text = widget.slide?.content ?? '';
+  }
+}
+
+class NameAndContentFrame extends StatelessWidget {
+  final Slide slide;
+  final Widget child;
+
+  NameAndContentFrame({@required this.slide, this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              slide.name?.toUpperCase() ?? 'unexpected',
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.primaryTextColor,
+              ),
+            ),
+            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+            child != null
+                ? Column(
+              children: [
+                child,
+                VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              ],
+            )
+                : Container(),
+            Text(
+              slide.content ?? I18n.of(context).defaultSlideContent,
+              style: GoogleFonts.roboto(
+                fontSize: 13.0,
+                color: ColorPalette.secondaryTextColor,
+                height: 2.5,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
