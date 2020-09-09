@@ -19,9 +19,6 @@ class ChecklistSlide extends Slide {
             type: SlideType.Checklist,
             name: name);
 
-  @override
-  String get editHint => 'tap tip top';
-
   List<ChecklistItem> get items => (data?.tableRows != null)
       ? data.tableRows
           .map((e) => ChecklistItem(e.header, e.marker == 1))

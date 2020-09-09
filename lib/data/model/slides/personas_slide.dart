@@ -34,12 +34,11 @@ class PersonasSlide extends Slide {
           name: name,
         );
 
-  @override
-  String get editHint => 'tap\'n type, swipe to delete';
-
-  List<Persona> get personas => (data?.tableRows == null) ? [] : data.tableRows
-      .map((e) => Persona(allPersonas[e.marker], e.header, e.content))
-      .toList();
+  List<Persona> get personas => (data?.tableRows == null)
+      ? []
+      : data.tableRows
+          .map((e) => Persona(allPersonas[e.marker], e.header, e.content))
+          .toList();
   void addPersona(int avatarIndex, String name, String story) {
     if (avatarIndex < 0 || avatarIndex >= allPersonas.length) return;
 

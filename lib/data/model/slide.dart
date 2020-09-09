@@ -4,20 +4,6 @@ import 'package:json_annotation/json_annotation.dart' as j;
 part 'slide.g.dart';
 
 @j.JsonSerializable()
-class HeaderAndContent {
-  String header;
-  String content;
-  int marker;
-
-  HeaderAndContent(this.header, this.content, [this.marker = 0]);
-
-  factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
-      _$HeaderAndContentFromJson(json);
-
-  Map<String, dynamic> toJson() => _$HeaderAndContentToJson(this);
-}
-
-@j.JsonSerializable()
 class Slide {
   int id;
   int briefingId;
@@ -37,12 +23,40 @@ class Slide {
 
   factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
 
-  String get editHint => null;
-
   Map<String, dynamic> toJson() => _$SlideToJson(this);
 }
 
-// Slide content
+enum SlideType {
+  // and their status with respect to data model / database
+  Text, // done
+  Chart, // done
+  Checklist, // done
+  Timeline, // done
+  Donut, // done
+  Images, // done
+  Table, // done
+  Bars, // ??? not in the XD
+  SwotAnalysis, // done
+  BusinessIdeaPlan, // needs more info from OO, but trivial
+  MinimumViableProduct, // done
+  Personas, // done
+  Funnel, // done
+  Journey, // needs more info from OO, but trivial
+}
+
+@j.JsonSerializable()
+class HeaderAndContent {
+  String header;
+  String content;
+  int marker;
+
+  HeaderAndContent(this.header, this.content, [this.marker = 0]);
+
+  factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
+      _$HeaderAndContentFromJson(json);
+
+  Map<String, dynamic> toJson() => _$HeaderAndContentToJson(this);
+}
 
 @j.JsonSerializable()
 class SlideData {
@@ -171,22 +185,4 @@ class SlideData {
   }
 
   Map<String, dynamic> toJson() => _$SlideDataToJson(this);
-}
-
-enum SlideType {
-  // and their status with respect to data model / database
-  Text, // done
-  Chart, // done
-  Checklist, // done
-  Timeline, // done
-  Donut, // done
-  Images, // done
-  Table, // done
-  Bars, // ??? not in the XD
-  SwotAnalysis, // done
-  BusinessIdeaPlan, // needs more info from OO, but trivial
-  MinimumViableProduct, // done
-  Personas, // done
-  Funnel, // done
-  Journey, // needs more info from OO, but trivial
 }

@@ -69,9 +69,6 @@ class ImagesSlide extends Slide {
       : super(
             id: id, briefingId: briefingId, type: SlideType.Images, name: name);
 
-  @override
-  String get editHint => 'arrange, tap to type, swipe to delete';
-
   List<ImageWithDescription> get images {
     if (!(data?.hasTable == true)) {
       return [];

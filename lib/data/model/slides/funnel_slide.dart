@@ -11,10 +11,6 @@ class FunnelSlide extends Slide {
           name: name,
         );
 
-  @override
-  // TODO: implement editHint
-  String get editHint => 'REFACTOR THIS!';
-
   int get numberOfSteps =>
       (data?.hasChart == true) ? data.xAxisLabels.length : 0;
 
@@ -30,6 +26,7 @@ class FunnelSlide extends Slide {
     data.addX(name);
     data.setYValue(0, numberOfSteps - 1, estimate);
   }
+
   void removeStepAt(int index) => data.removeX(index);
 
   void setEstimateAt(int index, double estimate) =>

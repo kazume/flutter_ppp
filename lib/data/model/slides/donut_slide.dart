@@ -14,9 +14,6 @@ class DonutSlide extends Slide {
       : super(
             id: id, briefingId: briefingId, type: SlideType.Donut, name: name);
 
-  @override
-  String get editHint => 'tap & type, swipe to delete';
-
   int get numberOfSlices =>
       (data?.hasChart == true) ? data.xAxisLabels.length : 0;
 

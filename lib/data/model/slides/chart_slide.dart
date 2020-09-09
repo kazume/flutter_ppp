@@ -30,9 +30,6 @@ class ChartSlide extends Slide {
         },
       );
 
-  @override
-  String get editHint => 'tap & type, swipe to delete';
-
   int get numberOfSeries => data?.hasChart == true ? data.ySeries.length : 0;
 
   int get numberOfXLabels =>
