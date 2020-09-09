@@ -53,9 +53,9 @@ class EntryTable extends StatefulWidget {
 }
 
 class _EntryTableState extends State<EntryTable> {
-  Repository repository;
-  final header = LabeledStringList();
-  final rows = List<LabeledStringList>();
+  Repository _repository;
+  final _header = LabeledStringList();
+  final _rows = List<LabeledStringList>();
 
   @override
   Widget build(BuildContext context) {
@@ -80,20 +80,20 @@ class _EntryTableState extends State<EntryTable> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    repository = Provider.of<Repository>(context);
-    header.label = widget.topLeftLabel;
+    _repository = Provider.of<Repository>(context);
   }
 
   @override
   void initState() {
-    header.values = widget.initialSeriesNames;
-    header.addListener(() => _saveHeader());
+    _header.label = widget.topLeftLabel;
+    _header.values = widget.initialSeriesNames;
+    _header.addListener(() => _saveHeader());
 
-    widget.initialValues.forEach((labeledNumber) {
-      final labeledStrings = labeledNumber.toLabeledStringList()
+    _rows.addAll(widget.initialValues.map((labeledNumberList) {
+      return labeledNumberList.toLabeledStringList()
         ..addListener(() => _saveRows());
-      rows.add(labeledStrings);
-    });
+    }));
+
     super.initState();
   }
 
@@ -101,7 +101,7 @@ class _EntryTableState extends State<EntryTable> {
     if (widget.onRemoveSeries == null || widget.onAddSeries == null) {
       return VerticalSpacer(40.0);
     }
-    final currentNumberOfSeries = header.values.length;
+    final currentNumberOfSeries = _header.values.length;
     final children = List<Widget>();
     // add an empty Container above the x axis
     children.add(
@@ -140,7 +140,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   Widget _buildAddSeriesIcon(int index) {
-    if (index < header.values.length) {
+    if (index < _header.values.length) {
       return IconButton(
         icon: Icon(
           PppIcons.ui_row_delete,
@@ -149,7 +149,7 @@ class _EntryTableState extends State<EntryTable> {
         onPressed: () => _clearSeries(index),
       );
     }
-    if (index == header.values.length) {
+    if (index == _header.values.length) {
       return IconButton(
         icon: Icon(
           PppIcons.ui_row_add,
@@ -162,7 +162,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   Widget _buildColumnSeparators() {
-    final currentNumberOfSeries = header.values.length;
+    final currentNumberOfSeries = _header.values.length;
     final children = List<Widget>();
     children.add(Flexible(
       flex: widget.entryTableConfig.firstColumnFlex,
@@ -218,7 +218,7 @@ class _EntryTableState extends State<EntryTable> {
         EntryRow(
           entryTableConfig: widget.entryTableConfig,
           key: UniqueKey(),
-          row: header,
+          row: _header,
           isHeader: true,
           seriesLabelHint: widget.seriesLabelHint,
           isSeriesLabelEditable: widget.isSeriesHeaderEditable,
@@ -236,7 +236,7 @@ class _EntryTableState extends State<EntryTable> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ColumnBuilder(
-          itemCount: rows.length,
+          itemCount: _rows.length,
           itemBuilder: (BuildContext context, int index) {
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
@@ -252,8 +252,8 @@ class _EntryTableState extends State<EntryTable> {
               child: EntryRow(
                 entryTableConfig: widget.entryTableConfig,
                 usePercentageValue:
-                    index != 0 && widget.entryTableConfig.isFunnel,
-                row: rows[index],
+                    widget.entryTableConfig.isFunnel && index != 0,
+                row: _rows[index],
                 xLabelHint: xLabelHint,
                 valueLabelHint: valueLabelHint,
               ),
@@ -266,7 +266,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   Widget _buildAddValuesButton() {
-    final currentNumberOfSeries = header.values.length;
+    final currentNumberOfSeries = _header.values.length;
     final children = List<Widget>();
     // add the + button
     children.add(
@@ -317,13 +317,13 @@ class _EntryTableState extends State<EntryTable> {
 
   void _addEntryRow() {
     widget.onAddX('');
-    final numberOfSeries = header.values.length;
+    final numberOfSeries = _header.values.length;
     final values = List<String>();
     while (values.length < numberOfSeries) {
       values.add('');
     }
     setState(() {
-      rows.add(
+      _rows.add(
         LabeledStringList(
           label: '',
           strings: values,
@@ -336,7 +336,7 @@ class _EntryTableState extends State<EntryTable> {
 
   void _deleteEntryRow(int index) {
     widget.onRemoveX(index);
-    rows.removeAt(index);
+    _rows.removeAt(index);
     // set state to ensure remaining indexes are correct after deleting
     setState(() {});
     _saveRows();
@@ -344,8 +344,8 @@ class _EntryTableState extends State<EntryTable> {
 
   void _addSeries() {
     widget.onAddSeries('');
-    header.addValue('');
-    rows.forEach((rvh) {
+    _header.addValue('');
+    _rows.forEach((rvh) {
       rvh.addValue('');
     });
     setState(() {});
@@ -356,8 +356,8 @@ class _EntryTableState extends State<EntryTable> {
 
   void _clearSeries(int index) {
     widget.onRemoveSeries(index);
-    header.removeValueAt(index);
-    rows.forEach((rvh) {
+    _header.removeValueAt(index);
+    _rows.forEach((rvh) {
       rvh.removeValueAt(index);
     });
     setState(() {});
@@ -365,15 +365,15 @@ class _EntryTableState extends State<EntryTable> {
 
   void _saveHeader() {
     if (widget.onRenameSeries != null) {
-      header.values.asMap().forEach((index, name) {
+      _header.values.asMap().forEach((index, name) {
         widget.onRenameSeries(index, name);
       });
-      repository?.updateSlideDataOf(widget.slide);
+      _repository?.updateSlideDataOf(widget.slide);
     }
   }
 
   void _saveRows() {
-    rows.asMap().forEach((xIndex, rvh) {
+    _rows.asMap().forEach((xIndex, rvh) {
       widget.onRenameX(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
         // fuck german keyboards and their commas for decimals
@@ -385,7 +385,7 @@ class _EntryTableState extends State<EntryTable> {
         );
       });
     });
-    repository.updateSlideDataOf(widget.slide);
+    _repository.updateSlideDataOf(widget.slide);
   }
 }
 
