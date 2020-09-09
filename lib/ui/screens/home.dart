@@ -161,6 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         Row(
                           children: <Widget>[
+                            // TODO: I18n
                             Text(
                               'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
