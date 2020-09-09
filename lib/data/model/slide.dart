@@ -175,12 +175,8 @@ class SlideData {
   }
 
   void setYValue(int seriesIndex, int index, double value) {
-    if (seriesIndex < ySeries.length) {
-      if (index < ySeries[seriesIndex].length) {
-        ySeries[seriesIndex][index] = value;
-      } else if (index == ySeries[seriesIndex].length) {
-        ySeries[seriesIndex].add(value);
-      }
+    if (seriesIndex < ySeries.length && index < ySeries[seriesIndex].length) {
+      ySeries[seriesIndex][index] = value;
     }
   }
 
