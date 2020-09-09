@@ -11,10 +11,10 @@ import 'package:syncfusion_flutter_core/core.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  //debugPaintSizeEnabled = true;
-  //debugPaintLayerBordersEnabled = true;
+
   SyncfusionLicense.registerLicense(syncfusionLicenseKey);
   registerGoogleFontsLicenses();
+
   final dataStore =
       MoorDataStore.withFile('ppp.db', logSql: false, enableDiscard: true);
 

@@ -20,7 +20,7 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    _specs?.apply();
+    _specs.apply();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'PPP',
@@ -50,13 +50,13 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    _specs?.apply();
+    _specs.apply();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _specs?.apply();
+    _specs.apply();
   }
 
   @override
