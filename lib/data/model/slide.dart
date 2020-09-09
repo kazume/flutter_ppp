@@ -171,7 +171,7 @@ class SlideData {
 
   // one full constructor needed for JSON generation
   void renameX(int index, String label) {
-    xAxisLabels[index] = label;
+    if (index < xAxisLabels.length) xAxisLabels[index] = label;
   }
 
   void setYValue(int seriesIndex, int index, double value) {
