@@ -181,15 +181,19 @@ class FunnelSlideEditWidget extends StatelessWidget {
     return EditableNameAndContentFrame(
       slide: slide,
       child: EntryTable(
-        minimumNumberOfDataColumns: 1,
-        maximumNumberOfDataColumns: 1,
-        firstColumnFlex: 2,
-        alignFirstColumnLeft: true,
+        entryTableConfig: EntryTableConfig(
+          alignFirstColumnLeft: true,
+          firstColumnFlex: 2,
+          isFunnel: true,
+        ),
         topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
         slide: slide,
         initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
         initialValues: slide.steps
-            .map((e) => LabeledNumberList(label: e.name, numbers: [e.estimate]))
+            .map((funnelValue) => LabeledNumberList(
+                  label: funnelValue.name,
+                  numbers: [funnelValue.estimate],
+                ))
             .toList(),
         onSetValue: (_, index, estimate) =>
             slide.setEstimateAt(index, estimate),
@@ -197,7 +201,6 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
-        usePercentageValues: true,
         valueHints: [
           I18n.of(context).funnelSlideInitialValueHint,
           I18n.of(context).funnelSlideStepValueHint,

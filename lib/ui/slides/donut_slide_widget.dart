@@ -112,6 +112,7 @@ class DonutSlideEditWidget extends StatelessWidget {
       slide: slide,
       child: EntryTable(
         slide: slide,
+        entryTableConfig: const EntryTableConfig(),
         topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
         initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
         initialValues: slide.slices

@@ -69,54 +69,54 @@ class ChartSlideWidget extends StatelessWidget {
   Widget _buildChart(BuildContext context) {
     return chartSlide.numberOfSeries > 0
         ? AspectRatio(
-      aspectRatio: 1.5,
-      child: SfCartesianChart(
-        primaryXAxis: CategoryAxis(
-          //majorTickLines: MajorTickLines(width: 0.0),
-          majorGridLines: MajorGridLines(width: 0.0),
-        ),
-        series: List.generate(
-          chartSlide.seriesSource.length,
-              (i) {
-            final series = chartSlide.seriesSource[i];
-            return SplineSeries(
-              name: series.name,
-              dataSource: series.dataSource,
-              xValueMapper: series.xValueMapper,
-              yValueMapper: series.yValueMapper,
-              //dashArray: [10.0, 5.0, 2.0, 5.0],
-              markerSettings: MarkerSettings(
-                isVisible: false,
-                //height: 10.0,
-                //width: 10.0,
+            aspectRatio: 1.5,
+            child: SfCartesianChart(
+              primaryXAxis: CategoryAxis(
+                //majorTickLines: MajorTickLines(width: 0.0),
+                majorGridLines: MajorGridLines(width: 0.0),
               ),
-              color: ColorPalette.newChartColors[i],
-              //width: (i * 2.0) + 1.0,
-              legendIconType: LegendIconType.circle,
-              //LegendIconType.values[i],
-              enableTooltip: true,
-            );
-          },
-        ),
-        legend: Legend(
-          isVisible: true,
-          itemPadding: 10.0,
-          position: LegendPosition.bottom,
-          overflowMode: LegendItemOverflowMode.wrap,
-        ),
-        tooltipBehavior: TooltipBehavior(
-          enable: true,
-        ),
-      ),
-    )
+              series: List.generate(
+                chartSlide.seriesSource.length,
+                (i) {
+                  final series = chartSlide.seriesSource[i];
+                  return SplineSeries(
+                    name: series.name,
+                    dataSource: series.dataSource,
+                    xValueMapper: series.xValueMapper,
+                    yValueMapper: series.yValueMapper,
+                    //dashArray: [10.0, 5.0, 2.0, 5.0],
+                    markerSettings: MarkerSettings(
+                      isVisible: false,
+                      //height: 10.0,
+                      //width: 10.0,
+                    ),
+                    color: ColorPalette.newChartColors[i],
+                    //width: (i * 2.0) + 1.0,
+                    legendIconType: LegendIconType.circle,
+                    //LegendIconType.values[i],
+                    enableTooltip: true,
+                  );
+                },
+              ),
+              legend: Legend(
+                isVisible: true,
+                itemPadding: 10.0,
+                position: LegendPosition.bottom,
+                overflowMode: LegendItemOverflowMode.wrap,
+              ),
+              tooltipBehavior: TooltipBehavior(
+                enable: true,
+              ),
+            ),
+          )
         : Align(
-      alignment: Alignment.center,
-      child: Icon(
-        PppIcons.add_slide_chart,
-        size: MediaQuery.of(context).size.width / 3,
-        color: ColorPalette.funnelColors[3],
-      ),
-    );
+            alignment: Alignment.center,
+            child: Icon(
+              PppIcons.add_slide_chart,
+              size: MediaQuery.of(context).size.width / 3,
+              color: ColorPalette.funnelColors[3],
+            ),
+          );
   }
 }
 
@@ -130,8 +130,10 @@ class ChartSlideEditWidget extends StatelessWidget {
     return EditableNameAndContentFrame(
       slide: chartSlide,
       child: EntryTable(
-        minimumNumberOfDataColumns: 2,
-        maximumNumberOfDataColumns: 2,
+        entryTableConfig: EntryTableConfig(
+          maximumNumberOfDataColumns: 2,
+          minimumNumberOfDataColumns: 2,
+        ),
         slide: chartSlide,
         topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
         initialSeriesNames: chartSlide.seriesLabels,
