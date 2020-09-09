@@ -39,23 +39,9 @@ class BottomBarFrame extends StatefulWidget {
   _BottomBarFrameState createState() => _BottomBarFrameState();
 }
 
-class BottomBarFrameBloc {
-  final _fabVisibility = BehaviorSubject.seeded(true);
-
-  ValueStream<bool> get isFabVisible => _fabVisibility.stream;
-
-  void dispose() {
-    _fabVisibility.close();
-  }
-
-  void setFabVisible(bool visible) {
-    _fabVisibility.add(visible);
-  }
-}
-
 class _BottomBarFrameState extends State<BottomBarFrame> {
-  final bloc = BottomBarFrameBloc();
-  int keyboardListenerId;
+  final _bloc = BottomBarFrameBloc();
+  int _keyboardListenerId;
 
   @override
   Widget build(BuildContext context) {
@@ -80,17 +66,17 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
 
   @override
   void dispose() {
-    KeyboardVisibilityNotification().removeListener(keyboardListenerId);
-    bloc.dispose();
+    KeyboardVisibilityNotification().removeListener(_keyboardListenerId);
+    _bloc.dispose();
     super.dispose();
   }
 
   @override
   void initState() {
     super.initState();
-    keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
+    _keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
       onChange: (bool visible) {
-        bloc.setFabVisible(!visible);
+        _bloc.setFabVisible(!visible);
       },
     );
   }
@@ -98,7 +84,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
   Widget _buildFab() {
     if (widget.fabIcon == null) return null;
     return StreamBuilder<bool>(
-      stream: bloc.isFabVisible,
+      stream: _bloc.isFabVisible,
       builder: (context, snapshot) {
         return Visibility(
           visible: snapshot.data == true,
@@ -111,5 +97,19 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
         );
       },
     );
+  }
+}
+
+class BottomBarFrameBloc {
+  final _fabVisibility = BehaviorSubject.seeded(true);
+
+  ValueStream<bool> get isFabVisible => _fabVisibility.stream;
+
+  void dispose() {
+    _fabVisibility.close();
+  }
+
+  void setFabVisible(bool visible) {
+    _fabVisibility.add(visible);
   }
 }
