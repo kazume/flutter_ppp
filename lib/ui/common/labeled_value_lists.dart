@@ -7,7 +7,7 @@ abstract class LabeledValueList<T> with ChangeNotifier {
   String _label;
   final _values = List<T>();
 
-  LabeledValueList(String label, List<T> values) {
+  LabeledValueList(String label, [List<T> values]) {
     _label = label;
     if (values != null) {
       _values.addAll(values);
