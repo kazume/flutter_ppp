@@ -62,11 +62,9 @@ class LabeledNumberList extends LabeledValueList<num> {
   }) : super(label, numbers);
 
   LabeledStringList toLabeledStringList() {
-    final strings = List<String>();
-    _values.forEach((num) => strings.add(num.toString()));
     return LabeledStringList(
       label: _label,
-      strings: strings,
+      strings: _values.map((number) => number.toString()).toList(),
     );
   }
 }
@@ -78,11 +76,9 @@ class LabeledStringList extends LabeledValueList<String> {
   }) : super(label, strings);
 
   LabeledNumberList toLabeledNumberList() {
-    final numbers = List<num>();
-    _values.forEach((string) => numbers.add(num.tryParse(string) ?? 0));
     return LabeledNumberList(
       label: _label,
-      numbers: numbers,
+      numbers: _values.map((string) => num.tryParse(string) ?? 0).toList(),
     );
   }
 }
