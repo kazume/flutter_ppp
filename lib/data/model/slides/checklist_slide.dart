@@ -26,15 +26,15 @@ class ChecklistSlide extends Slide {
       : [];
 
   void add(String item) {
-    data.addRow(item, null);
+    data.addTableRow(item, null);
   }
 
   void move(int from, int to) {
-    data.moveRow(from: from, to: to);
+    data.moveTableRow(from: from, to: to);
   }
 
   void removeAt(int index) {
-    data.deleteRow(index);
+    data.deleteTableRow(index);
   }
 
   void renameAt(int index, String to) {
