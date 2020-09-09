@@ -7,6 +7,34 @@ class ChartSlide extends Slide {
       : super(
             id: id, briefingId: briefingId, type: SlideType.Chart, name: name);
 
+  int get numberOfXLabels =>
+      (data?.hasChart == true) ? data.xAxisLabels.length : 0;
+
+  int get numberOfSeries => (data?.hasChart == true) ? data.ySeries.length : 0;
+
+  List<String> get xLabels => data?.xAxisLabels ?? [];
+  void addX(String xLabel) => data.addX(xLabel);
+  void renameXAt(int index, String label) => data.renameX(index, label);
+  void removeXAt(int index) => data.removeX(index);
+
+  List<String> get seriesLabels => data?.ySeriesNames ?? [];
+  void addSeries(String name) => data.addSeries(name);
+  void renameSeriesAt(int index, String name) => data.renameSeries(index, name);
+  void removeSeriesAt(int index) => data.removeSeries(index);
+
+  void setValue(
+          {@required int seriesIndex,
+          @required int xIndex,
+          @required double value}) =>
+      data.setYValue(seriesIndex, xIndex, value);
+
+  double valueAt({@required int x, @required int series}) {
+    if (series < numberOfSeries && x < data.ySeries[series].length) {
+      return data.ySeries[series][x];
+    }
+    return double.nan;
+  }
+
   List<ChartValues> get chartValues => List.generate(
         numberOfXLabels,
         (i) {
@@ -18,48 +46,11 @@ class ChartSlide extends Slide {
         },
       );
 
-  int get numberOfSeries => data?.hasChart == true ? data.ySeries.length : 0;
-
-  int get numberOfXLabels =>
-      data?.hasChart == true ? data.xAxisLabels.length : 0;
-
-  List<String> get seriesLabels =>
-      (numberOfSeries > 0) ? data.ySeriesNames : [];
-
   List<ChartSeriesSourceData> get seriesSource => List.generate(
         numberOfSeries,
         (i) => ChartSeriesSourceData(
             data.ySeriesNames[i], data.ySeries[i], data.xAxisLabels),
       );
-
-  List<String> get xLabels => (numberOfXLabels > 0) ? data.xAxisLabels : [];
-
-  void addSeries(String name) => data.addSeries(name);
-
-  void addX(String xLabel) => data.addX(xLabel);
-
-  void removeSeriesAt(int index) => data.removeSeries(index);
-
-  void removeXAt(int index) => data.removeX(index);
-
-  void renameSeriesAt(int index, String name) => data.renameSeries(index, name);
-
-  void renameXAt(int index, String label) => data.renameX(index, label);
-
-  void setValue(
-          {@required int seriesIndex,
-          @required int xIndex,
-          @required double value}) =>
-      data.setYValue(seriesIndex, xIndex, value);
-
-  double valueAt({@required int x, @required int series}) {
-    if (x < numberOfXLabels) {
-      if (series < numberOfSeries) {
-        return data.ySeries[series][x];
-      }
-    }
-    return double.nan;
-  }
 }
 
 class ChartSeriesSourceData {
