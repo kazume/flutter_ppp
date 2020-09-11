@@ -82,3 +82,10 @@ class LabeledStringList extends LabeledValueList<String> {
     );
   }
 }
+
+class LabeledBooleanList extends LabeledValueList<bool> {
+  LabeledBooleanList({
+    String label = 'label',
+    List<bool> booleans,
+  }) : super(label, booleans);
+}
