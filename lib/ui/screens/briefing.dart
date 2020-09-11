@@ -42,7 +42,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
       stream:
           _briefingBloc.slides.map((listOfSlides) => listOfSlides.length == 0),
       builder: (context, noSlidesSnapshot) {
-        return BottomBarFrame.colored(
+        final bottomBarFrame = BottomBarFrame.colored(
           appBar: PppAppBar(
             actions: [
               IconButton(
@@ -66,22 +66,22 @@ class _BriefingScreenState extends State<BriefingScreen> {
           bottomAppBar: PppBottomAppBar.colored(
             leftBottomBarIconButton: noSlidesSnapshot.data == false
                 ? IconButton(
-                    icon: Icon(PppIcons.ui_manage_slides),
-                    onPressed: () async {
-                      final goToIndex = await Navigator.of(context).push(
-                        FadingRoute(
-                          widget:
-                              ManageSlidesScreen(briefingId: widget.briefingId),
-                        ),
-                      );
-                      // if index is an int, the user pushed to navigate to a
-                      // specific page index
-                      if (goToIndex is int) {
-                        _pageController.jumpToPage(goToIndex);
-                        _briefingBloc.setCurrentPageIndex(goToIndex);
-                      }
-                    },
-                  )
+              icon: Icon(PppIcons.ui_manage_slides),
+              onPressed: () async {
+                final goToIndex = await Navigator.of(context).push(
+                  FadingRoute(
+                    widget:
+                    ManageSlidesScreen(briefingId: widget.briefingId),
+                  ),
+                );
+                // if index is an int, the user pushed to navigate to a
+                // specific page index
+                if (goToIndex is int) {
+                  _pageController.jumpToPage(goToIndex);
+                  _briefingBloc.setCurrentPageIndex(goToIndex);
+                }
+              },
+            )
                 : null,
             rightBottomBarIconButton: IconButton(
               icon: Icon(PppIcons.ui_add),
@@ -105,6 +105,10 @@ class _BriefingScreenState extends State<BriefingScreen> {
               ),
             );
           },
+        );
+        return Provider.value(
+          value: bottomBarFrame,
+          child: bottomBarFrame,
         );
       },
     );
