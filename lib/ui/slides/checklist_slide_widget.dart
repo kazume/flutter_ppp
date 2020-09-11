@@ -1,0 +1,286 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/checklist_slide.dart';
+import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/column_builder.dart';
+import 'package:ppp/ui/common/dotted_horizontal_line.dart';
+import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/common/labeled_value_lists.dart';
+import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
+import 'package:ppp/ui/elements/summary_widget.dart';
+import 'package:ppp/ui/extensions.dart';
+import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
+import 'package:reorderables/reorderables.dart';
+
+class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
+  @override
+  Widget buildEditWidget(Slide slide) {
+    if (slide is ChecklistSlide) {
+      return ChecklistSlideEditWidget(slide);
+    }
+    return ErrorContainer('Slide is not of type ChartSlide');
+  }
+
+  @override
+  Widget buildInfoWidget(BuildContext context) =>
+      ErrorContainer('Checklist Info not yet implemented');
+
+  @override
+  Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
+    return SummaryWidget(
+      title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
+      iconData: PppIcons.add_slide_checklist,
+      onTap: createSlide,
+    );
+  }
+
+  @override
+  Widget buildWidget(Slide slide) {
+    if (slide is ChecklistSlide) return ChecklistSlideWidget(slide);
+    return ErrorContainer('slide is not of type Checklist');
+  }
+
+  @override
+  String getDefaultName(BuildContext context) {
+    return I18n.of(context).checklistSlideDefaultName.toUpperCase();
+  }
+
+  @override
+  String getEditHint(BuildContext context) {
+    return I18n.of(context).checklistSlideEditHint.toLowerCase();
+  }
+}
+
+class ChecklistSlideWidget extends StatelessWidget {
+  final ChecklistSlide slide;
+
+  const ChecklistSlideWidget(this.slide);
+
+  @override
+  Widget build(BuildContext context) {
+    final repo = Provider.of<Repository>(context);
+
+    return NameAndContentFrame(
+      slide: slide,
+      child: ColumnBuilder(
+        itemCount: slide.items.length,
+        itemBuilder: (context, index) {
+          final item = slide.items[index];
+          final style = GoogleFonts.roboto(
+            decoration: item.checked ? TextDecoration.lineThrough : null,
+            color: item.checked
+                ? ColorPalette.oddBackgroundColor
+                : ColorPalette.primaryTextColor,
+          );
+          return Column(
+            children: [
+              ListTile(
+                title: Text(
+                  item.name,
+                  style: style,
+                ),
+                leading: GestureDetector(
+                  child: Icon(
+                    item.checked ? Icons.check_box : Icons.check_box_outline_blank,
+                    color: item.checked
+                        ? ColorPalette.oddBackgroundColor
+                        : ColorPalette.primaryTextColor,
+                  ),
+                ),
+                onTap: () {
+                  slide.toggleCheckedAt(index);
+                  repo.updateSlideDataOf(slide);
+                },
+              ),
+              index < slide.items.length - 1 ? DottedHorizontalLine(
+                color: Colors.black12,
+              ) : Container(),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ChecklistSlideEditWidget extends StatefulWidget {
+  final ChecklistSlide checklistSlide;
+
+  ChecklistSlideEditWidget(this.checklistSlide);
+
+  @override
+  _ChecklistSlideEditWidgetState createState() =>
+      _ChecklistSlideEditWidgetState();
+}
+
+class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
+  final items = List<LabeledBooleanList>();
+  Repository _repository;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _repository = Provider.of<Repository>(context);
+    _loadItems();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return EditableNameAndContentFrame(
+      slide: widget.checklistSlide,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          VerticalSpacer(16.0),
+          IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: () => _addItem(),
+          ),
+          // TODO: use ReorderableListview when they fix it
+          // https://github.com/flutter/flutter/issues/25789
+          ReorderableColumn(
+            scrollController: ScrollController(),
+            onReorder: (int oldIndex, int newIndex) {
+              widget.checklistSlide.move(
+                  oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex);
+              _repository.updateSlideDataOf(widget.checklistSlide);
+              setState(() {
+                _loadItems();
+              });
+            },
+            children: _buildTiles(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _buildTiles() {
+    final tiles = List<Widget>();
+    items.asMap().forEach((index, lbl) {
+      tiles.add(
+        Column(
+          key: Key('$index'),
+          children: [
+            Dismissible(
+              onDismissed: (_) {
+                widget.checklistSlide.removeAt(index);
+                _loadItems();
+                setState(() {});
+              },
+              direction: DismissDirection.endToStart,
+              background: PppDismissibleBackground(),
+              key: Key('$index'),
+              child: EditableChecklistTile(
+                lbl,
+                key: Key('$index'),
+              ),
+            ),
+            index < items.length - 1 ? DottedHorizontalLine(
+              color: Colors.black12,
+            ) : Container(),
+          ],
+        ),
+      );
+    });
+    return tiles;
+  }
+
+  void _loadItems() {
+    items.clear();
+    widget.checklistSlide.items.asMap().forEach(
+          (index, checkListItem) => items.add(
+            LabeledBooleanList(
+              label: checkListItem.name,
+              booleans: [checkListItem.checked],
+            )..addListener(
+                () {
+                  widget.checklistSlide.renameAt(index, items[index].label);
+                  _repository.updateSlideDataOf(widget.checklistSlide);
+                },
+              ),
+          ),
+        );
+  }
+
+  void _addItem() {
+    setState(() {
+      widget.checklistSlide.add('');
+      // we want the new one at the top :)
+      int lastIndex = widget.checklistSlide.items.length - 1;
+      widget.checklistSlide.move(lastIndex, 0);
+      _repository.updateSlideDataOf(widget.checklistSlide);
+      _loadItems();
+    });
+  }
+}
+
+class EditableChecklistTile extends StatefulWidget {
+  final LabeledBooleanList item;
+
+  EditableChecklistTile(this.item, {Key key}) : super(key: key);
+
+  @override
+  _EditableChecklistTileState createState() => _EditableChecklistTileState();
+}
+
+class _EditableChecklistTileState extends State<EditableChecklistTile> {
+  final _textController = TextEditingController();
+  final _focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _textController.text = widget.item.label;
+    _focusNode.selectAllOnFocus(_textController);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(children: [
+      Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Icon(PppIcons.ui_reorder),
+      ),
+      Expanded(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: TextField(
+            decoration: InputDecoration.collapsed(
+              hintText: 'hintText',
+              hintStyle:
+                  GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            ),
+            enableSuggestions: false,
+            autocorrect: false,
+            //textAlign: TextAlign.start,
+            controller: _textController,
+            focusNode: _focusNode,
+            onChanged: (text) {
+              widget.item.label = text;
+            },
+            style: GoogleFonts.roboto(
+              fontSize: 14.0,
+              color: ColorPalette.accentColor,
+            ),
+          ),
+        ),
+      ),
+    ]);
+  }
+}

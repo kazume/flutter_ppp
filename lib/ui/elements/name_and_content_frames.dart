@@ -136,7 +136,7 @@ class NameAndContentFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32.0),
+        padding: const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
