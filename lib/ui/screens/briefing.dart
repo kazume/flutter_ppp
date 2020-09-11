@@ -92,7 +92,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
               ),
             ),
           ),
-          fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
+          fabBackgroundColor: ColorPalette.briefingScreenFabColor,
           fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
           fabAction: () async {
             final currentIndex = _briefingBloc.currentPageIndex.value;

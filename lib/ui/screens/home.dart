@@ -63,9 +63,9 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       fabIcon: Icon(
         Icons.add,
-        color: ColorPalette.primaryFloatingActionButtonIconColor,
+        color: ColorPalette.homeScreenFabIconColor,
       ),
-      fabBackgroundColor: ColorPalette.primaryFloatingActionButtonColor,
+      fabBackgroundColor: ColorPalette.homeScreenFabColor,
       fabAction: () async {
         final name = await PppEntryDialog(
           //TODO i18n

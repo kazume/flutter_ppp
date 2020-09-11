@@ -48,7 +48,7 @@ class EditSlideScreen extends StatelessWidget {
         await repository.commitEditOfSlide(slide);
         Navigator.of(context).pop();
       },
-      fabBackgroundColor: ColorPalette.tertiaryFloatingActionBarColor,
+      fabBackgroundColor: ColorPalette.editScreenFabColor,
       bottomAppBar: PppBottomAppBar.colored(
         rightBottomBarIconButton: IconButton(
           icon: Icon(Icons.help),
