@@ -26,7 +26,7 @@ class ChecklistSlide extends Slide {
       : [];
 
   void add(String item) {
-    data.addTableRow(item, null);
+    data.addTableRow(item, null, 0);
   }
 
   void move(int from, int to) {
