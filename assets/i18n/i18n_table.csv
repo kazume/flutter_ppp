@@ -16,12 +16,17 @@ cardinality9,nine,neun
 cardinality10,ten,zehn
 chartEntryTableTopLeftLabel,X axis,X-Achse
 chartSlideDefaultName,Chart,Diagramm
+chartSlideSeriesLabelHint,Series label,Kurvenname
+chartSlideXLabelHint,x label,X-Name
+chartSlideValueHint,value,Wert
 chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 checklistSlideDefaultName,Checklist,Checkliste
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
-defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes to the slide.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen an der Slide vorzunehmen.
+defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen vorzunehmen.
 donutEntryTableTopLeftLabel,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
+donutSlideXLabelHint,Label,Name
+donutSlideValueHint,Value,Wert
 donutSlideDefaultName,Donut,Donut
 donutSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 entryTableSeriesLabelHint,Series label,Series Name
@@ -31,6 +36,11 @@ funnelEntryTableTopLeftLabel,Step,Schritt
 funnelEntryTableSeriesLabel,value,Wert
 funnelSlideDefaultName,Funnel,Funnel
 funnelSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
+funnelSlideInitialXLabelHint,Initial text,Ausgangstext
+funnelSlideInitialValueHint,Initial value,Ausgangswert
+funnelSlideStepXLabelHint,Text step,Text Schritt
+funnelSlideStepValueHint,value in %,Wert in %
+funnelSlideFallbackXLabelHint,Text next step,Text nächster Schritt
 imagesSlideDefaultName,Images,Bilder
 imagesSlideEditHint,"arrange, tap to type, swipe to delete","arrange, tap to type, swipe to delete"
 keyboardDoneButtonText,Done,Fertig

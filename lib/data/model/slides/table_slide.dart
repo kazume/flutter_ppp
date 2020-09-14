@@ -16,7 +16,7 @@ class TableSlide extends Slide {
   List<HeaderAndContent> get tableRows =>
       (data?.tableRows != null) ? data.tableRows : [];
 
-  void add(String title, String content) => data.addRow(title, content);
+  void add(String title, String content) => data.addTableRow(title, content);
 
   void changeContentAt(int index, String newContent) =>
       data.tableRows[index].content = newContent;
@@ -24,8 +24,8 @@ class TableSlide extends Slide {
   void changeTitleAt(int index, String newTitle) =>
       data.tableRows[index].header = newTitle;
 
-  void deleteAt(int index) => data.deleteRow(index);
+  void deleteAt(int index) => data.deleteTableRow(index);
 
   void move({@required int from, @required int to}) =>
-      data.moveRow(from: from, to: to);
+      data.moveTableRow(from: from, to: to);
 }

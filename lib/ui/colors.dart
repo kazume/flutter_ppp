@@ -18,9 +18,10 @@ class ColorPalette {
   static const secondaryBottomBarIconColor = Color(0xFF2E2B2C);
 
   //fab colors
-  static const primaryFloatingActionButtonColor = Color(0xFFFFFFFF);
-  static const primaryFloatingActionButtonIconColor = Color(0xFF2E2B2C);
-  static const secondaryFloatingActionBarColor = Color(0xFFB9B0A2);
+  static const homeScreenFabColor = Color(0xFFFFFFFF);
+  static const homeScreenFabIconColor = Color(0xFF2E2B2C);
+  static const briefingScreenFabColor = Color(0xFFB9B0A2);
+  static const editScreenFabColor = Color(0xFF849D7D);
 
   // home screen colors
   static const screenBackgroundColor = Color(0xFFF1F0EE);

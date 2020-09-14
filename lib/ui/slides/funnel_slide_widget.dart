@@ -10,10 +10,13 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
+import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
 
 class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -65,11 +68,11 @@ class FunnelSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: _myFunnel(context),
+      child: _buildFunnel(context),
     );
   }
 
-  Widget _myFunnel(BuildContext context) {
+  Widget _buildFunnel(BuildContext context) {
     final textContainerHeight = 28.0;
     final barContainerHeight = 48.0;
     int nameColorCounter = 0;
@@ -105,9 +108,9 @@ class FunnelSlideWidget extends StatelessWidget {
                 height: barContainerHeight,
                 width: double.infinity,
                 child: Text(
-                  (funnelValue.estimate > 1.0)
-                      ? funnelValue.estimate.toInt().toString()
-                      : '${(funnelValue.estimate * 100.0).toInt()}%',
+                  (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
+                      ? funnelValue.estimate.toString().dropDecimalsIfZero(2)
+                      : '${funnelValue.estimate.toString().asPercentage()}',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -159,10 +162,14 @@ class FunnelSlideWidget extends StatelessWidget {
               )
             : Align(
                 alignment: Alignment.center,
-                child: Icon(
-                  PppIcons.add_slide_conversion,
-                  size: MediaQuery.of(context).size.width / 3,
-                  color: ColorPalette.funnelColors[3],
+                child: GestureDetector(
+                  // TODO: cleaner alternative to providing BottomBarFrame?
+                  onTap: Provider.of<BottomBarFrame>(context).fabAction,
+                  child: Icon(
+                    Icons.help,
+                    size: MediaQuery.of(context).size.width / 5,
+                    color: ColorPalette.accentColor,
+                  ),
                 ),
               ),
       ],
@@ -180,15 +187,19 @@ class FunnelSlideEditWidget extends StatelessWidget {
     return EditableNameAndContentFrame(
       slide: slide,
       child: EntryTable(
-        minimumNumberOfDataColumns: 1,
-        maximumNumberOfDataColumns: 1,
-        firstColumnFlex: 2,
-        alignFirstColumnLeft: true,
+        entryTableConfig: EntryTableConfig(
+          alignFirstColumnLeft: true,
+          firstColumnFlex: 2,
+          isFunnel: true,
+        ),
         topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
         slide: slide,
         initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
         initialValues: slide.steps
-            .map((e) => LabeledNumberList(label: e.name, numbers: [e.estimate]))
+            .map((funnelValue) => LabeledNumberList(
+                  label: funnelValue.name,
+                  numbers: [funnelValue.estimate],
+                ))
             .toList(),
         onSetValue: (_, index, estimate) =>
             slide.setEstimateAt(index, estimate),
@@ -196,24 +207,29 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onRemoveX: (index) => slide.removeStepAt(index),
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
-        valueLabelHints: ['Ausgangswert', '%'],
+        valueHints: [
+          I18n.of(context).funnelSlideInitialValueHint,
+          I18n.of(context).funnelSlideStepValueHint,
+        ],
       ),
     );
   }
 
   List<String> _createXLabelHints(BuildContext context) {
     final list = List<String>();
-    list.add('Beschreibung Ausgangswert');
+    list.add(I18n.of(context).funnelSlideInitialXLabelHint);
     for (int i = 0; i < 20; i++) {
-      list.add('${I18n.of(context).funnelEntryTableTopLeftLabel} ${i + 1}');
+      list.add('${I18n.of(context).funnelSlideStepXLabelHint} ${i + 1}');
     }
     // add fall-back
-    list.add('Next ${I18n.of(context).funnelEntryTableTopLeftLabel.toLowerCase()}');
+    list.add(I18n.of(context).funnelSlideFallbackXLabelHint);
     return list;
   }
 }
 
+/// when providing topWidth, the provided angle will be ignored
 class _FunnelClipper extends CustomClipper<Path> {
+  final bottomCornerRadius;
   final double topWidth;
   final double bottomWidth;
   final double angle;
@@ -222,6 +238,7 @@ class _FunnelClipper extends CustomClipper<Path> {
     this.bottomWidth = 70.0,
     this.angle = pi / 8,
     this.topWidth,
+    this.bottomCornerRadius = 5.0,
   });
 
   @override
@@ -229,20 +246,67 @@ class _FunnelClipper extends CustomClipper<Path> {
     final path = Path();
     double actualTopWidth = size.width;
     double actualBottomWidth = min(bottomWidth, size.width / 5);
+    double actualAngle = angle;
+
     if (topWidth != null) {
       actualTopWidth = min(topWidth, size.width);
     } else {
       actualTopWidth =
           min(size.width, bottomWidth + 2 * size.height * tan(angle));
     }
+    // recalculate angle to match with the actual top width
+    actualAngle =
+        atan((actualTopWidth - actualBottomWidth) / (2 * size.height));
 
     double topMargin = (size.width - actualTopWidth) / 2;
     double bottomMargin = (size.width - actualBottomWidth) / 2;
 
-    path.moveTo(topMargin, 0.0);
-    path.lineTo((size.width - actualBottomWidth) / 2.0, size.height);
-    path.lineTo(size.width - bottomMargin, size.height);
-    path.lineTo(size.width - topMargin, 0.0);
+    // coordinates
+    final topLeft = Point(topMargin, 0.0);
+    final controlPointLeftBottomArc = Point(
+      (size.width - actualBottomWidth) / 2.0,
+      size.height,
+    );
+    final startOfLeftBottomArc = Point(
+      controlPointLeftBottomArc.x - sin(actualAngle) * bottomCornerRadius,
+      controlPointLeftBottomArc.y - cos(actualAngle) * bottomCornerRadius,
+    );
+    final endOfLeftBottomArc = Point(
+      controlPointLeftBottomArc.x + bottomCornerRadius,
+      controlPointLeftBottomArc.y,
+    );
+    final controlPointRightBottomArc = Point(
+      size.width - bottomMargin,
+      size.height,
+    );
+    final startOfRightBottomArc = Point(
+      controlPointRightBottomArc.x - bottomCornerRadius,
+      controlPointRightBottomArc.y,
+    );
+    final endOfRightBottomArc = Point(
+      controlPointRightBottomArc.x + sin(actualAngle) * bottomCornerRadius,
+      controlPointRightBottomArc.y - cos(actualAngle) * bottomCornerRadius,
+    );
+    final topRight = Point(size.width - topMargin, 0.0);
+
+    path.moveTo(topLeft.x, topLeft.y);
+    path.lineTo(startOfLeftBottomArc.x, startOfLeftBottomArc.y);
+    path.quadraticBezierTo(
+      controlPointLeftBottomArc.x,
+      controlPointLeftBottomArc.y,
+      endOfLeftBottomArc.x,
+      endOfLeftBottomArc.y,
+    );
+    //path.lineTo(endOfLeftBottomArc.x, endOfLeftBottomArc.y);
+    path.lineTo(startOfRightBottomArc.x, startOfRightBottomArc.y);
+    path.quadraticBezierTo(
+      controlPointRightBottomArc.x,
+      controlPointRightBottomArc.y,
+      endOfRightBottomArc.x,
+      endOfRightBottomArc.y,
+    );
+    //path.lineTo(endOfRightBottomArc.x, endOfRightBottomArc.y);
+    path.lineTo(topRight.x, topRight.y);
     path.close();
     return path;
   }

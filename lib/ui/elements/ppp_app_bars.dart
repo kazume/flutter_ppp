@@ -47,7 +47,7 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   List<Widget> _buildActions(BuildContext context) {
     // TODO: remove debug button for release
-    return [...?actions, /*if (kDebugMode)*/ _buildDebugButton(context)];
+    return [...?actions, if (kDebugMode) _buildDebugButton(context)];
   }
 
   Widget _buildDebugButton(BuildContext context) {

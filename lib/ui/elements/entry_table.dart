@@ -15,14 +15,10 @@ class EntryTable extends StatefulWidget {
   final Slide slide;
   final String topLeftLabel;
   final String seriesLabelHint;
-  final int minimumNumberOfDataColumns;
-  final int maximumNumberOfDataColumns;
-  final int firstColumnFlex;
   final List<String> initialSeriesNames;
   final List<LabeledNumberList> initialValues;
   final List<String> xLabelHints;
-  final List<String> valueLabelHints;
-  final bool alignFirstColumnLeft;
+  final List<String> valueHints;
   final void Function(int series, String name) onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
   final void Function(int xIndex, String label) onRenameX;
@@ -30,6 +26,7 @@ class EntryTable extends StatefulWidget {
   final void Function(String label) onAddX;
   final void Function(int series) onRemoveSeries;
   final void Function(String name) onAddSeries;
+  final EntryTableConfig entryTableConfig;
 
   EntryTable({
     @required this.slide,
@@ -41,12 +38,9 @@ class EntryTable extends StatefulWidget {
     @required this.onRemoveX,
     @required this.onAddX,
     @required this.xLabelHints,
-    @required this.valueLabelHints,
+    @required this.valueHints,
+    @required this.entryTableConfig,
     this.seriesLabelHint = '',
-    this.alignFirstColumnLeft = false,
-    this.minimumNumberOfDataColumns = 1,
-    this.maximumNumberOfDataColumns = 1,
-    this.firstColumnFlex = 1,
     this.onRemoveSeries,
     this.onAddSeries,
     this.onRenameSeries,
@@ -59,9 +53,9 @@ class EntryTable extends StatefulWidget {
 }
 
 class _EntryTableState extends State<EntryTable> {
-  Repository repository;
-  final header = LabeledStringList();
-  final rows = List<LabeledStringList>();
+  Repository _repository;
+  final _header = LabeledStringList();
+  final _rows = List<LabeledStringList>();
 
   @override
   Widget build(BuildContext context) {
@@ -86,65 +80,40 @@ class _EntryTableState extends State<EntryTable> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    repository = Provider.of<Repository>(context);
-    header.label = widget.topLeftLabel;
+    _repository = Provider.of<Repository>(context);
   }
 
   @override
   void initState() {
-    header.values = widget.initialSeriesNames;
-    header.addListener(() => _saveHeader());
+    _header.label = widget.topLeftLabel;
+    _header.values = widget.initialSeriesNames;
+    _header.addListener(() => _saveHeader());
 
-    widget.initialValues.forEach((labeledNumber) {
-      final labeledStrings = labeledNumber.toLabeledStringList()
+    _rows.addAll(widget.initialValues.map((labeledNumberList) {
+      return labeledNumberList.toLabeledStringList()
         ..addListener(() => _saveRows());
-      rows.add(labeledStrings);
-    });
+    }));
+
     super.initState();
-  }
-
-  void _addEntryRow() {
-    widget.onAddX('');
-    final numberOfSeries = header.values.length;
-    final values = List<String>();
-    while (values.length < numberOfSeries) {
-      values.add('');
-    }
-    setState(() {
-      rows.add(
-        LabeledStringList(
-          label: '',
-          strings: values,
-        )..addListener(() => _saveRows()),
-      );
-    });
-  }
-
-  void _addSeries() {
-    widget.onAddSeries('');
-    header.addValue('');
-    rows.forEach((rvh) {
-      rvh.addValue('');
-    });
-    setState(() {});
   }
 
   Widget _buildAddSeriesButtons() {
     if (widget.onRemoveSeries == null || widget.onAddSeries == null) {
       return VerticalSpacer(40.0);
     }
-    final currentNumberOfSeries = header.values.length;
+    final currentNumberOfSeries = _header.values.length;
     final children = List<Widget>();
     // add an empty Container above the x axis
     children.add(
       Flexible(
         fit: FlexFit.tight,
-        flex: widget.firstColumnFlex,
+        flex: widget.entryTableConfig.firstColumnFlex,
         child: Container(),
       ),
     );
     for (int i = 0;
-        i <= currentNumberOfSeries && i < widget.maximumNumberOfDataColumns;
+        i <= currentNumberOfSeries &&
+            i < widget.entryTableConfig.maximumNumberOfDataColumns;
         i++) {
       children.add(
         Flexible(
@@ -155,7 +124,8 @@ class _EntryTableState extends State<EntryTable> {
         ),
       );
     }
-    while (children.length <= widget.minimumNumberOfDataColumns) {
+    while (
+        children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
       children.add(
         Flexible(
           fit: FlexFit.tight,
@@ -170,7 +140,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   Widget _buildAddSeriesIcon(int index) {
-    if (index < header.values.length) {
+    if (index < _header.values.length) {
       return IconButton(
         icon: Icon(
           PppIcons.ui_row_delete,
@@ -179,7 +149,7 @@ class _EntryTableState extends State<EntryTable> {
         onPressed: () => _clearSeries(index),
       );
     }
-    if (index == header.values.length) {
+    if (index == _header.values.length) {
       return IconButton(
         icon: Icon(
           PppIcons.ui_row_add,
@@ -191,63 +161,16 @@ class _EntryTableState extends State<EntryTable> {
     return Container();
   }
 
-  Widget _buildAddValuesButton() {
-    final currentNumberOfSeries = header.values.length;
-    final children = List<Widget>();
-    // add the + button
-    children.add(
-      Flexible(
-        fit: FlexFit.tight,
-        flex: widget.firstColumnFlex,
-        child: Align(
-          alignment: widget.alignFirstColumnLeft
-              ? Alignment.centerLeft
-              : Alignment.center,
-          child: IconButton(
-            icon: Icon(
-              PppIcons.ui_row_add,
-              color: ColorPalette.accentColor,
-            ),
-            onPressed: _addEntryRow,
-          ),
-        ),
-      ),
-    );
-    // add placeholders for each series to achieve the correct spacing
-    for (int i = 0;
-        i <= currentNumberOfSeries && i < widget.maximumNumberOfDataColumns;
-        i++) {
-      children.add(
-        Flexible(
-          fit: FlexFit.tight,
-          child: Container(),
-        ),
-      );
-    }
-    // make sure there are minimumNumberOfSeries placeholders
-    while (children.length <= widget.minimumNumberOfDataColumns) {
-      children.add(
-        Flexible(
-          fit: FlexFit.tight,
-          child: Container(),
-        ),
-      );
-    }
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      children: children,
-    );
-  }
-
   Widget _buildColumnSeparators() {
-    final currentNumberOfSeries = header.values.length;
+    final currentNumberOfSeries = _header.values.length;
     final children = List<Widget>();
     children.add(Flexible(
-      flex: widget.firstColumnFlex,
+      flex: widget.entryTableConfig.firstColumnFlex,
       child: Container(),
     ));
     for (int i = 0;
-        i <= currentNumberOfSeries && i < widget.maximumNumberOfDataColumns;
+        i <= currentNumberOfSeries &&
+            i < widget.entryTableConfig.maximumNumberOfDataColumns;
         i++) {
       children.add(
         Expanded(
@@ -265,7 +188,8 @@ class _EntryTableState extends State<EntryTable> {
       );
     }
     // make sure there are minimumNumberOfSeries placeholders
-    while (children.length <= widget.minimumNumberOfDataColumns) {
+    while (
+        children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
       children.add(
         Expanded(
           child: Container(
@@ -292,12 +216,9 @@ class _EntryTableState extends State<EntryTable> {
     return Column(
       children: [
         EntryRow(
-          minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
-          maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
-          firstColumnFlex: widget.firstColumnFlex,
-          alignFirstColumnLeft: widget.alignFirstColumnLeft,
+          entryTableConfig: widget.entryTableConfig,
           key: UniqueKey(),
-          row: header,
+          row: _header,
           isHeader: true,
           seriesLabelHint: widget.seriesLabelHint,
           isSeriesLabelEditable: widget.isSeriesHeaderEditable,
@@ -315,26 +236,24 @@ class _EntryTableState extends State<EntryTable> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ColumnBuilder(
-          itemCount: rows.length,
+          itemCount: _rows.length,
           itemBuilder: (BuildContext context, int index) {
-            // print('${widget.xLabelHints}');
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
                 : widget.xLabelHints.last;
-            final valueLabelHint = index < widget.valueLabelHints.length
-                ? widget.valueLabelHints[index]
-                : widget.valueLabelHints.last;
+            final valueLabelHint = index < widget.valueHints.length
+                ? widget.valueHints[index]
+                : widget.valueHints.last;
             return Dismissible(
               onDismissed: (_) => _deleteEntryRow(index),
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
               key: UniqueKey(),
               child: EntryRow(
-                minimumNumberOfDataColumns: widget.minimumNumberOfDataColumns,
-                maximumNumberOfDataColumns: widget.maximumNumberOfDataColumns,
-                firstColumnFlex: widget.firstColumnFlex,
-                alignFirstColumnLeft: widget.alignFirstColumnLeft,
-                row: rows[index],
+                entryTableConfig: widget.entryTableConfig,
+                usePercentageValue:
+                    widget.entryTableConfig.isFunnel && index != 0,
+                row: _rows[index],
                 xLabelHint: xLabelHint,
                 valueLabelHint: valueLabelHint,
               ),
@@ -346,32 +265,115 @@ class _EntryTableState extends State<EntryTable> {
     );
   }
 
+  Widget _buildAddValuesButton() {
+    final currentNumberOfSeries = _header.values.length;
+    final children = List<Widget>();
+    // add the + button
+    children.add(
+      Flexible(
+        fit: FlexFit.tight,
+        flex: widget.entryTableConfig.firstColumnFlex,
+        child: Align(
+          alignment: widget.entryTableConfig.alignFirstColumnLeft
+              ? Alignment.centerLeft
+              : Alignment.center,
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: _addEntryRow,
+          ),
+        ),
+      ),
+    );
+    // add placeholders for each series to achieve the correct spacing
+    for (int i = 0;
+        i <= currentNumberOfSeries &&
+            i < widget.entryTableConfig.maximumNumberOfDataColumns;
+        i++) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (
+        children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.max,
+      children: children,
+    );
+  }
+
+  void _addEntryRow() {
+    widget.onAddX('');
+    final numberOfSeries = _header.values.length;
+    final values = List<String>();
+    while (values.length < numberOfSeries) {
+      values.add('');
+    }
+    setState(() {
+      _rows.add(
+        LabeledStringList(
+          label: '',
+          strings: values,
+        )..addListener(() => _saveRows()),
+      );
+    });
+    // force it in the DB right away
+    _saveRows();
+  }
+
+  void _deleteEntryRow(int index) {
+    widget.onRemoveX(index);
+    _rows.removeAt(index);
+    // set state to ensure remaining indexes are correct after deleting
+    setState(() {});
+    _saveRows();
+  }
+
+  void _addSeries() {
+    widget.onAddSeries('');
+    _header.addValue('');
+    _rows.forEach((rvh) {
+      rvh.addValue('');
+    });
+    setState(() {});
+    // force it in the DB right away
+    _saveHeader();
+    _saveRows();
+  }
+
   void _clearSeries(int index) {
     widget.onRemoveSeries(index);
-    header.removeValueAt(index);
-    rows.forEach((rvh) {
+    _header.removeValueAt(index);
+    _rows.forEach((rvh) {
       rvh.removeValueAt(index);
     });
     setState(() {});
   }
 
-  void _deleteEntryRow(int index) {
-    widget.onRemoveX(index);
-    rows.removeAt(index);
-    _saveRows();
-  }
-
   void _saveHeader() {
     if (widget.onRenameSeries != null) {
-      header.values.asMap().forEach((index, name) {
+      _header.values.asMap().forEach((index, name) {
         widget.onRenameSeries(index, name);
       });
-      repository?.updateSlideDataOf(widget.slide);
+      _repository?.updateSlideDataOf(widget.slide);
     }
   }
 
   void _saveRows() {
-    rows.asMap().forEach((xIndex, rvh) {
+    _rows.asMap().forEach((xIndex, rvh) {
       widget.onRenameX(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
         // fuck german keyboards and their commas for decimals
@@ -383,35 +385,31 @@ class _EntryTableState extends State<EntryTable> {
         );
       });
     });
-    repository.updateSlideDataOf(widget.slide);
+    _repository.updateSlideDataOf(widget.slide);
   }
 }
 
 class EntryRow extends StatefulWidget {
-  final int minimumNumberOfDataColumns;
-  final int maximumNumberOfDataColumns;
-  final int firstColumnFlex;
   final LabeledStringList row;
   final String seriesLabelHint;
   final String xLabelHint;
   final String valueLabelHint;
+  final EntryTableConfig entryTableConfig;
   final bool isHeader;
   final bool isSeriesLabelEditable;
-  final bool alignFirstColumnLeft;
+  final bool usePercentageValue;
   final Key key;
 
   EntryRow({
-    @required this.minimumNumberOfDataColumns,
-    @required this.maximumNumberOfDataColumns,
+    @required this.entryTableConfig,
     @required this.row,
-    @required this.firstColumnFlex,
-    @required this.alignFirstColumnLeft,
     this.seriesLabelHint = '',
     this.xLabelHint,
     this.valueLabelHint,
     this.isSeriesLabelEditable = true,
     this.key,
     this.isHeader = false,
+    this.usePercentageValue = false,
   }) : super(key: key) {
     if (!this.isHeader) {
       assert(xLabelHint != null);
@@ -450,12 +448,35 @@ class _EntryRowState extends State<EntryRow> {
     super.initState();
     labelController.text = widget.row.label;
     widget.row.values.asMap().forEach((index, value) {
-      seriesControllers.add(
-        TextEditingController()..text = value,
-      );
-      seriesFocusNodes.add(
-        FocusNode()..selectAllOnFocus(seriesControllers[index]),
-      );
+      final seriesController = TextEditingController()..text = value;
+      if (value != '') {
+        if (widget.usePercentageValue && value != '') {
+          seriesController.text = value.asPercentage();
+        } else if (!widget.isHeader) {
+          seriesController.text = value.dropDecimalsIfZero(2);
+        }
+      }
+      seriesControllers.add(seriesController);
+      final focusNode = FocusNode();
+      if (widget.usePercentageValue) {
+        focusNode.doOnFocus(() {
+          seriesControllers[index].text =
+              seriesControllers[index].text.removePercentage();
+          if (focusNode.hasFocus) {
+            seriesController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: seriesController.text.length,
+            );
+          }
+        });
+        focusNode.doOnFocusLost(() {
+          seriesControllers[index].text =
+              seriesControllers[index].text.addPercentage();
+        });
+      } else {
+        focusNode.selectAllOnFocus(seriesController);
+      }
+      seriesFocusNodes.add(focusNode);
     });
     labelFN.selectAllOnFocus(labelController);
   }
@@ -467,14 +488,17 @@ class _EntryRowState extends State<EntryRow> {
       listOfWidgets.add(_buildValue(index, value));
     });
 
-    if (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
+    if (listOfWidgets.length <=
+        widget.entryTableConfig.minimumNumberOfDataColumns) {
       // if the list of widgets is less than minimumNumberOfDataColumns, let's
       // fill up until we have minimumNumberOfDataColumns so we have always at
       // least minimumNumberOfDataColumns columns
-      while (listOfWidgets.length <= widget.minimumNumberOfDataColumns) {
+      while (listOfWidgets.length <=
+          widget.entryTableConfig.minimumNumberOfDataColumns) {
         listOfWidgets.add(Expanded(child: Container()));
       }
-    } else if (listOfWidgets.length <= widget.maximumNumberOfDataColumns) {
+    } else if (listOfWidgets.length <=
+        widget.entryTableConfig.maximumNumberOfDataColumns) {
       // in other cases where we still have not reached the max number of series,
       // we add 1 column so we can let the user enter more series
       listOfWidgets.add(Expanded(child: Container()));
@@ -485,7 +509,7 @@ class _EntryRowState extends State<EntryRow> {
 
   Widget _buildLabel() {
     return Flexible(
-      flex: widget.firstColumnFlex,
+      flex: widget.entryTableConfig.firstColumnFlex,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12.0),
         child: TextField(
@@ -498,8 +522,9 @@ class _EntryRowState extends State<EntryRow> {
           ),
           enableSuggestions: false,
           autocorrect: false,
-          textAlign:
-              widget.alignFirstColumnLeft ? TextAlign.start : TextAlign.center,
+          textAlign: widget.entryTableConfig.alignFirstColumnLeft
+              ? TextAlign.start
+              : TextAlign.center,
           controller: labelController,
           focusNode: labelFN,
           onChanged: (text) => widget.row.label = text,
@@ -535,7 +560,16 @@ class _EntryRowState extends State<EntryRow> {
         textAlign: TextAlign.center,
         controller: seriesControllers[index],
         focusNode: seriesFocusNodes[index],
-        onChanged: (text) => widget.row.setValueAt(index, text),
+        onChanged: (text) {
+          if (!widget.isHeader) {
+            if (widget.usePercentageValue) {
+              text = text.fromPercentage();
+            } else {
+              text = text.dropDecimalsIfZero(2);
+            }
+          }
+          widget.row.setValueAt(index, text);
+        },
         style: GoogleFonts.roboto(
           fontSize: 14.0,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
@@ -546,4 +580,20 @@ class _EntryRowState extends State<EntryRow> {
       ),
     );
   }
+}
+
+class EntryTableConfig {
+  final int minimumNumberOfDataColumns;
+  final int maximumNumberOfDataColumns;
+  final int firstColumnFlex;
+  final bool alignFirstColumnLeft;
+  final bool isFunnel;
+
+  const EntryTableConfig({
+    this.minimumNumberOfDataColumns = 1,
+    this.maximumNumberOfDataColumns = 1,
+    this.firstColumnFlex = 1,
+    this.alignFirstColumnLeft = false,
+    this.isFunnel = false,
+  });
 }

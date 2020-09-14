@@ -69,9 +69,6 @@ class ImagesSlide extends Slide {
       : super(
             id: id, briefingId: briefingId, type: SlideType.Images, name: name);
 
-  @override
-  String get editHint => 'arrange, tap to type, swipe to delete';
-
   List<ImageWithDescription> get images {
     if (!(data?.hasTable == true)) {
       return [];
@@ -85,18 +82,18 @@ class ImagesSlide extends Slide {
 
   ImageWithDescription addImage(
       {@required String image, @required String description}) {
-    data.addRow(description, image);
+    data.addTableRow(description, image);
     return ImageWithDescription(
         (image != null) ? File(_fullFilePath(image)) : null, description);
   }
 
   void moveImage({@required int from, @required int to}) {
-    data.moveRow(from: from, to: to);
+    data.moveTableRow(from: from, to: to);
   }
 
   void removeImageAt(int index) {
     final file = File(_fullFilePath(data.tableRows[index].content));
-    data.deleteRow(index);
+    data.deleteTableRow(index);
     file.delete().then(
           (value) => print('File $file deleted.'),
           onError: (err) => print('couldn\'t delete $file, because $err'),

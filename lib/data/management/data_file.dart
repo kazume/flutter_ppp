@@ -7,8 +7,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/repository.dart';
 
 class DataFile {
-  static Future<File> generate(
-      {@required Repository repository, @required int briefingId}) async {
+  static Future<File> generate({
+    @required Repository repository,
+    @required int briefingId,
+  }) async {
     final briefing = await repository.getBriefing(briefingId);
     final allSlides = await repository.getAllSlidesForBriefing(briefingId);
     final json = jsonEncode(allSlides);

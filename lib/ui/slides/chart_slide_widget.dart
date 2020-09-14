@@ -6,10 +6,12 @@ import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -53,6 +55,77 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
+class ChartSlideWidget extends StatelessWidget {
+  final ChartSlide chartSlide;
+
+  ChartSlideWidget(this.chartSlide);
+
+  @override
+  Widget build(BuildContext context) {
+    return NameAndContentFrame(
+      slide: chartSlide,
+      child: _buildChart(context),
+    );
+  }
+
+  Widget _buildChart(BuildContext context) {
+    return chartSlide.numberOfSeries > 0
+        ? AspectRatio(
+            aspectRatio: 1.5,
+            child: SfCartesianChart(
+              primaryXAxis: CategoryAxis(
+                //majorTickLines: MajorTickLines(width: 0.0),
+                majorGridLines: MajorGridLines(width: 0.0),
+              ),
+              series: List.generate(
+                chartSlide.seriesSource.length,
+                (i) {
+                  final series = chartSlide.seriesSource[i];
+                  return SplineSeries(
+                    name: series.name,
+                    dataSource: series.dataSource,
+                    xValueMapper: series.xValueMapper,
+                    yValueMapper: series.yValueMapper,
+                    //dashArray: [10.0, 5.0, 2.0, 5.0],
+                    markerSettings: MarkerSettings(
+                      isVisible: false,
+                      //height: 10.0,
+                      //width: 10.0,
+                    ),
+                    color: ColorPalette.newChartColors[i],
+                    //width: (i * 2.0) + 1.0,
+                    legendIconType: LegendIconType.circle,
+                    //LegendIconType.values[i],
+                    enableTooltip: true,
+                  );
+                },
+              ),
+              legend: Legend(
+                isVisible: true,
+                itemPadding: 10.0,
+                position: LegendPosition.bottom,
+                overflowMode: LegendItemOverflowMode.wrap,
+              ),
+              tooltipBehavior: TooltipBehavior(
+                enable: true,
+              ),
+            ),
+          )
+        : Align(
+            alignment: Alignment.center,
+            child: GestureDetector(
+              // TODO: cleaner alternative to providing BottomBarFrame?
+              onTap: Provider.of<BottomBarFrame>(context).fabAction,
+              child: Icon(
+                Icons.help,
+                size: MediaQuery.of(context).size.width / 5,
+                color: ColorPalette.accentColor,
+              ),
+            ),
+          );
+  }
+}
+
 class ChartSlideEditWidget extends StatelessWidget {
   final ChartSlide chartSlide;
 
@@ -63,8 +136,10 @@ class ChartSlideEditWidget extends StatelessWidget {
     return EditableNameAndContentFrame(
       slide: chartSlide,
       child: EntryTable(
-        minimumNumberOfDataColumns: 2,
-        maximumNumberOfDataColumns: 2,
+        entryTableConfig: EntryTableConfig(
+          maximumNumberOfDataColumns: 2,
+          minimumNumberOfDataColumns: 2,
+        ),
         slide: chartSlide,
         topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
         initialSeriesNames: chartSlide.seriesLabels,
@@ -86,74 +161,9 @@ class ChartSlideEditWidget extends StatelessWidget {
         onAddSeries: (name) => chartSlide.addSeries(name),
         onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
         onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
-        seriesLabelHint: 'Series label', // TODO: I18n
-        xLabelHints: ['x label'], valueLabelHints: ['value'],
-      ),
-    );
-  }
-}
-
-class ChartSlideWidget extends StatelessWidget {
-  final ChartSlide chartSlide;
-
-  ChartSlideWidget(this.chartSlide);
-
-  @override
-  Widget build(BuildContext context) {
-    return NameAndContentFrame(
-      slide: chartSlide,
-      child: AspectRatio(
-        aspectRatio: 1.5,
-        child: SfCartesianChart(
-          primaryXAxis: CategoryAxis(
-            //majorTickLines: MajorTickLines(width: 0.0),
-            majorGridLines: MajorGridLines(width: 0.0),
-          ),
-
-//                //*** below here ist the simple way of 'just' mapping
-//                series: chartSlide.seriesSource
-//                    .map((e) => SplineSeries(
-//                          dataSource: e.dataSource,
-//                          xValueMapper: e.xValueMapper,
-//                          yValueMapper: e.yValueMapper,
-//                        ))
-//                    .toList(),
-
-//                //*** below some values are changed per series, as we have access
-//                //    to the index :-)
-          series: List.generate(
-            chartSlide.seriesSource.length,
-            (i) {
-              final series = chartSlide.seriesSource[i];
-              return SplineSeries(
-                name: series.name,
-                dataSource: series.dataSource,
-                xValueMapper: series.xValueMapper,
-                yValueMapper: series.yValueMapper,
-                //dashArray: [10.0, 5.0, 2.0, 5.0],
-                markerSettings: MarkerSettings(
-                  isVisible: false,
-                  //height: 10.0,
-                  //width: 10.0,
-                ),
-                color: ColorPalette.newChartColors[i],
-                //width: (i * 2.0) + 1.0,
-                legendIconType: LegendIconType.circle,
-                //LegendIconType.values[i],
-                enableTooltip: true,
-              );
-            },
-          ),
-          legend: Legend(
-            isVisible: true,
-            itemPadding: 10.0,
-            position: LegendPosition.bottom,
-            overflowMode: LegendItemOverflowMode.wrap,
-          ),
-          tooltipBehavior: TooltipBehavior(
-            enable: true,
-          ),
-        ),
+        seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
+        xLabelHints: [I18n.of(context).chartSlideXLabelHint],
+        valueHints: [I18n.of(context).chartSlideValueHint],
       ),
     );
   }

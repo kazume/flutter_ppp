@@ -30,6 +30,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
     final dateFormat = DateFormat.yMMMd().add_Hm();
 
     return FullscreenDialogFrame(
+      // TODO: I18n
       title: 'BRIEFING SETTINGS',
       content: SingleChildScrollView(
         child: Padding(
@@ -58,6 +59,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // TODO: I18n
                         Text('started:'),
                         VerticalSpacer(4.0),
                         Text('last edit:'),
@@ -91,6 +93,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   PppIcons.ui_edit,
                   color: Colors.black,
                 ),
+                // TODO: I18n
                 title: Text('Rename'),
                 onTap: () async {
                   final currentName = await repo
@@ -115,6 +118,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     PppIcons.ui_send,
                     color: Colors.black,
                   ),
+                  // TODO: I18n
                   title: Text('E-Mail'),
                   onTap: () async {
                     print('generating file...');
@@ -173,6 +177,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 ),
                 title: Text('Delete'),
                 onTap: () async {
+                  // TODO: I18n
                   final shouldBeDeleted = await PppConfirmationDialog(
                           title: 'Really delete briefing?',
                           positiveButtonText: 'DELETE',

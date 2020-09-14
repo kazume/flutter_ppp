@@ -34,16 +34,15 @@ class PersonasSlide extends Slide {
           name: name,
         );
 
-  @override
-  String get editHint => 'tap\'n type, swipe to delete';
-
-  List<Persona> get personas => (data?.tableRows == null) ? [] : data.tableRows
-      .map((e) => Persona(allPersonas[e.marker], e.header, e.content))
-      .toList();
+  List<Persona> get personas => (data?.tableRows == null)
+      ? []
+      : data.tableRows
+          .map((e) => Persona(allPersonas[e.marker], e.header, e.content))
+          .toList();
   void addPersona(int avatarIndex, String name, String story) {
     if (avatarIndex < 0 || avatarIndex >= allPersonas.length) return;
 
-    data.addRow(name, story);
+    data.addTableRow(name, story);
     data.tableRows.last.marker = avatarIndex;
   }
 
@@ -51,9 +50,9 @@ class PersonasSlide extends Slide {
       data.tableRows[index].content = story;
 
   void movePersona({@required int from, @required int to}) =>
-      data.moveRow(from: from, to: to);
+      data.moveTableRow(from: from, to: to);
 
-  void removePersonaAt(int index) => data.deleteRow(index);
+  void removePersonaAt(int index) => data.deleteTableRow(index);
 
   void renamePersonaAt(int index, String name) =>
       data.tableRows[index].header = name;

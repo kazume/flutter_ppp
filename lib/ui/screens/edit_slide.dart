@@ -3,6 +3,7 @@ import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/slide_screen_header.dart';
@@ -47,6 +48,7 @@ class EditSlideScreen extends StatelessWidget {
         await repository.commitEditOfSlide(slide);
         Navigator.of(context).pop();
       },
+      fabBackgroundColor: ColorPalette.editScreenFabColor,
       bottomAppBar: PppBottomAppBar.colored(
         rightBottomBarIconButton: IconButton(
           icon: Icon(Icons.help),

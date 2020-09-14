@@ -20,23 +20,6 @@ class HomeScreen extends StatefulWidget {
   _HomeScreenState createState() => _HomeScreenState();
 }
 
-class HomeScreenBloc {
-  final _briefings = BehaviorSubject<List<Briefing>>();
-  final Repository repository;
-
-  HomeScreenBloc(this.repository) {
-    repository
-        .watchAllBriefings()
-        .listen((briefingList) => _briefings.add(briefingList));
-  }
-
-  ValueStream<List<Briefing>> get briefings => _briefings.stream;
-
-  void dispose() {
-    _briefings.close();
-  }
-}
-
 class _HomeScreenState extends State<HomeScreen> {
   HomeScreenBloc _overviewBloc;
 
@@ -49,11 +32,11 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, snapshot) {
             final word = NumbersToWords.getString(context, (snapshot.data ?? 0))
                 .toUpperCase();
-            final briefing =
+            final briefingString = //TODO: appending 's' needs to be fixed for i18n
                 '${I18n.of(context).briefing}${snapshot.data == 1 ? '' : 'S'}'
                     ?.toUpperCase();
             return Text(
-              '$word $briefing',
+              '$word $briefingString',
               style: GoogleFonts.oswald(
                 textStyle: TextStyle(
                   fontSize: 16.0,
@@ -80,11 +63,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       fabIcon: Icon(
         Icons.add,
-        color: ColorPalette.primaryFloatingActionButtonIconColor,
+        color: ColorPalette.homeScreenFabIconColor,
       ),
-      fabBackgroundColor: ColorPalette.primaryFloatingActionButtonColor,
+      fabBackgroundColor: ColorPalette.homeScreenFabColor,
       fabAction: () async {
         final name = await PppEntryDialog(
+          //TODO i18n
           title: 'New briefing',
           hint: 'MY AWESOME NAME',
           positiveButtonText: 'CREATE',
@@ -129,11 +113,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final backgroundColor = index.isEven
         ? ColorPalette.evenBackgroundColor
         : ColorPalette.oddBackgroundColor;
-    final slidesWord = briefing.numberOfSlides == 1 ? 'SLIDE' : 'SLIDES';
+    final slidesWord =
+        briefing.numberOfSlides == 1 ? 'SLIDE' : 'SLIDES'; //TODO i18n
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(
-            FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
+        Navigator.of(context)
+            .push(FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
       },
       child: Container(
         height: 210,
@@ -176,6 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         Row(
                           children: <Widget>[
+                            // TODO: I18n
                             Text(
                               'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
@@ -205,5 +191,22 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+}
+
+class HomeScreenBloc {
+  final _briefings = BehaviorSubject<List<Briefing>>();
+  final Repository repository;
+
+  HomeScreenBloc(this.repository) {
+    repository
+        .watchAllBriefings()
+        .listen((briefingList) => _briefings.add(briefingList));
+  }
+
+  ValueStream<List<Briefing>> get briefings => _briefings.stream;
+
+  void dispose() {
+    _briefings.close();
   }
 }

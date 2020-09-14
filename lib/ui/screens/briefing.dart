@@ -32,22 +32,23 @@ class BriefingScreen extends StatefulWidget {
 }
 
 class _BriefingScreenState extends State<BriefingScreen> {
-  final pageController = PageController();
-  Repository repository;
-  BriefingScreenBloc briefingBloc;
+  final _pageController = PageController();
+  Repository _repository;
+  BriefingScreenBloc _briefingBloc;
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<bool>(
-      stream: briefingBloc.slides.map((list) => list.length == 0),
+      stream:
+          _briefingBloc.slides.map((listOfSlides) => listOfSlides.length == 0),
       builder: (context, noSlidesSnapshot) {
-        return BottomBarFrame.colored(
+        final bottomBarFrame = BottomBarFrame.colored(
           appBar: PppAppBar(
             actions: [
               IconButton(
                 icon: Icon(PppIcons.ui_settings),
                 onPressed: () {
-                  final briefingId = briefingBloc.briefing.value?.id;
+                  final briefingId = _briefingBloc.briefing.value?.id;
                   if (briefingId != null) {
                     Navigator.of(context).push(
                       FadingRoute(
@@ -65,22 +66,22 @@ class _BriefingScreenState extends State<BriefingScreen> {
           bottomAppBar: PppBottomAppBar.colored(
             leftBottomBarIconButton: noSlidesSnapshot.data == false
                 ? IconButton(
-                    icon: Icon(PppIcons.ui_manage_slides),
-                    onPressed: () async {
-                      final goToIndex = await Navigator.of(context).push(
-                        FadingRoute(
-                          widget:
-                              ManageSlidesScreen(briefingId: widget.briefingId),
-                        ),
-                      );
-                      // if index is an int, the user pushed to navigate to a
-                      // specific page index
-                      if (goToIndex is int) {
-                        pageController.jumpToPage(goToIndex);
-                        briefingBloc.setCurrentPageIndex(goToIndex);
-                      }
-                    },
-                  )
+              icon: Icon(PppIcons.ui_manage_slides),
+              onPressed: () async {
+                final goToIndex = await Navigator.of(context).push(
+                  FadingRoute(
+                    widget:
+                    ManageSlidesScreen(briefingId: widget.briefingId),
+                  ),
+                );
+                // if index is an int, the user pushed to navigate to a
+                // specific page index
+                if (goToIndex is int) {
+                  _pageController.jumpToPage(goToIndex);
+                  _briefingBloc.setCurrentPageIndex(goToIndex);
+                }
+              },
+            )
                 : null,
             rightBottomBarIconButton: IconButton(
               icon: Icon(PppIcons.ui_add),
@@ -91,19 +92,23 @@ class _BriefingScreenState extends State<BriefingScreen> {
               ),
             ),
           ),
-          fabBackgroundColor: ColorPalette.secondaryFloatingActionBarColor,
+          fabBackgroundColor: ColorPalette.briefingScreenFabColor,
           fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
           fabAction: () async {
-            final currentIndex = briefingBloc.currentPageIndex.value;
-            final slide = briefingBloc.slides?.value[currentIndex];
+            final currentIndex = _briefingBloc.currentPageIndex.value;
+            final slide = _briefingBloc.slides?.value[currentIndex];
             if (slide == null) return;
-            await repository.startEditOfSlide(slide);
+            await _repository.startEditOfSlide(slide);
             Navigator.of(context).push(
               FadingRoute(
                 widget: EditSlideScreen(slide: slide),
               ),
             );
           },
+        );
+        return Provider.value(
+          value: bottomBarFrame,
+          child: bottomBarFrame,
         );
       },
     );
@@ -112,51 +117,51 @@ class _BriefingScreenState extends State<BriefingScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    repository = Provider.of<Repository>(context);
-    briefingBloc = BriefingScreenBloc(
-      repository: repository,
+    _repository = Provider.of<Repository>(context);
+    _briefingBloc = BriefingScreenBloc(
+      repository: _repository,
       briefingId: widget.briefingId,
     );
-    briefingBloc.slides.listen((list) {
+    _briefingBloc.slides.listen((list) {
       // leave numberOfSlides null if list is null to ignore change from initial
       // loading
       final newNumberOfSlides = list?.length;
-      final prevNumberOfSlides = briefingBloc.numberOfSlides;
-      final currentPageIndex = briefingBloc.currentPageIndex.value;
+      final prevNumberOfSlides = _briefingBloc.numberOfSlides;
+      final currentPageIndex = _briefingBloc.currentPageIndex.value;
       if (prevNumberOfSlides == null) {
-        briefingBloc.numberOfSlides = newNumberOfSlides;
+        _briefingBloc.numberOfSlides = newNumberOfSlides;
       } else {
-        final lastPageIndex = briefingBloc.lastPageIndex.value;
-        if (newNumberOfSlides > briefingBloc.numberOfSlides) {
+        final lastPageIndex = _briefingBloc.lastPageIndex.value;
+        if (newNumberOfSlides > _briefingBloc.numberOfSlides) {
           // slide added - go to last page
-          if (pageController.hasClients) {
-            pageController.jumpToPage(lastPageIndex);
+          if (_pageController.hasClients) {
+            _pageController.jumpToPage(lastPageIndex);
           }
-          briefingBloc.setCurrentPageIndex(lastPageIndex);
+          _briefingBloc.setCurrentPageIndex(lastPageIndex);
         } else if (newNumberOfSlides < prevNumberOfSlides) {
           // slide deleted - check if currentPageIndex valid
           if (prevNumberOfSlides >= currentPageIndex) {
             // if not: set to last page
-            briefingBloc.setCurrentPageIndex(lastPageIndex);
+            _briefingBloc.setCurrentPageIndex(lastPageIndex);
           }
         }
-        briefingBloc.numberOfSlides = newNumberOfSlides;
+        _briefingBloc.numberOfSlides = newNumberOfSlides;
       }
     });
   }
 
   @override
   void dispose() {
-    pageController.dispose();
-    briefingBloc.dispose();
+    _pageController.dispose();
+    _briefingBloc.dispose();
     super.dispose();
   }
 
   @override
   void initState() {
     super.initState();
-    pageController.addListener(
-      () => briefingBloc.setCurrentPageIndex(pageController.page.round()),
+    _pageController.addListener(
+      () => _briefingBloc.setCurrentPageIndex(_pageController.page.round()),
     );
   }
 
@@ -167,13 +172,13 @@ class _BriefingScreenState extends State<BriefingScreen> {
         _buildHeader(),
         Expanded(
           child: StreamBuilder<List<Slide>>(
-            stream: briefingBloc.slides,
+            stream: _briefingBloc.slides,
             builder: (context, snapshot) {
               if (!snapshot.hasData || snapshot.data.isEmpty) {
                 return _buildNoSlidesContent();
               }
               return PageView(
-                controller: pageController,
+                controller: _pageController,
                 children: snapshot.data
                     .map((slide) =>
                         SlideWidgetFactory.getWidgetFor(slide: slide))
@@ -190,17 +195,18 @@ class _BriefingScreenState extends State<BriefingScreen> {
     String subtitle =
         I18n.of(context).noSlidesSubtitle?.toUpperCase() ?? 'NO SLIDES';
     return StreamBuilder<String>(
-      stream: briefingBloc.briefing.map((briefing) => briefing.name),
+      stream: _briefingBloc.briefing.map((briefing) => briefing.name),
       builder: (context, briefingSnapshot) {
         return StreamBuilder<int>(
-          stream: briefingBloc.slides.map((list) => list.length),
+          stream: _briefingBloc.slides.map((list) => list.length),
           builder: (context, slideNumberSnapshot) {
             final numberOfSlides = slideNumberSnapshot.data ?? 0;
             return StreamBuilder<int>(
-              stream: briefingBloc.currentPageIndex,
+              stream: _briefingBloc.currentPageIndex,
               builder: (context, pageIndexSnapshot) {
                 final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                 if (numberOfSlides > 0) {
+                  // TODO: I18n
                   subtitle = 'SLIDE $slideNumber/$numberOfSlides';
                 }
                 return SlideScreenHeader(

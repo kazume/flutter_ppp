@@ -6,29 +6,6 @@ part of 'slide.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-HeaderAndContent _$HeaderAndContentFromJson(Map<String, dynamic> json) {
-  return HeaderAndContent(
-    json['header'] as String,
-    json['content'] as String,
-    json['marker'] as int,
-  );
-}
-
-Map<String, dynamic> _$HeaderAndContentToJson(HeaderAndContent instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('header', instance.header);
-  writeNotNull('content', instance.content);
-  writeNotNull('marker', instance.marker);
-  return val;
-}
-
 Slide _$SlideFromJson(Map<String, dynamic> json) {
   return Slide(
     id: json['id'] as int,
@@ -143,5 +120,28 @@ Map<String, dynamic> _$SlideDataToJson(SlideData instance) {
   writeNotNull('ySeriesNames', instance.ySeriesNames);
   writeNotNull('ySeries', instance.ySeries);
   writeNotNull('tableRows', instance.tableRows);
+  return val;
+}
+
+HeaderAndContent _$HeaderAndContentFromJson(Map<String, dynamic> json) {
+  return HeaderAndContent(
+    json['header'] as String,
+    json['content'] as String,
+    json['marker'] as int,
+  );
+}
+
+Map<String, dynamic> _$HeaderAndContentToJson(HeaderAndContent instance) {
+  final val = <String, dynamic>{};
+
+  void writeNotNull(String key, dynamic value) {
+    if (value != null) {
+      val[key] = value;
+    }
+  }
+
+  writeNotNull('header', instance.header);
+  writeNotNull('content', instance.content);
+  writeNotNull('marker', instance.marker);
   return val;
 }
