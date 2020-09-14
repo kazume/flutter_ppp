@@ -7,7 +7,7 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
-class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
+class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
     return ErrorContainer('edit not yet implemented');
@@ -30,26 +30,26 @@ class MinimumViableProductSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildWidget(Slide slide) {
     if (slide is MinimumViableProductSlide) {
-      return MinimumViableProductSlideWidget(slide);
+      return MvpSlideWidget(slide);
     }
     return ErrorContainer('slide is not of type \'MVP\'');
   }
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).mpvSlideDefaultName;
+    return I18n.of(context).mvpSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).mpvSlideEditHint.toLowerCase();
+    return I18n.of(context).mvpSlideEditHint.toLowerCase();
   }
 }
 
-class MinimumViableProductSlideWidget extends StatelessWidget {
+class MvpSlideWidget extends StatelessWidget {
   final MinimumViableProductSlide slide;
 
-  MinimumViableProductSlideWidget(this.slide);
+  MvpSlideWidget(this.slide);
 
   @override
   Widget build(BuildContext context) {
