@@ -5,6 +5,7 @@ import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/checklist_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
+import 'package:ppp/ui/slides/mvp_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
 
 /// build strategy interface
@@ -78,13 +79,14 @@ class SlideWidgetFactory {
         return FunnelSlideWidgetBuilder();
       case SlideType.Checklist:
         return ChecklistSlideWidgetBuilder();
+      case SlideType.MinimumViableProduct:
+        return MvpSlideWidgetBuilder();
       case SlideType.Timeline:
       case SlideType.Images:
       case SlideType.Table:
       case SlideType.Bars:
       case SlideType.SwotAnalysis:
       case SlideType.BusinessIdeaPlan:
-      case SlideType.MinimumViableProduct:
       case SlideType.Personas:
       case SlideType.Journey:
     }
