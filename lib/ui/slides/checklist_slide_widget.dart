@@ -140,32 +140,36 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.checklistSlide,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          VerticalSpacer(16.0),
-          IconButton(
-            icon: Icon(
-              PppIcons.ui_row_add,
-              color: ColorPalette.accentColor,
+      child: Container(
+        width: double.infinity,
+        //decoration: BoxDecoration(border: Border.all(color: Colors.black12)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            VerticalSpacer(16.0),
+            IconButton(
+              icon: Icon(
+                PppIcons.ui_row_add,
+                color: ColorPalette.accentColor,
+              ),
+              onPressed: () => _addItem(),
             ),
-            onPressed: () => _addItem(),
-          ),
-          // TODO: use ReorderableListview when they fix it
-          // https://github.com/flutter/flutter/issues/25789
-          ReorderableColumn(
-            scrollController: ScrollController(),
-            onReorder: (int oldIndex, int newIndex) {
-              widget.checklistSlide.move(
-                  oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex);
-              _repository.updateSlideDataOf(widget.checklistSlide);
-              setState(() {
-                _loadItems();
-              });
-            },
-            children: _buildTiles(),
-          ),
-        ],
+            // TODO: use ReorderableListview when they fix it
+            // https://github.com/flutter/flutter/issues/25789
+            ReorderableColumn(
+              scrollController: ScrollController(),
+              onReorder: (int oldIndex, int newIndex) {
+                widget.checklistSlide.move(
+                    oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex);
+                _repository.updateSlideDataOf(widget.checklistSlide);
+                setState(() {
+                  _loadItems();
+                });
+              },
+              children: _buildTiles(),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -180,6 +184,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             Dismissible(
               onDismissed: (_) {
                 widget.checklistSlide.removeAt(index);
+                _repository.updateSlideDataOf(widget.checklistSlide);
                 _loadItems();
                 setState(() {});
               },
