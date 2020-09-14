@@ -13,7 +13,7 @@ import Photos
 
 class ShareViewController: SLComposeServiceViewController {
     // TODO: IMPORTANT: This should be your host app bundle identifier
-    let hostAppBundleIdentifier = "com.widget-workshop.ppp"
+    let hostAppBundleIdentifier = "com.widgetworkshop.ppp"
     let sharedKey = "ShareKey"
     var sharedMedia: [SharedMediaFile] = []
     var sharedText: [String] = []
@@ -50,6 +50,7 @@ class ShareViewController: SLComposeServiceViewController {
     
     override func didSelectPost() {
         print("didSelectPost");
+        
     }
     
     override func configurationItems() -> [Any]! {
