@@ -16,11 +16,12 @@
 import 'package:flutter/widgets.dart';
 
 class PppIcons {
+  PppIcons._();
+
   static const _kFontFam = 'PppIcons';
-
   static const _kFontPkg = null;
-  static const IconData add_slide_bars = IconData(0xe800, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 
+  static const IconData add_slide_bars = IconData(0xe800, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData add_slide_businessplan = IconData(0xe801, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData add_slide_chart = IconData(0xe802, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData add_slide_checklist = IconData(0xe803, fontFamily: _kFontFam, fontPackage: _kFontPkg);
@@ -54,12 +55,12 @@ class PppIcons {
   static const IconData ui_help2 = IconData(0xe81f, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_manage_slides = IconData(0xe820, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_ok = IconData(0xe821, fontFamily: _kFontFam, fontPackage: _kFontPkg);
-  static const IconData ui_reorder = IconData(0xe822, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData ui_reorder_old = IconData(0xe822, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_row_add = IconData(0xe823, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_row_delete = IconData(0xe824, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_send = IconData(0xe825, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_settings = IconData(0xe826, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_share = IconData(0xe827, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData ui_star_filled = IconData(0xe828, fontFamily: _kFontFam, fontPackage: _kFontPkg);
-  PppIcons._();
+  static const IconData ui_reorder = IconData(0xe82a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }
