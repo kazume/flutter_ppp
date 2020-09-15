@@ -24,7 +24,7 @@ void main() {
 
   Future.wait([
     minimumSplashDelay,
-    Dropbox.initDropbox(),
+    Dropbox.initDropbox(), //TODO: fix re-load/re-start troubles with init
   ]).then(
     (results) => runApp(AppProviders(dataStore: dataStore)),
   );

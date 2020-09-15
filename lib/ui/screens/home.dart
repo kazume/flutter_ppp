@@ -33,7 +33,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
-    //TODO: replace this copy&past with what's really needed and adapt quotes
+    //TODO: replace this copy&pasted with what's really needed and adapt quotes
+    //TODO: find out why file sharing is off by 1 ! (the filename is from before)
 
     // For sharing images coming from outside the app while the app is in the memory
     _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream()
