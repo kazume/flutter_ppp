@@ -28,6 +28,10 @@ class ColorPalette {
   static const oddBackgroundColor = Color(0xFFD3C5B5);
   static const evenBackgroundColor = Color(0xFFEEEAE4);
 
+  // mvp colors
+  static const oddItemColor = Color(0xFFA0A09E);
+  static const evenItemColor = Color(0xFF2E2B2C);
+
   // chart color palette
   static const cheatSheet1 = Color(0xFFFD9937);
   static const cheatSheet2 = Color(0xFFBB5435);

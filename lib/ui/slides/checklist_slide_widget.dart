@@ -7,7 +7,6 @@ import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
-import 'package:ppp/ui/common/dotted_horizontal_line.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
@@ -100,7 +99,8 @@ class ChecklistSlideWidget extends StatelessWidget {
                   repo.updateSlideDataOf(slide);
                 },
               ),
-              index < slide.items.length - 1 ? DottedHorizontalLine(
+              index < slide.items.length - 1 ? Divider(
+                height: 1,
                 color: Colors.black12,
               ) : Container(),
             ],
@@ -208,8 +208,9 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
                 key: Key('$index'),
               ),
             ),
-            index < items.length - 1 ? DottedHorizontalLine(
+            index < items.length - 1 ? Divider(
               color: Colors.black12,
+              height: 1,
             ) : Container(),
           ],
         ),
