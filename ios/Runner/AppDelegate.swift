@@ -15,6 +15,7 @@ import ObjectiveDropboxOfficial
     
     override func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         print("application open url")
+        print("url = \(url)")
         if let authResult = DBClientsManager.handleRedirectURL(url) {
             if authResult.isSuccess() {
                 print("dropbox auth success")
@@ -23,7 +24,9 @@ import ObjectiveDropboxOfficial
             } else if (authResult.isError()) {
                 print("dropbox auth error \(authResult.errorDescription)")
             }
+            return true
         }
-        return true
+        
+        return super.application(app, open: url, options: options)
     }
 }
