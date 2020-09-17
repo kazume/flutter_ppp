@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
@@ -6,11 +8,11 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -72,84 +74,143 @@ class MvpSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: mvpSlide,
-      child: mvpSlide.all.isNotEmpty
-          ? IntrinsicHeight(
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _buildColumn(context, mustHave: true),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                    child: Container(
-                      width: 1.0,
-                      color: Colors.black12,
-                    ),
-                  ),
-                  Expanded(
-                    child: _buildColumn(context, mustHave: false),
-                  ),
-                ],
-              ),
-            )
-          : Align(
-              alignment: Alignment.center,
-              child: GestureDetector(
-                // TODO: cleaner alternative to providing BottomBarFrame?
-                onTap: Provider.of<BottomBarFrame>(context).fabAction,
-                child: Icon(
-                  Icons.help,
-                  size: MediaQuery.of(context).size.width / 5,
-                  color: ColorPalette.accentColor,
-                ),
-              ),
-            ),
+      child: _buildChild(context),
     );
+    // return NameAndContentFrame(
+    //   slide: mvpSlide,
+    //   child: mvpSlide.all.isNotEmpty
+    //       ? IntrinsicHeight(
+    //           child: Row(
+    //             mainAxisSize: MainAxisSize.max,
+    //             crossAxisAlignment: CrossAxisAlignment.stretch,
+    //             children: [
+    //               Expanded(
+    //                 child: _buildColumn(context, mustHave: true),
+    //               ),
+    //               Padding(
+    //                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
+    //                 child: Container(
+    //                   width: 1.0,
+    //                   color: Colors.black12,
+    //                 ),
+    //               ),
+    //               Expanded(
+    //                 child: _buildColumn(context, mustHave: false),
+    //               ),
+    //             ],
+    //           ),
+    //         )
+    //       : Align(
+    //           alignment: Alignment.center,
+    //           child: GestureDetector(
+    //             // TODO: cleaner alternative to providing BottomBarFrame?
+    //             onTap: Provider.of<BottomBarFrame>(context).fabAction,
+    //             child: Icon(
+    //               Icons.help,
+    //               size: MediaQuery.of(context).size.width / 5,
+    //               color: ColorPalette.accentColor,
+    //             ),
+    //           ),
+    //         ),
+    // );
   }
 
-  Widget _buildColumn(BuildContext context, {@required bool mustHave}) {
-    final title = mustHave
-        ? I18n.of(context).mvpSlideMustHaveLabel
-        : I18n.of(context).mvpSlideNiceToHaveLabel;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildChild(BuildContext context) {
+    final mustHaves = mvpSlide.mustHaves ?? List<String>();
+    final niceToHaves = mvpSlide.niceToHaves ?? List<String>();
+    final numberOfRows = max(mustHaves.length, niceToHaves.length);
+    return Stack(
       children: [
-        Text(
-          title.toUpperCase(),
-          style: GoogleFonts.oswald(
-            fontWeight: FontWeight.w500,
-          ),
+        _buildVerticalDivider(),
+        Column(
+          children: [
+            _buildRow(
+              context: context,
+              firstString: I18n.of(context).mvpSlideMustHaveLabel,
+              secondString: I18n.of(context).mvpSlideNiceToHaveLabel,
+              isHeader: true,
+            ),
+            VerticalSpacer(22.0),
+            ColumnBuilder(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              itemCount: numberOfRows,
+              itemBuilder: (context, index) {
+                String mustHave = '';
+                try {
+                  mustHave = mustHaves[index];
+                } catch (e) {}
+                String niceToHave = '';
+                try {
+                  niceToHave = niceToHaves[index];
+                } catch (e) {}
+                return _buildRow(
+                  context: context,
+                  index: index,
+                  firstString: mustHave,
+                  secondString: niceToHave,
+                );
+              },
+            ),
+          ],
         ),
-        VerticalSpacer(22.0),
-        _buildList(mustHave: mustHave),
       ],
     );
   }
 
-  Widget _buildList({bool mustHave = true}) {
-    final list = (mustHave ? mvpSlide.mustHaves : mvpSlide.niceToHaves);
-    final children = list.asMap().map(
-          (index, string) => MapEntry(
-            index,
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: Text(
-                string,
-                style: GoogleFonts.roboto(
-                  fontSize: 13.0,
-                  color: index % 2 != 0
-                      ? ColorPalette.evenItemColor
-                      : ColorPalette.oddItemColor,
-                ),
-              ),
+  Widget _buildRow({
+    @required BuildContext context,
+    int index = -1,
+    @required String firstString,
+    @required String secondString,
+    bool isHeader = false,
+  }) {
+    final style = isHeader
+        ? GoogleFonts.oswald(fontWeight: FontWeight.w500)
+        : GoogleFonts.roboto(
+            fontSize: 13.0,
+            color: index % 2 != 0
+                ? ColorPalette.evenItemColor
+                : ColorPalette.oddItemColor,
+          );
+
+    if (isHeader) {
+      firstString = firstString.toUpperCase();
+      secondString = secondString.toUpperCase();
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              firstString,
+              style: style,
             ),
           ),
-        );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: children.values.toList(),
+          HorizontalSpacer(24.0),
+          Expanded(
+            child: Text(
+              secondString,
+              style: style,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildVerticalDivider() {
+    return Positioned.fill(
+      child: Row(children: [
+        Expanded(child: Container()),
+        VerticalDivider(
+          width: 1,
+          color: Colors.black12,
+        ),
+        Expanded(child: Container()),
+      ],),
     );
   }
 }
@@ -296,7 +357,10 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
               },
             ),
             index < _allItems.length - 1
-                ? Divider(color: Colors.black12,height: 1,)
+                ? Divider(
+                    color: Colors.black12,
+                    height: 1,
+                  )
                 : Container(),
           ],
         ),
