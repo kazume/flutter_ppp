@@ -9,7 +9,6 @@ import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
-import 'package:ppp/ui/common/debug_container.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
@@ -188,7 +187,7 @@ class MvpSlideWidget extends StatelessWidget {
           Expanded(child: Container()),
           VerticalDivider(
             width: 1,
-            color: Colors.black12,
+            color: ColorPalette.dividerColor,
           ),
           Expanded(child: Container()),
         ],
@@ -273,6 +272,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             ),
           ),
         ),
+        HorizontalSpacer(arrowSize),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: textPadding),
@@ -337,7 +337,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
         ),
         index < _allItems.length - 1
             ? Divider(
-                color: Colors.black12,
+                color: ColorPalette.dividerColor,
                 height: 1,
               )
             : Container(),
@@ -353,7 +353,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
           Expanded(child: Container()),
           VerticalDivider(
             width: 1,
-            color: Colors.black12,
+            color: ColorPalette.accentColor,
           ),
           Expanded(child: Container()),
         ],
@@ -421,39 +421,33 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
     final isMustHave = widget.item.values[0];
     return Row(
       children: [
-        DebugContainer(
+        Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Icon(PppIcons.ui_reorder),
+        ),
+        Expanded(
+          child: isMustHave ? _buildTextField() : Container(),
+        ),
+        Container(
+          // make the vertical divider disappear behind the arrows
+          color: ColorPalette.secondaryScaffoldBackgroundColor,
           child: Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Icon(PppIcons.ui_reorder),
+            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            child: !isMustHave
+                ? Icon(
+                    Icons.arrow_back_ios,
+                    size: arrowSize,
+                    color: ColorPalette.accentColor,
+                  )
+                : Icon(
+                    Icons.arrow_forward_ios,
+                    size: arrowSize,
+                    color: ColorPalette.accentColor,
+                  ),
           ),
         ),
         Expanded(
-          child: DebugContainer(
-            child: isMustHave ? _buildTextField() : Container(),
-          ),
-        ),
-        DebugContainer(
-          child: !isMustHave
-              ? Icon(
-                  Icons.arrow_back_ios,
-                  size: arrowSize,
-                  color: ColorPalette.accentColor,
-                )
-              : HorizontalSpacer(arrowSize),
-        ),
-        DebugContainer(
-          child: isMustHave
-              ? Icon(
-                  Icons.arrow_forward_ios,
-                  size: arrowSize,
-                  color: ColorPalette.accentColor,
-                )
-              : HorizontalSpacer(arrowSize),
-        ),
-        Expanded(
-          child: DebugContainer(
-            child: !isMustHave ? _buildTextField() : Container(),
-          ),
+          child: !isMustHave ? _buildTextField() : Container(),
         ),
       ],
     );
@@ -461,9 +455,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
 
   Widget _buildTextField() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: textPadding,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: textPadding),
       child: TextField(
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 16.0),
@@ -474,7 +466,8 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           disabledBorder: InputBorder.none,
           isDense: true,
           hintText: 'hintText',
-          hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+          hintStyle:
+              GoogleFonts.roboto(color: ColorPalette.editableHintColor),
         ),
         enableSuggestions: false,
         autocorrect: false,
@@ -486,6 +479,8 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           fontSize: 14.0,
           color: ColorPalette.accentColor,
         ),
+        maxLines: null,
+        textInputAction: TextInputAction.done,
       ),
     );
   }
