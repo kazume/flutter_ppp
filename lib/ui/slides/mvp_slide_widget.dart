@@ -142,7 +142,9 @@ class MvpSlideWidget extends StatelessWidget {
       secondString = secondString.toUpperCase();
     }
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: isHeader
+          ? EdgeInsets.only(bottom: 8.0)
+          : EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -166,14 +168,16 @@ class MvpSlideWidget extends StatelessWidget {
 
   Widget _buildVerticalDivider() {
     return Positioned.fill(
-      child: Row(children: [
-        Expanded(child: Container()),
-        VerticalDivider(
-          width: 1,
-          color: Colors.black12,
-        ),
-        Expanded(child: Container()),
-      ],),
+      child: Row(
+        children: [
+          Expanded(child: Container()),
+          VerticalDivider(
+            width: 1,
+            color: Colors.black12,
+          ),
+          Expanded(child: Container()),
+        ],
+      ),
     );
   }
 }
@@ -213,7 +217,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       slide: widget.mvpSlide,
       child: Column(
         children: [
-          VerticalSpacer(28.0),
           Stack(
             children: [
               _buildSeparator(dividerOffset),
@@ -275,13 +278,9 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     );
   }
 
-  Widget _buildChild() {
+  Widget _buildChild() {}
 
-  }
-
-  Widget _buildRow() {
-
-  }
+  Widget _buildRow() {}
 
   Widget _buildSeparator(double dividerOffset) {
     return Positioned.fill(
