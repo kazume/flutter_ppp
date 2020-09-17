@@ -153,7 +153,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
       slide: widget.checklistSlide,
       child: Container(
         width: double.infinity,
-        //decoration: BoxDecoration(border: Border.all(color: Colors.black12)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -275,9 +274,16 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
       ),
       Expanded(
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
           child: TextField(
-            decoration: InputDecoration.collapsed(
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              isDense: true,
               hintText: 'hintText',
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
