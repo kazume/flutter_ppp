@@ -310,6 +310,10 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             style: GoogleFonts.roboto(
               fontSize: 14.0,
               color: ColorPalette.accentColor,
+              // TODO: discuss whether we want this
+              decoration: widget.item.values[0] == true
+                  ? TextDecoration.lineThrough
+                  : null,
             ),
           ),
         ),
