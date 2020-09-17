@@ -239,6 +239,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             _buildTitleRow(),
             _buildAddItemIcon(),
             ReorderableColumn(
+              scrollController: ScrollController(),
               children: _buildItemRows(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.mvpSlide.move(
