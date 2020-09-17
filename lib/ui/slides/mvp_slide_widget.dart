@@ -14,6 +14,7 @@ import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -41,7 +42,7 @@ class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: 'MVP',
+      title: I18n.of(context).mvpSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_mvp,
       onTap: createSlide,
     );
@@ -306,7 +307,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   List<Widget> _buildItemRows() {
     return _allItems
         .asMap()
-        .map((index, mvpItem) => MapEntry(index, _buildRow(index, mvpItem)))
+        .map((index, lbl) => MapEntry(index, _buildRow(index, lbl)))
         .values
         .toList();
   }
@@ -318,6 +319,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
         Dismissible(
           key: Key('$index'),
           direction: DismissDirection.endToStart,
+          background: PppDismissibleBackground(),
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
