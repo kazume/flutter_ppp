@@ -469,8 +469,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           disabledBorder: InputBorder.none,
           isDense: true,
           hintText: 'hintText',
-          hintStyle:
-              GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+          hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),
         ),
         enableSuggestions: false,
         autocorrect: false,
