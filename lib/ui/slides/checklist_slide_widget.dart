@@ -9,7 +9,6 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
-import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
@@ -158,7 +157,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            VerticalSpacer(16.0),
             IconButton(
               icon: Icon(
                 PppIcons.ui_row_add,

@@ -48,6 +48,11 @@ class EntryTable extends StatefulWidget {
 
   bool get isSeriesHeaderEditable => onRenameSeries != null;
 
+  bool get isNumberOfSeriesEditable {
+    assert((onAddSeries == null) == (onRemoveSeries == null));
+    return onAddSeries != null;
+  }
+
   @override
   _EntryTableState createState() => _EntryTableState();
 }
@@ -61,7 +66,9 @@ class _EntryTableState extends State<EntryTable> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _buildAddSeriesButtons(),
+        widget.isNumberOfSeriesEditable
+            ? _buildAddSeriesButtons()
+            : Container(),
         Stack(
           children: [
             _buildColumnSeparators(),

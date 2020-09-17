@@ -76,43 +76,6 @@ class MvpSlideWidget extends StatelessWidget {
       slide: mvpSlide,
       child: _buildChild(context),
     );
-    // return NameAndContentFrame(
-    //   slide: mvpSlide,
-    //   child: mvpSlide.all.isNotEmpty
-    //       ? IntrinsicHeight(
-    //           child: Row(
-    //             mainAxisSize: MainAxisSize.max,
-    //             crossAxisAlignment: CrossAxisAlignment.stretch,
-    //             children: [
-    //               Expanded(
-    //                 child: _buildColumn(context, mustHave: true),
-    //               ),
-    //               Padding(
-    //                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
-    //                 child: Container(
-    //                   width: 1.0,
-    //                   color: Colors.black12,
-    //                 ),
-    //               ),
-    //               Expanded(
-    //                 child: _buildColumn(context, mustHave: false),
-    //               ),
-    //             ],
-    //           ),
-    //         )
-    //       : Align(
-    //           alignment: Alignment.center,
-    //           child: GestureDetector(
-    //             // TODO: cleaner alternative to providing BottomBarFrame?
-    //             onTap: Provider.of<BottomBarFrame>(context).fabAction,
-    //             child: Icon(
-    //               Icons.help,
-    //               size: MediaQuery.of(context).size.width / 5,
-    //               color: ColorPalette.accentColor,
-    //             ),
-    //           ),
-    //         ),
-    // );
   }
 
   Widget _buildChild(BuildContext context) {
@@ -310,6 +273,14 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
         ],
       ),
     );
+  }
+
+  Widget _buildChild() {
+
+  }
+
+  Widget _buildRow() {
+
   }
 
   Widget _buildSeparator(double dividerOffset) {
