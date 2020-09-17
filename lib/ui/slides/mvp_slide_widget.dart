@@ -9,12 +9,12 @@ import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
+import 'package:ppp/ui/common/debug_container.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
-import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -22,6 +22,8 @@ import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 const arrowSize = 18.0;
+const iconButtonSize = 48.0;
+const textPadding = 8.0;
 
 class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
@@ -74,7 +76,20 @@ class MvpSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: mvpSlide,
-      child: _buildChild(context),
+      child: mvpSlide.all?.isNotEmpty == true
+          ? _buildChild(context)
+          : Align(
+              alignment: Alignment.center,
+              child: GestureDetector(
+                // TODO: cleaner alternative to providing BottomBarFrame?
+                onTap: Provider.of<BottomBarFrame>(context).fabAction,
+                child: Icon(
+                  Icons.help,
+                  size: MediaQuery.of(context).size.width / 5,
+                  color: ColorPalette.accentColor,
+                ),
+              ),
+            ),
     );
   }
 
@@ -209,134 +224,141 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final mustHaveTitle = I18n.of(context).mvpSlideMustHaveLabel;
-    final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
-    final dividerOffset = (MediaQuery.of(context).size.width - 20) / 2;
-    final textFieldPadding = 8.0;
     return EditableNameAndContentFrame(
       slide: widget.mvpSlide,
-      child: Column(
-        children: [
-          Stack(
-            children: [
-              _buildSeparator(dividerOffset),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Stack(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 48.0 + textFieldPadding),
-                        child: Text(
-                          mustHaveTitle.toUpperCase(),
-                          style: GoogleFonts.oswald(
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: dividerOffset + arrowSize + textFieldPadding,
-                        ),
-                        child: Text(
-                          niceToHaveTitle.toUpperCase(),
-                          style: GoogleFonts.oswald(
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  IconButton(
-                    icon: Icon(
-                      PppIcons.ui_row_add,
-                      color: ColorPalette.accentColor,
-                    ),
-                    onPressed: () => _addItem(),
-                  ),
-                  // TODO: use ReorderableListview when they fix it
-                  // https://github.com/flutter/flutter/issues/25789
-                  ReorderableColumn(
-                    scrollController: ScrollController(),
-                    onReorder: (int oldIndex, int newIndex) {
-                      widget.mvpSlide.move(
-                          from: oldIndex,
-                          to: newIndex > oldIndex ? newIndex + 1 : newIndex);
-                      _repository.updateSlideDataOf(widget.mvpSlide);
-                      setState(() {
-                        _loadItems();
-                      });
-                    },
-                    children: _buildTiles(dividerOffset),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
+      child: _buildChild(),
     );
   }
 
-  Widget _buildChild() {}
+  Widget _buildChild() {
+    return Stack(
+      children: [
+        _buildVerticalDivider(),
+        Column(
+          children: [
+            _buildTitleRow(),
+            _buildAddItemIcon(),
+            ReorderableColumn(
+              children: _buildItemRows(),
+              onReorder: (int oldIndex, int newIndex) {
+                widget.mvpSlide.move(
+                    from: oldIndex,
+                    to: newIndex > oldIndex ? newIndex + 1 : newIndex);
+                _repository.updateSlideDataOf(widget.mvpSlide);
+                setState(() {
+                  _loadItems();
+                });
+              },
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 
-  Widget _buildRow() {}
+  Widget _buildTitleRow() {
+    final mustHaveTitle = I18n.of(context).mvpSlideMustHaveLabel;
+    final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
+    return Row(
+      children: [
+        HorizontalSpacer(iconButtonSize),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: textPadding),
+            child: Text(
+              mustHaveTitle.toUpperCase(),
+              style: GoogleFonts.oswald(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: textPadding),
+            child: Text(
+              niceToHaveTitle.toUpperCase(),
+              style: GoogleFonts.oswald(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
-  Widget _buildSeparator(double dividerOffset) {
+  Widget _buildAddItemIcon() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        IconButton(
+          icon: Icon(
+            PppIcons.ui_row_add,
+            color: ColorPalette.accentColor,
+          ),
+          onPressed: () => _addItem(),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _buildItemRows() {
+    return _allItems
+        .asMap()
+        .map((index, mvpItem) => MapEntry(index, _buildRow(index, mvpItem)))
+        .values
+        .toList();
+  }
+
+  Widget _buildRow(int index, LabeledBooleanList lbl) {
+    return Column(
+      key: Key('$index'),
+      children: [
+        Dismissible(
+          key: Key('$index'),
+          direction: DismissDirection.endToStart,
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              lbl.setValueAt(0, !lbl.values[0]);
+              _repository
+                  .updateSlideDataOf(widget.mvpSlide)
+                  .then((value) => _loadItems(shouldSetState: true));
+            },
+            child: EditableMvpTile(lbl),
+          ),
+          onDismissed: (_) {
+            widget.mvpSlide.deleteAt(index);
+            _repository
+                .updateSlideDataOf(widget.mvpSlide)
+                .then((value) => _loadItems(shouldSetState: true));
+          },
+        ),
+        index < _allItems.length - 1
+            ? Divider(
+                color: Colors.black12,
+                height: 1,
+              )
+            : Container(),
+      ],
+    );
+  }
+
+  Widget _buildVerticalDivider() {
     return Positioned.fill(
       child: Row(
         children: [
-          Container(
-            width: dividerOffset,
-          ),
+          HorizontalSpacer(iconButtonSize),
+          Expanded(child: Container()),
           VerticalDivider(
             width: 1,
             color: Colors.black12,
           ),
+          Expanded(child: Container()),
         ],
       ),
     );
-  }
-
-  List<Widget> _buildTiles(double dividerOffset) {
-    final tiles = List<Widget>();
-    _allItems.asMap().forEach((index, lbl) {
-      tiles.add(
-        Column(
-          key: Key('$index'),
-          children: [
-            Dismissible(
-              direction: DismissDirection.endToStart,
-              background: PppDismissibleBackground(),
-              key: Key('$index'),
-              child: GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTap: () {
-                  lbl.setValueAt(0, !lbl.values[0]);
-                  _repository
-                      .updateSlideDataOf(widget.mvpSlide)
-                      .then((value) => _loadItems(shouldSetState: true));
-                },
-                child: EditableMvpTile(lbl, dividerOffset),
-              ),
-              onDismissed: (_) {
-                widget.mvpSlide.deleteAt(index);
-                _repository
-                    .updateSlideDataOf(widget.mvpSlide)
-                    .then((value) => _loadItems());
-              },
-            ),
-            index < _allItems.length - 1
-                ? Divider(
-                    color: Colors.black12,
-                    height: 1,
-                  )
-                : Container(),
-          ],
-        ),
-      );
-    });
-    return tiles;
   }
 
   void _loadItems({bool shouldSetState = false}) {
@@ -376,9 +398,8 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
 
 class EditableMvpTile extends StatefulWidget {
   final LabeledBooleanList item;
-  final double dividerOffset;
 
-  EditableMvpTile(this.item, this.dividerOffset, {Key key}) : super(key: key);
+  EditableMvpTile(this.item, {Key key}) : super(key: key);
 
   @override
   _EditableMvpTileState createState() => _EditableMvpTileState();
@@ -397,82 +418,75 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final isMustHave = widget.item.values[0];
     return Row(
       children: [
-        Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Icon(PppIcons.ui_reorder),
-        ),
-        Expanded(
-          child: Container(
-            child: widget.item.values[0] == true
-                ? Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: TextField(
-                      decoration: InputDecoration.collapsed(
-                        hintText: 'hintText',
-                        hintStyle: GoogleFonts.roboto(
-                            color: ColorPalette.editableHintColor),
-                      ),
-                      enableSuggestions: false,
-                      autocorrect: false,
-                      textAlign: TextAlign.start,
-                      controller: _textController,
-                      focusNode: _focusNode,
-                      onChanged: (text) => widget.item.label = text,
-                      style: GoogleFonts.roboto(
-                        fontSize: 14.0,
-                        color: ColorPalette.accentColor,
-                      ),
-                    ),
-                  )
-                : Container(),
+        DebugContainer(
+          child: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Icon(PppIcons.ui_reorder),
           ),
         ),
-        widget.item.values[0] == false
-            ? Icon(
-                Icons.arrow_back_ios,
-                size: arrowSize,
-                color: ColorPalette.accentColor,
-              )
-            : HorizontalSpacer(arrowSize),
-        widget.item.values[0] == true
-            ? Icon(
-                Icons.arrow_forward_ios,
-                size: arrowSize,
-                color: ColorPalette.accentColor,
-              )
-            : HorizontalSpacer(arrowSize),
-        Container(
-          width: screenWidth -
-              widget.dividerOffset -
-              kHorizontalContentPadding * 2 -
-              arrowSize,
-          child: widget.item.values[0] == false
-              ? Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: TextField(
-                    decoration: InputDecoration.collapsed(
-                      hintText: 'hintText',
-                      hintStyle: GoogleFonts.roboto(
-                          color: ColorPalette.editableHintColor),
-                    ),
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    textAlign: TextAlign.start,
-                    controller: _textController,
-                    focusNode: _focusNode,
-                    onChanged: (text) => widget.item.label = text,
-                    style: GoogleFonts.roboto(
-                      fontSize: 14.0,
-                      color: ColorPalette.accentColor,
-                    ),
-                  ),
+        Expanded(
+          child: DebugContainer(
+            child: isMustHave ? _buildTextField() : Container(),
+          ),
+        ),
+        DebugContainer(
+          child: !isMustHave
+              ? Icon(
+                  Icons.arrow_back_ios,
+                  size: arrowSize,
+                  color: ColorPalette.accentColor,
                 )
-              : Container(),
+              : HorizontalSpacer(arrowSize),
+        ),
+        DebugContainer(
+          child: isMustHave
+              ? Icon(
+                  Icons.arrow_forward_ios,
+                  size: arrowSize,
+                  color: ColorPalette.accentColor,
+                )
+              : HorizontalSpacer(arrowSize),
+        ),
+        Expanded(
+          child: DebugContainer(
+            child: !isMustHave ? _buildTextField() : Container(),
+          ),
         ),
       ],
+    );
+  }
+
+  Widget _buildTextField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: textPadding,
+      ),
+      child: TextField(
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          isDense: true,
+          hintText: 'hintText',
+          hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: TextAlign.start,
+        controller: _textController,
+        focusNode: _focusNode,
+        onChanged: (text) => widget.item.label = text,
+        style: GoogleFonts.roboto(
+          fontSize: 14.0,
+          color: ColorPalette.accentColor,
+        ),
+      ),
     );
   }
 }
