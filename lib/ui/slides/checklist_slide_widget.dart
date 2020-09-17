@@ -34,7 +34,7 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
+      title: getDefaultName(context),
       iconData: PppIcons.add_slide_checklist,
       onTap: createSlide,
     );
@@ -207,7 +207,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
               ),
             ),
             index < items.length - 1 ? Divider(
-              color: Colors.black12,
+              color: ColorPalette.dividerColor,
               height: 1,
             ) : Container(),
           ],

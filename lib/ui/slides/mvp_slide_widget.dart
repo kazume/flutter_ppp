@@ -42,7 +42,7 @@ class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: I18n.of(context).mvpSlideDefaultName.toUpperCase(),
+      title: getDefaultName(context),
       iconData: PppIcons.add_slide_mvp,
       onTap: createSlide,
     );
