@@ -68,55 +68,61 @@ class ChecklistSlideWidget extends StatelessWidget {
 
     return NameAndContentFrame(
       slide: slide,
-      child: slide.items.isNotEmpty ? ColumnBuilder(
-        itemCount: slide.items.length,
-        itemBuilder: (context, index) {
-          final item = slide.items[index];
-          final style = GoogleFonts.roboto(
-            decoration: item.checked ? TextDecoration.lineThrough : null,
-            color: item.checked
-                ? ColorPalette.oddBackgroundColor
-                : ColorPalette.primaryTextColor,
-          );
-          return Column(
-            children: [
-              ListTile(
-                title: Text(
-                  item.name,
-                  style: style,
+      child: slide.items.isNotEmpty
+          ? ColumnBuilder(
+              itemCount: slide.items.length,
+              itemBuilder: (context, index) {
+                final item = slide.items[index];
+                final style = GoogleFonts.roboto(
+                  decoration: item.checked ? TextDecoration.lineThrough : null,
+                  color: item.checked
+                      ? ColorPalette.oddBackgroundColor
+                      : ColorPalette.primaryTextColor,
+                );
+                return Column(
+                  children: [
+                    ListTile(
+                      title: Text(
+                        item.name,
+                        style: style,
+                      ),
+                      leading: GestureDetector(
+                        child: Icon(
+                          item.checked
+                              ? Icons.check_box
+                              : Icons.check_box_outline_blank,
+                          color: item.checked
+                              ? ColorPalette.oddBackgroundColor
+                              : ColorPalette.primaryTextColor,
+                        ),
+                      ),
+                      onTap: () {
+                        slide.toggleCheckedAt(index);
+                        repo.updateSlideDataOf(slide);
+                      },
+                    ),
+                    index < slide.items.length - 1
+                        ? Divider(
+                            height: 1,
+                            color: Colors.black12,
+                          )
+                        : Container(),
+                  ],
+                );
+              },
+            )
+          : Align(
+              alignment: Alignment.center,
+              child: GestureDetector(
+                // TODO: cleaner alternative to providing BottomBarFrame?
+                onTap: Provider.of<BottomBarFrame>(context).fabAction,
+                child: Icon(
+                  Icons.help,
+                  size: MediaQuery.of(context).size.width / 5,
+                  color: ColorPalette.accentColor,
                 ),
-                leading: GestureDetector(
-                  child: Icon(
-                    item.checked ? Icons.check_box : Icons.check_box_outline_blank,
-                    color: item.checked
-                        ? ColorPalette.oddBackgroundColor
-                        : ColorPalette.primaryTextColor,
-                  ),
-                ),
-                onTap: () {
-                  slide.toggleCheckedAt(index);
-                  repo.updateSlideDataOf(slide);
-                },
               ),
-              index < slide.items.length - 1 ? Divider(
-                height: 1,
-                color: Colors.black12,
-              ) : Container(),
-            ],
-          );
-        },
-      ) : Align(
-        alignment: Alignment.center,
-        child: GestureDetector(
-          // TODO: cleaner alternative to providing BottomBarFrame?
-          onTap: Provider.of<BottomBarFrame>(context).fabAction,
-          child: Icon(
-            Icons.help,
-            size: MediaQuery.of(context).size.width / 5,
-            color: ColorPalette.accentColor,
-          ),
-        ),
-      ),
+            ),
     );
   }
 }
@@ -205,10 +211,12 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
                 key: Key('$index'),
               ),
             ),
-            index < items.length - 1 ? Divider(
-              color: ColorPalette.dividerColor,
-              height: 1,
-            ) : Container(),
+            index < items.length - 1
+                ? Divider(
+                    color: ColorPalette.dividerColor,
+                    height: 1,
+                  )
+                : Container(),
           ],
         ),
       );
@@ -274,10 +282,13 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
       ),
       Expanded(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 0.0),
           child: TextField(
             decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+              contentPadding: EdgeInsets.symmetric(
+                vertical: 16.0,
+                horizontal: 8.0,
+              ),
               border: InputBorder.none,
               focusedBorder: InputBorder.none,
               enabledBorder: InputBorder.none,
