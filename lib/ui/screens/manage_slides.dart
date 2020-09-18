@@ -7,14 +7,20 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
+import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:provider/provider.dart';
 
-class ManageSlidesScreen extends StatelessWidget {
+class ManageSlidesScreen extends StatefulWidget {
   final int briefingId;
 
   ManageSlidesScreen({@required this.briefingId});
 
+  @override
+  _ManageSlidesScreenState createState() => _ManageSlidesScreenState();
+}
+
+class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = Provider.of<Repository>(context);
@@ -27,7 +33,7 @@ class ManageSlidesScreen extends StatelessWidget {
 
   Widget _buildSlideList(Repository repo) {
     return StreamBuilder<List<Slide>>(
-      stream: repo.watchAllSlidesForBriefing(briefingId),
+      stream: repo.watchAllSlidesForBriefing(widget.briefingId),
       builder: (context, snapshot) {
         if (snapshot.hasData && snapshot.data.isEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -44,8 +50,19 @@ class ManageSlidesScreen extends StatelessWidget {
             (index) => Dismissible(
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
-              onDismissed: (_) {
-                repo.deleteSlide(snapshot.data[index]);
+              onDismissed: (_) async {
+                // TODO: I18n
+                final shouldDelete = await PppConfirmationDialog(
+                  title: 'Really delete slide?',
+                  contentText: 'All slide data will be lost.',
+                  negativeButtonText: 'CANCEL',
+                  positiveButtonText: 'DELETE',
+                ).show(context);
+                if (shouldDelete) {
+                  repo.deleteSlide(snapshot.data[index]);
+                } else {setState(() {
+
+                });}
               },
               key: Key('$index'),
               child: GestureDetector(
