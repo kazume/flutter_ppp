@@ -8,7 +8,6 @@ import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:ppp/data/dropbox/dropbox.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
@@ -198,19 +197,19 @@ class CsDebugScreen extends StatelessWidget {
 //              ],
 //            ),
             Divider(),
-            Text('Dropbox'),
-            Wrap(
-              spacing: 2.0,
-              children: <Widget>[
-                OutlineButton(onPressed: _dbInit, child: Text('Init')),
-                OutlineButton(onPressed: _dbConnect, child: Text('Connect')),
-                OutlineButton(
-                    onPressed: () => _dbUpload(repository),
-                    child: Text('Upload')),
-                OutlineButton(onPressed: _dbDownload, child: Text('Download')),
-              ],
-            ),
-            Divider(),
+            // Text('Dropbox'),
+            // Wrap(
+            //   spacing: 2.0,
+            //   children: <Widget>[
+            //     OutlineButton(onPressed: _dbInit, child: Text('Init')),
+            //     OutlineButton(onPressed: _dbConnect, child: Text('Connect')),
+            //     OutlineButton(
+            //         onPressed: () => _dbUpload(repository),
+            //         child: Text('Upload')),
+            //     OutlineButton(onPressed: _dbDownload, child: Text('Download')),
+            //   ],
+            // ),
+            // Divider(),
             Row(
               children: <Widget>[
                 Padding(
@@ -396,43 +395,43 @@ class CsDebugScreen extends StatelessWidget {
     );
   }
 
-  void _dbConnect() {
-    print('DropboxConnect');
-    Dropbox.testLogin();
-  }
-
-  void _dbDownload() {
-    print('DropboxDownload');
-    Dropbox.testDownload();
-  }
-
-  void _dbInit() {
-    print('DropboxInit');
-    Dropbox.initDropbox();
-  }
-
-  void _dbUpload(Repository repository) async {
-    print('DropboxUpload');
-
-    final fileToUpload = await _generateFile(repository);
-
-    final uploadResult = await Dropbox.testUpload(fileToUpload?.path);
-    print('uploadResult = $uploadResult');
-
-//    final tempPath = await getTemporaryDirectory();
-//    final tempFilename = '${tempPath.path}/myTempFile.txt';
-//    final tempFile = File(tempFilename);
-//    tempFile.writeAsStringSync('hello on the other side!');
-//    tempFile.writeAsStringSync('something else', mode: FileMode.append);
-//    final result = await Dropbox.testUpload(tempFile.path);
-//    print('testUpload result = $result');
+//   void _dbConnect() {
+//     print('DropboxConnect');
+//     Dropbox.testLogin();
+//   }
 //
-//    final docPath = await getApplicationDocumentsDirectory();
-//    final databaseFilename = '${docPath.path}/ppp.db';
-//    //print('is DB at $databaseFilename ?');
-//    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
-//    print('dbUpload resulst = $dbUploadResult');
-  }
+//   void _dbDownload() {
+//     print('DropboxDownload');
+//     Dropbox.testDownload();
+//   }
+//
+//   void _dbInit() {
+//     print('DropboxInit');
+//     Dropbox.initDropbox();
+//   }
+//
+//   void _dbUpload(Repository repository) async {
+//     print('DropboxUpload');
+//
+//     final fileToUpload = await _generateFile(repository);
+//
+//     final uploadResult = await Dropbox.testUpload(fileToUpload?.path);
+//     print('uploadResult = $uploadResult');
+//
+// //    final tempPath = await getTemporaryDirectory();
+// //    final tempFilename = '${tempPath.path}/myTempFile.txt';
+// //    final tempFile = File(tempFilename);
+// //    tempFile.writeAsStringSync('hello on the other side!');
+// //    tempFile.writeAsStringSync('something else', mode: FileMode.append);
+// //    final result = await Dropbox.testUpload(tempFile.path);
+// //    print('testUpload result = $result');
+// //
+// //    final docPath = await getApplicationDocumentsDirectory();
+// //    final databaseFilename = '${docPath.path}/ppp.db';
+// //    //print('is DB at $databaseFilename ?');
+// //    final dbUploadResult = await Dropbox.testUpload(databaseFilename);
+// //    print('dbUpload resulst = $dbUploadResult');
+//   }
 
   Future<File> _generateFile(Repository repository) async {
     final allBriefings = await repository.allBriefings();
