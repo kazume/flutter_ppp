@@ -6,6 +6,7 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/system_ui_overlay_specifications.dart';
 import 'package:ppp/ui/screens/home.dart';
+import 'package:ppp/ui/screens/simple_message.dart';
 
 class PppApp extends StatefulWidget {
   @override
@@ -77,6 +78,10 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
     openUrlEvents.receiveBroadcastStream().listen((event) {
       final String theUrl = event;
       print('received URL: "$theUrl"');
+      //TODO: this reaction to an incoming file needs to be put in the right place
+      // for any UI interaction. will need some help for thet from [ez] :>
+      Navigator.push(context,
+          MaterialPageRoute(builder: (_) => SimpleMessageScreen(theUrl)));
     }, onError: (error) {
       print('error from the UrlEvent: $error');
     }, onDone: () => print('UrlEvent Channel is DONE.'));
