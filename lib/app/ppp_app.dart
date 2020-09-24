@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/ui/colors.dart';
@@ -17,6 +18,9 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
     systemNavigationBarColor: Colors.black,
     systemNavigationBarIconBrightness: Brightness.light,
   );
+
+  static final openUrlEventChannelName = 'com.widgetworkshop.ppp/openUrlEvents';
+  final openUrlEvents = EventChannel(openUrlEventChannelName);
 
   @override
   Widget build(BuildContext context) {
@@ -69,5 +73,12 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    openUrlEvents.receiveBroadcastStream().listen((event) {
+      final String theUrl = event;
+      print('received URL: "$theUrl"');
+    }, onError: (error) {
+      print('error from the UrlEvent: $error');
+    }, onDone: () => print('UrlEvent Channel is DONE.'));
   }
 }
