@@ -205,7 +205,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
               },
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
-              key: Key('$index'),
+              key: UniqueKey(),
               child: EditableChecklistTile(
                 lbl,
                 key: Key('$index'),

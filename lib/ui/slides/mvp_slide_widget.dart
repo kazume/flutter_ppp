@@ -211,11 +211,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   final _allItems = List<LabeledBooleanList>();
 
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _repository = Provider.of<Repository>(context);
@@ -318,7 +313,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       key: Key('$index'),
       children: [
         Dismissible(
-          key: Key('$index'),
+          key: UniqueKey(),
           direction: DismissDirection.endToStart,
           background: PppDismissibleBackground(),
           child: GestureDetector(
