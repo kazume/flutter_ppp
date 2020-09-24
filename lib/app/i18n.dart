@@ -107,9 +107,13 @@ class I18n {
 
   String get manageSlidesHint => _getText("manageSlidesHint");
 
-  String get mpvSlideDefaultName => _getText("mpvSlideDefaultName");
+  String get mvpSlideDefaultName => _getText("mvpSlideDefaultName");
 
-  String get mpvSlideEditHint => _getText("mpvSlideEditHint");
+  String get mvpSlideEditHint => _getText("mvpSlideEditHint");
+
+  String get mvpSlideMustHaveLabel => _getText("mvpSlideMustHaveLabel");
+
+  String get mvpSlideNiceToHaveLabel => _getText("mvpSlideNiceToHaveLabel");
 
   String get noSlidesSubtitle => _getText("noSlidesSubtitle");
 
@@ -180,8 +184,10 @@ class I18n {
     "keyboardDoneButtonText": "Done",
     "manageSlides": "Manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
-    "mpvSlideDefaultName": "MVP",
-    "mpvSlideEditHint": "missing",
+    "mvpSlideDefaultName": "MVP",
+    "mvpSlideEditHint": "missing",
+    "mvpSlideMustHaveLabel": "must-have",
+    "mvpSlideNiceToHaveLabel": "nice-to-have",
     "noSlidesSubtitle": "No slides",
     "personasSlideDefaultName": "Personas",
     "personasSlideEditHint": "tap & type, swipe to delete",
@@ -243,8 +249,10 @@ class I18n {
     "keyboardDoneButtonText": "Fertig",
     "manageSlides": "Slides verwalten",
     "manageSlidesHint": "drag to reorder, swipe to delete auf Deutsch",
-    "mpvSlideDefaultName": "MVP",
-    "mpvSlideEditHint": "missing auf deutsch",
+    "mvpSlideDefaultName": "MVP",
+    "mvpSlideEditHint": "missing auf deutsch",
+    "mvpSlideMustHaveLabel": "unbedingt",
+    "mvpSlideNiceToHaveLabel": "eh nett",
     "noSlidesSubtitle": "Keine Slides",
     "personasSlideDefaultName": "Personas",
     "personasSlideEditHint": "tap & type, swipe to delete auf deutch",

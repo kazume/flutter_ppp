@@ -36,7 +36,7 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: I18n.of(context).funnelSlideDefaultName.toUpperCase(),
+      title: getDefaultName(context),
       iconData: PppIcons.add_slide_conversion,
       onTap: createSlide,
     );

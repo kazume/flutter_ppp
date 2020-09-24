@@ -48,6 +48,11 @@ class EntryTable extends StatefulWidget {
 
   bool get isSeriesHeaderEditable => onRenameSeries != null;
 
+  bool get isNumberOfSeriesEditable {
+    assert((onAddSeries == null) == (onRemoveSeries == null));
+    return onAddSeries != null;
+  }
+
   @override
   _EntryTableState createState() => _EntryTableState();
 }
@@ -61,7 +66,9 @@ class _EntryTableState extends State<EntryTable> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _buildAddSeriesButtons(),
+        widget.isNumberOfSeriesEditable
+            ? _buildAddSeriesButtons()
+            : Container(),
         Stack(
           children: [
             _buildColumnSeparators(),
@@ -510,31 +517,35 @@ class _EntryRowState extends State<EntryRow> {
   Widget _buildLabel() {
     return Flexible(
       flex: widget.entryTableConfig.firstColumnFlex,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12.0),
-        child: TextField(
-          enabled: !widget.isHeader,
-          decoration: InputDecoration.collapsed(
-            hintText: widget.xLabelHint,
-            hintStyle: TextStyle(
-              color: ColorPalette.editableHintColor,
-            ),
+      child: TextField(
+        enabled: !widget.isHeader,
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          isDense: true,
+          hintText: widget.xLabelHint,
+          hintStyle: TextStyle(
+            color: ColorPalette.editableHintColor,
           ),
-          enableSuggestions: false,
-          autocorrect: false,
-          textAlign: widget.entryTableConfig.alignFirstColumnLeft
-              ? TextAlign.start
-              : TextAlign.center,
-          controller: labelController,
-          focusNode: labelFN,
-          onChanged: (text) => widget.row.label = text,
-          style: GoogleFonts.roboto(
-            fontSize: 14.0,
-            fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
-            color: widget.isHeader
-                ? ColorPalette.primaryTextColor
-                : ColorPalette.accentColor,
-          ),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: widget.entryTableConfig.alignFirstColumnLeft
+            ? TextAlign.start
+            : TextAlign.center,
+        controller: labelController,
+        focusNode: labelFN,
+        onChanged: (text) => widget.row.label = text,
+        style: GoogleFonts.roboto(
+          fontSize: 14.0,
+          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+          color: widget.isHeader
+              ? ColorPalette.primaryTextColor
+              : ColorPalette.accentColor,
         ),
       ),
     );
@@ -550,7 +561,14 @@ class _EntryRowState extends State<EntryRow> {
                 decimal: true,
                 signed: true,
               ),
-        decoration: InputDecoration.collapsed(
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          isDense: true,
           hintText:
               widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
           hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),

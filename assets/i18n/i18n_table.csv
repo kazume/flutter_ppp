@@ -46,8 +46,10 @@ imagesSlideEditHint,"arrange, tap to type, swipe to delete","arrange, tap to typ
 keyboardDoneButtonText,Done,Fertig
 manageSlides,Manage slides,Slides verwalten
 manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
-mpvSlideDefaultName,MVP,MVP
-mpvSlideEditHint,missing,missing auf deutsch
+mvpSlideDefaultName,MVP,MVP
+mvpSlideEditHint,missing,missing auf deutsch
+mvpSlideMustHaveLabel,must-have,unbedingt
+mvpSlideNiceToHaveLabel,nice-to-have,eh nett
 noSlidesSubtitle,No slides,Keine Slides
 personasSlideDefaultName,Personas,Personas
 personasSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutch"

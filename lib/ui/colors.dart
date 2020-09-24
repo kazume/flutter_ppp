@@ -10,6 +10,7 @@ class ColorPalette {
   static const accentColor = Color(0xFFD95B23);
   static const dismissibleBackgroundColor = Color(0xFFA40000);
   static Color editableHintColor = accentColor.withOpacity(0.6);
+  static const dividerColor = Colors.black26;
 
   // bottom bar colors
   static const primaryBottomBarColor = Color(0xFFFFFFFF);
@@ -27,6 +28,10 @@ class ColorPalette {
   static const screenBackgroundColor = Color(0xFFF1F0EE);
   static const oddBackgroundColor = Color(0xFFD3C5B5);
   static const evenBackgroundColor = Color(0xFFEEEAE4);
+
+  // mvp colors
+  static const oddItemColor = Color(0xFFA0A09E);
+  static const evenItemColor = Color(0xFF2E2B2C);
 
   // chart color palette
   static const cheatSheet1 = Color(0xFFFD9937);

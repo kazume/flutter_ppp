@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ppp/data/model/slides/personas_slide.dart';
 
 /// Abstract class containing a String label and List of T.
 /// The ChangeNotifier allows you to attach listeners and get notified when
@@ -88,4 +89,11 @@ class LabeledBooleanList extends LabeledValueList<bool> {
     String label = 'label',
     List<bool> booleans,
   }) : super(label, booleans);
+}
+
+class LabeledPersonaList extends LabeledValueList<Persona> {
+  LabeledPersonaList({
+    String label = 'label',
+    List<Persona> personas,
+  }) : super(label, personas);
 }

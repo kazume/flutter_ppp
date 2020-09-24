@@ -291,20 +291,20 @@ class CsDebugScreen extends StatelessWidget {
               ],
             ),
             Divider(),
-            if (showMeThePersonaIcons)
-              Wrap(
-                children: allPersonas
-                    .map((p) => Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Icon(
-                            p,
-                            size: 20.0,
-                            color: ColorPalette.primaryTextColor,
-                          ),
-                        ))
-                    .toList(),
-              ),
-            if (showMeThePersonaIcons) Divider(),
+            // if (showMeThePersonaIcons)
+            //   Wrap(
+            //     children: allPersonas
+            //         .map((p) => Padding(
+            //               padding: const EdgeInsets.all(8.0),
+            //               child: Icon(
+            //                 p,
+            //                 size: 20.0,
+            //                 color: ColorPalette.primaryTextColor,
+            //               ),
+            //             ))
+            //         .toList(),
+            //   ),
+            //if (showMeThePersonaIcons) Divider(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Wrap(

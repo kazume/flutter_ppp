@@ -7,10 +7,9 @@ import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
-import 'package:ppp/ui/common/dotted_horizontal_line.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
-import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -35,7 +34,7 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: I18n.of(context).checklistSlideDefaultName.toUpperCase(),
+      title: getDefaultName(context),
       iconData: PppIcons.add_slide_checklist,
       onTap: createSlide,
     );
@@ -69,43 +68,61 @@ class ChecklistSlideWidget extends StatelessWidget {
 
     return NameAndContentFrame(
       slide: slide,
-      child: ColumnBuilder(
-        itemCount: slide.items.length,
-        itemBuilder: (context, index) {
-          final item = slide.items[index];
-          final style = GoogleFonts.roboto(
-            decoration: item.checked ? TextDecoration.lineThrough : null,
-            color: item.checked
-                ? ColorPalette.oddBackgroundColor
-                : ColorPalette.primaryTextColor,
-          );
-          return Column(
-            children: [
-              ListTile(
-                title: Text(
-                  item.name,
-                  style: style,
+      child: slide.items.isNotEmpty
+          ? ColumnBuilder(
+              itemCount: slide.items.length,
+              itemBuilder: (context, index) {
+                final item = slide.items[index];
+                final style = GoogleFonts.roboto(
+                  decoration: item.checked ? TextDecoration.lineThrough : null,
+                  color: item.checked
+                      ? ColorPalette.oddBackgroundColor
+                      : ColorPalette.primaryTextColor,
+                );
+                return Column(
+                  children: [
+                    ListTile(
+                      title: Text(
+                        item.name,
+                        style: style,
+                      ),
+                      leading: GestureDetector(
+                        child: Icon(
+                          item.checked
+                              ? Icons.check_box
+                              : Icons.check_box_outline_blank,
+                          color: item.checked
+                              ? ColorPalette.oddBackgroundColor
+                              : ColorPalette.primaryTextColor,
+                        ),
+                      ),
+                      onTap: () {
+                        slide.toggleCheckedAt(index);
+                        repo.updateSlideDataOf(slide);
+                      },
+                    ),
+                    index < slide.items.length - 1
+                        ? Divider(
+                            height: 1,
+                            color: Colors.black12,
+                          )
+                        : Container(),
+                  ],
+                );
+              },
+            )
+          : Align(
+              alignment: Alignment.center,
+              child: GestureDetector(
+                // TODO: cleaner alternative to providing BottomBarFrame?
+                onTap: Provider.of<BottomBarFrame>(context).fabAction,
+                child: Icon(
+                  Icons.help,
+                  size: MediaQuery.of(context).size.width / 5,
+                  color: ColorPalette.accentColor,
                 ),
-                leading: GestureDetector(
-                  child: Icon(
-                    item.checked ? Icons.check_box : Icons.check_box_outline_blank,
-                    color: item.checked
-                        ? ColorPalette.oddBackgroundColor
-                        : ColorPalette.primaryTextColor,
-                  ),
-                ),
-                onTap: () {
-                  slide.toggleCheckedAt(index);
-                  repo.updateSlideDataOf(slide);
-                },
               ),
-              index < slide.items.length - 1 ? DottedHorizontalLine(
-                color: Colors.black12,
-              ) : Container(),
-            ],
-          );
-        },
-      ),
+            ),
     );
   }
 }
@@ -140,32 +157,34 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.checklistSlide,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          VerticalSpacer(16.0),
-          IconButton(
-            icon: Icon(
-              PppIcons.ui_row_add,
-              color: ColorPalette.accentColor,
+      child: Container(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            IconButton(
+              icon: Icon(
+                PppIcons.ui_row_add,
+                color: ColorPalette.accentColor,
+              ),
+              onPressed: () => _addItem(),
             ),
-            onPressed: () => _addItem(),
-          ),
-          // TODO: use ReorderableListview when they fix it
-          // https://github.com/flutter/flutter/issues/25789
-          ReorderableColumn(
-            scrollController: ScrollController(),
-            onReorder: (int oldIndex, int newIndex) {
-              widget.checklistSlide.move(
-                  oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex);
-              _repository.updateSlideDataOf(widget.checklistSlide);
-              setState(() {
-                _loadItems();
-              });
-            },
-            children: _buildTiles(),
-          ),
-        ],
+            // TODO: use ReorderableListview when they fix it
+            // https://github.com/flutter/flutter/issues/25789
+            ReorderableColumn(
+              scrollController: ScrollController(),
+              onReorder: (int oldIndex, int newIndex) {
+                widget.checklistSlide.move(
+                    oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex);
+                _repository.updateSlideDataOf(widget.checklistSlide);
+                setState(() {
+                  _loadItems();
+                });
+              },
+              children: _buildTiles(),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -180,20 +199,24 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             Dismissible(
               onDismissed: (_) {
                 widget.checklistSlide.removeAt(index);
+                _repository.updateSlideDataOf(widget.checklistSlide);
                 _loadItems();
                 setState(() {});
               },
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
-              key: Key('$index'),
+              key: UniqueKey(),
               child: EditableChecklistTile(
                 lbl,
                 key: Key('$index'),
               ),
             ),
-            index < items.length - 1 ? DottedHorizontalLine(
-              color: Colors.black12,
-            ) : Container(),
+            index < items.length - 1
+                ? Divider(
+                    color: ColorPalette.dividerColor,
+                    height: 1,
+                  )
+                : Container(),
           ],
         ),
       );
@@ -259,9 +282,19 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
       ),
       Expanded(
         child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 0.0),
           child: TextField(
-            decoration: InputDecoration.collapsed(
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(
+                vertical: 16.0,
+                horizontal: 8.0,
+              ),
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              isDense: true,
               hintText: 'hintText',
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
@@ -277,6 +310,10 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             style: GoogleFonts.roboto(
               fontSize: 14.0,
               color: ColorPalette.accentColor,
+              // TODO: discuss whether we want this
+              decoration: widget.item.values[0] == true
+                  ? TextDecoration.lineThrough
+                  : null,
             ),
           ),
         ),

@@ -67,8 +67,15 @@ class _EditableNameAndContentFrameState
                   newText,
                 ),
               ),
-              widget.child ?? Container(),
               VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              widget.child != null
+                  ? Column(
+                children: [
+                  widget.child,
+                  VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+                ],
+              )
+                  : Container(),
               TextField(
                 decoration: InputDecoration.collapsed(
                   hintText: I18n.of(context).defaultSlideContent,
