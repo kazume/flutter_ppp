@@ -9,6 +9,7 @@ import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
@@ -26,7 +27,10 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for ChartSlide not yet implemented');
+    return Scaffold(
+      appBar: PppAppBar(),
+      body: ErrorContainer('InfoWidget for ChartSlide not yet implemented'),
+    );
   }
 
   @override

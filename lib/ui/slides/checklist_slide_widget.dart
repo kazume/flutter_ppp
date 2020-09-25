@@ -11,6 +11,7 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -28,8 +29,12 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildInfoWidget(BuildContext context) =>
-      ErrorContainer('Checklist Info not yet implemented');
+  Widget buildInfoWidget(BuildContext context) {
+    return Scaffold(
+      appBar: PppAppBar(),
+      body: ErrorContainer('Checklist Info not yet implemented'),
+    );
+  }
 
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {

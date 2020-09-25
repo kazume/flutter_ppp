@@ -9,6 +9,7 @@ import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
@@ -26,7 +27,10 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for DonutSlide not yet implemented');
+    return Scaffold(
+      appBar: PppAppBar(),
+      body: ErrorContainer('InfoWidget for DonutSlide not yet implemented'),
+    );
   }
 
   @override
@@ -64,45 +68,47 @@ class DonutSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: slide.slices.isNotEmpty ? AspectRatio(
-        aspectRatio: 1.5,
-        child: SfCircularChart(
-          series: [
-            DoughnutSeries(
-              dataSource: slide.slices,
-              xValueMapper: (data, _) => (data.name.length > 11)
-                  ? '${data.name.substring(0, 10)}…'
-                  : data.name,
-              yValueMapper: (data, _) => data.value,
-              pointColorMapper: (data, index) =>
-              (index < ColorPalette.chartColors.length)
-                  ? ColorPalette.chartColors[index]
-                  : ColorPalette.accentColor,
+      child: slide.slices.isNotEmpty
+          ? AspectRatio(
+              aspectRatio: 1.5,
+              child: SfCircularChart(
+                series: [
+                  DoughnutSeries(
+                    dataSource: slide.slices,
+                    xValueMapper: (data, _) => (data.name.length > 11)
+                        ? '${data.name.substring(0, 10)}…'
+                        : data.name,
+                    yValueMapper: (data, _) => data.value,
+                    pointColorMapper: (data, index) =>
+                        (index < ColorPalette.chartColors.length)
+                            ? ColorPalette.chartColors[index]
+                            : ColorPalette.accentColor,
+                  ),
+                ],
+                tooltipBehavior: TooltipBehavior(
+                  enable: true,
+                  //format: 'point.y series.name',
+                ),
+                legend: Legend(
+                  isVisible: true,
+                  itemPadding: 7.0,
+                  position: LegendPosition.right,
+                  overflowMode: LegendItemOverflowMode.wrap,
+                ),
+              ),
+            )
+          : Align(
+              alignment: Alignment.center,
+              child: GestureDetector(
+                // TODO: cleaner alternative to providing BottomBarFrame?
+                onTap: Provider.of<BottomBarFrame>(context).fabAction,
+                child: Icon(
+                  Icons.help,
+                  size: MediaQuery.of(context).size.width / 5,
+                  color: ColorPalette.accentColor,
+                ),
+              ),
             ),
-          ],
-          tooltipBehavior: TooltipBehavior(
-            enable: true,
-            //format: 'point.y series.name',
-          ),
-          legend: Legend(
-            isVisible: true,
-            itemPadding: 7.0,
-            position: LegendPosition.right,
-            overflowMode: LegendItemOverflowMode.wrap,
-          ),
-        ),
-      ) : Align(
-        alignment: Alignment.center,
-        child: GestureDetector(
-          // TODO: cleaner alternative to providing BottomBarFrame?
-          onTap: Provider.of<BottomBarFrame>(context).fabAction,
-          child: Icon(
-            Icons.help,
-            size: MediaQuery.of(context).size.width / 5,
-            color: ColorPalette.accentColor,
-          ),
-        ),
-      ),
     );
   }
 }

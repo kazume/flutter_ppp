@@ -5,6 +5,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 
@@ -18,7 +19,10 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for TextSlide not yet implemented');
+    return Scaffold(
+      appBar: PppAppBar(),
+      body: ErrorContainer('InfoWidget for type Text not yet implemented'),
+    );
   }
 
   @override

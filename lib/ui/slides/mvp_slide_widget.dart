@@ -14,6 +14,7 @@ import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -36,7 +37,10 @@ class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   Widget buildInfoWidget(BuildContext context) {
-    return ErrorContainer();
+    return Scaffold(
+      appBar: PppAppBar(),
+      body: ErrorContainer('InfoWidget for type MvpSlide not yet implemented'),
+    );
   }
 
   @override

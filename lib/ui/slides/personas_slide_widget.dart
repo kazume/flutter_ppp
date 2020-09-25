@@ -14,6 +14,7 @@ import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -34,7 +35,10 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for PersonasSlide not yet implemented');
+    return Scaffold(
+      appBar: PppAppBar(),
+      body: ErrorContainer('InfoWidget for PersonasSlide not yet implemented'),
+    );
   }
 
   @override
@@ -84,68 +88,72 @@ class PersonasSlideWidget extends StatelessWidget {
       ),
       child: NameAndContentFrame(
         slide: personasSlide,
-        child: personasSlide.personas.isNotEmpty ? ColumnBuilder(
-          itemCount: personasSlide.personas.length,
-          itemBuilder: (context, index) {
-            final persona = personasSlide.personas[index];
-            return Column(
-              children: [
-                ExpansionTile(
-                  key: ValueKey(persona.getId()),
-                  title: Text(
-                    persona.name,
-                    style: GoogleFonts.oswald(
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  tilePadding: EdgeInsets.all(0.0),
-                  leading: Container(
-                    width: 60.0,
-                    height: 60.0,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: ColorPalette.primaryScaffoldBackgroundColor),
-                    child: Icon(
-                      IconData(
-                        persona.avatarCodePoint,
-                        fontFamily: PppIcons.kPppIconsFontFamily,
-                      ),
-                      size: 40.0,
-                    ),
-                  ),
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
-                      child: Text(
-                        persona.story,
-                        style: GoogleFonts.roboto(
-                          fontSize: 14.0,
+        child: personasSlide.personas.isNotEmpty
+            ? ColumnBuilder(
+                itemCount: personasSlide.personas.length,
+                itemBuilder: (context, index) {
+                  final persona = personasSlide.personas[index];
+                  return Column(
+                    children: [
+                      ExpansionTile(
+                        key: ValueKey(persona.getId()),
+                        title: Text(
+                          persona.name,
+                          style: GoogleFonts.oswald(
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
+                        tilePadding: EdgeInsets.all(0.0),
+                        leading: Container(
+                          width: 60.0,
+                          height: 60.0,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color:
+                                  ColorPalette.primaryScaffoldBackgroundColor),
+                          child: Icon(
+                            IconData(
+                              persona.avatarCodePoint,
+                              fontFamily: PppIcons.kPppIconsFontFamily,
+                            ),
+                            size: 40.0,
+                          ),
+                        ),
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
+                            child: Text(
+                              persona.story,
+                              style: GoogleFonts.roboto(
+                                fontSize: 14.0,
+                              ),
+                            ),
+                          ),
+                        ],
+                        expandedAlignment: Alignment.centerLeft,
+                        // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
+                        childrenPadding:
+                            EdgeInsets.only(left: avatarSize + 20.0),
                       ),
-                    ),
-                  ],
-                  expandedAlignment: Alignment.centerLeft,
-                  // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
-                  childrenPadding: EdgeInsets.only(left: avatarSize + 20.0),
+                      index < personasSlide.personas.length - 1
+                          ? Divider(color: ColorPalette.dividerColor)
+                          : Container(),
+                    ],
+                  );
+                },
+              )
+            : Align(
+                alignment: Alignment.center,
+                child: GestureDetector(
+                  // TODO: cleaner alternative to providing BottomBarFrame?
+                  onTap: Provider.of<BottomBarFrame>(context).fabAction,
+                  child: Icon(
+                    Icons.help,
+                    size: MediaQuery.of(context).size.width / 5,
+                    color: ColorPalette.accentColor,
+                  ),
                 ),
-                index < personasSlide.personas.length - 1
-                    ? Divider(color: ColorPalette.dividerColor)
-                    : Container(),
-              ],
-            );
-          },
-        ) : Align(
-        alignment: Alignment.center,
-        child: GestureDetector(
-          // TODO: cleaner alternative to providing BottomBarFrame?
-          onTap: Provider.of<BottomBarFrame>(context).fabAction,
-          child: Icon(
-            Icons.help,
-            size: MediaQuery.of(context).size.width / 5,
-            color: ColorPalette.accentColor,
-          ),
-        ),
-      ),
+              ),
       ),
     );
   }
