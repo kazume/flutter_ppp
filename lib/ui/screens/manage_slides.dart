@@ -6,8 +6,8 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
-import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:provider/provider.dart';
 
@@ -51,18 +51,15 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
               onDismissed: (_) async {
-                // TODO: I18n
-                final shouldDelete = await PppConfirmationDialog(
-                  title: 'Really delete slide?',
-                  contentText: 'All slide data will be lost.',
-                  negativeButtonText: 'CANCEL',
-                  positiveButtonText: 'DELETE',
-                ).show(context);
+                bool shouldDelete = true;
+                final bbf = Provider.of<BottomBarFrame>(context);
+                // TODO: add SnackBar? Problem: SnackBar is only shown very
+                // shortly when automatically going back
                 if (shouldDelete) {
                   repo.deleteSlide(snapshot.data[index]);
-                } else {setState(() {
-
-                });}
+                } else {
+                  setState(() {});
+                }
               },
               key: Key('$index'),
               child: GestureDetector(
