@@ -1,9 +1,6 @@
 PODS:
   - device_info (0.0.1):
     - Flutter
-  - dropbox_client (0.5.1):
-    - Flutter
-    - ObjectiveDropboxOfficial
   - Flutter (1.0.0)
   - flutter_archive (0.0.1):
     - Flutter
@@ -15,7 +12,6 @@ PODS:
   - keyboard_visibility (0.5.0):
     - Flutter
     - Reachability
-  - ObjectiveDropboxOfficial (4.0.0)
   - open_file (0.0.1):
     - Flutter
   - package_info (0.0.1):
@@ -23,8 +19,6 @@ PODS:
   - path_provider (0.0.1):
     - Flutter
   - Reachability (3.2)
-  - receive_sharing_intent (0.0.1):
-    - Flutter
   - shared_preferences (0.0.1):
     - Flutter
   - url_launcher (0.0.1):
@@ -33,7 +27,6 @@ PODS:
 
 DEPENDENCIES:
   - device_info (from `.symlinks/plugins/device_info/ios`)
-  - dropbox_client (from `.symlinks/plugins/dropbox_client/ios`)
   - Flutter (from `Flutter`)
   - flutter_archive (from `.symlinks/plugins/flutter_archive/ios`)
   - flutter_mailer (from `.symlinks/plugins/flutter_mailer/ios`)
@@ -42,21 +35,17 @@ DEPENDENCIES:
   - open_file (from `.symlinks/plugins/open_file/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
-  - receive_sharing_intent (from `.symlinks/plugins/receive_sharing_intent/ios`)
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
 
 SPEC REPOS:
   trunk:
-    - ObjectiveDropboxOfficial
     - Reachability
     - ZIPFoundation
 
 EXTERNAL SOURCES:
   device_info:
     :path: ".symlinks/plugins/device_info/ios"
-  dropbox_client:
-    :path: ".symlinks/plugins/dropbox_client/ios"
   Flutter:
     :path: Flutter
   flutter_archive:
@@ -73,8 +62,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/package_info/ios"
   path_provider:
     :path: ".symlinks/plugins/path_provider/ios"
-  receive_sharing_intent:
-    :path: ".symlinks/plugins/receive_sharing_intent/ios"
   shared_preferences:
     :path: ".symlinks/plugins/shared_preferences/ios"
   url_launcher:
@@ -82,18 +69,15 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
-  dropbox_client: 584b57a73066f88ed26bdd5a31ea98b2c8f40871
   Flutter: 0e3d915762c693b495b44d77113d4970485de6ec
   flutter_archive: 47fe3c4d4c74c5fb58196c44d5e6369b37acd1dd
   flutter_mailer: 2ef5a67087bc8c6c4cefd04a178bf1ae2c94cd83
   image_picker: 9c3312491f862b28d21ecd8fdf0ee14e601b3f09
   keyboard_visibility: 96a24de806fe6823c3ad956c01ba2ec6d056616f
-  ObjectiveDropboxOfficial: 4482e13f7494132a9b6c700755189b1b70d9629e
   open_file: 02eb5cb6b21264bd3a696876f5afbfb7ca4f4b7d
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   path_provider: abfe2b5c733d04e238b0d8691db0cfd63a27a93c
   Reachability: 33e18b67625424e47b6cde6d202dce689ad7af96
-  receive_sharing_intent: c0d87310754e74c0f9542947e7cbdf3a0335a3b1
   shared_preferences: af6bfa751691cdc24be3045c43ec037377ada40d
   url_launcher: 6fef411d543ceb26efce54b05a0a40bfd74cbbef
   ZIPFoundation: b1f0de4eed33e74a676f76e12559ab6b75990197

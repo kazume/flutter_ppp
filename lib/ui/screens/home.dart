@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -22,6 +24,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   HomeScreenBloc _overviewBloc;
+
+  StreamSubscription _intentDataStreamSubscription;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _overviewBloc.dispose();
+    _intentDataStreamSubscription?.cancel();
     super.dispose();
   }
 

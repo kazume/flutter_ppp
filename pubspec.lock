@@ -211,13 +211,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.4.2+4"
-  dropbox_client:
-    dependency: "direct main"
-    description:
-      name: dropbox_client
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "0.7.1"
   fake_async:
     dependency: transitive
     description:
@@ -644,13 +637,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "3.0.0"
-  receive_sharing_intent:
-    dependency: "direct main"
-    description:
-      name: receive_sharing_intent
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "1.4.0+2"
   reorderables:
     dependency: "direct main"
     description:
