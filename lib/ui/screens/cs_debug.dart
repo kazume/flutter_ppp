@@ -274,11 +274,17 @@ class CsDebugScreen extends StatelessWidget {
                             null);
                         print('added $slide');
                         if (slide is PersonasSlide) {
-                          slide.addPersona(1, 'Ivan the Ignorant',
-                              'He never listens to anyone. Doesn\'t take advice. Thinks he knows everything he needs, and does not need anything else.');
                           slide.addPersona(
-                              2, 'Beate the Bitch', 'Her name says it all....');
-                          slide.addPersona(6, 'Simon the Silent', '🤐');
+                            Persona(1, 'Ivan the Ignorant',
+                                'He never listens to anyone. Doesn\'t take advice. Thinks he knows everything he needs, and does not need anything else.'),
+                          );
+                          slide.addPersona(
+                            Persona(2, 'Beate the Bitch',
+                                'Her name says it all....'),
+                          );
+                          slide.addPersona(
+                            Persona(6, 'Simon the Silent', '🤐'),
+                          );
                           repository.updateSlideDataOf(slide);
                         }
                       }
@@ -839,11 +845,13 @@ class SfChartData {
   final String x;
   final double y;
   final Color color;
+
   SfChartData(this.x, this.y, [this.color]);
 }
 
 class _CsDebugScreen2State extends State<CsDebugScreen2> {
   File _image;
+
 //  Directory _thisTempDirectory;
   final imagePicker = ImagePicker();
 

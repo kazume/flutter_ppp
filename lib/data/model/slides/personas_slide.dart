@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
 
+// TODO: can we have a unique id for each Persona in the DB?
 class Persona {
   final int avatarCodePoint;
   final String name;
@@ -25,9 +26,9 @@ class PersonasSlide extends Slide {
           .map((e) => Persona(e.marker, e.header, e.content))
           .toList();
 
-  void addPersona(int avatarIndex, String name, String story) {
-    data.addTableRow(name, story);
-    data.tableRows.last.marker = avatarIndex;
+  void addPersona(Persona persona) {
+    data.addTableRow(persona.name, persona.story);
+    data.tableRows.last.marker = persona.avatarCodePoint;
   }
 
   void changeStoryAt(int index, String story) =>
