@@ -22,23 +22,28 @@ class SummaryWidget extends StatelessWidget {
         color: ColorPalette.evenBackgroundColor,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 26.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                title?.toUpperCase() ?? 'title is null',
-                style: GoogleFonts.oswald(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.w500,
-                ),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: FittedBox(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title?.toUpperCase() ?? 'title is null',
+                    style: GoogleFonts.oswald(
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  VerticalSpacer(30.0),
+                  Icon(
+                    iconData,
+                    color: ColorPalette.accentColor,
+                    size: 54.0,
+                  )
+                ],
               ),
-              VerticalSpacer(30.0),
-              Icon(
-                iconData,
-                color: ColorPalette.accentColor,
-                size: 54.0,
-              )
-            ],
+            ),
           ),
         ),
       ),
