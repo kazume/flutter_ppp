@@ -12,6 +12,7 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
@@ -83,7 +84,7 @@ class PersonasSlideWidget extends StatelessWidget {
       ),
       child: NameAndContentFrame(
         slide: personasSlide,
-        child: ColumnBuilder(
+        child: personasSlide.personas.isNotEmpty ? ColumnBuilder(
           itemCount: personasSlide.personas.length,
           itemBuilder: (context, index) {
             final persona = personasSlide.personas[index];
@@ -133,7 +134,18 @@ class PersonasSlideWidget extends StatelessWidget {
               ],
             );
           },
+        ) : Align(
+        alignment: Alignment.center,
+        child: GestureDetector(
+          // TODO: cleaner alternative to providing BottomBarFrame?
+          onTap: Provider.of<BottomBarFrame>(context).fabAction,
+          child: Icon(
+            Icons.help,
+            size: MediaQuery.of(context).size.width / 5,
+            color: ColorPalette.accentColor,
+          ),
         ),
+      ),
       ),
     );
   }
