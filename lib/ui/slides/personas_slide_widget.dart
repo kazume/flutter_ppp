@@ -34,7 +34,7 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildInfoWidget(BuildContext context) {
     // TODO: implement buildInfoWidget
-    throw UnimplementedError();
+    return ErrorContainer('InfoWidget for PersonasSlide not yet implemented');
   }
 
   @override

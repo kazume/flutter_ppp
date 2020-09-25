@@ -4,6 +4,7 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/slide_screen_header.dart';
@@ -52,7 +53,14 @@ class EditSlideScreen extends StatelessWidget {
       bottomAppBar: PppBottomAppBar.colored(
         rightBottomBarIconButton: IconButton(
           icon: Icon(Icons.help),
-          onPressed: () {},
+          onPressed: () => Navigator.of(context).push(
+            FadingRoute(
+              widget: SlideWidgetFactory.getInfoWidgetFor(
+                context: context,
+                type: slide.type,
+              ),
+            ),
+          ),
         ),
       ),
     );
