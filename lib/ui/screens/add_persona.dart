@@ -98,6 +98,9 @@ class AddPersonaScreen extends StatelessWidget {
     double iconSize,
   ) {
     return AvatarIconButton(
+      buttonSize: iconSize,
+      fitIcon: true,
+      iconPadding: 24.0,
       iconData: iconData,
       iconSize: iconSize,
       onPressed: () => Navigator.of(context).pop(iconData),

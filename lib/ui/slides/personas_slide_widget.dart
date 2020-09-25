@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -10,11 +12,13 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/labeled_value_lists.dart';
+import 'package:ppp/ui/common/ppp_keyboard_action.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
+import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/screens/add_persona.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
@@ -123,6 +127,9 @@ class PersonasSlideWidget extends StatelessWidget {
   }
 }
 
+const iconSize = 36.0;
+const avatarSize = 56.0;
+
 class PersonasSlideEditWidget extends StatefulWidget {
   final PersonasSlide personasSlide;
 
@@ -134,8 +141,6 @@ class PersonasSlideEditWidget extends StatefulWidget {
 }
 
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
-  static const iconSize = 60.0;
-  static const avatarSize = 56.0;
   Repository _repository;
   final _personas = List<LabeledPersonaList>();
 
@@ -207,27 +212,24 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
       padding: const EdgeInsets.only(bottom: 8.0),
       child: Align(
         alignment: Alignment.centerLeft,
-        child: SizedBox(
-          height: avatarSize,
-          width: avatarSize,
-          child: AvatarIconButton(
-            backgroundColor: ColorPalette.accentColor,
-            iconData: PppIcons.ui_row_add,
-            iconSize: iconSize,
-            iconColor: Colors.white,
-            onPressed: () async {
-              final result = await _choosePersona(context);
-              if (result is IconData) {
-                widget.personasSlide
-                    .addPersona(result.codePoint, 'name', 'story');
-                final lastIndex = widget.personasSlide.personas.length - 1;
-                widget.personasSlide.movePersona(from: lastIndex, to: 0);
-                _repository
-                    .updateSlideDataOf(widget.personasSlide)
-                    .then((value) => _loadItems(true));
-              }
-            },
-          ),
+        child: AvatarIconButton(
+          backgroundColor: ColorPalette.accentColor,
+          iconData: PppIcons.ui_row_add,
+          iconSize: iconSize,
+          buttonSize: avatarSize,
+          iconColor: Colors.white,
+          onPressed: () async {
+            final result = await _choosePersona(context);
+            if (result is IconData) {
+              widget.personasSlide.addPersona(result.codePoint, 'name',
+                  'story ohfohoh hfiohao oahfoahfio oahfiahfo oahoiahfoa ohaohaoih oahcioahc ');
+              final lastIndex = widget.personasSlide.personas.length - 1;
+              widget.personasSlide.movePersona(from: lastIndex, to: 0);
+              _repository
+                  .updateSlideDataOf(widget.personasSlide)
+                  .then((value) => _loadItems(true));
+            }
+          },
         ),
       ),
     );
@@ -235,14 +237,19 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
 
   void _loadItems([bool shouldSetState = false]) {
     _personas.clear();
-    _personas.addAll(
-      widget.personasSlide.personas.map(
-        (persona) => LabeledPersonaList(label: '', personas: [persona]),
-      ),
-    );
-    print('new list:');
-    _personas.forEach((element) {
-      print(element.values[0].avatarCodePoint);
+    widget.personasSlide.personas.asMap().forEach((index, persona) {
+      _personas.add(LabeledPersonaList(label: '$index', personas: [persona])
+        ..addListener(() async {
+          final pers = _personas[index].values[0];
+          widget.personasSlide.changePersonaIconAt(index, pers.avatarCodePoint);
+          widget.personasSlide.renamePersonaAt(index, pers.name);
+          widget.personasSlide.changeStoryAt(index, pers.story);
+          bool sss = persona.avatarCodePoint != pers.avatarCodePoint;
+          await _repository.updateSlideDataOf(widget.personasSlide);
+          if (sss) {
+            setState(() {});
+          }
+        }));
     });
     if (shouldSetState) {
       setState(() {});
@@ -269,34 +276,141 @@ class EditablePersonaTile extends StatefulWidget {
 }
 
 class _EditablePersonaTileState extends State<EditablePersonaTile> {
+  final _nameController = TextEditingController();
+  final _storyController = TextEditingController();
+  final _nameFocusNode = FocusNode();
+  final _storyFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController.text = widget.persona.values[0].name;
+    _storyController.text = widget.persona.values[0].story;
+    _nameFocusNode.selectAllOnFocus(_nameController);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: ExpansionTile(
-        key: UniqueKey(),
-        title: Text(widget.persona.values[0].name),
-        tilePadding: EdgeInsets.all(0.0),
-        leading: AvatarIconButton(
-          iconData: IconData(
-            widget.persona.values[0].avatarCodePoint,
-            fontFamily: PppIcons.kPppIconsFontFamily,
-          ),
-          //iconSize: iconSize,
-          onPressed: () async {
-            final result = await _choosePersona(context);
-            if (result is IconData) {
-              final oldPersona = widget.persona.values[0];
-              final newPersona = Persona(
-                result.codePoint,
-                oldPersona.name,
-                oldPersona.story,
-              );
-              widget.persona.setValueAt(0, newPersona);
-            }
-          },
+      child: KeyboardActions(
+        config: KeyboardActionsConfig(
+          keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
+          actions: [
+            PppKeyboardAction(focusNode: _storyFocusNode, context: context),
+          ],
         ),
-        children: [Text(widget.persona.values[0].story)],
+        child: ExpansionTile(
+          initiallyExpanded: widget.persona.label == '0',
+          key: UniqueKey(),
+          // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
+          childrenPadding: EdgeInsets.only(left: avatarSize + 16.0),
+          title: TextField(
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              isDense: true,
+              // TODO: add I18n
+              hintText: 'Name',
+              hintStyle:
+                  GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            ),
+            style: GoogleFonts.oswald(
+              fontSize: 14.0,
+              color: ColorPalette.accentColor,
+            ),
+            maxLines: null,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.done,
+            enableSuggestions: false,
+            autocorrect: false,
+            textAlign: TextAlign.start,
+            controller: _nameController,
+            focusNode: _nameFocusNode,
+            onChanged: (text) {
+              print('new text = $text');
+              final oldPersona = widget.persona.values[0];
+              widget.persona.setValueAt(
+                0,
+                Persona(
+                  oldPersona.avatarCodePoint,
+                  text,
+                  oldPersona.story,
+                ),
+              );
+            },
+          ),
+          tilePadding: EdgeInsets.all(0.0),
+          leading: AvatarIconButton(
+            iconSize: iconSize,
+            buttonSize: avatarSize,
+            iconData: IconData(
+              widget.persona.values[0].avatarCodePoint,
+              fontFamily: PppIcons.kPppIconsFontFamily,
+            ),
+            onPressed: () async {
+              final result = await _choosePersona(context);
+              if (result is IconData) {
+                print('${result.codePoint}');
+                final oldPersona = widget.persona.values[0];
+                final newPersona = Persona(
+                  result.codePoint,
+                  oldPersona.name,
+                  oldPersona.story,
+                );
+                print(
+                    'newPersona: ${newPersona.avatarCodePoint}, ${newPersona.name}');
+                widget.persona.setValueAt(0, newPersona);
+              }
+            },
+          ),
+          children: [
+            TextField(
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+                border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                isDense: true,
+                // TODO: add I18n
+                hintText: 'Story',
+                hintStyle:
+                    GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+              ),
+              style: GoogleFonts.oswald(
+                fontSize: 14.0,
+                color: ColorPalette.accentColor,
+              ),
+              maxLines: null,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
+              enableSuggestions: false,
+              autocorrect: false,
+              textAlign: TextAlign.start,
+              controller: _nameController,
+              focusNode: _nameFocusNode,
+              onChanged: (text) {
+                print('new story = $text');
+                final oldPersona = widget.persona.values[0];
+                widget.persona.setValueAt(
+                  0,
+                  Persona(
+                    oldPersona.avatarCodePoint,
+                    oldPersona.name,
+                    text,
+                  ),
+                );
+              },
+            ),
+          ],
+          expandedAlignment: Alignment.centerLeft,
+        ),
       ),
     );
   }
