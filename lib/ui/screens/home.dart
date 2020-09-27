@@ -69,10 +69,10 @@ class _HomeScreenState extends State<HomeScreen> {
       fabAction: () async {
         final name = await PppEntryDialog(
           title: I18n.of(context).briefingNewNameTitle,
-          hint: I18n.of(context).briefingNewNameHint,
+          hint: I18n.of(context).briefingNewNameHint.toUpperCase(),
           positiveButtonText:
-              I18n.of(context).briefingCreateDialogPositiveButtonText,
-          negativeButtonText: I18n.of(context).briefingDialogNegativeButtonText,
+              I18n.of(context).briefingCreateDialogPositiveButtonText.toUpperCase(),
+          negativeButtonText: I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
         ).show(context);
         if (name != null) {
           _overviewBloc.repository.createBriefing(name);
