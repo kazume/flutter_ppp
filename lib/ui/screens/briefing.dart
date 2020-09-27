@@ -193,7 +193,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
 
   Widget _buildHeader() {
     String subtitle =
-        I18n.of(context).noSlidesSubtitle?.toUpperCase() ?? 'NO SLIDES';
+        I18n.of(context).slideWordNoSlides?.toUpperCase() ?? 'NO SLIDES';
     return StreamBuilder<String>(
       stream: _briefingBloc.briefing.map((briefing) => briefing.name),
       builder: (context, briefingSnapshot) {
@@ -206,8 +206,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
               builder: (context, pageIndexSnapshot) {
                 final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                 if (numberOfSlides > 0) {
-                  // TODO: I18n
-                  subtitle = 'SLIDE $slideNumber/$numberOfSlides';
+                  subtitle = '${I18n.of(context).slideWordSingular} $slideNumber/$numberOfSlides';
                 }
                 return SlideScreenHeader(
                   briefingName: briefingSnapshot.data?.toUpperCase() ?? '',

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
@@ -44,12 +45,11 @@ class AddPersonaScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // TODO: add I18n
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Avatar'.toUpperCase(),
+                      I18n.of(context).addPersonaScreenTitle.toUpperCase(),
                       style: GoogleFonts.oswald(
                         fontSize: 26.0,
                         fontWeight: FontWeight.w500,
@@ -57,7 +57,7 @@ class AddPersonaScreen extends StatelessWidget {
                     ),
                     VerticalSpacer(8.0),
                     Text(
-                      'tap to choose'.toLowerCase(),
+                      I18n.of(context).addPersonaScreenSubtitle.toLowerCase(),
                       style: GoogleFonts.roboto(
                         fontSize: 11.0,
                       ),

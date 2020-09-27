@@ -11,7 +11,57 @@ class I18n {
 
   String get addSlideTitle => _getText("addSlideTitle");
 
+  String get addPersonaScreenTitle => _getText("addPersonaScreenTitle");
+
+  String get addPersonaScreenSubtitle => _getText("addPersonaScreenSubtitle");
+
   String get briefing => _getText("briefing");
+
+  String get briefingWordSingular => _getText("briefingWordSingular");
+
+  String get briefingWordPlural => _getText("briefingWordPlural");
+
+  String get briefingDeleteTitle => _getText("briefingDeleteTitle");
+
+  String get briefingDeleteDialogContentText =>
+      _getText("briefingDeleteDialogContentText");
+
+  String get briefingDeleteDialogTitle => _getText("briefingDeleteDialogTitle");
+
+  String get briefingDeleteDialogPositiveButtonText =>
+      _getText("briefingDeleteDialogPositiveButtonText");
+
+  String get briefingEmailTitle => _getText("briefingEmailTitle");
+
+  String get briefingEmailSubject => _getText("briefingEmailSubject");
+
+  String get briefingEmailBody => _getText("briefingEmailBody");
+
+  String get briefingEmailNoMailerFound =>
+      _getText("briefingEmailNoMailerFound");
+
+  String get briefingLastEdit => _getText("briefingLastEdit");
+
+  String get briefingNewNameTitle => _getText("briefingNewNameTitle");
+
+  String get briefingNewNameHint => _getText("briefingNewNameHint");
+
+  String get briefingOptionsTitle => _getText("briefingOptionsTitle");
+
+  String get briefingRename => _getText("briefingRename");
+
+  String get briefingRenameDialogPositiveButtonText =>
+      _getText("briefingRenameDialogPositiveButtonText");
+
+  String get briefingDialogNegativeButtonText =>
+      _getText("briefingDialogNegativeButtonText");
+
+  String get briefingCreateDialogPositiveButtonText =>
+      _getText("briefingCreateDialogPositiveButtonText");
+
+  String get briefingShare => _getText("briefingShare");
+
+  String get briefingStarted => _getText("briefingStarted");
 
   String get cardinality0 => _getText("cardinality0");
 
@@ -115,11 +165,19 @@ class I18n {
 
   String get mvpSlideNiceToHaveLabel => _getText("mvpSlideNiceToHaveLabel");
 
-  String get noSlidesSubtitle => _getText("noSlidesSubtitle");
-
   String get personasSlideDefaultName => _getText("personasSlideDefaultName");
 
   String get personasSlideEditHint => _getText("personasSlideEditHint");
+
+  String get personaNameHint => _getText("personaNameHint");
+
+  String get personaStoryHint => _getText("personaStoryHint");
+
+  String get slideWordSingular => _getText("slideWordSingular");
+
+  String get slideWordPlural => _getText("slideWordPlural");
+
+  String get slideWordNoSlides => _getText("slideWordNoSlides");
 
   String get swotSlideDefaultName => _getText("swotSlideDefaultName");
 
@@ -139,7 +197,30 @@ class I18n {
     "addFirstSlideTitle": "Add your first slide",
     "addFirstSlideContent": "Press the \'+\' icon on the bottom right.",
     "addSlideTitle": "Add slide",
+    "addPersonaScreenTitle": "Avatar",
+    "addPersonaScreenSubtitle": "tap to choose",
     "briefing": "Briefing",
+    "briefingWordSingular": "Briefing",
+    "briefingWordPlural": "Briefings",
+    "briefingDeleteTitle": "Delete",
+    "briefingDeleteDialogContentText":
+        "The entire content (including all slides) will be lost.",
+    "briefingDeleteDialogTitle": "Really delete briefing?",
+    "briefingDeleteDialogPositiveButtonText": "Delete",
+    "briefingEmailTitle": "E-mail",
+    "briefingEmailSubject": "Your PPP Briefing",
+    "briefingEmailBody": "Please find attached a copy of your work on",
+    "briefingEmailNoMailerFound": "No mailer found",
+    "briefingLastEdit": "last edit",
+    "briefingNewNameTitle": "New name",
+    "briefingNewNameHint": "My awesome name",
+    "briefingOptionsTitle": "Briefing options",
+    "briefingRename": "Rename",
+    "briefingRenameDialogPositiveButtonText": "Rename",
+    "briefingDialogNegativeButtonText": "Cancel",
+    "briefingCreateDialogPositiveButtonText": "Create",
+    "briefingShare": "Share",
+    "briefingStarted": "started",
     "cardinality0": "zero",
     "cardinality1": "one",
     "cardinality2": "two",
@@ -188,9 +269,13 @@ class I18n {
     "mvpSlideEditHint": "missing",
     "mvpSlideMustHaveLabel": "must-have",
     "mvpSlideNiceToHaveLabel": "nice-to-have",
-    "noSlidesSubtitle": "No slides",
     "personasSlideDefaultName": "Personas",
     "personasSlideEditHint": "tap & type, swipe to delete",
+    "personaNameHint": "Name",
+    "personaStoryHint": "Story",
+    "slideWordSingular": "slide",
+    "slideWordPlural": "slides",
+    "slideWordNoSlides": "No slides",
     "swotSlideDefaultName": "Swot",
     "swotSlideEditHint": "tap & type, swipe to delete",
     "textSlideDefaultName": "Text",
@@ -203,7 +288,30 @@ class I18n {
     "addFirstSlideTitle": "Füge die erste Slide hinzu",
     "addFirstSlideContent": "Drücke das \'+\' Symbol unten rechts.",
     "addSlideTitle": "Slide hinzufügen",
+    "addPersonaScreenTitle": "Avatar",
+    "addPersonaScreenSubtitle": "tap to choos auf Deutsch",
     "briefing": "Briefing",
+    "briefingWordSingular": "Briefing",
+    "briefingWordPlural": "Briefings",
+    "briefingDeleteTitle": "Löschen",
+    "briefingDeleteDialogContentText":
+        "Der gesamte Inhalt (inklusive alle Slides) werden gelöscht.",
+    "briefingDeleteDialogTitle": "Das Briefing wirklich löschen?",
+    "briefingDeleteDialogPositiveButtonText": "Löschen",
+    "briefingEmailTitle": "E-Mail",
+    "briefingEmailSubject": "Dein PPP Briefing",
+    "briefingEmailBody": "In Beilage eine Kopie zu deiner Arbeit zu",
+    "briefingEmailNoMailerFound": "Keine E-Mail-App gefunden",
+    "briefingLastEdit": "geändert",
+    "briefingNewNameTitle": "Neuer Name",
+    "briefingNewNameHint": "Mein neuer Name",
+    "briefingOptionsTitle": "Briefing Optionen",
+    "briefingRename": "Namen ändern",
+    "briefingRenameDialogPositiveButtonText": "Ändern",
+    "briefingDialogNegativeButtonText": "Abbrechen",
+    "briefingCreateDialogPositiveButtonText": "Erstellen",
+    "briefingShare": "Teilen",
+    "briefingStarted": "gestartet",
     "cardinality0": "null",
     "cardinality1": "ein",
     "cardinality2": "zwei",
@@ -253,9 +361,13 @@ class I18n {
     "mvpSlideEditHint": "missing auf deutsch",
     "mvpSlideMustHaveLabel": "unbedingt",
     "mvpSlideNiceToHaveLabel": "eh nett",
-    "noSlidesSubtitle": "Keine Slides",
     "personasSlideDefaultName": "Personas",
     "personasSlideEditHint": "tap & type, swipe to delete auf deutch",
+    "personaNameHint": "Name",
+    "personaStoryHint": "Story",
+    "slideWordSingular": "slide",
+    "slideWordPlural": "slides",
+    "slideWordNoSlides": "Keine Slides",
     "swotSlideDefaultName": " Swot",
     "swotSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "textSlideDefaultName": "Text",

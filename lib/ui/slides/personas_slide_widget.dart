@@ -367,8 +367,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            // TODO: add I18n
-            hintText: 'Name',
+            hintText: I18n.of(context).personaNameHint,
             hintStyle: GoogleFonts.oswald(
               fontSize: 14.0,
               color: ColorPalette.editableHintColor,
@@ -400,8 +399,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
               errorBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
               isDense: true,
-              // TODO: add I18n
-              hintText: 'Story',
+              hintText:  I18n.of(context).personaStoryHint,
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),
