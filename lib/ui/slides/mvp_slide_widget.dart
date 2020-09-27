@@ -12,9 +12,9 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
-import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
+import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -82,18 +82,7 @@ class MvpSlideWidget extends StatelessWidget {
       slide: mvpSlide,
       child: mvpSlide.all?.isNotEmpty == true
           ? _buildChild(context)
-          : Align(
-              alignment: Alignment.center,
-              child: GestureDetector(
-                // TODO: cleaner alternative to providing BottomBarFrame?
-                onTap: Provider.of<BottomBarFrame>(context).fabAction,
-                child: Icon(
-                  Icons.help,
-                  size: MediaQuery.of(context).size.width / 5,
-                  color: ColorPalette.accentColor,
-                ),
-              ),
-            ),
+          : EmptyStateIconButton(),
     );
   }
 
