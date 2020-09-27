@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/ui/constants.dart';
 
 extension FocusNodeUtilities on FocusNode {
   void selectAllOnFocus(TextEditingController controller) {
@@ -78,8 +79,6 @@ extension StringUtilities on String {
 }
 
 extension PppIconUtilities on PppIcons {
-  static const kPppIconsFontFamily = 'PppIcons';
-
   static IconData getIconDataFor(int codePoint) {
     return IconData(
       codePoint,
