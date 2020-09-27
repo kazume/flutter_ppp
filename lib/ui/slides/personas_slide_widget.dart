@@ -10,8 +10,8 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/fading_route.dart';
-import 'package:ppp/ui/common/labeled_value_lists.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
@@ -78,10 +78,10 @@ class PersonasSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Theme(
       data: Theme.of(context).copyWith(
+        // remove ripple
         highlightColor: Colors.transparent,
         // remove ripple
         splashColor: Colors.transparent,
-        // remove ripple
         accentColor: ColorPalette.primaryTextColor,
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
@@ -108,13 +108,12 @@ class PersonasSlideWidget extends StatelessWidget {
                           width: 60.0,
                           height: 60.0,
                           decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color:
-                                  ColorPalette.primaryScaffoldBackgroundColor),
+                            shape: BoxShape.circle,
+                            color: ColorPalette.primaryScaffoldBackgroundColor,
+                          ),
                           child: Icon(
-                            IconData(
+                            PppIconUtilities.getIconDataFor(
                               persona.avatarCodePoint,
-                              fontFamily: PppIcons.kPppIconsFontFamily,
                             ),
                             size: 40.0,
                           ),
@@ -162,6 +161,13 @@ class PersonasSlideWidget extends StatelessWidget {
 const iconSize = 36.0;
 const avatarSize = 56.0;
 
+Future<IconData> _choosePersona(BuildContext context) async {
+  final result = await Navigator.of(context).push(
+    FadingRoute(widget: AddPersonaScreen()),
+  );
+  return result;
+}
+
 class PersonasSlideEditWidget extends StatefulWidget {
   final PersonasSlide personasSlide;
 
@@ -174,8 +180,8 @@ class PersonasSlideEditWidget extends StatefulWidget {
 
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   Repository _repository;
-  final _personas = List<LabeledPersonaList>();
-  final expandedIds = List<int>();
+  final _personas = List<PersonaValueHolder>();
+  final _expandedIds = List<int>();
 
   @override
   Widget build(BuildContext context) {
@@ -195,10 +201,10 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   Widget _buildChild() {
     return Theme(
       data: Theme.of(context).copyWith(
+        // remove ripple
         highlightColor: Colors.transparent,
         // remove ripple
         splashColor: Colors.transparent,
-        // remove ripple
         accentColor: ColorPalette.primaryTextColor,
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
@@ -211,7 +217,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           ColumnBuilder(
             itemCount: _personas.length,
             itemBuilder: (context, index) {
-              final persona = _personas[index].values[0];
+              final personaVH = _personas[index];
               return Column(
                 children: [
                   Divider(
@@ -219,8 +225,13 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                     height: 0.0,
                   ),
                   Dismissible(
+                    key: UniqueKey(),
+                    child: EditablePersonaTile(_personas[index]),
                     onDismissed: (_) {
-                      expandedIds.remove(persona.avatarCodePoint);
+                      _setExpanded(
+                        expanded: false,
+                        personaValueHolder: personaVH,
+                      );
                       widget.personasSlide.removePersonaAt(index);
                       _repository
                           .updateSlideDataOf(widget.personasSlide)
@@ -228,8 +239,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                     },
                     direction: DismissDirection.endToStart,
                     background: PppDismissibleBackground(),
-                    key: UniqueKey(),
-                    child: EditablePersonaTile(_personas[index]),
                   ),
                 ],
               );
@@ -255,7 +264,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
             final result = await _choosePersona(context);
             if (result is IconData) {
               final newPersona = Persona(result.codePoint, '', '');
-              _setExpanded(newPersona, true);
+              _setExpanded(expanded: true, persona: newPersona);
               widget.personasSlide.addPersona(newPersona);
               final lastIndex = widget.personasSlide.personas.length - 1;
               widget.personasSlide.movePersona(from: lastIndex, to: 0);
@@ -272,51 +281,56 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   void _loadItems([bool shouldSetState = false]) {
     _personas.clear();
     widget.personasSlide.personas.asMap().forEach((index, persona) {
-      final lpl = LabeledPersonaList(
-        label: '${expandedIds.contains(persona.avatarCodePoint)}',
-        personas: [persona],
+      final personaVH = PersonaValueHolder(
+        persona: persona,
+        isExpanded: _expandedIds.contains(persona.avatarCodePoint),
       );
-      lpl.addListener(() async {
-        _setExpanded(persona, lpl.label == 'true');
-        final pers = _personas[index].values[0];
-        widget.personasSlide.changePersonaIconAt(index, pers.avatarCodePoint);
-        widget.personasSlide.renamePersonaAt(index, pers.name);
-        widget.personasSlide.changeStoryAt(index, pers.story);
-        bool sss = persona.avatarCodePoint != pers.avatarCodePoint;
+      personaVH.addListener(() async {
+        _setExpanded(
+          expanded: personaVH.isExpanded,
+          personaValueHolder: personaVH,
+        );
+        widget.personasSlide.changePersonaIconAt(index, personaVH.avatarCodePoint);
+        widget.personasSlide.renamePersonaAt(index, personaVH.name);
+        widget.personasSlide.changeStoryAt(index, personaVH.story);
+        bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
         await _repository.updateSlideDataOf(widget.personasSlide);
         if (sss) {
           setState(() {});
         }
       });
-      _personas.add(lpl);
+      _personas.add(personaVH);
     });
     if (shouldSetState) {
       setState(() {});
     }
   }
 
-  void _setExpanded(Persona persona, bool expanded) {
+  void _setExpanded({
+    PersonaValueHolder personaValueHolder,
+    Persona persona,
+    @required bool expanded,
+  }) {
+    assert(
+      (persona == null || personaValueHolder == null) &&
+          (persona != null || personaValueHolder != null),
+      'Provide either a Persona or a PersonaValueHolder (but not both)',
+    );
+    final id = persona != null ? persona.getId() : personaValueHolder.id;
     if (expanded) {
-      if (!expandedIds.contains(persona.getId())) {
-        expandedIds.add(persona.getId());
+      if (!_expandedIds.contains(id)) {
+        _expandedIds.add(id);
       }
     } else {
-      expandedIds.remove(persona.getId());
+      _expandedIds.remove(id);
     }
   }
 }
 
-Future<IconData> _choosePersona(BuildContext context) async {
-  final result = await Navigator.of(context).push(
-    FadingRoute(widget: AddPersonaScreen()),
-  );
-  return result;
-}
-
 class EditablePersonaTile extends StatefulWidget {
-  final LabeledPersonaList persona;
+  final PersonaValueHolder personaValueHolder;
 
-  EditablePersonaTile(this.persona);
+  EditablePersonaTile(this.personaValueHolder);
 
   @override
   _EditablePersonaTileState createState() => _EditablePersonaTileState();
@@ -331,39 +345,28 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
   @override
   void initState() {
     super.initState();
-    _nameController.text = widget.persona.values[0].name;
-    _storyController.text = widget.persona.values[0].story;
+    _nameController.text = widget.personaValueHolder.name;
+    _storyController.text = widget.personaValueHolder.story;
     _nameFocusNode.selectAllOnFocus(_nameController);
     _storyFocusNode.selectAllOnFocus(_storyController);
   }
 
   @override
   Widget build(BuildContext context) {
-    final persona = widget.persona;
+    final personaVH = widget.personaValueHolder;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ExpansionTile(
-        initiallyExpanded: persona.label == 'true',
-        // maintainState: true,
-        key: ValueKey(persona.label),
+        initiallyExpanded: personaVH.isExpanded,
+        key: ValueKey(personaVH.id),
         leading: AvatarIconButton(
           iconSize: iconSize,
           buttonSize: avatarSize,
-          iconData: IconData(
-            widget.persona.values[0].avatarCodePoint,
-            fontFamily: PppIcons.kPppIconsFontFamily,
-          ),
+          iconData: PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint),
           onPressed: () async {
             final result = await _choosePersona(context);
             if (result is IconData) {
-              print('${result.codePoint}');
-              final oldPersona = widget.persona.values[0];
-              final newPersona = Persona(
-                result.codePoint,
-                oldPersona.name,
-                oldPersona.story,
-              );
-              widget.persona.setValueAt(0, newPersona);
+              widget.personaValueHolder.avatarCodePoint = result.codePoint;
             }
           },
         ),
@@ -397,17 +400,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
           textAlign: TextAlign.start,
           controller: _nameController,
           focusNode: _nameFocusNode,
-          onChanged: (text) {
-            final oldPersona = widget.persona.values[0];
-            widget.persona.setValueAt(
-              0,
-              Persona(
-                oldPersona.avatarCodePoint,
-                text,
-                oldPersona.story,
-              ),
-            );
-          },
+          onChanged: (newName) => widget.personaValueHolder.name = newName,
         ),
         children: [
           TextField(
@@ -436,32 +429,15 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             textAlign: TextAlign.start,
             controller: _storyController,
             focusNode: _storyFocusNode,
-            onChanged: (text) {
-              final oldPersona = widget.persona.values[0];
-              widget.persona.setValueAt(
-                0,
-                Persona(
-                  oldPersona.avatarCodePoint,
-                  oldPersona.name,
-                  text,
-                ),
-              );
-            },
+            onChanged: (newStory) => widget.personaValueHolder.story = newStory,
           ),
         ],
         // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
         childrenPadding: EdgeInsets.only(left: avatarSize + 16.0),
         tilePadding: EdgeInsets.all(0.0),
         expandedAlignment: Alignment.centerLeft,
-        onExpansionChanged: (expanded) => persona.label = '$expanded',
+        onExpansionChanged: (expanded) => personaVH.isExpanded = expanded,
       ),
     );
-  }
-}
-
-// TODO: remove if unique ID exists
-extension on Persona {
-  int getId() {
-    return this.avatarCodePoint;
   }
 }

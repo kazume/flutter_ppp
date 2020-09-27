@@ -5,7 +5,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
-import 'package:ppp/ui/common/labeled_value_lists.dart';
+import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
