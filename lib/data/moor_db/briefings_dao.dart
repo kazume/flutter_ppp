@@ -56,6 +56,9 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
         ..orderBy([(b) => OrderingTerm.asc(briefings.sortPosition)]))
       .watch();
 
+  //TODO: make sure briefings are always used with the Stats where appropriate!
+  // (maybe change naming: make it 'get'/'watch' and 'getWithoutStats'/...)
+
   Stream<List<BriefingWithStats>> watchAllWithStats() {
     final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
     final countSlides = slides.id.count();
