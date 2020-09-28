@@ -64,17 +64,19 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 class PppBottomAppBar extends StatelessWidget {
   final Color bottomBarColor;
-  final IconButton leftBottomBarIconButton;
-  final IconButton rightBottomBarIconButton;
+  final IconButton leftIconButton;
+  final IconButton rightIconButton;
 
   PppBottomAppBar.colored({
-    this.leftBottomBarIconButton,
-    this.rightBottomBarIconButton,
-  }) : this.bottomBarColor = ColorPalette.secondaryBottomBarColor;
+    this.leftIconButton,
+    this.rightIconButton,
+    Color color,
+  }) : this.bottomBarColor =
+            color != null ? color : ColorPalette.secondaryBottomBarColor;
 
   PppBottomAppBar.white({
-    this.leftBottomBarIconButton,
-    this.rightBottomBarIconButton,
+    this.leftIconButton,
+    this.rightIconButton,
   }) : this.bottomBarColor = ColorPalette.primaryBottomBarColor;
 
   @override
@@ -88,11 +90,11 @@ class PppBottomAppBar extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 2.0),
-            child: leftBottomBarIconButton,
+            child: leftIconButton,
           ),
           Padding(
             padding: const EdgeInsets.only(right: 2.0),
-            child: rightBottomBarIconButton,
+            child: rightIconButton,
           ),
         ],
       ),

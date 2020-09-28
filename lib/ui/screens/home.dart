@@ -79,14 +79,14 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       bottomAppBar: PppBottomAppBar.white(
-        leftBottomBarIconButton: IconButton(
+        leftIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_settings,
             color: ColorPalette.primaryBottomBarIconColor,
           ),
           onPressed: () {},
         ),
-        rightBottomBarIconButton: IconButton(
+        rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
