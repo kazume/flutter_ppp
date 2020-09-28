@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ppp/ui/common/labeled_value_lists.dart';
+import 'package:ppp/ui/common/value_holders.dart';
 
 void main() {
   final svh = LabeledStringList(label: 'label', strings: ['0', '1']);

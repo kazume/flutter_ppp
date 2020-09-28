@@ -32,9 +32,9 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, snapshot) {
             final word = NumbersToWords.getString(context, (snapshot.data ?? 0))
                 .toUpperCase();
-            final briefingString = //TODO: appending 's' needs to be fixed for i18n
-                '${I18n.of(context).briefing}${snapshot.data == 1 ? '' : 'S'}'
-                    ?.toUpperCase();
+            final briefingString = snapshot.data == 1
+                ? I18n.of(context).briefingWordSingular.toUpperCase()
+                : I18n.of(context).briefingWordPlural.toUpperCase();
             return Text(
               '$word $briefingString',
               style: GoogleFonts.oswald(
@@ -68,25 +68,25 @@ class _HomeScreenState extends State<HomeScreen> {
       fabBackgroundColor: ColorPalette.homeScreenFabColor,
       fabAction: () async {
         final name = await PppEntryDialog(
-          //TODO i18n
-          title: 'New briefing',
-          hint: 'MY AWESOME NAME',
-          positiveButtonText: 'CREATE',
-          negativeButtonText: 'CANCEL',
+          title: I18n.of(context).briefingNewNameTitle,
+          hint: I18n.of(context).briefingNewNameHint.toUpperCase(),
+          positiveButtonText:
+              I18n.of(context).briefingCreateDialogPositiveButtonText.toUpperCase(),
+          negativeButtonText: I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
         ).show(context);
         if (name != null) {
           _overviewBloc.repository.createBriefing(name);
         }
       },
       bottomAppBar: PppBottomAppBar.white(
-        leftBottomBarIconButton: IconButton(
+        leftIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_settings,
             color: ColorPalette.primaryBottomBarIconColor,
           ),
           onPressed: () {},
         ),
-        rightBottomBarIconButton: IconButton(
+        rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
@@ -113,8 +113,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final backgroundColor = index.isEven
         ? ColorPalette.evenBackgroundColor
         : ColorPalette.oddBackgroundColor;
-    final slidesWord =
-        briefing.numberOfSlides == 1 ? 'SLIDE' : 'SLIDES'; //TODO i18n
+    final slidesWord = briefing.numberOfSlides == 1
+        ? I18n.of(context).slideWordSingular
+        : I18n.of(context).slideWordPlural;
     return GestureDetector(
       onTap: () {
         Navigator.of(context)
@@ -161,9 +162,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         Row(
                           children: <Widget>[
-                            // TODO: I18n
                             Text(
-                              'edited ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
+                              '${I18n.of(context).briefingLastEdit} ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
                                 textStyle: TextStyle(
                                   fontSize: 12.0,

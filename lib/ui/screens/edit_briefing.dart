@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_mailer/flutter_mailer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/management/data_file.dart';
 import 'package:ppp/data/model/briefing.dart';
@@ -30,8 +31,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
     final dateFormat = DateFormat.yMMMd().add_Hm();
 
     return FullscreenDialogFrame(
-      // TODO: I18n
-      title: 'BRIEFING SETTINGS',
+      title: I18n.of(context).briefingOptionsTitle.toUpperCase(),
       content: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
@@ -59,10 +59,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // TODO: I18n
-                        Text('started:'),
+                        Text('${I18n.of(context).briefingStarted}:'),
                         VerticalSpacer(4.0),
-                        Text('last edit:'),
+                        Text('${I18n.of(context).briefingLastEdit}:'),
                       ],
                     ),
                     SizedBox(width: 6.0),
@@ -93,18 +92,21 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   PppIcons.ui_edit,
                   color: Colors.black,
                 ),
-                // TODO: I18n
-                title: Text('Rename'),
+                title: Text(I18n.of(context).briefingRename),
                 onTap: () async {
                   final currentName = await repo
                       .getBriefing(widget.briefingId)
                       .then((briefing) => briefing.name);
                   final newName = await PppEntryDialog(
-                    title: 'New name',
+                    title: I18n.of(context).briefingNewNameTitle,
                     currentValue: currentName,
-                    hint: 'MY AWESOME NAME',
-                    negativeButtonText: 'CANCEL',
-                    positiveButtonText: 'RENAME',
+                    hint: I18n.of(context).briefingNewNameHint.toUpperCase(),
+                    negativeButtonText: I18n.of(context)
+                        .briefingDialogNegativeButtonText
+                        .toUpperCase(),
+                    positiveButtonText: I18n.of(context)
+                        .briefingRenameDialogPositiveButtonText
+                        .toUpperCase(),
                   ).show(context);
                   if (newName != null && newName != '') {
                     repo.renameBriefing(widget.briefingId, newName);
@@ -118,8 +120,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     PppIcons.ui_send,
                     color: Colors.black,
                   ),
-                  // TODO: I18n
-                  title: Text('E-Mail'),
+                  title: Text(I18n.of(context).briefingEmailTitle),
                   onTap: () async {
                     print('generating file...');
                     final file = await DataFile.generate(
@@ -127,9 +128,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     final briefing = await repo.getBriefing(widget.briefingId);
                     print('file complete - let\'s send it');
                     final mailOptions = MailOptions(
-                      subject: 'Your PPP Briefing "${briefing.name}"',
+                      subject:
+                          '${I18n.of(context).briefingEmailSubject} ${briefing.name}',
                       body:
-                          'Please find attached a copy of your work on ${briefing.name}',
+                          '${I18n.of(context).briefingEmailBody} ${briefing.name}',
                       attachments: [file.path],
                     );
                     try {
@@ -138,7 +140,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       if ('UNAVAILABLE' == e.code) {
                         Scaffold.of(ctx).showSnackBar(
                           SnackBar(
-                            content: Text('no mailer found'),
+                            content: Text(
+                              I18n.of(context).briefingEmailNoMailerFound,
+                            ),
                             backgroundColor: ColorPalette.accentColor,
                             behavior: SnackBarBehavior.floating,
                           ),
@@ -154,7 +158,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   PppIcons.ui_share,
                   color: Theme.of(context).disabledColor,
                 ),
-                title: Text('Share', style: TextStyle(color: Colors.grey)),
+                title: Text(
+                  I18n.of(context).briefingShare,
+                  style: TextStyle(color: Colors.grey),
+                ),
               ),
               ListTile(
                 contentPadding: EdgeInsets.all(0.0),
@@ -175,16 +182,19 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   PppIcons.ui_delete,
                   color: ColorPalette.accentColor,
                 ),
-                title: Text('Delete'),
+                title: Text(I18n.of(context).briefingDeleteTitle),
                 onTap: () async {
-                  // TODO: I18n
                   final shouldBeDeleted = await PppConfirmationDialog(
-                          title: 'Really delete briefing?',
-                          positiveButtonText: 'DELETE',
-                          negativeButtonText: 'CANCEL',
-                          contentText:
-                              'The entire content (including all slides) will be lost.')
-                      .show(context);
+                    title: I18n.of(context).briefingDeleteDialogTitle,
+                    positiveButtonText: I18n.of(context)
+                        .briefingDeleteDialogTitle
+                        .toUpperCase(),
+                    negativeButtonText: I18n.of(context)
+                        .briefingDialogNegativeButtonText
+                        .toUpperCase(),
+                    contentText:
+                        I18n.of(context).briefingDeleteDialogContentText,
+                  ).show(context);
                   if (shouldBeDeleted) {
                     final isDeleted =
                         await repo.deleteBriefing(widget.briefingId);

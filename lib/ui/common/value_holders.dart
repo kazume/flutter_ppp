@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/ui/extensions.dart';
 
 /// Abstract class containing a String label and List of T.
 /// The ChangeNotifier allows you to attach listeners and get notified when
@@ -91,9 +92,51 @@ class LabeledBooleanList extends LabeledValueList<bool> {
   }) : super(label, booleans);
 }
 
-class LabeledPersonaList extends LabeledValueList<Persona> {
-  LabeledPersonaList({
-    String label = 'label',
-    List<Persona> personas,
-  }) : super(label, personas);
+class PersonaValueHolder with ChangeNotifier {
+  final int id;
+  int _avatarCodePoint;
+  String _name;
+  String _story;
+  bool _isExpanded;
+
+  PersonaValueHolder({
+    @required Persona persona,
+    bool isExpanded = false,
+    // TODO: id is final, that means as long as the avatarIconCodePoint is used
+    //  via the extension function getId() this is messed up and will have side
+    //  effects when changing icon
+  }) : id = persona.getId() {
+    _avatarCodePoint = persona.avatarCodePoint;
+    _name = persona.name;
+    _story = persona.story;
+    _isExpanded = isExpanded;
+  }
+
+  int get avatarCodePoint => _avatarCodePoint;
+
+  String get name => _name;
+
+  String get story => _story;
+
+  bool get isExpanded => _isExpanded;
+
+  set avatarCodePoint(int codePoint) {
+    _avatarCodePoint = codePoint;
+    notifyListeners();
+  }
+
+  set name(String name) {
+    _name = name;
+    notifyListeners();
+  }
+
+  set story(String story) {
+    _story = story;
+    notifyListeners();
+  }
+
+  set isExpanded(bool isExpanded) {
+    _isExpanded = isExpanded;
+    notifyListeners();
+  }
 }

@@ -51,7 +51,7 @@ class EditSlideScreen extends StatelessWidget {
       },
       fabBackgroundColor: ColorPalette.editScreenFabColor,
       bottomAppBar: PppBottomAppBar.colored(
-        rightBottomBarIconButton: IconButton(
+        rightIconButton: IconButton(
           icon: Icon(Icons.help),
           onPressed: () => Navigator.of(context).push(
             FadingRoute(

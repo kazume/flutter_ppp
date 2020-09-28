@@ -64,26 +64,26 @@ class _BriefingScreenState extends State<BriefingScreen> {
           ),
           content: _buildContent(),
           bottomAppBar: PppBottomAppBar.colored(
-            leftBottomBarIconButton: noSlidesSnapshot.data == false
+            leftIconButton: noSlidesSnapshot.data == false
                 ? IconButton(
-              icon: Icon(PppIcons.ui_manage_slides),
-              onPressed: () async {
-                final goToIndex = await Navigator.of(context).push(
-                  FadingRoute(
-                    widget:
-                    ManageSlidesScreen(briefingId: widget.briefingId),
-                  ),
-                );
-                // if index is an int, the user pushed to navigate to a
-                // specific page index
-                if (goToIndex is int) {
-                  _pageController.jumpToPage(goToIndex);
-                  _briefingBloc.setCurrentPageIndex(goToIndex);
-                }
-              },
-            )
+                    icon: Icon(PppIcons.ui_manage_slides),
+                    onPressed: () async {
+                      final goToIndex = await Navigator.of(context).push(
+                        FadingRoute(
+                          widget:
+                              ManageSlidesScreen(briefingId: widget.briefingId),
+                        ),
+                      );
+                      // if index is an int, the user pushed to navigate to a
+                      // specific page index
+                      if (goToIndex is int) {
+                        _pageController.jumpToPage(goToIndex);
+                        _briefingBloc.setCurrentPageIndex(goToIndex);
+                      }
+                    },
+                  )
                 : null,
-            rightBottomBarIconButton: IconButton(
+            rightIconButton: IconButton(
               icon: Icon(PppIcons.ui_add),
               onPressed: () => Navigator.of(context).push(
                 FadingRoute(
@@ -193,7 +193,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
 
   Widget _buildHeader() {
     String subtitle =
-        I18n.of(context).noSlidesSubtitle?.toUpperCase() ?? 'NO SLIDES';
+        I18n.of(context).slideWordNoSlides?.toUpperCase() ?? 'NO SLIDES';
     return StreamBuilder<String>(
       stream: _briefingBloc.briefing.map((briefing) => briefing.name),
       builder: (context, briefingSnapshot) {
@@ -206,8 +206,8 @@ class _BriefingScreenState extends State<BriefingScreen> {
               builder: (context, pageIndexSnapshot) {
                 final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                 if (numberOfSlides > 0) {
-                  // TODO: I18n
-                  subtitle = 'SLIDE $slideNumber/$numberOfSlides';
+                  subtitle =
+                      '${I18n.of(context).slideWordSingular.toUpperCase()} $slideNumber/$numberOfSlides';
                 }
                 return SlideScreenHeader(
                   briefingName: briefingSnapshot.data?.toUpperCase() ?? '',
