@@ -13,7 +13,6 @@ import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -21,14 +20,14 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  HomeScreenBloc _overviewBloc;
+  Repository _repository;
 
   @override
   Widget build(BuildContext context) {
     return BottomBarFrame.white(
       appBar: PppAppBar(
         title: StreamBuilder<int>(
-          stream: _overviewBloc.briefings.map((event) => event.length),
+          stream: _repository.watchAllBriefings().map((list) => list.length),
           builder: (context, snapshot) {
             final word = NumbersToWords.getString(context, (snapshot.data ?? 0))
                 .toUpperCase();
@@ -48,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       content: StreamBuilder<List<Briefing>>(
-        stream: _overviewBloc.briefings,
+        stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             return ListView.builder(
@@ -70,12 +69,14 @@ class _HomeScreenState extends State<HomeScreen> {
         final name = await PppEntryDialog(
           title: I18n.of(context).briefingNewNameTitle,
           hint: I18n.of(context).briefingNewNameHint.toUpperCase(),
-          positiveButtonText:
-              I18n.of(context).briefingCreateDialogPositiveButtonText.toUpperCase(),
-          negativeButtonText: I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
+          positiveButtonText: I18n.of(context)
+              .briefingCreateDialogPositiveButtonText
+              .toUpperCase(),
+          negativeButtonText:
+              I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
         ).show(context);
         if (name != null) {
-          _overviewBloc.repository.createBriefing(name);
+          _repository.createBriefing(name);
         }
       },
       bottomAppBar: PppBottomAppBar.white(
@@ -100,13 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _overviewBloc = HomeScreenBloc(Provider.of<Repository>(context));
-  }
-
-  @override
-  void dispose() {
-    _overviewBloc.dispose();
-    super.dispose();
+    _repository = Provider.of<Repository>(context);
   }
 
   Widget _buildBriefingTile(Briefing briefing, int index) {
@@ -191,22 +186,5 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
-  }
-}
-
-class HomeScreenBloc {
-  final _briefings = BehaviorSubject<List<Briefing>>();
-  final Repository repository;
-
-  HomeScreenBloc(this.repository) {
-    repository
-        .watchAllBriefings()
-        .listen((briefingList) => _briefings.add(briefingList));
-  }
-
-  ValueStream<List<Briefing>> get briefings => _briefings.stream;
-
-  void dispose() {
-    _briefings.close();
   }
 }
