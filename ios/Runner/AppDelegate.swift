@@ -29,8 +29,26 @@ import Flutter
         options: [UIApplication.OpenURLOptionsKey : Any] = [:]
     ) -> Bool {
         //print("AppDelegate, url=\n\(url)")
-        //TODO: copy with [accessSecurityScopedRessource] to make sure it works iOS 13+ outisde of Simulator
-        urlOpenStreamHandler.passAMessage(url.absoluteString)
+        
+        var localUrl = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
+        localUrl.appendPathComponent("import_ppp.zip")
+        
+        try? FileManager.default.removeItem(at: localUrl)
+        
+        if FileManager.default.fileExists(atPath: url.path) {
+            //print("copying without any restriction...")
+            try! FileManager.default.copyItem(at: url, to: localUrl)
+        } else {
+            if !FileManager.default.isReadableFile(atPath: url.path) {
+                if url.startAccessingSecurityScopedResource() {
+                    try! FileManager.default.copyItem(at: url, to: localUrl)
+                    
+                    url.stopAccessingSecurityScopedResource()
+                }
+            }
+        }
+        
+        urlOpenStreamHandler.passAMessage(localUrl.absoluteString)
         return super.application(app, open: url, options: options)
     }
 }
@@ -40,6 +58,10 @@ class UrlOpenEventStreamHandler: NSObject, FlutterStreamHandler {
     
     func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
         _eventSink = events
+        if let message = pendingMessage {
+            _eventSink?(message)
+            pendingMessage = nil
+        }
         return nil
     }
     
@@ -48,7 +70,13 @@ class UrlOpenEventStreamHandler: NSObject, FlutterStreamHandler {
         return nil
     }
     
+    private var pendingMessage: String?
+    
     func passAMessage(_ message: String) {
-        _eventSink?(message)
+        if _eventSink == nil {
+            pendingMessage = message
+        } else {
+            _eventSink?(message)
+        }
     }
 }

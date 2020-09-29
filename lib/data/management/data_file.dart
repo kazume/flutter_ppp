@@ -13,15 +13,27 @@ class DataFile {
   }) async {
     final briefing = await repository.getBriefing(briefingId);
     final allSlides = await repository.getAllSlidesForBriefing(briefingId);
-    final json = jsonEncode(allSlides);
+    briefing.numberOfSlides = allSlides.length;
+    final jsonBriefing = jsonEncode(briefing);
+    print('jsonBriefing = $jsonBriefing');
+    final jsonSlides = jsonEncode(allSlides);
+    print('jsonSlides = $jsonSlides');
 
     final documentsDir = await getApplicationDocumentsDirectory();
+    // we assume all images and other assets are in this directory!
     final briefingDir = Directory('${documentsDir.path}/$briefingId');
-    final slidesFile = File('${briefingDir.path}/slides.json');
+
+    final briefingFile = File('${briefingDir.path}/b.json');
+    if (!(await briefingFile.exists())) {
+      await briefingFile.create(recursive: true);
+    }
+    await briefingFile.writeAsString(jsonBriefing);
+
+    final slidesFile = File('${briefingDir.path}/s.json');
     if (!(await slidesFile.exists())) {
       await slidesFile.create(recursive: true);
     }
-    await slidesFile.writeAsString(json);
+    await slidesFile.writeAsString(jsonSlides);
 
     final tempDir = await getTemporaryDirectory();
     final zipFile = File('${tempDir.path}/${briefing.name}.ppp');
