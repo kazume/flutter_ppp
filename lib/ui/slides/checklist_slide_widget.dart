@@ -289,7 +289,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
               errorBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
               isDense: true,
-              hintText: 'hintText',
+              hintText: I18n.of(context).checklistSlideHintText,
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),
@@ -303,7 +303,9 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             },
             style: GoogleFonts.roboto(
               fontSize: 14.0,
-              color: ColorPalette.accentColor,
+              color: widget.item.values[0] == true
+                  ? ColorPalette.oddBackgroundColor
+                  : ColorPalette.accentColor,
               // TODO: discuss whether we want this
               decoration: widget.item.values[0] == true
                   ? TextDecoration.lineThrough

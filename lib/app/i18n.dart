@@ -102,6 +102,8 @@ class I18n {
 
   String get checklistSlideEditHint => _getText("checklistSlideEditHint");
 
+  String get checklistSlideHintText => _getText("checklistSlideHintText");
+
   String get defaultSlideContent => _getText("defaultSlideContent");
 
   String get donutEntryTableTopLeftLabel =>
@@ -240,6 +242,7 @@ class I18n {
     "chartSlideEditHint": "tap & type, swipe to delete",
     "checklistSlideDefaultName": "Checklist",
     "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
+    "checklistSlideHintText": "Enter text",
     "defaultSlideContent":
         "This is the content of the slide.\nClick the edit icon on the bottom to make changes.",
     "donutEntryTableTopLeftLabel": "Label",
@@ -332,6 +335,7 @@ class I18n {
     "checklistSlideDefaultName": "Checkliste",
     "checklistSlideEditHint":
         "arrange, tap to rename, swipe to delete auf deutsch",
+    "checklistSlideHintText": "Text eintragen",
     "defaultSlideContent":
         "Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen vorzunehmen.",
     "donutEntryTableTopLeftLabel": "Name",

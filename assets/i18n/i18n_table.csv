@@ -44,6 +44,7 @@ chartSlideValueHint,value,Wert
 chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 checklistSlideDefaultName,Checklist,Checkliste
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
+checklistSlideHintText,Enter text,Text eintragen
 defaultSlideContent,This is the content of the slide.\nClick the edit icon on the bottom to make changes.,Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen vorzunehmen.
 donutEntryTableTopLeftLabel,Label,Name
 donutEntryTableSeriesLabel,Value,Wert
