@@ -15,9 +15,9 @@ class DataFile {
     final allSlides = await repository.getAllSlidesForBriefing(briefingId);
     briefing.numberOfSlides = allSlides.length;
     final jsonBriefing = jsonEncode(briefing);
-    print('jsonBriefing = $jsonBriefing');
+    // print('jsonBriefing = $jsonBriefing');
     final jsonSlides = jsonEncode(allSlides);
-    print('jsonSlides = $jsonSlides');
+    // print('jsonSlides = $jsonSlides');
 
     final documentsDir = await getApplicationDocumentsDirectory();
     // we assume all images and other assets are in this directory!

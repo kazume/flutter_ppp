@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_mailer/flutter_mailer.dart';
+// import 'package:flutter_mailer/flutter_mailer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:ppp/app/i18n.dart';
@@ -14,6 +14,7 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:provider/provider.dart';
+import 'package:share/share.dart';
 
 class EditBriefingScreen extends StatefulWidget {
   final int briefingId;
@@ -117,63 +118,37 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 builder: (ctx) => ListTile(
                   contentPadding: EdgeInsets.all(0.0),
                   leading: Icon(
-                    PppIcons.ui_send,
-                    color: Colors.black,
+                    PppIcons.ui_share,
+                    color: Colors.black, //Theme.of(context).disabledColor,
                   ),
-                  title: Text(I18n.of(context).briefingEmailTitle),
+                  title: Text(
+                    I18n.of(context).briefingShare,
+                    // style: TextStyle(color: Colors.grey),
+                  ),
                   onTap: () async {
-                    print('generating file...');
+                    // print('generating file...');
                     final file = await DataFile.generate(
                         repository: repo, briefingId: widget.briefingId);
-                    final briefing = await repo.getBriefing(widget.briefingId);
-                    print('file complete - let\'s send it');
-                    final mailOptions = MailOptions(
-                      subject:
-                          '${I18n.of(context).briefingEmailSubject} ${briefing.name}',
-                      body:
-                          '${I18n.of(context).briefingEmailBody} ${briefing.name}',
-                      attachments: [file.path],
-                    );
+                    // final briefing = await repo.getBriefing(widget.briefingId);
+                    // print('file complete - let\'s send it');
+
                     try {
-                      await FlutterMailer.send(mailOptions);
-                    } on PlatformException catch (e) {
-                      if ('UNAVAILABLE' == e.code) {
-                        Scaffold.of(ctx).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              I18n.of(context).briefingEmailNoMailerFound,
-                            ),
-                            backgroundColor: ColorPalette.accentColor,
-                            behavior: SnackBarBehavior.floating,
+                      await Share.shareFiles(
+                        [file.path],
+                        // subject: 'Look at my thougts on ${briefing.name}',
+                      );
+                    } catch (e) {
+                      Scaffold.of(ctx).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'something went wrong while sharing: $e', //TODO: i18n
                           ),
-                        );
-                      }
+                          backgroundColor: ColorPalette.accentColor,
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
                     }
                   },
-                ),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.all(0.0),
-                leading: Icon(
-                  PppIcons.ui_share,
-                  color: Theme.of(context).disabledColor,
-                ),
-                title: Text(
-                  I18n.of(context).briefingShare,
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.all(0.0),
-                leading: Icon(
-                  Icons.cloud_upload,
-                  color: Theme.of(context).disabledColor,
-                ),
-                title: Text(
-                  'Upload to DropBox',
-                  style: TextStyle(
-                    color: Theme.of(context).disabledColor,
-                  ),
                 ),
               ),
               ListTile(

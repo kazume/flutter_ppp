@@ -30,7 +30,7 @@ dependencies:
   device_info: ^0.4.2+4
   #dropbox_client: ^0.7.1
   flutter_archive: ^1.0.2
-  flutter_mailer: ^0.5.1
+  #flutter_mailer: ^0.5.1
   google_fonts: ^1.1.0
   intl: ^0.16.1
   image: ^2.1.12
@@ -50,6 +50,7 @@ dependencies:
   #receive_sharing_intent: ^1.4.1
   reorderables: ^0.3.2
   rxdart: ^0.24.1
+  share: ^0.6.5+2
   shared_preferences: ^0.5.7+3
   syncfusion_flutter_core: ^18.2.56
   syncfusion_flutter_charts: ^18.2.56

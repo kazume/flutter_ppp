@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_archive/flutter_archive.dart';
-import 'package:flutter_mailer/flutter_mailer.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
@@ -217,7 +216,7 @@ class CsDebugScreen extends StatelessWidget {
                   child: MaterialButton(
                     elevation: 8.0,
                     color: ColorPalette.cheatSheet5,
-                    onPressed: () => _mailBackup(repository),
+                    onPressed: () {},
                     child: Text('mail backup',
                         style: TextStyle(color: Colors.white)),
                   ),
@@ -478,18 +477,18 @@ class CsDebugScreen extends StatelessWidget {
     return null;
   }
 
-  void _mailBackup(Repository repository) async {
-    print('Mail Backup...');
-    final briefingName = (await repository.allBriefings()).first.name;
-    final backupFile = await _generateFile(repository);
-    final mailOptions = MailOptions(
-      subject: 'Your Backup of "$briefingName"',
-      body:
-          'Please find enclosed a backup file containing your work on $briefingName.',
-      attachments: [backupFile.path],
-    );
-    await FlutterMailer.send(mailOptions);
-  }
+  // void _mailBackup(Repository repository) async {
+  //   print('Mail Backup...');
+  //   final briefingName = (await repository.allBriefings()).first.name;
+  //   final backupFile = await _generateFile(repository);
+  //   final mailOptions = MailOptions(
+  //     subject: 'Your Backup of "$briefingName"',
+  //     body:
+  //         'Please find enclosed a backup file containing your work on $briefingName.',
+  //     attachments: [backupFile.path],
+  //   );
+  //   await FlutterMailer.send(mailOptions);
+  // }
 
 //  Widget _testReorderingUsing(Repository repository) =>
 //      StreamBuilder<List<Slide>>(
