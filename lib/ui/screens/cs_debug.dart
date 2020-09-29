@@ -275,15 +275,15 @@ class CsDebugScreen extends StatelessWidget {
                         print('added $slide');
                         if (slide is PersonasSlide) {
                           slide.addPersona(
-                            Persona(1, 'Ivan the Ignorant',
+                            Persona.withNewId(1, 'Ivan the Ignorant',
                                 'He never listens to anyone. Doesn\'t take advice. Thinks he knows everything he needs, and does not need anything else.'),
                           );
                           slide.addPersona(
-                            Persona(2, 'Beate the Bitch',
+                            Persona.withNewId(2, 'Beate the Bitch',
                                 'Her name says it all....'),
                           );
                           slide.addPersona(
-                            Persona(6, 'Simon the Silent', '🤐'),
+                            Persona.withNewId(6, 'Simon the Silent', '🤐'),
                           );
                           repository.updateSlideDataOf(slide);
                         }

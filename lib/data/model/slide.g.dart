@@ -128,6 +128,7 @@ HeaderAndContent _$HeaderAndContentFromJson(Map<String, dynamic> json) {
     json['header'] as String,
     json['content'] as String,
     json['marker'] as int,
+    json['timestamp'] as int,
   );
 }
 
@@ -143,5 +144,6 @@ Map<String, dynamic> _$HeaderAndContentToJson(HeaderAndContent instance) {
   writeNotNull('header', instance.header);
   writeNotNull('content', instance.content);
   writeNotNull('marker', instance.marker);
+  writeNotNull('timestamp', instance.timestamp);
   return val;
 }

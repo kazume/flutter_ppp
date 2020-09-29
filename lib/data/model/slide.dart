@@ -162,8 +162,18 @@ class HeaderAndContent {
   String header;
   String content;
   int marker;
+  int timestamp;
 
-  HeaderAndContent(this.header, this.content, [this.marker = 0]);
+  HeaderAndContent(
+    this.header,
+    this.content, [
+    this.marker = 0,
+    this.timestamp = 0,
+  ]) {
+    if (timestamp == 0) {
+      timestamp = DateTime.now().millisecondsSinceEpoch;
+    }
+  }
 
   factory HeaderAndContent.fromJson(Map<String, dynamic> json) =>
       _$HeaderAndContentFromJson(json);

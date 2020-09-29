@@ -251,7 +251,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           onPressed: () async {
             final result = await _choosePersona(context);
             if (result is IconData) {
-              final newPersona = Persona(result.codePoint, '', '');
+              final newPersona = Persona.withNewId(result.codePoint, '', '');
               _setExpanded(expanded: true, persona: newPersona);
               widget.personasSlide.addPersona(newPersona);
               final lastIndex = widget.personasSlide.personas.length - 1;
@@ -278,7 +278,8 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           expanded: personaVH.isExpanded,
           personaValueHolder: personaVH,
         );
-        widget.personasSlide.changePersonaIconAt(index, personaVH.avatarCodePoint);
+        widget.personasSlide
+            .changePersonaIconAt(index, personaVH.avatarCodePoint);
         widget.personasSlide.renamePersonaAt(index, personaVH.name);
         widget.personasSlide.changeStoryAt(index, personaVH.story);
         bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
@@ -399,7 +400,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
               errorBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
               isDense: true,
-              hintText:  I18n.of(context).personaStoryHint,
+              hintText: I18n.of(context).personaStoryHint,
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),

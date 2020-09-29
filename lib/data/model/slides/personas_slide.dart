@@ -6,8 +6,12 @@ class Persona {
   final int avatarCodePoint;
   final String name;
   final String story;
+  final int uniqueId;
 
-  Persona(this.avatarCodePoint, this.name, this.story);
+  Persona(this.avatarCodePoint, this.name, this.story, this.uniqueId);
+
+  Persona.withNewId(this.avatarCodePoint, this.name, this.story)
+      : uniqueId = DateTime.now().millisecondsSinceEpoch;
 }
 
 class PersonasSlide extends Slide {
@@ -23,7 +27,7 @@ class PersonasSlide extends Slide {
   List<Persona> get personas => (data?.tableRows == null)
       ? []
       : data.tableRows
-          .map((e) => Persona(e.marker, e.header, e.content))
+          .map((e) => Persona(e.marker, e.header, e.content, e.timestamp))
           .toList();
 
   void addPersona(Persona persona) {
