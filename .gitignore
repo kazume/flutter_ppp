@@ -44,6 +44,7 @@ app.*.map.json
 
 # Private App information (keys and licenses)
 **/syncfusion_license.dart
+/1
 
 # keystore
 /android/key.properties

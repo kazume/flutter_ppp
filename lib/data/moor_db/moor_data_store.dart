@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:moor/moor.dart';
-import 'package:moor_ffi/moor_ffi.dart';
+import 'package:moor/ffi.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/briefing.dart';
@@ -124,6 +124,7 @@ class MoorDataStore {
         dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
     return mapped;
   }
+
   Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       _db.slidesDao.watchAllForBriefing(id).map((list) =>
           list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
