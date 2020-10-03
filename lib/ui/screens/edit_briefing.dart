@@ -162,7 +162,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                   final shouldBeDeleted = await PppConfirmationDialog(
                     title: I18n.of(context).briefingDeleteDialogTitle,
                     positiveButtonText: I18n.of(context)
-                        .briefingDeleteDialogTitle
+                        .briefingDeleteDialogPositiveButtonText
                         .toUpperCase(),
                     negativeButtonText: I18n.of(context)
                         .briefingDialogNegativeButtonText

@@ -8,6 +8,7 @@ import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/mvp_slide_widget.dart';
 import 'package:ppp/ui/slides/personas_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
+import 'package:ppp/ui/slides/timeline_slide_widget.dart';
 
 /// build strategy interface
 abstract class SlideWidgetBuilder {
@@ -85,6 +86,7 @@ class SlideWidgetFactory {
       case SlideType.Personas:
         return PersonasSlideWidgetBuilder();
       case SlideType.Timeline:
+        return TimelineSlideWidgetBuilder();
       case SlideType.Images:
       case SlideType.Table:
       case SlideType.Bars:
