@@ -44,8 +44,8 @@ class MoorDataStore {
 
   // TODO: update all briefing calls to include the stats!
 
-  Future<Briefing> createBriefing(String name) async {
-    final insertedId = await _db.briefingsDao.create(name);
+  Future<Briefing> createBriefing(String name, [DateTime creationDate]) async {
+    final insertedId = await _db.briefingsDao.create(name, creationDate);
     final dbBriefing = await _db.briefingsDao.get(insertedId);
     return fromDatabase(dbBriefing);
   }
