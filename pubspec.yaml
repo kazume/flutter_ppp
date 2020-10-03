@@ -52,6 +52,7 @@ dependencies:
   rxdart: ^0.24.1
   share: ^0.6.5+2
   shared_preferences: ^0.5.7+3
+  sqlite3_flutter_libs: ^0.2.0
   syncfusion_flutter_core: ^18.2.56
   syncfusion_flutter_charts: ^18.2.56
   uuid: ^2.2.0
