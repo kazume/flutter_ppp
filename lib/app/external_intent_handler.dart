@@ -141,6 +141,15 @@ class DataFileImportBloc {
 
     print('received URL: "$incomingUrl"');
 
+    Uri zipFileUri;
+    try {
+      zipFileUri = Uri.parse(incomingUrl);
+    } on FormatException catch (e) {
+      print(e.message);
+      message = 'could not access file ${e.message}';
+      _importStatus.add(DataFileImportStatus.error);
+      return;
+    }
     await Future.delayed(Duration(milliseconds: 1200));
 
     final tempDir = await getTemporaryDirectory();
@@ -154,7 +163,6 @@ class DataFileImportBloc {
 
     print('should extract to: $_destinationDirectory');
 
-    final zipFileUri = Uri.parse(incomingUrl);
     final zipFile = File.fromUri(zipFileUri);
 
     print('reading from file: $zipFile');
