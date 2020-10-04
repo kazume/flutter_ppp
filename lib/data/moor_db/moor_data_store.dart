@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:moor/moor.dart';
-import 'package:moor_ffi/moor_ffi.dart';
+import 'package:moor/ffi.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/briefing.dart';
@@ -44,8 +44,8 @@ class MoorDataStore {
 
   // TODO: update all briefing calls to include the stats!
 
-  Future<Briefing> createBriefing(String name) async {
-    final insertedId = await _db.briefingsDao.create(name);
+  Future<Briefing> createBriefing(String name, [DateTime creationDate]) async {
+    final insertedId = await _db.briefingsDao.create(name, creationDate);
     final dbBriefing = await _db.briefingsDao.get(insertedId);
     return fromDatabase(dbBriefing);
   }
@@ -124,6 +124,7 @@ class MoorDataStore {
         dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
     return mapped;
   }
+
   Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       _db.slidesDao.watchAllForBriefing(id).map((list) =>
           list.map((s) => slideFromDatabase(s, _documentsDir)).toList());

@@ -7,12 +7,13 @@ part 'briefings_dao.g.dart';
 class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
   BriefingsDao(Database db) : super(db);
 
-  Future<int> create(String name) async {
+  Future<int> create(String name, [DateTime creationDate]) async {
     final maxPosition = await _maxSortPosition() ?? -1;
 
     final insertCompanion = BriefingsCompanion.insert(
       name: name,
       sortPosition: maxPosition + 1,
+      created: (creationDate != null) ? Value(creationDate) : Value.absent(),
     );
 
     return into(briefings).insert(insertCompanion);

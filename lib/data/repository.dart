@@ -22,8 +22,8 @@ class Repository {
     return valueStream;
   }
 
-  Future<Briefing> createBriefing(String name) =>
-      dataStore.createBriefing(name);
+  Future<Briefing> createBriefing(String name, {DateTime creationDate}) =>
+      dataStore.createBriefing(name, creationDate);
 
   Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
 
