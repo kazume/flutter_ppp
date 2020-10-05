@@ -11,6 +11,7 @@ import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/dot.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
+import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/elements/table_timeline_input.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -71,7 +72,7 @@ class TimelineSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: Stack(
+      child: slide.tableRows.isNotEmpty ? Stack(
         children: [
           _buildSeparator(),
           ColumnBuilder(
@@ -129,7 +130,7 @@ class TimelineSlideWidget extends StatelessWidget {
             },
           ),
         ],
-      ),
+      ) : EmptyStateIconButton(),
     );
   }
 
