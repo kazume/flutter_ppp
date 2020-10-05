@@ -46,8 +46,6 @@ abstract class TableOrTimeline extends StatelessWidget {
             return Column(
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  //mainAxisSize: MainAxisSize.max,
                   children: [
                     Expanded(
                       flex: columnOneFlex,
