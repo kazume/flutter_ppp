@@ -11,6 +11,7 @@ class ColorPalette {
   static const dismissibleBackgroundColor = Color(0xFFA40000);
   static Color editableHintColor = accentColor.withOpacity(0.6);
   static const dividerColor = Colors.black26;
+  static const alternateRowTextColor = Color(0xFF78645E);
 
   // bottom bar colors
   static const primaryBottomBarColor = Color(0xFFFFFFFF);

@@ -87,8 +87,8 @@ class SlideWidgetFactory {
         return PersonasSlideWidgetBuilder();
       case SlideType.Timeline:
         return TimelineSlideWidgetBuilder();
-      case SlideType.Images:
       case SlideType.Table:
+      case SlideType.Images:
       case SlideType.Bars:
       case SlideType.SwotAnalysis:
       case SlideType.BusinessIdeaPlan:

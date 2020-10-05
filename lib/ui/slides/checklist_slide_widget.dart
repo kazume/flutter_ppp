@@ -275,42 +275,38 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
         child: Icon(PppIcons.ui_reorder),
       ),
       Expanded(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 0.0),
-          child: TextField(
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(
-                vertical: 16.0,
-                horizontal: 8.0,
-              ),
-              border: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              errorBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
-              isDense: true,
-              hintText: I18n.of(context).checklistSlideHintText,
-              hintStyle:
-                  GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+        child: TextField(
+          decoration: InputDecoration(
+            contentPadding: EdgeInsets.symmetric(
+              vertical: 16.0,
+              horizontal: 8.0,
             ),
-            enableSuggestions: false,
-            autocorrect: false,
-            //textAlign: TextAlign.start,
-            controller: _textController,
-            focusNode: _focusNode,
-            onChanged: (text) {
-              widget.item.label = text;
-            },
-            style: GoogleFonts.roboto(
-              fontSize: 14.0,
-              color: widget.item.values[0] == true
-                  ? ColorPalette.oddBackgroundColor
-                  : ColorPalette.accentColor,
-              // TODO: discuss whether we want this
-              decoration: widget.item.values[0] == true
-                  ? TextDecoration.lineThrough
-                  : null,
-            ),
+            border: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            errorBorder: InputBorder.none,
+            disabledBorder: InputBorder.none,
+            isDense: true,
+            hintText: I18n.of(context).checklistSlideHintText,
+            hintStyle:
+                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+          ),
+          enableSuggestions: false,
+          autocorrect: false,
+          //textAlign: TextAlign.start,
+          controller: _textController,
+          focusNode: _focusNode,
+          onChanged: (text) {
+            widget.item.label = text;
+          },
+          style: GoogleFonts.roboto(
+            fontSize: 14.0,
+            color: widget.item.values[0] == true
+                ? ColorPalette.oddBackgroundColor
+                : ColorPalette.accentColor,
+            decoration: widget.item.values[0] == true
+                ? TextDecoration.lineThrough
+                : null,
           ),
         ),
       ),
