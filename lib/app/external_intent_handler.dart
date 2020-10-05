@@ -26,7 +26,6 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
   final openUrlEvents = EventChannel(openUrlEventChannelName);
 
   final _dataFileImportBloc = DataFileImportBloc();
-
   Repository _repository;
 
   @override
@@ -37,81 +36,82 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
 
     openUrlEvents
         .receiveBroadcastStream()
-        .listen((event) => _dataFileImportBloc.process(event));
+        .listen((event) => _dataFileImportBloc.processIncoming(event));
 
-    _dataFileImportBloc.importStatus.listen((status) {
-      if (status == DataFileImportStatus.receivedNewFile) {
+    _dataFileImportBloc.intentReceived.listen((trigger) {
+      if (trigger) {
+        final importStatus = _dataFileImportBloc.importStatus;
+
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (context) {
-            print('##');
-            return SimpleDialog(
-              children: [
-                Text('import...', style: TextStyle(fontSize: 24.0)),
-                Divider(),
-                StreamBuilder<DataFileImportStatus>(
-                    stream: _dataFileImportBloc.importStatus,
-                    builder: (context, snapshot) {
-                      if (snapshot.data == DataFileImportStatus.briefingReady) {
-                        return Text(_dataFileImportBloc.message);
-                      } else if (snapshot.data == DataFileImportStatus.error) {
-                        return Text(_dataFileImportBloc.message,
+          builder: (context) => SimpleDialog(
+            children: [
+              Text('import...', style: TextStyle(fontSize: 24.0)),
+              Divider(),
+              StreamBuilder<DataFileImportStatus>(
+                  stream: importStatus,
+                  builder: (context, snapshot) {
+                    if (snapshot.data == DataFileImportStatus.infoAvailable) {
+                      final briefing = _dataFileImportBloc.briefing;
+                      if (briefing != null) {
+                        return Text(
+                            "Import briefing on ${briefing.name}, containing ${briefing.numberOfSlides} slides?");
+                      } else {
+                        return Text('ERROR',
                             style: TextStyle(color: Colors.red));
                       }
-                      return Center(child: CircularProgressIndicator());
-                    }),
-                // Divider(),
-                // Text(theUrl),
-                Divider(),
-                StreamBuilder<DataFileImportStatus>(
-                    stream: _dataFileImportBloc.importStatus,
-                    builder: (context, snapshot) {
-                      if (snapshot.data == DataFileImportStatus.briefingReady) {
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            MaterialButton(
-                                child: Text('Cancel'),
-                                onPressed: () async {
-                                  await _dataFileImportBloc.cancel();
-                                  Navigator.pop(context);
-                                }),
-                            MaterialButton(
-                                child: Text('Import'),
-                                onPressed: () async {
-                                  await _dataFileImportBloc.import(
-                                      repository: _repository);
-                                  Navigator.pop(context);
-                                }),
-                          ],
-                        );
-                      }
-                      // _dataFileImportBloc.cancel();
-                      return MaterialButton(
-                          child: Text('OK'),
-                          onPressed: () => Navigator.pop(context));
-                    }),
-              ],
-            );
-          },
+                    }
+
+                    return Center(child: CircularProgressIndicator());
+                  }),
+              // Divider(),
+              // Text(theUrl),
+              Divider(),
+              StreamBuilder<DataFileImportStatus>(
+                  stream: importStatus,
+                  builder: (context, snapshot) {
+                    if (snapshot.data == DataFileImportStatus.infoAvailable) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          MaterialButton(
+                              child: Text('Cancel'),
+                              onPressed: () async {
+                                await _dataFileImportBloc.cancel();
+                                Navigator.pop(context);
+                              }),
+                          MaterialButton(
+                              child: Text('Import',
+                                  style: (_dataFileImportBloc.briefing == null)
+                                      ? TextStyle(color: Colors.grey)
+                                      : TextStyle()),
+                              onPressed: (_dataFileImportBloc.briefing == null)
+                                  ? null
+                                  : () async {
+                                      await _dataFileImportBloc.import(
+                                          repository: _repository);
+                                      Navigator.pop(context);
+                                    }),
+                        ],
+                      );
+                    }
+
+                    return MaterialButton(
+                        child: Text('OK'),
+                        onPressed: () => Navigator.pop(context));
+                  }),
+            ],
+          ),
         );
       }
     });
+  }
 
-    // // TODO: ui part needs to be pimped by [ez]
-    // await showDialog(
-    //     context: context,
-    //     builder: (buildContext) {
-    //
-    //     });
-
-    // await destinationDirectory.delete(recursive: true);
-    //
-    // print('.');
-    // }, onError: (error) {
-    //   print('error from the UrlEvent: $error');
-    // }, onDone: () => print('UrlEvent Channel is DONE.'));
+  @override
+  void dispose() {
+    _dataFileImportBloc?.dispose();
+    super.dispose();
   }
 
   @override
@@ -119,106 +119,107 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
 }
 
 enum DataFileImportStatus {
-  idle,
-  receivedNewFile,
-  error,
-  briefingReady,
-  busy,
+  extractingInfo,
+  infoAvailable,
+  importingAndCleanup,
+  done,
 }
 
 class DataFileImportBloc {
-  final _importStatus =
-      BehaviorSubject<DataFileImportStatus>.seeded(DataFileImportStatus.idle);
+  final _intentReceived = BehaviorSubject.seeded(false);
+  ValueStream<bool> get intentReceived => _intentReceived.stream;
+
+  final _importStatus = BehaviorSubject<DataFileImportStatus>();
   ValueStream<DataFileImportStatus> get importStatus => _importStatus.stream;
 
-  String message = '';
-  Directory _destinationDirectory;
-  Briefing _b;
+  Directory _temporaryDirectory;
+  Briefing briefing;
+  List<Slide> _slides;
 
-  Future<void> process(String incomingUrl) async {
-    _importStatus.add(DataFileImportStatus.receivedNewFile);
-    _b = null;
+  Future<void> processIncoming(String url) async {
+    if ((_importStatus.value ?? DataFileImportStatus.done) ==
+        DataFileImportStatus.done) {
+      _intentReceived.add(true);
+    }
+    _importStatus.add(DataFileImportStatus.extractingInfo);
+    briefing = null;
 
-    print('received URL: "$incomingUrl"');
+    //print('received URL: "$url"');
 
     Uri zipFileUri;
     try {
-      zipFileUri = Uri.parse(incomingUrl);
+      zipFileUri = Uri.parse(url);
     } on FormatException catch (e) {
       print(e.message);
-      message = 'could not access file ${e.message}';
-      _importStatus.add(DataFileImportStatus.error);
+      //message = 'could not access file ${e.message}';
+      _importStatus.add(DataFileImportStatus.infoAvailable);
       return;
     }
-    await Future.delayed(Duration(milliseconds: 1200));
+    //await Future.delayed(Duration(milliseconds: 1200));
 
-    final tempDir = await getTemporaryDirectory();
-    _destinationDirectory =
-        Directory(tempDir.absolute.path + '/' + 'unzip_incoming');
-
-    if (await _destinationDirectory.exists()) {
-      await _destinationDirectory.delete(recursive: true);
+    if (_temporaryDirectory == null) {
+      final tempDir = await getTemporaryDirectory();
+      _temporaryDirectory =
+          Directory(tempDir.absolute.path + '/' + 'unzip_incoming');
     }
-    await _destinationDirectory.create();
 
-    print('should extract to: $_destinationDirectory');
+    if (await _temporaryDirectory.exists()) {
+      await _temporaryDirectory.delete(recursive: true);
+    }
+    await _temporaryDirectory.create();
+
+    //print('should extract to: $_temporaryDirectory');
 
     final zipFile = File.fromUri(zipFileUri);
-
-    print('reading from file: $zipFile');
+    //print('reading from file: $zipFile');
 
     try {
       await ZipFile.extractToDirectory(
         zipFile: zipFile,
-        destinationDir: _destinationDirectory,
-        onExtracting: (zipEntry, progress) {
-          print('${zipEntry.name} \t $progress');
-          return ExtractOperation.extract;
-        },
+        destinationDir: _temporaryDirectory,
+        // onExtracting: (zipEntry, progress) {
+        //   print('${zipEntry.name} \t $progress');
+        //   return ExtractOperation.extract;
+        // },
       );
     } on PlatformException catch (e) {
-      message = 'couldn\'t read from file';
-      _importStatus.add(DataFileImportStatus.error);
+      _importStatus.add(DataFileImportStatus.infoAvailable);
       return;
     }
 
-    final briefingJsonFile =
-        File(_destinationDirectory.absolute.path + '/b.json');
-    if (await briefingJsonFile.exists()) {
-      //fileContent = await briefingJsonFile.readAsString();
-      _b = Briefing.fromJson(jsonDecode(await briefingJsonFile.readAsString()));
-      message =
-          'Import ${_b.name} with ${_b.numberOfSlides} slides, started on ${_b.createdAt}';
-      _importStatus.add(DataFileImportStatus.briefingReady);
-    } else {
-      message = 'no briefing information found in file';
-      _importStatus.add(DataFileImportStatus.error);
+    final briefingJson = File(_temporaryDirectory.absolute.path + '/b.json');
+    final slidesJson = File(_temporaryDirectory.absolute.path + '/s.json');
+    if (await briefingJson.exists() && await slidesJson.exists()) {
+      briefing =
+          Briefing.fromJson(jsonDecode(await briefingJson.readAsString()));
+
+      Iterable slidesIterable = jsonDecode(await slidesJson.readAsString());
+      _slides = slidesIterable.map((e) => Slide.fromJson(e)).toList();
     }
 
-    print('extraction should be completed...');
+    _importStatus.add(DataFileImportStatus.infoAvailable);
+    //print('extraction should be completed...');
   }
 
-  Future<void> cancel() async {
-    _importStatus.add(DataFileImportStatus.busy);
-    await _destinationDirectory?.delete(recursive: true);
-    _destinationDirectory = null;
-    _importStatus.add(DataFileImportStatus.idle);
+  Future<void> cancel() async => _cleanup();
+
+  Future<void> _cleanup() async {
+    _importStatus.add(DataFileImportStatus.importingAndCleanup);
+    await _temporaryDirectory?.delete(recursive: true);
+    briefing = null;
+    _slides = null;
+    _importStatus.add(DataFileImportStatus.done);
   }
 
   Future<void> import({@required Repository repository}) async {
-    _importStatus.add(DataFileImportStatus.busy);
-
-    final slidesJsonFile =
-        File(_destinationDirectory.absolute.path + '/s.json');
-    Iterable slidesIterable = jsonDecode(await slidesJsonFile.readAsString());
-    List<Slide> slides = slidesIterable.map((e) => Slide.fromJson(e)).toList();
-    Briefing briefing = _b;
+    _importStatus.add(DataFileImportStatus.importingAndCleanup);
 
     final newBriefing = await repository.createBriefing(
       briefing.name,
       creationDate: briefing.createdAt,
     );
-    for (final slide in slides) {
+
+    for (final slide in _slides) {
       Slide newSlide = await repository.addSlideForBriefing(
           newBriefing.id, slide.type, slide.name, slide.content);
       newSlide.data = slide.data;
@@ -226,10 +227,11 @@ class DataFileImportBloc {
       await repository.updateSlideDataOf(newSlide);
     }
 
-    cancel();
+    await _cleanup();
   }
 
   void dispose() {
     _importStatus.close();
+    _intentReceived.close();
   }
 }

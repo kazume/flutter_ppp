@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
@@ -106,7 +107,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildEditWidget(Slide slide) {
-    return ErrorContainer('DefaultEditWidget for type $type');
+    return OliverNotImplementedFacepalm();
   }
 
   @override
@@ -121,6 +122,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   Widget buildWidget(Slide slide) {
+    return OliverNotImplementedNett();
     return ErrorContainer('DefaultWidget for type $type');
   }
 
@@ -132,5 +134,40 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   String getEditHint(BuildContext context) {
     return 'edit hints';
+  }
+}
+
+class OliverNotImplementedNett extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(
+          left: 50.0,
+          right: 50.0,
+          bottom: 100.0,
+        ),
+        child: Text(
+          'Your version of PPP does not (yet) support this slide type!',
+          style: GoogleFonts.oswald(),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
+
+class OliverNotImplementedFacepalm extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 60.0),
+        child: Text(
+          '🤦🏻‍♂️',
+          style: TextStyle(fontSize: 60.0),
+        ),
+      ),
+    );
   }
 }

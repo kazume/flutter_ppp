@@ -44,7 +44,7 @@ class MainActivity: FlutterActivity() {
             if (!fileName.endsWith("ppp", true)) return null
 
             val copiedFile = File(applicationContext.cacheDir, "import_ppp.zip")
-            val fd = contentResolver.openAssetFileDescriptor(fileUri, "r")?.fileDescriptor
+            val fd = contentResolver.openFileDescriptor(fileUri, "r")?.fileDescriptor
             fd?.also { fileDescriptor ->
                 val inputStream = FileInputStream(fileDescriptor)
                 val outputStream = FileOutputStream(copiedFile)
