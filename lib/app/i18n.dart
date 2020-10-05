@@ -189,6 +189,10 @@ class I18n {
 
   String get textSlideEditHint => _getText("textSlideEditHint");
 
+  String get tableSlideDefaultName => _getText("tableSlideDefaultName");
+
+  String get tableSlideEditHint => _getText("tableSlideEditHint");
+
   String get timelineSlideDefaultName => _getText("timelineSlideDefaultName");
 
   String get timelideSlideEditHint => _getText("timelideSlideEditHint");
@@ -283,6 +287,8 @@ class I18n {
     "swotSlideEditHint": "tap & type, swipe to delete",
     "textSlideDefaultName": "Text",
     "textSlideEditHint": "tap & type",
+    "tableSlideDefaultName": "Table",
+    "tableSlideEditHint": "arange, tap & type, swipe to delete",
     "timelineSlideDefaultName": "Timeline",
     "timelideSlideEditHint": "arange, tap & type, swipe to delete",
   };
@@ -376,6 +382,8 @@ class I18n {
     "swotSlideEditHint": "tap & type, swipe to delete auf deutsch",
     "textSlideDefaultName": "Text",
     "textSlideEditHint": " tap & type auf deutsch",
+    "tableSlideDefaultName": " Tabelle",
+    "tableSlideEditHint": "arange, tap & type, swipe to delete",
     "timelineSlideDefaultName": "Timeline",
     "timelideSlideEditHint": "arange, tap & type, swipe to delete",
   };

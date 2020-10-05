@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
+import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
@@ -15,20 +16,34 @@ import 'package:reorderables/reorderables.dart';
 
 enum TableInputStyle { table, timeline }
 
-class TableInput extends StatefulWidget {
+class PppTableInput extends TableOrTimelineInput {
+  final TableSlide slide;
+
+  PppTableInput({@required this.slide})
+      : super(slide: slide, style: TableInputStyle.table);
+}
+
+class TimelineInput extends TableOrTimelineInput {
+  final TimelineSlide slide;
+
+  TimelineInput({@required this.slide})
+      : super(slide: slide, style: TableInputStyle.timeline);
+}
+
+abstract class TableOrTimelineInput extends StatefulWidget {
   final TableSlide slide;
   final TableInputStyle style;
 
-  TableInput({
+  TableOrTimelineInput({
     this.slide,
     this.style,
   });
 
   @override
-  _TableInputState createState() => _TableInputState();
+  _TableOrTimelineInputState createState() => _TableOrTimelineInputState();
 }
 
-class _TableInputState extends State<TableInput> {
+class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   Repository _repository;
   final _rows = List<LabeledStringList>();
 
@@ -132,7 +147,7 @@ class _TableInputState extends State<TableInput> {
             ),
             widget.style == TableInputStyle.table && index < _rows.length - 1
                 ? Divider(
-                    color: ColorPalette.dividerColor,
+                    color: ColorPalette.accentColor,
                     height: 1,
                   )
                 : Container(),
@@ -179,10 +194,12 @@ class EditableTableRow extends StatefulWidget {
     this.showDot = false,
     Key key,
   }) : super(key: key) {
-    assert(
-      showDot == (dotSize != null),
-      'dotSize can\'t be null if showDot is true',
-    );
+    if (showDot) {
+      assert(
+        dotSize != null,
+        'dotSize can\'t be null if showDot is true',
+      );
+    }
   }
 
   @override
@@ -230,9 +247,11 @@ class _EditableTableRowState extends State<EditableTableRow> {
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
+          textCapitalization: TextCapitalization.sentences,
           enableSuggestions: false,
           autocorrect: false,
           maxLines: null,
+          textInputAction: TextInputAction.done,
           //textAlign: TextAlign.start,
           controller: _titleController,
           focusNode: _titleFocusNode,
@@ -271,8 +290,10 @@ class _EditableTableRowState extends State<EditableTableRow> {
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
           enableSuggestions: false,
+          textCapitalization: TextCapitalization.sentences,
           autocorrect: false,
           maxLines: null,
+          textInputAction: TextInputAction.done,
           //textAlign: TextAlign.start,
           controller: _contentController,
           focusNode: _contentFocusNode,

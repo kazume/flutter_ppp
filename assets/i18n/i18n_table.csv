@@ -84,5 +84,7 @@ swotSlideDefaultName,Swot, Swot
 swotSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
 textSlideDefaultName,Text,Text
 textSlideEditHint,tap & type, tap & type auf deutsch
+tableSlideDefaultName,Table, Tabelle
+tableSlideEditHint,"arange, tap & type, swipe to delete","arange, tap & type, swipe to delete"
 timelineSlideDefaultName,Timeline,Timeline
 timelideSlideEditHint,"arange, tap & type, swipe to delete","arange, tap & type, swipe to delete"

@@ -8,6 +8,7 @@ import 'package:ppp/ui/slides/donut_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/mvp_slide_widget.dart';
 import 'package:ppp/ui/slides/personas_slide_widget.dart';
+import 'package:ppp/ui/slides/table_slide_widget.dart';
 import 'package:ppp/ui/slides/text_slide_widget.dart';
 import 'package:ppp/ui/slides/timeline_slide_widget.dart';
 
@@ -89,6 +90,7 @@ class SlideWidgetFactory {
       case SlideType.Timeline:
         return TimelineSlideWidgetBuilder();
       case SlideType.Table:
+        return TableSlideWidgetBuilder();
       case SlideType.Images:
       case SlideType.Bars:
       case SlideType.SwotAnalysis:
