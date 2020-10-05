@@ -267,6 +267,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   }
 
   void _loadItems([bool shouldSetState = false]) {
+    print('loadItems');
     _personas.clear();
     widget.personasSlide.personas.asMap().forEach((index, persona) {
       final personaVH = PersonaValueHolder(
