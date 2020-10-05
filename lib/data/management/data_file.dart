@@ -20,6 +20,7 @@ class DataFile {
     // print('jsonSlides = $jsonSlides');
 
     final documentsDir = await getApplicationDocumentsDirectory();
+
     // we assume all images and other assets are in this directory!
     final briefingDir = Directory('${documentsDir.path}/$briefingId');
 
