@@ -260,6 +260,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           },
           style: GoogleFonts.roboto(
             fontSize: 14.0,
+            fontWeight: FontWeight.w700,
             color: ColorPalette.accentColor,
           ),
         ),
