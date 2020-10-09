@@ -34,7 +34,8 @@ class FullscreenDialogFrame extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: kHorizontalContentPadding),
+                  horizontal: kHorizontalContentPadding,
+                ),
                 child: Text(
                   title.toUpperCase(),
                   style: GoogleFonts.oswald(
@@ -44,8 +45,10 @@ class FullscreenDialogFrame extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(
                     horizontal: kHorizontalContentPadding),
-                child: Text(subtitle.toLowerCase(),
-                    style: GoogleFonts.roboto(fontSize: 12.0)),
+                child: Text(
+                  subtitle.toLowerCase(),
+                  style: GoogleFonts.roboto(fontSize: 12.0),
+                ),
               ),
               VerticalSpacer(24.0),
               Expanded(child: content ?? Container()),

@@ -71,9 +71,13 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(0.0),
                     key: Key('$index'),
-                    leading: Icon(
-                      PppIcons.ui_reorder,
-                      color: ColorPalette.primaryTextColor,
+                    leading: Container(
+                      height: double.infinity,
+                      child: Icon(
+                        PppIcons.ui_reorder,
+                        color: ColorPalette.primaryTextColor,
+                        size: 18.0,
+                      ),
                     ),
                     title: Text(
                       (snapshot.data[index].name ?? '').toUpperCase(),
