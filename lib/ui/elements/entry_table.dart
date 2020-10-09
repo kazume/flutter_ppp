@@ -92,6 +92,7 @@ class _EntryTableState extends State<EntryTable> {
 
   @override
   void initState() {
+    super.initState();
     _header.label = widget.topLeftLabel;
     _header.values = widget.initialSeriesNames;
     _header.addListener(() => _saveHeader());
@@ -100,8 +101,6 @@ class _EntryTableState extends State<EntryTable> {
       return labeledNumberList.toLabeledStringList()
         ..addListener(() => _saveRows());
     }));
-
-    super.initState();
   }
 
   Widget _buildAddSeriesButtons() {

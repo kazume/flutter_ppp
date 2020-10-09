@@ -45,7 +45,7 @@ abstract class TableOrTimelineInput extends StatefulWidget {
 
 class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   Repository _repository;
-  final _rows = List<LabeledStringList>();
+  var _rows = List<LabeledStringList>();
 
   @override
   void didChangeDependencies() {
@@ -172,13 +172,19 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   }
 
   void _loadItems() {
-    _rows.clear();
-    _rows.addAll(widget.slide.tableRows.map(
+    _rows = List.of(widget.slide.tableRows.map(
       (row) => LabeledStringList(
         label: row.header,
         strings: [row.content],
       )..addListener(() => _saveRows()),
     ));
+    //_rows.clear();
+    //_rows.addAll(widget.slide.tableRows.map(
+    //  (row) => LabeledStringList(
+    //    label: row.header,
+    //    strings: [row.content],
+    //  )..addListener(() => _saveRows()),
+    //));
     setState(() {});
   }
 }
@@ -215,6 +221,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
   @override
   void initState() {
     super.initState();
+    print(widget.labeledStringList);
     _titleController.text = widget.labeledStringList.label;
     _contentController.text = widget.labeledStringList.values[0];
     _titleFocusNode.selectAllOnFocus(_titleController);

@@ -132,7 +132,7 @@ class ChecklistSlideEditWidget extends StatefulWidget {
 }
 
 class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
-  final items = List<LabeledBooleanList>();
+  var _items = List<LabeledBooleanList>();
   Repository _repository;
 
   @override
@@ -185,7 +185,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
 
   List<Widget> _buildTiles() {
     final tiles = List<Widget>();
-    items.asMap().forEach((index, lbl) {
+    _items.asMap().forEach((index, lbl) {
       tiles.add(
         Column(
           key: Key('$index'),
@@ -205,7 +205,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
                 key: Key('$index'),
               ),
             ),
-            index < items.length - 1
+            index < _items.length - 1
                 ? Divider(
                     color: ColorPalette.dividerColor,
                     height: 1,
@@ -219,15 +219,15 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   }
 
   void _loadItems() {
-    items.clear();
+    _items.clear();
     widget.checklistSlide.items.asMap().forEach(
-          (index, checkListItem) => items.add(
+          (index, checkListItem) => _items.add(
             LabeledBooleanList(
               label: checkListItem.name,
               booleans: [checkListItem.checked],
             )..addListener(
                 () {
-                  widget.checklistSlide.renameAt(index, items[index].label);
+                  widget.checklistSlide.renameAt(index, _items[index].label);
                   _repository.updateSlideDataOf(widget.checklistSlide);
                 },
               ),

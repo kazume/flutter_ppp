@@ -95,7 +95,7 @@ class PersonasSlideWidget extends StatelessWidget {
                   return Column(
                     children: [
                       ExpansionTile(
-                        key: ValueKey(persona.getId()),
+                        key: ValueKey(persona.uniqueId),
                         title: Text(
                           persona.name,
                           style: GoogleFonts.oswald(
@@ -306,7 +306,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           (persona != null || personaValueHolder != null),
       'Provide either a Persona or a PersonaValueHolder (but not both)',
     );
-    final id = persona != null ? persona.getId() : personaValueHolder.id;
+    final id = persona != null ? persona.uniqueId : personaValueHolder.id;
     if (expanded) {
       if (!_expandedIds.contains(id)) {
         _expandedIds.add(id);

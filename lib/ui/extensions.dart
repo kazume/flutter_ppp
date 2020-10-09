@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/ppp_icons.dart';
-import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/ui/constants.dart';
 
 extension FocusNodeUtilities on FocusNode {
@@ -84,12 +83,5 @@ extension PppIconUtilities on PppIcons {
       codePoint,
       fontFamily: kPppIconsFontFamily,
     );
-  }
-}
-
-// TODO: remove if unique ID exists
-extension PersonaUtitilties on Persona {
-  int getId() {
-    return this.avatarCodePoint;
   }
 }

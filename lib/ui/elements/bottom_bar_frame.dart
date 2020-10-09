@@ -16,12 +16,12 @@ class BottomBarFrame extends StatefulWidget {
   final Color _scaffoldBackgroundColor;
 
   BottomBarFrame.colored({
-    this.content,
-    this.fabAction,
-    this.fabIcon,
-    this.fabBackgroundColor,
     this.appBar,
     this.bottomAppBar,
+    this.content,
+    this.fabAction,
+    this.fabBackgroundColor,
+    this.fabIcon,
   }) : this._scaffoldBackgroundColor =
       ColorPalette.secondaryScaffoldBackgroundColor;
 
@@ -42,6 +42,16 @@ class BottomBarFrame extends StatefulWidget {
 class _BottomBarFrameState extends State<BottomBarFrame> {
   final _bloc = BottomBarFrameBloc();
   int _keyboardListenerId;
+
+  @override
+  void initState() {
+    super.initState();
+    _keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
+      onChange: (bool visible) {
+        _bloc.setFabVisible(!visible);
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,16 +79,6 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
     KeyboardVisibilityNotification().removeListener(_keyboardListenerId);
     _bloc.dispose();
     super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _keyboardListenerId = KeyboardVisibilityNotification().addNewListener(
-      onChange: (bool visible) {
-        _bloc.setFabVisible(!visible);
-      },
-    );
   }
 
   Widget _buildFab() {
