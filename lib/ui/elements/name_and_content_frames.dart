@@ -17,10 +17,14 @@ import 'package:provider/provider.dart';
 class EditableNameAndContentFrame extends StatefulWidget {
   final Slide slide;
   final Widget child;
+  final bool showContent;
+  final bool showContentAboveChild;
 
   EditableNameAndContentFrame({
     @required this.slide,
     this.child,
+    this.showContent = true,
+    this.showContentAboveChild = false,
   });
 
   @override
@@ -37,16 +41,24 @@ class _EditableNameAndContentFrameState
   final _contentFocusNode = FocusNode();
 
   @override
+  void initState() {
+    super.initState();
+    _repository = Provider.of<Repository>(context, listen: false);
+    _nameController.text = widget.slide?.name?.toUpperCase() ?? '';
+    _nameFocusNode.selectAllOnFocus(_nameController);
+    _contentController.text = widget.slide?.content ?? '';
+  }
+
+  @override
   Widget build(BuildContext context) {
     final child = SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kHorizontalContentPadding,
+            ),
+            child: TextField(
               textCapitalization: TextCapitalization.characters,
               decoration: null,
               controller: _nameController,
@@ -63,44 +75,9 @@ class _EditableNameAndContentFrameState
                 newText,
               ),
             ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            widget.child != null
-                ? Column(
-                    children: [
-                      widget.child,
-                      VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-                    ],
-                  )
-                : Container(),
-            TextField(
-              decoration: InputDecoration.collapsed(
-                hintText: I18n.of(context).defaultSlideContent,
-                hintStyle: GoogleFonts.roboto(
-                  fontSize: 13.0,
-                  color: ColorPalette.accentColor,
-                  height: 2.5,
-                ),
-              ),
-              controller: _contentController,
-              focusNode: _contentFocusNode,
-              maxLines: 1000,
-              minLines: 5,
-              keyboardType: TextInputType.multiline,
-              textInputAction: TextInputAction.newline,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: GoogleFonts.roboto(
-                fontSize: 13.0,
-                color: ColorPalette.accentColor,
-                height: 2.5,
-              ),
-              onChanged: (newText) => _repository.updateSlideContentOf(
-                widget.slide,
-                newText,
-              ),
-            ),
-          ],
-        ),
+          ),
+          _buildChildAndContent(),
+        ],
       ),
     );
     return Platform.isIOS
@@ -118,71 +95,165 @@ class _EditableNameAndContentFrameState
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _repository = Provider.of<Repository>(context);
-  }
-
-  @override
   void dispose() {
     _nameController.dispose();
     _nameFocusNode.dispose();
     _contentController.dispose();
+    _contentFocusNode.dispose();
     super.dispose();
   }
 
-  @override
-  void initState() {
-    super.initState();
-    _nameController.text = widget.slide?.name?.toUpperCase() ?? '';
-    _nameFocusNode.selectAllOnFocus(_nameController);
-    _contentController.text = widget.slide?.content ?? '';
+  Widget _buildChildAndContent() {
+    final spacerAndContent = Column(
+      children: [
+        widget.child != null
+            ? Column(
+                children: [
+                  VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+                  widget.child,
+                ],
+              )
+            : Container(),
+      ],
+    );
+    final spacerAndChild = Column(
+      children: [
+        VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kHorizontalContentPadding,
+          ),
+          child: TextField(
+            decoration: InputDecoration.collapsed(
+              hintText: I18n.of(context).defaultSlideContent,
+              hintStyle: GoogleFonts.roboto(
+                fontSize: 13.0,
+                color: ColorPalette.accentColor,
+                height: 2.5,
+              ),
+            ),
+            controller: _contentController,
+            focusNode: _contentFocusNode,
+            maxLines: null,
+            //minLines: 5,
+            keyboardType: TextInputType.multiline,
+            textInputAction: TextInputAction.newline,
+            autocorrect: false,
+            enableSuggestions: false,
+            style: GoogleFonts.roboto(
+              fontSize: 13.0,
+              color: ColorPalette.accentColor,
+              height: 2.5,
+            ),
+            onChanged: (newText) => _repository.updateSlideContentOf(
+              widget.slide,
+              newText,
+            ),
+          ),
+        ),
+      ],
+    );
+    return widget.showContentAboveChild
+        ? Column(
+            children: [
+              spacerAndContent,
+              spacerAndChild,
+            ],
+          )
+        : Column(
+            children: [
+              spacerAndChild,
+              spacerAndContent,
+            ],
+          );
   }
 }
 
 class NameAndContentFrame extends StatelessWidget {
   final Slide slide;
   final Widget child;
+  final bool showContent;
+  final bool showContentAboveChild;
 
-  NameAndContentFrame({@required this.slide, this.child});
+  NameAndContentFrame({
+    @required this.slide,
+    this.child,
+    this.showContent = true,
+    this.showContentAboveChild = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Padding(
-        padding:
-            const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              slide.name?.toUpperCase() ?? 'unexpected',
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.primaryTextColor,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kHorizontalContentPadding,
+            ),
+            child: Container(
+              width: double.infinity,
+              child: Text(
+                slide.name?.toUpperCase() ?? 'unexpected',
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.primaryTextColor,
+                ),
               ),
             ),
-            VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-            child != null
-                ? Column(
-                    children: [
-                      child,
-                      VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-                    ],
-                  )
-                : Container(),
-            Text(
-              slide.content ?? I18n.of(context).defaultSlideContent,
-              style: GoogleFonts.roboto(
-                fontSize: 13.0,
-                color: ColorPalette.secondaryTextColor,
-                height: 2.5,
-              ),
-            ),
-          ],
-        ),
+          ),
+          _buildChildAndContent(context),
+        ],
       ),
     );
+  }
+
+  Widget _buildChildAndContent(BuildContext context) {
+    final spacerAndChild = child != null
+        ? Column(
+            children: [
+              VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              child,
+            ],
+          )
+        : Container();
+    final spacerAndContent = showContent
+        ? Column(
+            children: [
+              VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: Container(
+                  width: double.infinity,
+                  child: Text(
+                    slide.content ?? I18n.of(context).defaultSlideContent,
+                    style: GoogleFonts.roboto(
+                      fontSize: 13.0,
+                      color: ColorPalette.secondaryTextColor,
+                      height: 2.5,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          )
+        : Container();
+    return showContentAboveChild
+        ? Column(
+            children: [
+              spacerAndContent,
+              spacerAndChild,
+            ],
+          )
+        : Column(
+            children: [
+              spacerAndChild,
+              spacerAndContent,
+            ],
+          );
   }
 }
