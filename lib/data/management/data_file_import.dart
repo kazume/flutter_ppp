@@ -1,0 +1,148 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_archive/flutter_archive.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:ppp/data/model/briefing.dart';
+import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/repository.dart';
+import 'package:rxdart/rxdart.dart';
+
+enum DataFileImportStatus {
+  extractingInfo,
+  infoAvailable,
+  importingAndCleanup,
+  done,
+}
+
+class DataFileImportEvent {
+  final DataFileImportStatus status;
+  final Briefing briefing;
+
+  DataFileImportEvent(this.status, [this.briefing]);
+
+  const DataFileImportEvent.extracting()
+      : status = DataFileImportStatus.extractingInfo,
+        briefing = null;
+  const DataFileImportEvent.infoAvailable(this.briefing)
+      : status = DataFileImportStatus.infoAvailable;
+  const DataFileImportEvent.importing()
+      : status = DataFileImportStatus.importingAndCleanup,
+        briefing = null;
+  const DataFileImportEvent.done()
+      : status = DataFileImportStatus.done,
+        briefing = null;
+}
+
+class DataFileImportBloc {
+  final _intentReceived = BehaviorSubject.seeded(false);
+  ValueStream<bool> get intentReceived => _intentReceived.stream;
+
+  final _importStatus = BehaviorSubject<DataFileImportEvent>();
+  ValueStream<DataFileImportEvent> get importStatus => _importStatus.stream;
+
+  Directory _temporaryDirectory;
+  Briefing briefing;
+  List<Slide> _slides;
+
+  Future<void> processIncoming(String url) async {
+    if ((_importStatus.value ?? DataFileImportStatus.done) ==
+        DataFileImportStatus.done) {
+      _intentReceived.add(true);
+    }
+    _importStatus.add(DataFileImportEvent.extracting());
+    briefing = null;
+
+    //print('received URL: "$url"');
+
+    Uri zipFileUri;
+    try {
+      zipFileUri = Uri.parse(url);
+    } on FormatException catch (e) {
+      print(e.message);
+      //message = 'could not access file ${e.message}';
+      _importStatus.add(DataFileImportEvent.infoAvailable(null));
+      return;
+    }
+    //await Future.delayed(Duration(milliseconds: 1200));
+
+    if (_temporaryDirectory == null) {
+      final tempDir = await getTemporaryDirectory();
+      _temporaryDirectory =
+          Directory(tempDir.absolute.path + '/' + 'unzip_incoming');
+    }
+
+    if (await _temporaryDirectory.exists()) {
+      await _temporaryDirectory.delete(recursive: true);
+    }
+    await _temporaryDirectory.create();
+
+    //print('should extract to: $_temporaryDirectory');
+
+    final zipFile = File.fromUri(zipFileUri);
+    //print('reading from file: $zipFile');
+
+    try {
+      await ZipFile.extractToDirectory(
+        zipFile: zipFile,
+        destinationDir: _temporaryDirectory,
+        // onExtracting: (zipEntry, progress) {
+        //   print('${zipEntry.name} \t $progress');
+        //   return ExtractOperation.extract;
+        // },
+      );
+    } on PlatformException catch (e) {
+      _importStatus.add(DataFileImportEvent.infoAvailable(null));
+      return;
+    }
+
+    final briefingJson = File(_temporaryDirectory.absolute.path + '/b.json');
+    final slidesJson = File(_temporaryDirectory.absolute.path + '/s.json');
+    if (await briefingJson.exists() && await slidesJson.exists()) {
+      briefing =
+          Briefing.fromJson(jsonDecode(await briefingJson.readAsString()));
+
+      Iterable slidesIterable = jsonDecode(await slidesJson.readAsString());
+      _slides = slidesIterable.map((e) => Slide.fromJson(e)).toList();
+    }
+
+    _importStatus.add(DataFileImportEvent.infoAvailable(briefing));
+    //print('extraction should be completed...');
+  }
+
+  Future<void> cancel() async => _cleanup();
+
+  Future<void> _cleanup() async {
+    _importStatus.add(DataFileImportEvent.importing());
+    await _temporaryDirectory?.delete(recursive: true);
+    briefing = null;
+    _slides = null;
+    _importStatus.add(DataFileImportEvent.done());
+  }
+
+  Future<void> import({@required Repository repository}) async {
+    _importStatus.add(DataFileImportEvent.importing());
+
+    final newBriefing = await repository.createBriefing(
+      briefing.name,
+      creationDate: briefing.createdAt,
+    );
+
+    for (final slide in _slides) {
+      Slide newSlide = await repository.addSlideForBriefing(
+          newBriefing.id, slide.type, slide.name, slide.content);
+      newSlide.data = slide.data;
+      newSlide.lastEdit = slide.lastEdit;
+      await repository.updateSlideDataOf(newSlide);
+    }
+
+    await _cleanup();
+  }
+
+  void dispose() {
+    _importStatus.close();
+    _intentReceived.close();
+  }
+}
