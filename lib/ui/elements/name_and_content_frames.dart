@@ -104,7 +104,7 @@ class _EditableNameAndContentFrameState
   }
 
   Widget _buildChildAndContent() {
-    final spacerAndContent = Column(
+    final spacerAndChild = Column(
       children: [
         widget.child != null
             ? Column(
@@ -116,7 +116,7 @@ class _EditableNameAndContentFrameState
             : Container(),
       ],
     );
-    final spacerAndChild = Column(
+    final spacerAndContent = Column(
       children: [
         VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
         Padding(
@@ -124,6 +124,8 @@ class _EditableNameAndContentFrameState
             horizontal: kHorizontalContentPadding,
           ),
           child: TextField(
+            // TODO: use either normal input decoration to support multi-line
+            // hint text or make sure the hint text is very short.
             decoration: InputDecoration.collapsed(
               hintText: I18n.of(context).defaultSlideContent,
               hintStyle: GoogleFonts.roboto(
@@ -135,7 +137,6 @@ class _EditableNameAndContentFrameState
             controller: _contentController,
             focusNode: _contentFocusNode,
             maxLines: null,
-            //minLines: 5,
             keyboardType: TextInputType.multiline,
             textInputAction: TextInputAction.newline,
             autocorrect: false,
@@ -219,7 +220,8 @@ class NameAndContentFrame extends StatelessWidget {
             ],
           )
         : Container();
-    final spacerAndContent = showContent
+    final contentIsNotNullOrEmpty = slide.content?.isNotEmpty ?? false;
+    final spacerAndContent = showContent && contentIsNotNullOrEmpty
         ? Column(
             children: [
               VerticalSpacer(kVerticalSpaceBetweenNameAndContent),

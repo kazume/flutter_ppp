@@ -6,6 +6,7 @@ import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
@@ -67,7 +68,12 @@ class ChartSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: chartSlide,
-      child: _buildChart(context),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
+        ),
+        child: _buildChart(context),
+      ),
     );
   }
 
@@ -127,35 +133,41 @@ class ChartSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: chartSlide,
-      child: EntryTable(
-        entryTableConfig: EntryTableConfig(
-          maximumNumberOfDataColumns: 2,
-          minimumNumberOfDataColumns: 2,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
         ),
-        slide: chartSlide,
-        topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
-        initialSeriesNames: chartSlide.seriesLabels,
-        initialValues: chartSlide.chartValues
-            .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
-            .toList(),
-        onSetValue: (series, index, value) {
-          chartSlide.setValue(
-            seriesIndex: series,
-            xIndex: index,
-            value: value,
-          );
-        },
-        onAddX: (name) => chartSlide.addX(name),
-        onRenameX: (index, label) {
-          chartSlide.renameXAt(index, label);
-        },
-        onRemoveX: (index) => chartSlide.removeXAt(index),
-        onAddSeries: (name) => chartSlide.addSeries(name),
-        onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
-        onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
-        seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
-        xLabelHints: [I18n.of(context).chartSlideXLabelHint],
-        valueHints: [I18n.of(context).chartSlideValueHint],
+        child: EntryTable(
+          entryTableConfig: EntryTableConfig(
+            maximumNumberOfDataColumns: 2,
+            minimumNumberOfDataColumns: 2,
+          ),
+          slide: chartSlide,
+          topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
+          initialSeriesNames: chartSlide.seriesLabels,
+          initialValues: chartSlide.chartValues
+              .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
+              .toList(),
+          onSetValue: (series, index, value) {
+            chartSlide.setValue(
+              seriesIndex: series,
+              xIndex: index,
+              value: value,
+            );
+          },
+          onAddX: (name) => chartSlide.addX(name),
+          onRenameX: (index, label) {
+            chartSlide.renameXAt(index, label);
+          },
+          onRemoveX: (index) => chartSlide.removeXAt(index),
+          onAddSeries: (name) => chartSlide.addSeries(name),
+          onRenameSeries: (index, name) =>
+              chartSlide.renameSeriesAt(index, name),
+          onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
+          seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
+          xLabelHints: [I18n.of(context).chartSlideXLabelHint],
+          valueHints: [I18n.of(context).chartSlideValueHint],
+        ),
       ),
     );
   }

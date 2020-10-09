@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -9,6 +10,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
@@ -87,18 +89,33 @@ class ChecklistSlideWidget extends StatelessWidget {
                 return Column(
                   children: [
                     ListTile(
-                      title: Text(
-                        item.name,
-                        style: style,
+                      title: Padding(
+                        padding: const EdgeInsets.only(
+                          right: kHorizontalContentPadding,
+                          top: 8.0,
+                          bottom: 8.0,
+                        ),
+                        child: Text(
+                          item.name,
+                          style: style,
+                        ),
                       ),
-                      leading: GestureDetector(
-                        child: Icon(
-                          item.checked
-                              ? Icons.check_box
-                              : Icons.check_box_outline_blank,
-                          color: item.checked
-                              ? ColorPalette.oddBackgroundColor
-                              : ColorPalette.primaryTextColor,
+                      leading: Padding(
+                        padding: const EdgeInsets.only(
+                          left: kHorizontalContentPadding - 18.0,
+                        ),
+                        child: GestureDetector(
+                          child: Container(
+                            height: double.infinity,
+                            child: Icon(
+                              item.checked
+                                  ? Icons.check_box
+                                  : Icons.check_box_outline_blank,
+                              color: item.checked
+                                  ? ColorPalette.oddBackgroundColor
+                                  : ColorPalette.primaryTextColor,
+                            ),
+                          ),
                         ),
                       ),
                       onTap: () {
@@ -107,9 +124,14 @@ class ChecklistSlideWidget extends StatelessWidget {
                       },
                     ),
                     index < slide.items.length - 1
-                        ? Divider(
-                            height: 1,
-                            color: Colors.black12,
+                        ? Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: kHorizontalContentPadding,
+                            ),
+                            child: Divider(
+                              height: 1,
+                              color: Colors.black12,
+                            ),
                           )
                         : Container(),
                   ],
@@ -156,12 +178,17 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            IconButton(
-              icon: Icon(
-                PppIcons.ui_row_add,
-                color: ColorPalette.accentColor,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding - 14.0,
               ),
-              onPressed: () => _addItem(),
+              child: IconButton(
+                icon: Icon(
+                  PppIcons.ui_row_add,
+                  color: ColorPalette.accentColor,
+                ),
+                onPressed: () => _addItem(),
+              ),
             ),
             // TODO: use ReorderableListview when they fix it
             // https://github.com/flutter/flutter/issues/25789
@@ -206,9 +233,14 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
               ),
             ),
             index < _items.length - 1
-                ? Divider(
-                    color: ColorPalette.dividerColor,
-                    height: 1,
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kHorizontalContentPadding,
+                    ),
+                    child: Divider(
+                      color: ColorPalette.dividerColor,
+                      height: 1,
+                    ),
                   )
                 : Container(),
           ],
@@ -271,8 +303,14 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
   Widget build(BuildContext context) {
     return Row(children: [
       Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Icon(PppIcons.ui_reorder),
+        padding: const EdgeInsets.only(
+          left: kHorizontalContentPadding,
+          right: 8.0,
+        ),
+        child: Icon(
+          PppIcons.ui_reorder,
+          size: 18.0,
+        ),
       ),
       Expanded(
         child: TextField(
@@ -291,8 +329,10 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
+          textInputAction: TextInputAction.done,
           enableSuggestions: false,
           autocorrect: false,
+          maxLines: null,
           //textAlign: TextAlign.start,
           controller: _textController,
           focusNode: _focusNode,

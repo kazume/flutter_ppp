@@ -248,7 +248,7 @@ class I18n {
     "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
     "checklistSlideHintText": "Enter text",
     "defaultSlideContent":
-        "This is the content of the slide.\nClick the edit icon on the bottom to make changes.",
+        "This is the content of the slide. Click the edit icon on the bottom to make changes.",
     "donutEntryTableTopLeftLabel": "Label",
     "donutEntryTableSeriesLabel": "Value",
     "donutSlideXLabelHint": "Label",
@@ -343,7 +343,7 @@ class I18n {
         "arrange, tap to rename, swipe to delete auf deutsch",
     "checklistSlideHintText": "Text eintragen",
     "defaultSlideContent":
-        "Dies ist der Inhalt der Slide.\nDrücke das Bearbeiten Symbol um Veränderungen vorzunehmen.",
+        "Dies ist der Inhalt der Slide. Drücke das Bearbeiten Symbol um Veränderungen vorzunehmen.",
     "donutEntryTableTopLeftLabel": "Name",
     "donutEntryTableSeriesLabel": "Wert",
     "donutSlideXLabelHint": "Name",
