@@ -59,7 +59,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                   setState(() {});
                 }
               },
-              key: Key('$index'),
+              key: UniqueKey(),//Key('$index'),
               child: GestureDetector(
                 onTap: () {
                   Navigator.of(context).pop(index);

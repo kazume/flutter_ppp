@@ -6,6 +6,7 @@ import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
@@ -67,37 +68,46 @@ class DonutSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: slide.slices.isNotEmpty
-          ? AspectRatio(
-              aspectRatio: 1.5,
-              child: SfCircularChart(
-                series: [
-                  DoughnutSeries(
-                    dataSource: slide.slices,
-                    xValueMapper: (data, _) => (data.name.length > 11)
-                        ? '${data.name.substring(0, 10)}…'
-                        : data.name,
-                    yValueMapper: (data, _) => data.value,
-                    pointColorMapper: (data, index) =>
-                        (index < ColorPalette.chartColors.length)
-                            ? ColorPalette.chartColors[index]
-                            : ColorPalette.accentColor,
-                  ),
-                ],
-                tooltipBehavior: TooltipBehavior(
-                  enable: true,
-                  //format: 'point.y series.name',
-                ),
-                legend: Legend(
-                  isVisible: true,
-                  itemPadding: 7.0,
-                  position: LegendPosition.right,
-                  overflowMode: LegendItemOverflowMode.wrap,
-                ),
-              ),
-            )
-          : EmptyStateIconButton(),
+      child: Padding(
+        padding: const EdgeInsets.only(
+          right: kHorizontalContentPadding,
+        ),
+        child: _buildChild(),
+      ),
     );
+  }
+
+  Widget _buildChild() {
+    return slide.slices.isNotEmpty
+        ? AspectRatio(
+            aspectRatio: 1.5,
+            child: SfCircularChart(
+              series: [
+                DoughnutSeries(
+                  dataSource: slide.slices,
+                  xValueMapper: (data, _) => (data.name.length > 11)
+                      ? '${data.name.substring(0, 10)}…'
+                      : data.name,
+                  yValueMapper: (data, _) => data.value,
+                  pointColorMapper: (data, index) =>
+                      (index < ColorPalette.chartColors.length)
+                          ? ColorPalette.chartColors[index]
+                          : ColorPalette.accentColor,
+                ),
+              ],
+              tooltipBehavior: TooltipBehavior(
+                enable: true,
+                //format: 'point.y series.name',
+              ),
+              legend: Legend(
+                isVisible: true,
+                itemPadding: 7.0,
+                position: LegendPosition.right,
+                overflowMode: LegendItemOverflowMode.wrap,
+              ),
+            ),
+          )
+        : EmptyStateIconButton();
   }
 }
 
@@ -110,22 +120,30 @@ class DonutSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
-      child: EntryTable(
-        slide: slide,
-        entryTableConfig: const EntryTableConfig(),
-        topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
-        initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
-        initialValues: slide.slices
-            .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
-            .toList(),
-        onSetValue: (_, index, value) =>
-            slide.changeValueAt(index: index, to: value),
-        onRenameX: (index, label) =>
-            slide.renameSliceAt(index: index, to: label),
-        onRemoveX: (index) => slide.deleteSliceAt(index: index),
-        onAddX: (label) => slide.addSlice(name: label, value: 0.0),
-        xLabelHints: [I18n.of(context).donutSlideXLabelHint],
-        valueHints: [I18n.of(context).donutSlideValueHint],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
+        ),
+        child: EntryTable(
+          slide: slide,
+          entryTableConfig: const EntryTableConfig(
+            firstColumnFlex: 2,
+            alignFirstColumnLeft: true,
+          ),
+          topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
+          initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
+          initialValues: slide.slices
+              .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
+              .toList(),
+          onSetValue: (_, index, value) =>
+              slide.changeValueAt(index: index, to: value),
+          onRenameX: (index, label) =>
+              slide.renameSliceAt(index: index, to: label),
+          onRemoveX: (index) => slide.deleteSliceAt(index: index),
+          onAddX: (label) => slide.addSlice(name: label, value: 0.0),
+          xLabelHints: [I18n.of(context).donutSlideXLabelHint],
+          valueHints: [I18n.of(context).donutSlideValueHint],
+        ),
       ),
     );
   }

@@ -230,6 +230,7 @@ class _EntryTableState extends State<EntryTable> {
           isSeriesLabelEditable: widget.isSeriesHeaderEditable,
         ),
         Divider(
+          height: 1.0,
           thickness: 0.8,
           color: ColorPalette.accentColor,
         ),

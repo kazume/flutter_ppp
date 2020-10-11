@@ -10,6 +10,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
@@ -71,7 +72,12 @@ class FunnelSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      child: _buildFunnel(context),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
+        ),
+        child: _buildFunnel(context),
+      ),
     );
   }
 
@@ -80,6 +86,54 @@ class FunnelSlideWidget extends StatelessWidget {
     final barContainerHeight = 48.0;
     int nameColorCounter = 0;
     int barColorCounter = 0;
+
+    final initialText = Container(
+      height: textContainerHeight,
+      child: Align(
+        alignment: Alignment.center,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 2.0),
+          child: Text(
+            slide.steps[0].name,
+            style: GoogleFonts.oswald(
+              fontWeight: FontWeight.w500,
+              color: ColorPalette.funnelColors[nameColorCounter++],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final newNames = slide.steps
+        .asMap()
+        .map((index, funnelValue) {
+          return MapEntry(
+            index,
+            Column(
+              children: [
+                Container(
+                  height: index == 0 ? 0.0 : textContainerHeight,
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 2.0),
+                      child: Text(
+                        funnelValue.name,
+                        style: GoogleFonts.oswald(
+                          fontWeight: FontWeight.w500,
+                          color: ColorPalette.funnelColors[nameColorCounter++],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                VerticalSpacer(barContainerHeight),
+              ],
+            ),
+          );
+        })
+        .values
+        .toList();
 
     final names = slide.steps
         .expand((funnelValue) => [
@@ -102,6 +156,37 @@ class FunnelSlideWidget extends StatelessWidget {
               VerticalSpacer(barContainerHeight),
             ])
         .toList();
+
+    final newColoredBars = slide.steps
+        .asMap()
+        .map((index, funnelValue) {
+          return MapEntry(
+            index,
+            Column(
+              children: [
+                VerticalSpacer(index == 0 ? 0.0 : textContainerHeight),
+                Container(
+                  alignment: Alignment.center,
+                  color: ColorPalette.funnelColors[barColorCounter++],
+                  height: barContainerHeight,
+                  width: double.infinity,
+                  child: Text(
+                    (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
+                        ? funnelValue.estimate.toString().dropDecimalsIfZero(2)
+                        : '${funnelValue.estimate.toString().asPercentage()}',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        })
+        .values
+        .toList();
+
     final coloredBars = slide.steps
         .expand((funnelValue) => [
               VerticalSpacer(textContainerHeight),
@@ -136,12 +221,13 @@ class FunnelSlideWidget extends StatelessWidget {
 
     return Column(
       children: [
+        initialText,
         Stack(
           children: [
-            Column(children: names),
+            Column(children: newNames),
             ClipPath(
               clipper: _FunnelClipper(),
-              child: Column(children: coloredBars),
+              child: Column(children: newColoredBars),
             ),
           ],
         ),
@@ -178,31 +264,36 @@ class FunnelSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
-      child: EntryTable(
-        entryTableConfig: EntryTableConfig(
-          alignFirstColumnLeft: true,
-          firstColumnFlex: 2,
-          isFunnel: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
         ),
-        topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
-        slide: slide,
-        initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
-        initialValues: slide.steps
-            .map((funnelValue) => LabeledNumberList(
-                  label: funnelValue.name,
-                  numbers: [funnelValue.estimate],
-                ))
-            .toList(),
-        onSetValue: (_, index, estimate) =>
-            slide.setEstimateAt(index, estimate),
-        onRenameX: (index, name) => slide.setNameAt(index, name),
-        onRemoveX: (index) => slide.removeStepAt(index),
-        onAddX: (name) => slide.addStep(name, 0.0),
-        xLabelHints: _createXLabelHints(context),
-        valueHints: [
-          I18n.of(context).funnelSlideInitialValueHint,
-          I18n.of(context).funnelSlideStepValueHint,
-        ],
+        child: EntryTable(
+          entryTableConfig: EntryTableConfig(
+            alignFirstColumnLeft: true,
+            firstColumnFlex: 2,
+            isFunnel: true,
+          ),
+          topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
+          slide: slide,
+          initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
+          initialValues: slide.steps
+              .map((funnelValue) => LabeledNumberList(
+                    label: funnelValue.name,
+                    numbers: [funnelValue.estimate],
+                  ))
+              .toList(),
+          onSetValue: (_, index, estimate) =>
+              slide.setEstimateAt(index, estimate),
+          onRenameX: (index, name) => slide.setNameAt(index, name),
+          onRemoveX: (index) => slide.removeStepAt(index),
+          onAddX: (name) => slide.addStep(name, 0.0),
+          xLabelHints: _createXLabelHints(context),
+          valueHints: [
+            I18n.of(context).funnelSlideInitialValueHint,
+            I18n.of(context).funnelSlideStepValueHint,
+          ],
+        ),
       ),
     );
   }
