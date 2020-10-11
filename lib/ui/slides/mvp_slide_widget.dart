@@ -12,6 +12,7 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
@@ -81,7 +82,12 @@ class MvpSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: mvpSlide,
       child: mvpSlide.all?.isNotEmpty == true
-          ? _buildChild(context)
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: _buildChild(context),
+            )
           : EmptyStateIconButton(),
     );
   }
@@ -140,9 +146,10 @@ class MvpSlideWidget extends StatelessWidget {
         ? GoogleFonts.oswald(fontWeight: FontWeight.w500)
         : GoogleFonts.roboto(
             fontSize: 13.0,
-            color: index % 2 != 0
-                ? ColorPalette.evenItemColor
-                : ColorPalette.oddItemColor,
+            // TODO: which row should be "alternate" + discuss alternate color
+            color: index % 2 == 0
+                ? ColorPalette.primaryTextColor
+                : ColorPalette.alternateRowTextColor,
           );
 
     if (isHeader) {
@@ -250,7 +257,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
     return Row(
       children: [
-        HorizontalSpacer(iconButtonSize),
+        HorizontalSpacer(kHorizontalContentPadding + 18.0),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: textPadding),
@@ -282,12 +289,15 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        IconButton(
-          icon: Icon(
-            PppIcons.ui_row_add,
-            color: ColorPalette.accentColor,
+        Padding(
+          padding: const EdgeInsets.only(left: kHorizontalContentPadding - 14),
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: () => _addItem(),
           ),
-          onPressed: () => _addItem(),
         ),
       ],
     );
@@ -327,9 +337,14 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
           },
         ),
         index < _allItems.length - 1
-            ? Divider(
-                color: ColorPalette.dividerColor,
-                height: 1,
+            ? Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: Divider(
+                  color: ColorPalette.dividerColor,
+                  height: 1,
+                ),
               )
             : Container(),
       ],
@@ -412,9 +427,16 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
     final isMustHave = widget.item.values[0];
     return Row(
       children: [
+        HorizontalSpacer(kHorizontalContentPadding),
         Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Icon(PppIcons.ui_reorder),
+          padding: const EdgeInsets.only(
+            top: 12.0,
+            bottom: 12.0,
+          ),
+          child: Icon(
+            PppIcons.ui_reorder,
+            size: 18.0,
+          ),
         ),
         Expanded(
           child: isMustHave ? _buildTextField() : Container(),
@@ -425,10 +447,13 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4.0),
             child: !isMustHave
-                ? Icon(
-                    Icons.arrow_back_ios,
-                    size: arrowSize,
-                    color: ColorPalette.accentColor,
+                ? RotatedBox(
+                    quarterTurns: 2,
+                    child: Icon(
+                      Icons.arrow_forward_ios,
+                      size: arrowSize,
+                      color: ColorPalette.accentColor,
+                    ),
                   )
                 : Icon(
                     Icons.arrow_forward_ios,
@@ -440,13 +465,16 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         Expanded(
           child: !isMustHave ? _buildTextField() : Container(),
         ),
+        HorizontalSpacer(kHorizontalContentPadding - textPadding - 22.0),
       ],
     );
   }
 
   Widget _buildTextField() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: textPadding),
+      padding: const EdgeInsets.symmetric(
+        horizontal: textPadding,
+      ),
       child: TextField(
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 16.0),
