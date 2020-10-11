@@ -87,7 +87,7 @@ class FunnelSlideWidget extends StatelessWidget {
     int nameColorCounter = 0;
     int barColorCounter = 0;
 
-    final initialText = Container(
+    final initialName = Container(
       height: textContainerHeight,
       child: Align(
         alignment: Alignment.center,
@@ -104,7 +104,7 @@ class FunnelSlideWidget extends StatelessWidget {
       ),
     );
 
-    final newNames = slide.steps
+    final stepNames = slide.steps
         .asMap()
         .map((index, funnelValue) {
           return MapEntry(
@@ -135,29 +135,7 @@ class FunnelSlideWidget extends StatelessWidget {
         .values
         .toList();
 
-    final names = slide.steps
-        .expand((funnelValue) => [
-              Container(
-                height: textContainerHeight,
-                child: Align(
-                  alignment: Alignment.center,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 2.0),
-                    child: Text(
-                      funnelValue.name,
-                      style: GoogleFonts.oswald(
-                        fontWeight: FontWeight.w500,
-                        color: ColorPalette.funnelColors[nameColorCounter++],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              VerticalSpacer(barContainerHeight),
-            ])
-        .toList();
-
-    final newColoredBars = slide.steps
+    final coloredBars = slide.steps
         .asMap()
         .map((index, funnelValue) {
           return MapEntry(
@@ -187,27 +165,6 @@ class FunnelSlideWidget extends StatelessWidget {
         .values
         .toList();
 
-    final coloredBars = slide.steps
-        .expand((funnelValue) => [
-              VerticalSpacer(textContainerHeight),
-              Container(
-                alignment: Alignment.center,
-                color: ColorPalette.funnelColors[barColorCounter++],
-                height: barContainerHeight,
-                width: double.infinity,
-                child: Text(
-                  (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
-                      ? funnelValue.estimate.toString().dropDecimalsIfZero(2)
-                      : '${funnelValue.estimate.toString().asPercentage()}',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ])
-        .toList();
-
     num result =
         slide.steps.fold<double>(1.0, (prev, cur) => prev * cur.estimate);
     String resultString;
@@ -221,13 +178,13 @@ class FunnelSlideWidget extends StatelessWidget {
 
     return Column(
       children: [
-        initialText,
+        initialName,
         Stack(
           children: [
-            Column(children: newNames),
+            Column(children: stepNames),
             ClipPath(
               clipper: _FunnelClipper(),
-              child: Column(children: newColoredBars),
+              child: Column(children: coloredBars),
             ),
           ],
         ),
