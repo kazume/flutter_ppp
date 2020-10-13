@@ -68,6 +68,7 @@ class DonutSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
+      spaceBetweenNameAndContent: 0.0,
       child: Padding(
         padding: const EdgeInsets.only(
           right: kHorizontalContentPadding,
@@ -80,7 +81,7 @@ class DonutSlideWidget extends StatelessWidget {
   Widget _buildChild() {
     return slide.slices.isNotEmpty
         ? AspectRatio(
-            aspectRatio: 1.5,
+            aspectRatio: 1,
             child: SfCircularChart(
               series: [
                 DoughnutSeries(
@@ -102,7 +103,7 @@ class DonutSlideWidget extends StatelessWidget {
               legend: Legend(
                 isVisible: true,
                 itemPadding: 7.0,
-                position: LegendPosition.right,
+                position: LegendPosition.bottom,
                 overflowMode: LegendItemOverflowMode.wrap,
               ),
             ),

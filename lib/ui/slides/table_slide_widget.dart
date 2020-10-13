@@ -67,6 +67,7 @@ class TableSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
+      showContent: false,
       child: slide.tableRows.isNotEmpty
           ? PppTable(slide: slide)
           : EmptyStateIconButton(),
@@ -88,6 +89,7 @@ class _TableSlideEditWidgetState extends State<TableSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.slide,
+      showContent: false,
       child: PppTableInput(slide: widget.slide),
     );
   }

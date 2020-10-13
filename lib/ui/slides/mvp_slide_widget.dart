@@ -25,7 +25,7 @@ import 'package:reorderables/reorderables.dart';
 
 const arrowSize = 18.0;
 const iconButtonSize = 48.0;
-const textPadding = 8.0;
+const textPadding = 12.0;
 
 class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
@@ -81,6 +81,7 @@ class MvpSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: mvpSlide,
+      showContent: false,
       child: mvpSlide.all?.isNotEmpty == true
           ? Padding(
               padding: const EdgeInsets.symmetric(
@@ -221,6 +222,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.mvpSlide,
+      showContent: false,
       child: _buildChild(),
     );
   }
@@ -465,7 +467,8 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         Expanded(
           child: !isMustHave ? _buildTextField() : Container(),
         ),
-        HorizontalSpacer(kHorizontalContentPadding - textPadding - 22.0),
+        // TODO: get rid of - 20.0
+        HorizontalSpacer(kHorizontalContentPadding - textPadding - 20.0),
       ],
     );
   }

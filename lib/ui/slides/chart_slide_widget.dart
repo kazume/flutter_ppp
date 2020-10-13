@@ -69,8 +69,9 @@ class ChartSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: chartSlide,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding,
+        padding: const EdgeInsets.only(
+          right: kHorizontalContentPadding,
+          left: kHorizontalContentPadding - 10.0,
         ),
         child: _buildChart(context),
       ),
@@ -79,45 +80,43 @@ class ChartSlideWidget extends StatelessWidget {
 
   Widget _buildChart(BuildContext context) {
     return chartSlide.numberOfSeries > 0
-        ? AspectRatio(
-            aspectRatio: 1.5,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(
-                //majorTickLines: MajorTickLines(width: 0.0),
-                majorGridLines: MajorGridLines(width: 0.0),
-              ),
-              series: List.generate(
-                chartSlide.seriesSource.length,
-                (i) {
-                  final series = chartSlide.seriesSource[i];
-                  return SplineSeries(
-                    name: series.name,
-                    dataSource: series.dataSource,
-                    xValueMapper: series.xValueMapper,
-                    yValueMapper: series.yValueMapper,
-                    //dashArray: [10.0, 5.0, 2.0, 5.0],
-                    markerSettings: MarkerSettings(
-                      isVisible: false,
-                      //height: 10.0,
-                      //width: 10.0,
-                    ),
-                    color: ColorPalette.newChartColors[i],
-                    //width: (i * 2.0) + 1.0,
-                    legendIconType: LegendIconType.circle,
-                    //LegendIconType.values[i],
-                    enableTooltip: true,
-                  );
-                },
-              ),
-              legend: Legend(
-                isVisible: true,
-                itemPadding: 10.0,
-                position: LegendPosition.bottom,
-                overflowMode: LegendItemOverflowMode.wrap,
-              ),
-              tooltipBehavior: TooltipBehavior(
-                enable: true,
-              ),
+        ? SfCartesianChart(
+            plotAreaBorderWidth: 0.0,
+            primaryXAxis: CategoryAxis(
+              majorTickLines: MajorTickLines(width: 1.0),
+              majorGridLines: MajorGridLines(width: 0.0),
+            ),
+            series: List.generate(
+              chartSlide.seriesSource.length,
+              (i) {
+                final series = chartSlide.seriesSource[i];
+                return SplineSeries(
+                  name: series.name,
+                  dataSource: series.dataSource,
+                  xValueMapper: series.xValueMapper,
+                  yValueMapper: series.yValueMapper,
+                  //dashArray: [10.0, 5.0, 2.0, 5.0],
+                  markerSettings: MarkerSettings(
+                    isVisible: true,
+                    height: 10.0,
+                    width: 10.0,
+                  ),
+                  color: ColorPalette.newChartColors[i],
+                  //width: (i * 2.0) + 1.0,
+                  legendIconType: LegendIconType.circle,
+                  //LegendIconType.values[i],
+                  enableTooltip: true,
+                );
+              },
+            ),
+            legend: Legend(
+              isVisible: true,
+              itemPadding: 30.0,
+              position: LegendPosition.bottom,
+              overflowMode: LegendItemOverflowMode.wrap,
+            ),
+            tooltipBehavior: TooltipBehavior(
+              enable: true,
             ),
           )
         : EmptyStateIconButton();
@@ -139,7 +138,7 @@ class ChartSlideEditWidget extends StatelessWidget {
         ),
         child: EntryTable(
           entryTableConfig: EntryTableConfig(
-            maximumNumberOfDataColumns: 2,
+            maximumNumberOfDataColumns: 3,
             minimumNumberOfDataColumns: 2,
           ),
           slide: chartSlide,

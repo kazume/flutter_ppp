@@ -34,6 +34,8 @@ class Repository {
   Future<bool> renameBriefing(int id, String newName) =>
       dataStore.renameBriefing(id, newName);
 
+  // TODO: @CS implement COPY BRIEFING
+
   // Slides
   Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       dataStore.watchAllSlidesForBriefing(id);
@@ -118,6 +120,7 @@ class Repository {
 
   Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
 
+  // TODO: @CS implement UNDO
   Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
 
   Future<void> moveSlide(Slide slide, int from, int to) =>

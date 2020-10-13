@@ -65,7 +65,8 @@ extension StringUtilities on String {
 
   String addPercentage() => this.removePercentage() + ' $_percentage';
 
-  String dropDecimalsIfZero([int fractionDigits = 2]) {
+  // TODO : get rid of comma vs decimal
+  String dropDecimalsIfZero([int fractionDigits = 0]) {
     num result = (num.tryParse(this) ?? 0);
     String resultString;
     if (result.truncate() == result) {

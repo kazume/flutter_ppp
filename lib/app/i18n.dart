@@ -200,7 +200,7 @@ class I18n {
   static Map<String, String> _localizedValues;
 
   static Map<String, String> _enValues = {
-    "addFirstSlideTitle": "Add your first slide",
+    "addFirstSlideTitle": "Add your first slide!",
     "addFirstSlideContent": "Press the \'+\' icon on the bottom right.",
     "addSlideTitle": "Add slide",
     "addPersonaScreenTitle": "Avatar",
@@ -294,7 +294,7 @@ class I18n {
   };
 
   static Map<String, String> _deValues = {
-    "addFirstSlideTitle": "Füge die erste Slide hinzu",
+    "addFirstSlideTitle": "Füge die erste Slide hinzu!",
     "addFirstSlideContent": "Drücke das \'+\' Symbol unten rechts.",
     "addSlideTitle": "Slide hinzufügen",
     "addPersonaScreenTitle": "Avatar",

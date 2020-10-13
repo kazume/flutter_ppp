@@ -116,44 +116,46 @@ class _EditableNameAndContentFrameState
             : Container(),
       ],
     );
-    final spacerAndContent = Column(
-      children: [
-        VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: kHorizontalContentPadding,
-          ),
-          child: TextField(
-            // TODO: use either normal input decoration to support multi-line
-            // hint text or make sure the hint text is very short.
-            decoration: InputDecoration.collapsed(
-              hintText: I18n.of(context).defaultSlideContent,
-              hintStyle: GoogleFonts.roboto(
-                fontSize: 13.0,
-                color: ColorPalette.accentColor,
-                height: 2.5,
+    final spacerAndContent = widget.showContent
+        ? Column(
+            children: [
+              VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: TextField(
+                  // TODO: use normal input decoration to support multi-line
+                  decoration: InputDecoration.collapsed(
+                    hintText: I18n.of(context).defaultSlideContent,
+                    hintStyle: GoogleFonts.roboto(
+                      fontSize: 13.0,
+                      color: ColorPalette.accentColor,
+                      height: 2.5,
+                    ),
+                  ),
+                  controller: _contentController,
+                  focusNode: _contentFocusNode,
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.newline,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  style: GoogleFonts.roboto(
+                    fontSize: 13.0,
+                    color: ColorPalette.accentColor,
+                    height: 2.5,
+                  ),
+                  onChanged: (newText) => _repository.updateSlideContentOf(
+                    widget.slide,
+                    newText,
+                  ),
+                ),
               ),
-            ),
-            controller: _contentController,
-            focusNode: _contentFocusNode,
-            maxLines: null,
-            keyboardType: TextInputType.multiline,
-            textInputAction: TextInputAction.newline,
-            autocorrect: false,
-            enableSuggestions: false,
-            style: GoogleFonts.roboto(
-              fontSize: 13.0,
-              color: ColorPalette.accentColor,
-              height: 2.5,
-            ),
-            onChanged: (newText) => _repository.updateSlideContentOf(
-              widget.slide,
-              newText,
-            ),
-          ),
-        ),
-      ],
-    );
+            ],
+          )
+        : Container();
     return widget.showContentAboveChild
         ? Column(
             children: [
@@ -175,12 +177,14 @@ class NameAndContentFrame extends StatelessWidget {
   final Widget child;
   final bool showContent;
   final bool showContentAboveChild;
+  final double spaceBetweenNameAndContent;
 
   NameAndContentFrame({
     @required this.slide,
     this.child,
     this.showContent = true,
     this.showContentAboveChild = false,
+    this.spaceBetweenNameAndContent = kVerticalSpaceBetweenNameAndContent,
   });
 
   @override
@@ -215,7 +219,7 @@ class NameAndContentFrame extends StatelessWidget {
     final spacerAndChild = child != null
         ? Column(
             children: [
-              VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+              VerticalSpacer(spaceBetweenNameAndContent),
               child,
             ],
           )

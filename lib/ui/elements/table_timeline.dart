@@ -86,7 +86,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                         child: Text(
                           slide.tableRows[index].content,
                           style: GoogleFonts.roboto(
-                            fontSize: 13.0,
+                            fontSize: 14.0,
                             color: index % 2 == 0
                                 ? ColorPalette.primaryTextColor
                                 : ColorPalette.alternateRowTextColor,

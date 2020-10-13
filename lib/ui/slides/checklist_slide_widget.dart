@@ -81,6 +81,7 @@ class ChecklistSlideWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = slide.items[index];
                 final style = GoogleFonts.roboto(
+                  fontSize: 14.0,
                   decoration: item.checked ? TextDecoration.lineThrough : null,
                   color: item.checked
                       ? ColorPalette.oddBackgroundColor

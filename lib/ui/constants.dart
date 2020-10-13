@@ -9,3 +9,4 @@ const pppDialogShape = RoundedRectangleBorder(
     Radius.circular(5.0),
   ),
 );
+const kHomeScreenBottomBarIconSize = 30.0;

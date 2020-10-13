@@ -67,6 +67,7 @@ class TimelineSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
+      showContent: false,
       child: slide.tableRows.isNotEmpty
           ? Timeline(slide: slide)
           : EmptyStateIconButton(),
@@ -89,6 +90,7 @@ class _TimelineSlideEditWidgetState extends State<TimelineSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.timelineSlide,
+      showContent: false,
       child: TimelineInput(slide: widget.timelineSlide),
     );
   }

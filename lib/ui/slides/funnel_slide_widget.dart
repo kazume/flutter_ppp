@@ -71,6 +71,7 @@ class FunnelSlideWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NameAndContentFrame(
+      showContent: false,
       slide: slide,
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -87,7 +88,7 @@ class FunnelSlideWidget extends StatelessWidget {
     int nameColorCounter = 0;
     int barColorCounter = 0;
 
-    final initialName = Container(
+    final initialName = slide.steps.isNotEmpty ? Container(
       height: textContainerHeight,
       child: Align(
         alignment: Alignment.center,
@@ -96,14 +97,16 @@ class FunnelSlideWidget extends StatelessWidget {
           child: Text(
             slide.steps[0].name,
             style: GoogleFonts.oswald(
+              fontSize: 16.0,
               fontWeight: FontWeight.w500,
               color: ColorPalette.funnelColors[nameColorCounter++],
             ),
           ),
         ),
       ),
-    );
+    ) : Container();
 
+    // TODO: fix colors
     final stepNames = slide.steps
         .asMap()
         .map((index, funnelValue) {
@@ -120,6 +123,7 @@ class FunnelSlideWidget extends StatelessWidget {
                       child: Text(
                         funnelValue.name,
                         style: GoogleFonts.oswald(
+                          fontSize: 16.0,
                           fontWeight: FontWeight.w500,
                           color: ColorPalette.funnelColors[nameColorCounter++],
                         ),
@@ -221,6 +225,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
+      showContent: false,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: kHorizontalContentPadding,

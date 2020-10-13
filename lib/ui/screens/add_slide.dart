@@ -38,7 +38,7 @@ class AddSlideScreen extends StatelessWidget {
         .toList()
         .cast();
     summaryWidgets.sort((summaryWidgetA, summaryWidgetB) {
-      return summaryWidgetA.title.compareTo(summaryWidgetB.title);
+      return summaryWidgetA.title.compareTo(summaryWidgetB.title.toUpperCase());
     });
 
     return Padding(
@@ -62,6 +62,7 @@ class AddSlideScreen extends StatelessWidget {
               children: summaryWidgets,
             ),
           ),
+          VerticalSpacer(18.0), // TODO: move into grid view
         ],
       ),
     );

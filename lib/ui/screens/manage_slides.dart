@@ -53,13 +53,29 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                 bool shouldDelete = true;
                 // TODO: add SnackBar? Problem: SnackBar is only shown very
                 // shortly when automatically going back
+                Scaffold.of(context).showSnackBar(
+                  SnackBar(
+                    behavior: SnackBarBehavior.floating,
+                    content: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Slide deleted'),
+                        FlatButton(
+                          onPressed: () {},
+                          child: Text('UNDO'),
+                        )
+                      ],
+                    ),
+                  ),
+                );
                 if (shouldDelete) {
                   repo.deleteSlide(snapshot.data[index]);
                 } else {
                   setState(() {});
                 }
               },
-              key: UniqueKey(),//Key('$index'),
+              key: UniqueKey(),
+              //Key('$index'),
               child: GestureDetector(
                 onTap: () {
                   Navigator.of(context).pop(index);
