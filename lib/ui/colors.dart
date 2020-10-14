@@ -13,6 +13,9 @@ class ColorPalette {
   static Color editableHintColor = accentColor.withOpacity(0.6);
   static const dividerColor = Colors.black26;
   static const alternateRowTextColor = Color(0xFF78645E);
+  static const snackBarBackgroundColor = Colors.black54;
+  static const snackBarContentTextColor = primaryScaffoldBackgroundColor;
+  static const snackBarButtonTextColor = primaryScaffoldBackgroundColor;
 
   // bottom bar colors
   static const primaryBottomBarColor = Color(0xFFFFFFFF);

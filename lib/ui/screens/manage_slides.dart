@@ -8,6 +8,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
+import 'package:ppp/ui/elements/ppp_snack_bar.dart';
 import 'package:provider/provider.dart';
 
 class ManageSlidesScreen extends StatefulWidget {
@@ -35,8 +36,12 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
       stream: repo.watchAllSlidesForBriefing(widget.briefingId),
       builder: (context, snapshot) {
         if (snapshot.hasData && snapshot.data.isEmpty) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            Navigator.of(context).pop();
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            // wait default SnackBar duration + 0.5s then move back
+            // TODO: do we want this?
+            await Future.delayed(Duration(milliseconds: 4500)).then((_) {
+              if (mounted) Navigator.of(context).pop();
+            });
           });
         }
         return ReorderableListView(
@@ -54,18 +59,13 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                 // TODO: add SnackBar? Problem: SnackBar is only shown very
                 // shortly when automatically going back
                 Scaffold.of(context).showSnackBar(
-                  SnackBar(
-                    behavior: SnackBarBehavior.floating,
-                    content: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Slide deleted'),
-                        FlatButton(
-                          onPressed: () {},
-                          child: Text('UNDO'),
-                        )
-                      ],
-                    ),
+                  PppSnackBar(
+                    text: 'Slide deleted',
+                    buttonText: 'undo',
+                    onTap: () {
+                      // undo slide delete
+                      Scaffold.of(context).hideCurrentSnackBar();
+                    },
                   ),
                 );
                 if (shouldDelete) {

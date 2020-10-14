@@ -23,7 +23,7 @@ class BottomBarFrame extends StatefulWidget {
     this.fabBackgroundColor,
     this.fabIcon,
   }) : this._scaffoldBackgroundColor =
-      ColorPalette.secondaryScaffoldBackgroundColor;
+            ColorPalette.secondaryScaffoldBackgroundColor;
 
   BottomBarFrame.white({
     @required this.content,
@@ -33,7 +33,7 @@ class BottomBarFrame extends StatefulWidget {
     this.appBar,
     this.bottomAppBar,
   }) : this._scaffoldBackgroundColor =
-      ColorPalette.primaryScaffoldBackgroundColor;
+            ColorPalette.primaryScaffoldBackgroundColor;
 
   @override
   _BottomBarFrameState createState() => _BottomBarFrameState();
@@ -67,7 +67,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
           body: widget.content,
           floatingActionButton: _buildFab(),
           floatingActionButtonLocation:
-          FloatingActionButtonLocation.centerDocked,
+              FloatingActionButtonLocation.centerDocked,
           bottomNavigationBar: widget.bottomAppBar,
         ),
       ),
