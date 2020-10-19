@@ -60,8 +60,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
               background: PppDismissibleBackground(),
               onDismissed: (_) async {
                 bool shouldDelete = true;
-                // TODO: add SnackBar? Problem: SnackBar is only shown very
-                // shortly when automatically going back
+                Scaffold.of(context).removeCurrentSnackBar();
                 Scaffold.of(context).showSnackBar(
                   PppSnackBar(
                     text: 'Slide deleted',
