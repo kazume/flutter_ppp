@@ -618,7 +618,6 @@ class _EntryRowState extends State<EntryRow> {
               text = text.dropDecimals();
             }
           }
-          print(text);
           widget.row.setValueAt(index, text);
         },
         style: GoogleFonts.roboto(
