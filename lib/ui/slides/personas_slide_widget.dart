@@ -113,7 +113,8 @@ class PersonasSlideWidget extends StatelessWidget {
                       persona.name,
                       style: GoogleFonts.oswald(
                         fontWeight: FontWeight.w500,
-                        fontSize: oswaldStandardFontSize, // TODO: oswald standard fontSize
+                        fontSize:
+                            oswaldStandardFontSize, // TODO: oswald standard fontSize
                       ),
                     ),
                     tilePadding: EdgeInsets.all(0.0),
@@ -187,12 +188,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
     return EditableNameAndContentFrame(
       slide: widget.personasSlide,
       showContent: false,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding,
-        ),
-        child: _buildChild(),
-      ),
+      child: _buildChild(),
     );
   }
 
@@ -225,13 +221,23 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               final personaVH = _personas[index];
               return Column(
                 children: [
-                  Divider(
-                    color: ColorPalette.dividerColor,
-                    height: 0.0,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kHorizontalContentPadding,
+                    ),
+                    child: Divider(
+                      color: ColorPalette.dividerColor,
+                      height: 0.0,
+                    ),
                   ),
                   Dismissible(
                     key: UniqueKey(),
-                    child: EditablePersonaTile(_personas[index]),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: kHorizontalContentPadding,
+                      ),
+                      child: EditablePersonaTile(_personas[index]),
+                    ),
                     onDismissed: (_) {
                       _setExpanded(
                         expanded: false,
@@ -256,7 +262,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
 
   Widget _buildAddIcon() {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
+      padding: const EdgeInsets.only(
+        left: kHorizontalContentPadding,
+        right: kHorizontalContentPadding,
+        bottom: 8.0,
+      ),
       child: Align(
         alignment: Alignment.centerLeft,
         child: AvatarIconButton(
