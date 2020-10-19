@@ -99,6 +99,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
       child: Row(
         children: [
           // for some reason, this weird spacer is needed to center dot
+          // TODO: check this layout
           HorizontalSpacer(51),
           Flexible(
             flex: 1,
