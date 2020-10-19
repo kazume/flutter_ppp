@@ -113,7 +113,7 @@ class PersonasSlideWidget extends StatelessWidget {
                       persona.name,
                       style: GoogleFonts.oswald(
                         fontWeight: FontWeight.w500,
-                        fontSize: 18.0,
+                        fontSize: oswaldStandardFontSize, // TODO: oswald standard fontSize
                       ),
                     ),
                     tilePadding: EdgeInsets.all(0.0),
@@ -137,7 +137,7 @@ class PersonasSlideWidget extends StatelessWidget {
                         child: Text(
                           persona.story,
                           style: GoogleFonts.roboto(
-                            fontSize: 14.0,
+                            fontSize: robotoStandardFontSize,
                           ),
                         ),
                       ),
@@ -284,7 +284,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   }
 
   void _loadItems([bool shouldSetState = false]) {
-    print('loadItems');
     _personas.clear();
     widget.personasSlide.personas.asMap().forEach((index, persona) {
       final personaVH = PersonaValueHolder(
@@ -388,13 +387,13 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             isDense: true,
             hintText: I18n.of(context).personaNameHint,
             hintStyle: GoogleFonts.oswald(
-              fontSize: 14.0,
+              fontSize: oswaldStandardFontSize,
               color: ColorPalette.editableHintColor,
               fontWeight: FontWeight.w500,
             ),
           ),
           style: GoogleFonts.oswald(
-            fontSize: 14.0,
+            fontSize: oswaldStandardFontSize,
             fontWeight: FontWeight.w500,
             color: ColorPalette.accentColor,
           ),
@@ -423,7 +422,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),
             style: GoogleFonts.roboto(
-              fontSize: 14.0,
+              fontSize: robotoStandardFontSize,
               color: ColorPalette.accentColor,
             ),
             maxLines: null,

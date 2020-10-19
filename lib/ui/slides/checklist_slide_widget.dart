@@ -81,7 +81,7 @@ class ChecklistSlideWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = slide.items[index];
                 final style = GoogleFonts.roboto(
-                  fontSize: 14.0,
+                  fontSize: robotoStandardFontSize,
                   decoration: item.checked ? TextDecoration.lineThrough : null,
                   color: item.checked
                       ? ColorPalette.oddBackgroundColor
@@ -341,7 +341,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             widget.item.label = text;
           },
           style: GoogleFonts.roboto(
-            fontSize: 14.0,
+            fontSize: robotoStandardFontSize,
             color: widget.item.values[0] == true
                 ? ColorPalette.oddBackgroundColor
                 : ColorPalette.accentColor,

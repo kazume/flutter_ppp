@@ -129,7 +129,7 @@ class _EditableNameAndContentFrameState
                   decoration: InputDecoration.collapsed(
                     hintText: I18n.of(context).defaultSlideContent,
                     hintStyle: GoogleFonts.roboto(
-                      fontSize: 13.0,
+                      fontSize: robotoStandardFontSize,
                       color: ColorPalette.accentColor,
                       height: 2.5,
                     ),
@@ -143,7 +143,7 @@ class _EditableNameAndContentFrameState
                   autocorrect: false,
                   enableSuggestions: false,
                   style: GoogleFonts.roboto(
-                    fontSize: 13.0,
+                    fontSize: robotoStandardFontSize,
                     color: ColorPalette.accentColor,
                     height: 2.5,
                   ),
@@ -238,7 +238,7 @@ class NameAndContentFrame extends StatelessWidget {
                   child: Text(
                     slide.content ?? I18n.of(context).defaultSlideContent,
                     style: GoogleFonts.roboto(
-                      fontSize: 13.0,
+                      fontSize: robotoStandardFontSize,
                       color: ColorPalette.secondaryTextColor,
                       height: 2.5,
                     ),

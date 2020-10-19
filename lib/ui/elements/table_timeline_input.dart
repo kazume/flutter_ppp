@@ -8,6 +8,7 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/dot.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -266,7 +267,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             widget.labeledStringList.label = text;
           },
           style: GoogleFonts.roboto(
-            fontSize: 14.0,
+            fontSize: robotoStandardFontSize,
             fontWeight: FontWeight.w700,
             color: ColorPalette.accentColor,
           ),
@@ -309,7 +310,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             widget.labeledStringList.setValueAt(0, text);
           },
           style: GoogleFonts.roboto(
-            fontSize: 14.0,
+            fontSize: robotoStandardFontSize,
             color: ColorPalette.accentColor,
           ),
         ),

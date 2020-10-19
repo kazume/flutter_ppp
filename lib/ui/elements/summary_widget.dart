@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/constants.dart';
 
 class SummaryWidget extends StatelessWidget {
   final String title;
@@ -33,7 +34,7 @@ class SummaryWidget extends StatelessWidget {
                     title?.toUpperCase() ?? 'title is null',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.oswald(
-                      fontSize: 16.0,
+                      fontSize: oswaldStandardFontSize,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

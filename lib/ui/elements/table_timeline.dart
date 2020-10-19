@@ -5,6 +5,7 @@ import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/dot.dart';
 
 enum TableStyle { table, timeline }
@@ -58,7 +59,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                         child: Text(
                           slide.tableRows[index].header,
                           style: GoogleFonts.roboto(
-                            fontSize: 14.0,
+                            fontSize: robotoStandardFontSize,
                             fontWeight: FontWeight.w700,
                             color: index % 2 == 0
                                 ? ColorPalette.primaryTextColor
@@ -86,7 +87,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                         child: Text(
                           slide.tableRows[index].content,
                           style: GoogleFonts.roboto(
-                            fontSize: 14.0,
+                            fontSize: robotoStandardFontSize,
                             color: index % 2 == 0
                                 ? ColorPalette.primaryTextColor
                                 : ColorPalette.alternateRowTextColor,

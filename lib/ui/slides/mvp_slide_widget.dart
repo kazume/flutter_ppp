@@ -146,7 +146,7 @@ class MvpSlideWidget extends StatelessWidget {
     final style = isHeader
         ? GoogleFonts.oswald(fontWeight: FontWeight.w500)
         : GoogleFonts.roboto(
-            fontSize: 13.0,
+            fontSize: robotoStandardFontSize,
             // TODO: which row should be "alternate" + discuss alternate color
             color: index % 2 == 0
                 ? ColorPalette.primaryTextColor
@@ -266,6 +266,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             child: Text(
               mustHaveTitle.toUpperCase(),
               style: GoogleFonts.oswald(
+                fontSize: oswaldStandardFontSize,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -278,6 +279,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             child: Text(
               niceToHaveTitle.toUpperCase(),
               style: GoogleFonts.oswald(
+                fontSize: oswaldStandardFontSize,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -497,7 +499,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         focusNode: _focusNode,
         onChanged: (text) => widget.item.label = text,
         style: GoogleFonts.roboto(
-          fontSize: 14.0,
+          fontSize: robotoStandardFontSize,
           color: ColorPalette.accentColor,
         ),
         maxLines: null,

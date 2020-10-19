@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
               '$word $briefingString',
               style: GoogleFonts.oswald(
                 textStyle: TextStyle(
-                  fontSize: 16.0,
+                  fontSize: oswaldStandardFontSize,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -165,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               '${I18n.of(context).briefingLastEdit} ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
                                 textStyle: TextStyle(
-                                  fontSize: 13.0,
+                                  fontSize: robotoStandardFontSize,
                                   //fontWeight: FontWeight.w300,
                                 ),
                               ),

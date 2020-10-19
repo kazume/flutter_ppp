@@ -7,6 +7,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
@@ -541,7 +542,7 @@ class _EntryRowState extends State<EntryRow> {
         focusNode: labelFN,
         onChanged: (text) => widget.row.label = text,
         style: GoogleFonts.roboto(
-          fontSize: 14.0,
+          fontSize: robotoStandardFontSize,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isHeader
               ? ColorPalette.primaryTextColor
@@ -589,7 +590,7 @@ class _EntryRowState extends State<EntryRow> {
           widget.row.setValueAt(index, text);
         },
         style: GoogleFonts.roboto(
-          fontSize: 14.0,
+          fontSize: robotoStandardFontSize,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isSeriesLabelEditable
               ? ColorPalette.accentColor

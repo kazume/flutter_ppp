@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/constants.dart';
 
 class SlideScreenHeader extends StatelessWidget {
   final String briefingName;
@@ -24,7 +25,7 @@ class SlideScreenHeader extends StatelessWidget {
             briefingName?.toUpperCase() ?? '',
             style: GoogleFonts.oswald(
               fontWeight: FontWeight.w500,
-              fontSize: 16.0,
+              fontSize: oswaldStandardFontSize,
             ),
           ),
           Row(

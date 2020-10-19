@@ -35,14 +35,18 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
     return StreamBuilder<List<Slide>>(
       stream: repo.watchAllSlidesForBriefing(widget.briefingId),
       builder: (context, snapshot) {
-        if (snapshot.hasData && snapshot.data.isEmpty) {
-          WidgetsBinding.instance.addPostFrameCallback((_) async {
-            // wait default SnackBar duration + 0.5s then move back
-            // TODO: do we want this?
-            await Future.delayed(Duration(milliseconds: 4500)).then((_) {
-              if (mounted) Navigator.of(context).pop();
-            });
-          });
+        if (snapshot.data?.isEmpty == true) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 80.0),
+              child: Text(
+                I18n.of(context).slideWordNoSlides.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontSize: 20.0,
+                ),
+              ),
+            ),
+          );
         }
         return ReorderableListView(
           scrollDirection: Axis.vertical,
@@ -98,7 +102,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                     title: Text(
                       (snapshot.data[index].name ?? '').toUpperCase(),
                       style: GoogleFonts.oswald(
-                        fontSize: 16.0,
+                        fontSize: oswaldStandardFontSize,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class ColorPalette {
   // general colors
+  static const iosKeyboardColor = Color.fromRGBO(214, 215, 218, 1.0);
   static const primaryColor = Colors.white;
   static const primaryScaffoldBackgroundColor = Color(0xFFF1F0EE);
   static const secondaryScaffoldBackgroundColor = Colors.white;

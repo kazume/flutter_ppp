@@ -41,13 +41,14 @@ extension StringUtilities on String {
   ]) {
     num result = (num.tryParse(this) ?? 0) * 100;
     String resultString;
-    if (shouldClipIfNonDecimal) {
-      if (result.truncate() == result) {
-        resultString = result.toInt().toString();
-      } else {
-        resultString = result.toStringAsFixed(fractionDigits);
-      }
-    }
+    resultString = result.round().toString();
+    //if (shouldClipIfNonDecimal) {
+    //  if (result.truncate() == result) {
+    //    resultString = result.toInt().toString();
+    //  } else {
+    //    resultString = result.toStringAsFixed(fractionDigits);
+    //  }
+    //}
     return showPercentage ? resultString.addPercentage() : resultString;
   }
 
