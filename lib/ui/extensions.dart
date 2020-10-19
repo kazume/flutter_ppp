@@ -34,30 +34,20 @@ extension FocusNodeUtilities on FocusNode {
 extension StringUtilities on String {
   static const String _percentage = '%';
 
-  String asPercentage([
-    bool shouldClipIfNonDecimal = true,
+  String toPercentage({
     bool showPercentage = true,
-    int fractionDigits = 2,
-  ]) {
-    num result = (num.tryParse(this) ?? 0) * 100;
-    String resultString;
-    resultString = result.round().toString();
-    //if (shouldClipIfNonDecimal) {
-    //  if (result.truncate() == result) {
-    //    resultString = result.toInt().toString();
-    //  } else {
-    //    resultString = result.toStringAsFixed(fractionDigits);
-    //  }
-    //}
-    return showPercentage ? resultString.addPercentage() : resultString;
+    int fractionDigits = 0,
+  }) {
+    num result = ((num.tryParse(this.removePercentage()) ?? 0) * 100);
+    String resultAsString = result.toStringAsFixed(fractionDigits);
+    return showPercentage
+        ? resultAsString.removePercentage().addPercentage()
+        : resultAsString.removePercentage();
   }
 
   String fromPercentage() {
-    String resultString = this;
-    if (resultString.contains(_percentage)) {
-      resultString = resultString.removePercentage();
-    }
-    return ((num.tryParse(resultString) ?? 0.0) / 100).toString();
+    String result = this.removePercentage();
+    return ((num.tryParse(result) ?? 0).round() / 100).toString();
   }
 
   String removePercentage() {
@@ -66,16 +56,8 @@ extension StringUtilities on String {
 
   String addPercentage() => this.removePercentage() + ' $_percentage';
 
-  // TODO : get rid of comma vs decimal
-  String dropDecimalsIfZero([int fractionDigits = 0]) {
-    num result = (num.tryParse(this) ?? 0);
-    String resultString;
-    if (result.truncate() == result) {
-      resultString = result.toInt().toString();
-    } else {
-      resultString = result.toStringAsFixed(fractionDigits);
-    }
-    return resultString;
+  String dropDecimals() {
+    return (num.tryParse(this) ?? 0).round().toString();
   }
 }
 

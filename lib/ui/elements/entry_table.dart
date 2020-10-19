@@ -459,9 +459,9 @@ class _EntryRowState extends State<EntryRow> {
       final seriesController = TextEditingController()..text = value;
       if (value != '') {
         if (widget.usePercentageValue && value != '') {
-          seriesController.text = value.asPercentage();
+          seriesController.text = value.toPercentage();
         } else if (!widget.isHeader) {
-          seriesController.text = value.dropDecimalsIfZero(2);
+          seriesController.text = value.dropDecimals();
         }
       }
       seriesControllers.add(seriesController);
@@ -477,12 +477,16 @@ class _EntryRowState extends State<EntryRow> {
             );
           }
         });
-        focusNode.doOnFocusLost(() {
-          seriesControllers[index].text =
-              seriesControllers[index].text.addPercentage();
-        });
+        focusNode.doOnFocusLost(
+          () => seriesControllers[index].text =
+              seriesControllers[index].text.dropDecimals().addPercentage(),
+        );
       } else {
         focusNode.selectAllOnFocus(seriesController);
+        focusNode.doOnFocusLost(
+          () => seriesControllers[index].text =
+              seriesControllers[index].text.dropDecimals(),
+        );
       }
       seriesFocusNodes.add(focusNode);
     });
@@ -559,7 +563,7 @@ class _EntryRowState extends State<EntryRow> {
         keyboardType: widget.isHeader
             ? TextInputType.text
             : TextInputType.numberWithOptions(
-                decimal: true,
+                decimal: false,
                 signed: true,
               ),
         decoration: InputDecoration(
@@ -584,9 +588,10 @@ class _EntryRowState extends State<EntryRow> {
             if (widget.usePercentageValue) {
               text = text.fromPercentage();
             } else {
-              text = text.dropDecimalsIfZero(2);
+              text = text.dropDecimals();
             }
           }
+          print(text);
           widget.row.setValueAt(index, text);
         },
         style: GoogleFonts.roboto(
