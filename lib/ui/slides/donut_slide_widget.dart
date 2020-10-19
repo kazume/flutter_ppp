@@ -121,30 +121,25 @@ class DonutSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding,
+      child: EntryTable(
+        slide: slide,
+        entryTableConfig: const EntryTableConfig(
+          firstColumnFlex: 2,
+          alignFirstColumnLeft: true,
         ),
-        child: EntryTable(
-          slide: slide,
-          entryTableConfig: const EntryTableConfig(
-            firstColumnFlex: 2,
-            alignFirstColumnLeft: true,
-          ),
-          topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
-          initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
-          initialValues: slide.slices
-              .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
-              .toList(),
-          onSetValue: (_, index, value) =>
-              slide.changeValueAt(index: index, to: value),
-          onRenameX: (index, label) =>
-              slide.renameSliceAt(index: index, to: label),
-          onRemoveX: (index) => slide.deleteSliceAt(index: index),
-          onAddX: (label) => slide.addSlice(name: label, value: 0.0),
-          xLabelHints: [I18n.of(context).donutSlideXLabelHint],
-          valueHints: [I18n.of(context).donutSlideValueHint],
-        ),
+        topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
+        initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
+        initialValues: slide.slices
+            .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
+            .toList(),
+        onSetValue: (_, index, value) =>
+            slide.changeValueAt(index: index, to: value),
+        onRenameX: (index, label) =>
+            slide.renameSliceAt(index: index, to: label),
+        onRemoveX: (index) => slide.deleteSliceAt(index: index),
+        onAddX: (label) => slide.addSlice(name: label, value: 0.0),
+        xLabelHints: [I18n.of(context).donutSlideXLabelHint],
+        valueHints: [I18n.of(context).donutSlideValueHint],
       ),
     );
   }

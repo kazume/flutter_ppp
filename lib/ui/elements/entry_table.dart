@@ -140,9 +140,14 @@ class _EntryTableState extends State<EntryTable> {
         ),
       );
     }
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      children: children,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: children,
+      ),
     );
   }
 
@@ -213,29 +218,39 @@ class _EntryTableState extends State<EntryTable> {
       );
     }
     return Positioned.fill(
-      child: Row(
-        children: children,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
+        ),
+        child: Row(
+          children: children,
+        ),
       ),
     );
   }
 
   Widget _buildTableHeader() {
-    return Column(
-      children: [
-        EntryRow(
-          entryTableConfig: widget.entryTableConfig,
-          key: UniqueKey(),
-          row: _header,
-          isHeader: true,
-          seriesLabelHint: widget.seriesLabelHint,
-          isSeriesLabelEditable: widget.isSeriesHeaderEditable,
-        ),
-        Divider(
-          height: 1.0,
-          thickness: 0.8,
-          color: ColorPalette.accentColor,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Column(
+        children: [
+          EntryRow(
+            entryTableConfig: widget.entryTableConfig,
+            key: UniqueKey(),
+            row: _header,
+            isHeader: true,
+            seriesLabelHint: widget.seriesLabelHint,
+            isSeriesLabelEditable: widget.isSeriesHeaderEditable,
+          ),
+          Divider(
+            height: 1.0,
+            thickness: 0.8,
+            color: ColorPalette.accentColor,
+          ),
+        ],
+      ),
     );
   }
 
@@ -257,13 +272,18 @@ class _EntryTableState extends State<EntryTable> {
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
               key: UniqueKey(),
-              child: EntryRow(
-                entryTableConfig: widget.entryTableConfig,
-                usePercentageValue:
-                    widget.entryTableConfig.isFunnel && index != 0,
-                row: _rows[index],
-                xLabelHint: xLabelHint,
-                valueLabelHint: valueLabelHint,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: EntryRow(
+                  entryTableConfig: widget.entryTableConfig,
+                  usePercentageValue:
+                      widget.entryTableConfig.isFunnel && index != 0,
+                  row: _rows[index],
+                  xLabelHint: xLabelHint,
+                  valueLabelHint: valueLabelHint,
+                ),
               ),
             );
           },
@@ -317,9 +337,14 @@ class _EntryTableState extends State<EntryTable> {
         ),
       );
     }
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      children: children,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: children,
+      ),
     );
   }
 
@@ -483,10 +508,12 @@ class _EntryRowState extends State<EntryRow> {
         );
       } else {
         focusNode.selectAllOnFocus(seriesController);
-        focusNode.doOnFocusLost(
-          () => seriesControllers[index].text =
-              seriesControllers[index].text.dropDecimals(),
-        );
+        if (!widget.isHeader) {
+          focusNode.doOnFocusLost(
+            () => seriesControllers[index].text =
+                seriesControllers[index].text.dropDecimals(),
+          );
+        }
       }
       seriesFocusNodes.add(focusNode);
     });

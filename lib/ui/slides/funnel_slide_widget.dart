@@ -236,52 +236,47 @@ class FunnelSlideEditWidget extends StatelessWidget {
     return EditableNameAndContentFrame(
       slide: slide,
       showContent: false,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding,
+      child: EntryTable(
+        entryTableConfig: EntryTableConfig(
+          alignFirstColumnLeft: true,
+          firstColumnFlex: 2,
+          isFunnel: true,
         ),
-        child: EntryTable(
-          entryTableConfig: EntryTableConfig(
-            alignFirstColumnLeft: true,
-            firstColumnFlex: 2,
-            isFunnel: true,
-          ),
-          topLeftLabel: I18n
+        topLeftLabel: I18n
+            .of(context)
+            .funnelEntryTableTopLeftLabel,
+        slide: slide,
+        initialSeriesNames: [I18n
+            .of(context)
+            .funnelEntryTableSeriesLabel
+        ],
+        initialValues: slide.steps
+            .map((funnelValue) =>
+            LabeledNumberList(
+              label: funnelValue.name,
+              numbers: [funnelValue.estimate],
+            ))
+            .toList(),
+        onSetValue: (_, index, estimate) {
+          //print('estimate = $estimate, estimate >= 1 is ${estimate >= 1}');
+          final roundedEstimate = estimate >= 1
+              ? estimate.roundToDouble()
+              : ((estimate * 100).roundToDouble()) / 100;
+          //print('rounded estimate = $roundedEstimate');
+          slide.setEstimateAt(index, roundedEstimate);
+        },
+        onRenameX: (index, name) => slide.setNameAt(index, name),
+        onRemoveX: (index) => slide.removeStepAt(index),
+        onAddX: (name) => slide.addStep(name, 0.0),
+        xLabelHints: _createXLabelHints(context),
+        valueHints: [
+          I18n
               .of(context)
-              .funnelEntryTableTopLeftLabel,
-          slide: slide,
-          initialSeriesNames: [I18n
+              .funnelSlideInitialValueHint,
+          I18n
               .of(context)
-              .funnelEntryTableSeriesLabel
-          ],
-          initialValues: slide.steps
-              .map((funnelValue) =>
-              LabeledNumberList(
-                label: funnelValue.name,
-                numbers: [funnelValue.estimate],
-              ))
-              .toList(),
-          onSetValue: (_, index, estimate) {
-            //print('estimate = $estimate, estimate >= 1 is ${estimate >= 1}');
-            final roundedEstimate = estimate >= 1
-                ? estimate.roundToDouble()
-                : ((estimate * 100).roundToDouble()) / 100;
-            //print('rounded estimate = $roundedEstimate');
-            slide.setEstimateAt(index, roundedEstimate);
-          },
-          onRenameX: (index, name) => slide.setNameAt(index, name),
-          onRemoveX: (index) => slide.removeStepAt(index),
-          onAddX: (name) => slide.addStep(name, 0.0),
-          xLabelHints: _createXLabelHints(context),
-          valueHints: [
-            I18n
-                .of(context)
-                .funnelSlideInitialValueHint,
-            I18n
-                .of(context)
-                .funnelSlideStepValueHint,
-          ],
-        ),
+              .funnelSlideStepValueHint,
+        ],
       ),
     );
   }
