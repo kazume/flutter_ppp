@@ -37,34 +37,33 @@ class AddSlideScreen extends StatelessWidget {
         .where((element) => element is SummaryWidget)
         .toList()
         .cast();
-    summaryWidgets.sort((summaryWidgetA, summaryWidgetB) {
-      return summaryWidgetA.title.compareTo(summaryWidgetB.title.toUpperCase());
-    });
+    summaryWidgets.sort((summaryWidgetA, summaryWidgetB) =>
+        summaryWidgetA.title.compareTo(summaryWidgetB.title.toUpperCase()));
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40.0),
-      child: Column(
-        children: <Widget>[
-          Text(
-            I18n.of(context).addSlideTitle.toUpperCase(),
-            style: GoogleFonts.oswald(
-              fontSize: 26.0,
-              fontWeight: FontWeight.w500,
-            ),
+    return Column(
+      children: <Widget>[
+        Text(
+          I18n.of(context).addSlideTitle.toUpperCase(),
+          style: GoogleFonts.oswald(
+            fontSize: 26.0,
+            fontWeight: FontWeight.w500,
           ),
-          VerticalSpacer(18.0),
-          Expanded(
-            child: GridView.count(
-              crossAxisCount: 2,
-              childAspectRatio: 0.75,
-              mainAxisSpacing: 15.0,
-              crossAxisSpacing: 25.0,
-              children: summaryWidgets,
+        ),
+        VerticalSpacer(18.0),
+        Expanded(
+          child: GridView.count(
+            padding: const EdgeInsets.symmetric(
+              vertical: 20.0,
+              horizontal: 40.0,
             ),
+            crossAxisCount: 2,
+            childAspectRatio: 0.75,
+            mainAxisSpacing: 15.0,
+            crossAxisSpacing: 25.0,
+            children: summaryWidgets,
           ),
-          VerticalSpacer(18.0), // TODO: move into grid view
-        ],
-      ),
+        ),
+      ],
     );
   }
 
