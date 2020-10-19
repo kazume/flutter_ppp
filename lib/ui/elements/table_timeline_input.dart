@@ -98,7 +98,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
     return Positioned.fill(
       child: Row(
         children: [
-          // for some reason, +1.5 is needed to center dot
+          // for some reason, this weird spacer is needed to center dot
           HorizontalSpacer(51),
           Flexible(
             flex: 1,
