@@ -181,14 +181,8 @@ class FunnelSlideWidget extends StatelessWidget {
     num result =
     slide.steps.fold<double>(1.0, (prev, cur) => prev * cur.estimate);
 
-    String resultString;
-
-    //if (result >= 1) {
-      // round to the next int
-      resultString = result.round().toString();
-    //} else {
-    //  resultString = result.toStringAsFixed(3);
-    //}
+    // TODO: me no like :P
+    String resultString = result < 1 ? '1' : result.round().toString();
 
     return Column(
       children: [
