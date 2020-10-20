@@ -118,10 +118,10 @@ class Repository {
   Future<bool> updateSlideDataOf(Slide slide) =>
       dataStore.updateSlideData(slide.id, slide.data);
 
-  Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
-
   // TODO: @CS implement UNDO
+  Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
   Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
+  Future<bool> undoLastSlideDelete() => dataStore.undoLastSlideDelete();
 
   Future<void> moveSlide(Slide slide, int from, int to) =>
       dataStore.moveSlide(slide.briefingId, slide.id, from, to);

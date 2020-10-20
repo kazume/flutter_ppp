@@ -40,6 +40,8 @@ class Slides extends Table {
   DateTimeColumn get lastEdit =>
       dateTime().clientDefault(() => DateTime.now())();
   IntColumn get sortPosition => integer()();
+  BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+  // TODO @CS: to undo delete must save all fields from here! how do we go about it ?
 }
 
 class SlideBackups extends Table {
@@ -50,6 +52,7 @@ class SlideBackups extends Table {
   TextColumn get content => text().nullable()();
   TextColumn get data => text().map(const SlideDataConverter()).nullable()();
   DateTimeColumn get lastEdit => dateTime().nullable()();
+  DateTimeColumn get briefingEdit => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {slideId};
@@ -63,7 +66,7 @@ class Database extends _$Database {
   Database(QueryExecutor e) : super(e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -76,6 +79,12 @@ class Database extends _$Database {
           }
           if (from <= 2) {
             await m.addColumn(slideBackups, slideBackups.lastEdit);
+          }
+          if (from <= 3) {
+            await m.addColumn(slideBackups, slideBackups.briefingEdit);
+          }
+          if (from <= 4) {
+            await m.addColumn(slides, slides.deleted);
           }
         },
       );

@@ -397,6 +397,7 @@ class Slide extends DataClass implements Insertable<Slide> {
   final SlideData data;
   final DateTime lastEdit;
   final int sortPosition;
+  final bool deleted;
   Slide(
       {@required this.id,
       @required this.briefing,
@@ -405,13 +406,15 @@ class Slide extends DataClass implements Insertable<Slide> {
       this.content,
       this.data,
       @required this.lastEdit,
-      @required this.sortPosition});
+      @required this.sortPosition,
+      @required this.deleted});
   factory Slide.fromData(Map<String, dynamic> data, GeneratedDatabase db,
       {String prefix}) {
     final effectivePrefix = prefix ?? '';
     final intType = db.typeSystem.forDartType<int>();
     final stringType = db.typeSystem.forDartType<String>();
     final dateTimeType = db.typeSystem.forDartType<DateTime>();
+    final boolType = db.typeSystem.forDartType<bool>();
     return Slide(
       id: intType.mapFromDatabaseResponse(data['${effectivePrefix}id']),
       briefing:
@@ -427,6 +430,8 @@ class Slide extends DataClass implements Insertable<Slide> {
           .mapFromDatabaseResponse(data['${effectivePrefix}last_edit']),
       sortPosition: intType
           .mapFromDatabaseResponse(data['${effectivePrefix}sort_position']),
+      deleted:
+          boolType.mapFromDatabaseResponse(data['${effectivePrefix}deleted']),
     );
   }
   @override
@@ -458,6 +463,9 @@ class Slide extends DataClass implements Insertable<Slide> {
     if (!nullToAbsent || sortPosition != null) {
       map['sort_position'] = Variable<int>(sortPosition);
     }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<bool>(deleted);
+    }
     return map;
   }
 
@@ -479,6 +487,9 @@ class Slide extends DataClass implements Insertable<Slide> {
       sortPosition: sortPosition == null && nullToAbsent
           ? const Value.absent()
           : Value(sortPosition),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -494,6 +505,7 @@ class Slide extends DataClass implements Insertable<Slide> {
       data: serializer.fromJson<SlideData>(json['data']),
       lastEdit: serializer.fromJson<DateTime>(json['lastEdit']),
       sortPosition: serializer.fromJson<int>(json['sortPosition']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
     );
   }
   @override
@@ -508,6 +520,7 @@ class Slide extends DataClass implements Insertable<Slide> {
       'data': serializer.toJson<SlideData>(data),
       'lastEdit': serializer.toJson<DateTime>(lastEdit),
       'sortPosition': serializer.toJson<int>(sortPosition),
+      'deleted': serializer.toJson<bool>(deleted),
     };
   }
 
@@ -519,7 +532,8 @@ class Slide extends DataClass implements Insertable<Slide> {
           String content,
           SlideData data,
           DateTime lastEdit,
-          int sortPosition}) =>
+          int sortPosition,
+          bool deleted}) =>
       Slide(
         id: id ?? this.id,
         briefing: briefing ?? this.briefing,
@@ -529,6 +543,7 @@ class Slide extends DataClass implements Insertable<Slide> {
         data: data ?? this.data,
         lastEdit: lastEdit ?? this.lastEdit,
         sortPosition: sortPosition ?? this.sortPosition,
+        deleted: deleted ?? this.deleted,
       );
   @override
   String toString() {
@@ -540,7 +555,8 @@ class Slide extends DataClass implements Insertable<Slide> {
           ..write('content: $content, ')
           ..write('data: $data, ')
           ..write('lastEdit: $lastEdit, ')
-          ..write('sortPosition: $sortPosition')
+          ..write('sortPosition: $sortPosition, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
@@ -559,7 +575,9 @@ class Slide extends DataClass implements Insertable<Slide> {
                       $mrjc(
                           data.hashCode,
                           $mrjc(
-                              lastEdit.hashCode, sortPosition.hashCode))))))));
+                              lastEdit.hashCode,
+                              $mrjc(sortPosition.hashCode,
+                                  deleted.hashCode)))))))));
   @override
   bool operator ==(dynamic other) =>
       identical(this, other) ||
@@ -571,7 +589,8 @@ class Slide extends DataClass implements Insertable<Slide> {
           other.content == this.content &&
           other.data == this.data &&
           other.lastEdit == this.lastEdit &&
-          other.sortPosition == this.sortPosition);
+          other.sortPosition == this.sortPosition &&
+          other.deleted == this.deleted);
 }
 
 class SlidesCompanion extends UpdateCompanion<Slide> {
@@ -583,6 +602,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   final Value<SlideData> data;
   final Value<DateTime> lastEdit;
   final Value<int> sortPosition;
+  final Value<bool> deleted;
   const SlidesCompanion({
     this.id = const Value.absent(),
     this.briefing = const Value.absent(),
@@ -592,6 +612,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
     this.sortPosition = const Value.absent(),
+    this.deleted = const Value.absent(),
   });
   SlidesCompanion.insert({
     this.id = const Value.absent(),
@@ -602,6 +623,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
     @required int sortPosition,
+    this.deleted = const Value.absent(),
   })  : briefing = Value(briefing),
         type = Value(type),
         name = Value(name),
@@ -615,6 +637,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     Expression<String> data,
     Expression<DateTime> lastEdit,
     Expression<int> sortPosition,
+    Expression<bool> deleted,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -625,6 +648,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
       if (data != null) 'data': data,
       if (lastEdit != null) 'last_edit': lastEdit,
       if (sortPosition != null) 'sort_position': sortPosition,
+      if (deleted != null) 'deleted': deleted,
     });
   }
 
@@ -636,7 +660,8 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
       Value<String> content,
       Value<SlideData> data,
       Value<DateTime> lastEdit,
-      Value<int> sortPosition}) {
+      Value<int> sortPosition,
+      Value<bool> deleted}) {
     return SlidesCompanion(
       id: id ?? this.id,
       briefing: briefing ?? this.briefing,
@@ -646,6 +671,7 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
       data: data ?? this.data,
       lastEdit: lastEdit ?? this.lastEdit,
       sortPosition: sortPosition ?? this.sortPosition,
+      deleted: deleted ?? this.deleted,
     );
   }
 
@@ -678,6 +704,9 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     if (sortPosition.present) {
       map['sort_position'] = Variable<int>(sortPosition.value);
     }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
     return map;
   }
 
@@ -691,7 +720,8 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
           ..write('content: $content, ')
           ..write('data: $data, ')
           ..write('lastEdit: $lastEdit, ')
-          ..write('sortPosition: $sortPosition')
+          ..write('sortPosition: $sortPosition, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
@@ -793,9 +823,27 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
     );
   }
 
+  final VerificationMeta _deletedMeta = const VerificationMeta('deleted');
+  GeneratedBoolColumn _deleted;
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, briefing, type, name, content, data, lastEdit, sortPosition];
+  GeneratedBoolColumn get deleted => _deleted ??= _constructDeleted();
+  GeneratedBoolColumn _constructDeleted() {
+    return GeneratedBoolColumn('deleted', $tableName, false,
+        defaultValue: const Constant(false));
+  }
+
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        briefing,
+        type,
+        name,
+        content,
+        data,
+        lastEdit,
+        sortPosition,
+        deleted
+      ];
   @override
   $SlidesTable get asDslTable => this;
   @override
@@ -840,6 +888,10 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
     } else if (isInserting) {
       context.missing(_sortPositionMeta);
     }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted'], _deletedMeta));
+    }
     return context;
   }
 
@@ -868,12 +920,14 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
   final String content;
   final SlideData data;
   final DateTime lastEdit;
+  final DateTime briefingEdit;
   SlideBackup(
       {@required this.slideId,
       @required this.name,
       this.content,
       this.data,
-      this.lastEdit});
+      this.lastEdit,
+      this.briefingEdit});
   factory SlideBackup.fromData(Map<String, dynamic> data, GeneratedDatabase db,
       {String prefix}) {
     final effectivePrefix = prefix ?? '';
@@ -890,6 +944,8 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
           stringType.mapFromDatabaseResponse(data['${effectivePrefix}data'])),
       lastEdit: dateTimeType
           .mapFromDatabaseResponse(data['${effectivePrefix}last_edit']),
+      briefingEdit: dateTimeType
+          .mapFromDatabaseResponse(data['${effectivePrefix}briefing_edit']),
     );
   }
   @override
@@ -911,6 +967,9 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
     if (!nullToAbsent || lastEdit != null) {
       map['last_edit'] = Variable<DateTime>(lastEdit);
     }
+    if (!nullToAbsent || briefingEdit != null) {
+      map['briefing_edit'] = Variable<DateTime>(briefingEdit);
+    }
     return map;
   }
 
@@ -927,6 +986,9 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
       lastEdit: lastEdit == null && nullToAbsent
           ? const Value.absent()
           : Value(lastEdit),
+      briefingEdit: briefingEdit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(briefingEdit),
     );
   }
 
@@ -939,6 +1001,7 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
       content: serializer.fromJson<String>(json['content']),
       data: serializer.fromJson<SlideData>(json['data']),
       lastEdit: serializer.fromJson<DateTime>(json['lastEdit']),
+      briefingEdit: serializer.fromJson<DateTime>(json['briefingEdit']),
     );
   }
   @override
@@ -950,6 +1013,7 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
       'content': serializer.toJson<String>(content),
       'data': serializer.toJson<SlideData>(data),
       'lastEdit': serializer.toJson<DateTime>(lastEdit),
+      'briefingEdit': serializer.toJson<DateTime>(briefingEdit),
     };
   }
 
@@ -958,13 +1022,15 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
           String name,
           String content,
           SlideData data,
-          DateTime lastEdit}) =>
+          DateTime lastEdit,
+          DateTime briefingEdit}) =>
       SlideBackup(
         slideId: slideId ?? this.slideId,
         name: name ?? this.name,
         content: content ?? this.content,
         data: data ?? this.data,
         lastEdit: lastEdit ?? this.lastEdit,
+        briefingEdit: briefingEdit ?? this.briefingEdit,
       );
   @override
   String toString() {
@@ -973,7 +1039,8 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
           ..write('name: $name, ')
           ..write('content: $content, ')
           ..write('data: $data, ')
-          ..write('lastEdit: $lastEdit')
+          ..write('lastEdit: $lastEdit, ')
+          ..write('briefingEdit: $briefingEdit')
           ..write(')'))
         .toString();
   }
@@ -981,8 +1048,12 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
   @override
   int get hashCode => $mrjf($mrjc(
       slideId.hashCode,
-      $mrjc(name.hashCode,
-          $mrjc(content.hashCode, $mrjc(data.hashCode, lastEdit.hashCode)))));
+      $mrjc(
+          name.hashCode,
+          $mrjc(
+              content.hashCode,
+              $mrjc(data.hashCode,
+                  $mrjc(lastEdit.hashCode, briefingEdit.hashCode))))));
   @override
   bool operator ==(dynamic other) =>
       identical(this, other) ||
@@ -991,7 +1062,8 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
           other.name == this.name &&
           other.content == this.content &&
           other.data == this.data &&
-          other.lastEdit == this.lastEdit);
+          other.lastEdit == this.lastEdit &&
+          other.briefingEdit == this.briefingEdit);
 }
 
 class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
@@ -1000,12 +1072,14 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
   final Value<String> content;
   final Value<SlideData> data;
   final Value<DateTime> lastEdit;
+  final Value<DateTime> briefingEdit;
   const SlideBackupsCompanion({
     this.slideId = const Value.absent(),
     this.name = const Value.absent(),
     this.content = const Value.absent(),
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
+    this.briefingEdit = const Value.absent(),
   });
   SlideBackupsCompanion.insert({
     this.slideId = const Value.absent(),
@@ -1013,6 +1087,7 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
     this.content = const Value.absent(),
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
+    this.briefingEdit = const Value.absent(),
   }) : name = Value(name);
   static Insertable<SlideBackup> custom({
     Expression<int> slideId,
@@ -1020,6 +1095,7 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
     Expression<String> content,
     Expression<String> data,
     Expression<DateTime> lastEdit,
+    Expression<DateTime> briefingEdit,
   }) {
     return RawValuesInsertable({
       if (slideId != null) 'slide_id': slideId,
@@ -1027,6 +1103,7 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
       if (content != null) 'content': content,
       if (data != null) 'data': data,
       if (lastEdit != null) 'last_edit': lastEdit,
+      if (briefingEdit != null) 'briefing_edit': briefingEdit,
     });
   }
 
@@ -1035,13 +1112,15 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
       Value<String> name,
       Value<String> content,
       Value<SlideData> data,
-      Value<DateTime> lastEdit}) {
+      Value<DateTime> lastEdit,
+      Value<DateTime> briefingEdit}) {
     return SlideBackupsCompanion(
       slideId: slideId ?? this.slideId,
       name: name ?? this.name,
       content: content ?? this.content,
       data: data ?? this.data,
       lastEdit: lastEdit ?? this.lastEdit,
+      briefingEdit: briefingEdit ?? this.briefingEdit,
     );
   }
 
@@ -1064,6 +1143,9 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
     if (lastEdit.present) {
       map['last_edit'] = Variable<DateTime>(lastEdit.value);
     }
+    if (briefingEdit.present) {
+      map['briefing_edit'] = Variable<DateTime>(briefingEdit.value);
+    }
     return map;
   }
 
@@ -1074,7 +1156,8 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
           ..write('name: $name, ')
           ..write('content: $content, ')
           ..write('data: $data, ')
-          ..write('lastEdit: $lastEdit')
+          ..write('lastEdit: $lastEdit, ')
+          ..write('briefingEdit: $briefingEdit')
           ..write(')'))
         .toString();
   }
@@ -1142,9 +1225,23 @@ class $SlideBackupsTable extends SlideBackups
     );
   }
 
+  final VerificationMeta _briefingEditMeta =
+      const VerificationMeta('briefingEdit');
+  GeneratedDateTimeColumn _briefingEdit;
+  @override
+  GeneratedDateTimeColumn get briefingEdit =>
+      _briefingEdit ??= _constructBriefingEdit();
+  GeneratedDateTimeColumn _constructBriefingEdit() {
+    return GeneratedDateTimeColumn(
+      'briefing_edit',
+      $tableName,
+      true,
+    );
+  }
+
   @override
   List<GeneratedColumn> get $columns =>
-      [slideId, name, content, data, lastEdit];
+      [slideId, name, content, data, lastEdit, briefingEdit];
   @override
   $SlideBackupsTable get asDslTable => this;
   @override
@@ -1174,6 +1271,12 @@ class $SlideBackupsTable extends SlideBackups
     if (data.containsKey('last_edit')) {
       context.handle(_lastEditMeta,
           lastEdit.isAcceptableOrUnknown(data['last_edit'], _lastEditMeta));
+    }
+    if (data.containsKey('briefing_edit')) {
+      context.handle(
+          _briefingEditMeta,
+          briefingEdit.isAcceptableOrUnknown(
+              data['briefing_edit'], _briefingEditMeta));
     }
     return context;
   }

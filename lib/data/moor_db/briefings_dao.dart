@@ -71,6 +71,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     ]);
 
     query
+      ..where(slides.deleted.equals(false))
       ..addColumns([maxLastEdit, countSlides])
       ..groupBy([briefings.id]);
 

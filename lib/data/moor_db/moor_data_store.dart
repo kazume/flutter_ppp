@@ -80,6 +80,7 @@ class MoorDataStore {
   Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
 
   Future<bool> deleteSlide(int id) => _db.slidesDao.remove(id);
+  Future<bool> undoLastSlideDelete() => _db.slidesDao.undoLastSlideDelete();
 
   Future<void> discardEditOfSlide(int id) =>
       enableDiscard ? _db.slidesDao.discardEdit(id) : null;

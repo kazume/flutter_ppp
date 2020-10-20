@@ -39,14 +39,16 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       final backup = await (select(slideBackups)
             ..where((s) => s.slideId.equals(id)))
           .getSingle();
-      final rowCount = await (update(slides)..where((s) => s.id.equals(id)))
-          .write(SlidesCompanion(
-        name: Value(backup.name),
-        content:
-            (backup.content != null) ? Value(backup.content) : Value.absent(),
-        data: (backup.data != null) ? Value(backup.data) : Value.absent(),
-        lastEdit: Value(backup.lastEdit),
-      ));
+      final rowCount =
+          await (update(slides)..where((s) => s.id.equals(id))).write(
+        SlidesCompanion(
+          name: Value(backup.name),
+          content:
+              (backup.content != null) ? Value(backup.content) : Value.absent(),
+          data: (backup.data != null) ? Value(backup.data) : Value.absent(),
+          lastEdit: Value(backup.lastEdit),
+        ),
+      );
       if (rowCount != 1) {
         debugPrint('something wrong with restoring backup of slide');
       } else {
@@ -56,17 +58,23 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     });
   }
 
-  Future<void> doBackup(int id) async {
+  Future<void> doBackup(int id, {DateTime briefingLastEdit}) async {
     Slide slide = await get(id);
+    if (briefingLastEdit != null) {
+      print('Briefing last Edit = $briefingLastEdit');
+    }
     var backup = SlideBackupsCompanion.insert(
       slideId: Value(slide.id),
       name: slide.name,
       content: (slide.content != null) ? Value(slide.content) : Value.absent(),
       data: (slide.data != null) ? Value(slide.data) : Value.absent(),
       lastEdit: Value(slide.lastEdit),
+      briefingEdit: (briefingLastEdit == null)
+          ? const Value.absent()
+          : Value(briefingLastEdit),
     );
     await into(slideBackups).insert(backup, mode: InsertMode.insertOrReplace);
-    debugPrint('slides_dao: made backup of Slide "${slide.name}"');
+    //debugPrint('slides_dao: made backup of Slide "${slide.name}"');
   }
 
   Future<Slide> get(int id) =>
@@ -74,6 +82,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<List<Slide>> getAllForBriefing(int id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
+        ..where((slide) => slide.deleted.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
       .get();
 
@@ -98,8 +107,16 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<bool> remove(int id) async {
     final deletedSlide = await get(id);
+    final briefing = await (select(briefings)
+          ..where((tbl) => tbl.id.equals(deletedSlide.briefing)))
+        .getSingle();
+    await doBackup(id, briefingLastEdit: briefing.lastEdit);
+
+    await (delete(slides)..where((tbl) => tbl.deleted.equals(true))).go();
+
     final deleteSuccessful = (1 ==
-        await (delete(slides)..where((slide) => slide.id.equals(id))).go());
+        await (update(slides)..where((tbl) => tbl.id.equals(id)))
+            .write(SlidesCompanion(deleted: Value(true))));
     if (deleteSuccessful) {
       await (update(briefings)
             ..where((briefing) => briefing.id.equals(deletedSlide.briefing)))
@@ -125,6 +142,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Stream<List<Slide>> watchAllForBriefing(int id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
+        ..where((slide) => slide.deleted.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
       .watch();
 
@@ -135,5 +153,29 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
           ..where(slides.briefing.equals(briefingId)))
         .map((r) => r.read(lastPosition))
         .getSingle();
+  }
+
+  Future<bool> undoLastSlideDelete() async {
+    final query = select(slideBackups)
+        .join([innerJoin(slides, slideBackups.slideId.equalsExp(slides.id))])
+          ..where(slides.deleted.equals(true));
+    final queryResult = await query.getSingle();
+    final slideBackup = queryResult.readTable(slideBackups);
+
+    final updatedRows = await (update(slides)
+          ..where((slide) => slide.id.equals(slideBackup.slideId)))
+        .write(SlidesCompanion(deleted: Value(false)));
+
+    if (updatedRows != 1) {
+      debugPrint(
+          'funny thing.. there were obviously $updatedRows slides in deletion');
+    } else {
+      print('undo should have worked');
+      debugPrint('dP: undo should have worked');
+    }
+
+    await discardEdit(slideBackup.slideId);
+
+    return (updatedRows == 1);
   }
 }
