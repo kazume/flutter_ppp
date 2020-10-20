@@ -226,7 +226,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
   @override
   void initState() {
     super.initState();
-    print(widget.labeledStringList);
+    // print(widget.labeledStringList);
     _titleController.text = widget.labeledStringList.label;
     _contentController.text = widget.labeledStringList.values[0];
     _titleFocusNode.selectAllOnFocus(_titleController);
