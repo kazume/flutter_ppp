@@ -12,6 +12,7 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
@@ -24,7 +25,7 @@ import 'package:reorderables/reorderables.dart';
 
 const arrowSize = 18.0;
 const iconButtonSize = 48.0;
-const textPadding = 8.0;
+const textPadding = 12.0;
 
 class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
@@ -80,8 +81,14 @@ class MvpSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: mvpSlide,
+      showContent: false,
       child: mvpSlide.all?.isNotEmpty == true
-          ? _buildChild(context)
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: _buildChild(context),
+            )
           : EmptyStateIconButton(),
     );
   }
@@ -139,10 +146,11 @@ class MvpSlideWidget extends StatelessWidget {
     final style = isHeader
         ? GoogleFonts.oswald(fontWeight: FontWeight.w500)
         : GoogleFonts.roboto(
-            fontSize: 13.0,
-            color: index % 2 != 0
-                ? ColorPalette.evenItemColor
-                : ColorPalette.oddItemColor,
+            fontSize: robotoStandardFontSize,
+            // TODO: which row should be "alternate" + discuss alternate color
+            color: index % 2 == 0
+                ? ColorPalette.primaryTextColor
+                : ColorPalette.alternateRowTextColor,
           );
 
     if (isHeader) {
@@ -214,6 +222,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.mvpSlide,
+      showContent: false,
       child: _buildChild(),
     );
   }
@@ -250,13 +259,14 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
     return Row(
       children: [
-        HorizontalSpacer(iconButtonSize),
+        HorizontalSpacer(kHorizontalContentPadding + 18.0),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: textPadding),
             child: Text(
               mustHaveTitle.toUpperCase(),
               style: GoogleFonts.oswald(
+                fontSize: oswaldStandardFontSize,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -269,6 +279,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             child: Text(
               niceToHaveTitle.toUpperCase(),
               style: GoogleFonts.oswald(
+                fontSize: oswaldStandardFontSize,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -282,12 +293,15 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        IconButton(
-          icon: Icon(
-            PppIcons.ui_row_add,
-            color: ColorPalette.accentColor,
+        Padding(
+          padding: const EdgeInsets.only(left: kHorizontalContentPadding - 14),
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: () => _addItem(),
           ),
-          onPressed: () => _addItem(),
         ),
       ],
     );
@@ -327,9 +341,14 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
           },
         ),
         index < _allItems.length - 1
-            ? Divider(
-                color: ColorPalette.dividerColor,
-                height: 1,
+            ? Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: Divider(
+                  color: ColorPalette.dividerColor,
+                  height: 1,
+                ),
               )
             : Container(),
       ],
@@ -412,9 +431,16 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
     final isMustHave = widget.item.values[0];
     return Row(
       children: [
+        HorizontalSpacer(kHorizontalContentPadding),
         Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Icon(PppIcons.ui_reorder),
+          padding: const EdgeInsets.only(
+            top: 12.0,
+            bottom: 12.0,
+          ),
+          child: Icon(
+            PppIcons.ui_reorder,
+            size: 18.0,
+          ),
         ),
         Expanded(
           child: isMustHave ? _buildTextField() : Container(),
@@ -425,10 +451,13 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 4.0),
             child: !isMustHave
-                ? Icon(
-                    Icons.arrow_back_ios,
-                    size: arrowSize,
-                    color: ColorPalette.accentColor,
+                ? RotatedBox(
+                    quarterTurns: 2,
+                    child: Icon(
+                      Icons.arrow_forward_ios,
+                      size: arrowSize,
+                      color: ColorPalette.accentColor,
+                    ),
                   )
                 : Icon(
                     Icons.arrow_forward_ios,
@@ -440,13 +469,17 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         Expanded(
           child: !isMustHave ? _buildTextField() : Container(),
         ),
+        // TODO: get rid of - 20.0
+        HorizontalSpacer(kHorizontalContentPadding - textPadding - 20.0),
       ],
     );
   }
 
   Widget _buildTextField() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: textPadding),
+      padding: const EdgeInsets.symmetric(
+        horizontal: textPadding,
+      ),
       child: TextField(
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 16.0),
@@ -466,7 +499,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         focusNode: _focusNode,
         onChanged: (text) => widget.item.label = text,
         style: GoogleFonts.roboto(
-          fontSize: 14.0,
+          fontSize: robotoStandardFontSize,
           color: ColorPalette.accentColor,
         ),
         maxLines: null,

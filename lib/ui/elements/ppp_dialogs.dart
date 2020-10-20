@@ -44,7 +44,7 @@ class PppConfirmationDialog {
                 style: GoogleFonts.roboto(
                   textStyle: TextStyle(
                     color: ColorPalette.secondaryTextColor,
-                    fontSize: 14.0,
+                    fontSize: robotoStandardFontSize,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -57,7 +57,7 @@ class PppConfirmationDialog {
                 style: GoogleFonts.roboto(
                   textStyle: TextStyle(
                     color: ColorPalette.accentColor,
-                    fontSize: 14.0,
+                    fontSize: robotoStandardFontSize,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -117,7 +117,7 @@ class PppEntryDialog {
                   textCapitalization: TextCapitalization.characters,
                   style: GoogleFonts.oswald(
                     textStyle: TextStyle(
-                      fontSize: 16.0,
+                      fontSize: oswaldStandardFontSize,
                     ),
                   ),
                   controller: controller,
@@ -131,7 +131,7 @@ class PppEntryDialog {
                     style: GoogleFonts.roboto(
                       textStyle: TextStyle(
                         color: ColorPalette.secondaryTextColor,
-                        fontSize: 14.0,
+                        fontSize: robotoStandardFontSize,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -146,7 +146,7 @@ class PppEntryDialog {
                         color: controller.text.isNotEmpty
                             ? ColorPalette.accentColor
                             : Theme.of(context).disabledColor,
-                        fontSize: 14.0,
+                        fontSize: robotoStandardFontSize,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

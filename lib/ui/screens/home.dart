@@ -8,6 +8,7 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/fading_route.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
@@ -38,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
               '$word $briefingString',
               style: GoogleFonts.oswald(
                 textStyle: TextStyle(
-                  fontSize: 16.0,
+                  fontSize: oswaldStandardFontSize,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -63,6 +64,7 @@ class _HomeScreenState extends State<HomeScreen> {
       fabIcon: Icon(
         Icons.add,
         color: ColorPalette.homeScreenFabIconColor,
+        size: 34,
       ),
       fabBackgroundColor: ColorPalette.homeScreenFabColor,
       fabAction: () async {
@@ -84,6 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
           icon: Icon(
             PppIcons.ui_settings,
             color: ColorPalette.primaryBottomBarIconColor,
+            size: kHomeScreenBottomBarIconSize,
           ),
           onPressed: () {},
         ),
@@ -91,6 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
           icon: Icon(
             PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
+            size: kHomeScreenBottomBarIconSize,
           ),
           onPressed: () {},
         ),
@@ -131,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   maxLines: 2,
                   style: GoogleFonts.oswald(
                     textStyle: TextStyle(
-                      fontSize: 30.0,
+                      fontSize: 34.0,
                       fontWeight: FontWeight.w300,
                     ),
                   ),
@@ -150,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           '${briefing.numberOfSlides} $slidesWord',
                           style: GoogleFonts.oswald(
                             textStyle: TextStyle(
-                              fontSize: 16.0,
+                              fontSize: 18.0,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -161,19 +165,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               '${I18n.of(context).briefingLastEdit} ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
                                 textStyle: TextStyle(
-                                  fontSize: 12.0,
+                                  fontSize: robotoStandardFontSize,
                                   //fontWeight: FontWeight.w300,
                                 ),
                               ),
                             ),
-                            SizedBox(width: 10.0),
-                            Icon(
-                              briefing.starred == true
-                                  ? Icons.star
-                                  : Icons.star_border,
-                              size: 14.0,
-                              color: ColorPalette.secondaryTextColor,
-                            )
                           ],
                         ),
                       ],

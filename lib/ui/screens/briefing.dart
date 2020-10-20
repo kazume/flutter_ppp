@@ -239,7 +239,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           Text(
             I18n.of(context).addFirstSlideContent,
             style: GoogleFonts.roboto(
-              fontSize: 14.0,
+              fontSize: robotoStandardFontSize,
             ),
           )
         ],

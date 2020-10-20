@@ -8,6 +8,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
+import 'package:ppp/ui/elements/ppp_snack_bar.dart';
 import 'package:provider/provider.dart';
 
 class ManageSlidesScreen extends StatefulWidget {
@@ -34,10 +35,18 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
     return StreamBuilder<List<Slide>>(
       stream: repo.watchAllSlidesForBriefing(widget.briefingId),
       builder: (context, snapshot) {
-        if (snapshot.hasData && snapshot.data.isEmpty) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            Navigator.of(context).pop();
-          });
+        if (snapshot.data?.isEmpty == true) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 80.0),
+              child: Text(
+                I18n.of(context).slideWordNoSlides.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontSize: 20.0,
+                ),
+              ),
+            ),
+          );
         }
         return ReorderableListView(
           scrollDirection: Axis.vertical,
@@ -51,15 +60,25 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
               background: PppDismissibleBackground(),
               onDismissed: (_) async {
                 bool shouldDelete = true;
-                // TODO: add SnackBar? Problem: SnackBar is only shown very
-                // shortly when automatically going back
+                Scaffold.of(context).removeCurrentSnackBar();
+                Scaffold.of(context).showSnackBar(
+                  PppSnackBar(
+                    text: 'Slide deleted',
+                    buttonText: 'undo',
+                    onTap: () {
+                      // undo slide delete
+                      Scaffold.of(context).hideCurrentSnackBar();
+                    },
+                  ),
+                );
                 if (shouldDelete) {
                   repo.deleteSlide(snapshot.data[index]);
                 } else {
                   setState(() {});
                 }
               },
-              key: Key('$index'),
+              key: UniqueKey(),
+              //Key('$index'),
               child: GestureDetector(
                 onTap: () {
                   Navigator.of(context).pop(index);
@@ -71,14 +90,18 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(0.0),
                     key: Key('$index'),
-                    leading: Icon(
-                      PppIcons.ui_reorder,
-                      color: ColorPalette.primaryTextColor,
+                    leading: Container(
+                      height: double.infinity,
+                      child: Icon(
+                        PppIcons.ui_reorder,
+                        color: ColorPalette.primaryTextColor,
+                        size: 18.0,
+                      ),
                     ),
                     title: Text(
                       (snapshot.data[index].name ?? '').toUpperCase(),
                       style: GoogleFonts.oswald(
-                        fontSize: 16.0,
+                        fontSize: oswaldStandardFontSize,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

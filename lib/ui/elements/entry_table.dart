@@ -7,6 +7,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
@@ -92,6 +93,7 @@ class _EntryTableState extends State<EntryTable> {
 
   @override
   void initState() {
+    super.initState();
     _header.label = widget.topLeftLabel;
     _header.values = widget.initialSeriesNames;
     _header.addListener(() => _saveHeader());
@@ -100,8 +102,6 @@ class _EntryTableState extends State<EntryTable> {
       return labeledNumberList.toLabeledStringList()
         ..addListener(() => _saveRows());
     }));
-
-    super.initState();
   }
 
   Widget _buildAddSeriesButtons() {
@@ -140,9 +140,14 @@ class _EntryTableState extends State<EntryTable> {
         ),
       );
     }
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      children: children,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: children,
+      ),
     );
   }
 
@@ -213,28 +218,39 @@ class _EntryTableState extends State<EntryTable> {
       );
     }
     return Positioned.fill(
-      child: Row(
-        children: children,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
+        ),
+        child: Row(
+          children: children,
+        ),
       ),
     );
   }
 
   Widget _buildTableHeader() {
-    return Column(
-      children: [
-        EntryRow(
-          entryTableConfig: widget.entryTableConfig,
-          key: UniqueKey(),
-          row: _header,
-          isHeader: true,
-          seriesLabelHint: widget.seriesLabelHint,
-          isSeriesLabelEditable: widget.isSeriesHeaderEditable,
-        ),
-        Divider(
-          thickness: 0.8,
-          color: ColorPalette.accentColor,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Column(
+        children: [
+          EntryRow(
+            entryTableConfig: widget.entryTableConfig,
+            key: UniqueKey(),
+            row: _header,
+            isHeader: true,
+            seriesLabelHint: widget.seriesLabelHint,
+            isSeriesLabelEditable: widget.isSeriesHeaderEditable,
+          ),
+          Divider(
+            height: 1.0,
+            thickness: 0.8,
+            color: ColorPalette.accentColor,
+          ),
+        ],
+      ),
     );
   }
 
@@ -256,13 +272,18 @@ class _EntryTableState extends State<EntryTable> {
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
               key: UniqueKey(),
-              child: EntryRow(
-                entryTableConfig: widget.entryTableConfig,
-                usePercentageValue:
-                    widget.entryTableConfig.isFunnel && index != 0,
-                row: _rows[index],
-                xLabelHint: xLabelHint,
-                valueLabelHint: valueLabelHint,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: EntryRow(
+                  entryTableConfig: widget.entryTableConfig,
+                  usePercentageValue:
+                      widget.entryTableConfig.isFunnel && index != 0,
+                  row: _rows[index],
+                  xLabelHint: xLabelHint,
+                  valueLabelHint: valueLabelHint,
+                ),
               ),
             );
           },
@@ -316,9 +337,14 @@ class _EntryTableState extends State<EntryTable> {
         ),
       );
     }
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      children: children,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: children,
+      ),
     );
   }
 
@@ -458,9 +484,9 @@ class _EntryRowState extends State<EntryRow> {
       final seriesController = TextEditingController()..text = value;
       if (value != '') {
         if (widget.usePercentageValue && value != '') {
-          seriesController.text = value.asPercentage();
+          seriesController.text = value.toPercentage();
         } else if (!widget.isHeader) {
-          seriesController.text = value.dropDecimalsIfZero(2);
+          seriesController.text = value.dropDecimals();
         }
       }
       seriesControllers.add(seriesController);
@@ -476,12 +502,18 @@ class _EntryRowState extends State<EntryRow> {
             );
           }
         });
-        focusNode.doOnFocusLost(() {
-          seriesControllers[index].text =
-              seriesControllers[index].text.addPercentage();
-        });
+        focusNode.doOnFocusLost(
+          () => seriesControllers[index].text =
+              seriesControllers[index].text.dropDecimals().addPercentage(),
+        );
       } else {
         focusNode.selectAllOnFocus(seriesController);
+        if (!widget.isHeader) {
+          focusNode.doOnFocusLost(
+            () => seriesControllers[index].text =
+                seriesControllers[index].text.dropDecimals(),
+          );
+        }
       }
       seriesFocusNodes.add(focusNode);
     });
@@ -541,7 +573,7 @@ class _EntryRowState extends State<EntryRow> {
         focusNode: labelFN,
         onChanged: (text) => widget.row.label = text,
         style: GoogleFonts.roboto(
-          fontSize: 14.0,
+          fontSize: robotoStandardFontSize,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isHeader
               ? ColorPalette.primaryTextColor
@@ -558,7 +590,7 @@ class _EntryRowState extends State<EntryRow> {
         keyboardType: widget.isHeader
             ? TextInputType.text
             : TextInputType.numberWithOptions(
-                decimal: true,
+                decimal: false,
                 signed: true,
               ),
         decoration: InputDecoration(
@@ -583,13 +615,13 @@ class _EntryRowState extends State<EntryRow> {
             if (widget.usePercentageValue) {
               text = text.fromPercentage();
             } else {
-              text = text.dropDecimalsIfZero(2);
+              text = text.dropDecimals();
             }
           }
           widget.row.setValueAt(index, text);
         },
         style: GoogleFonts.roboto(
-          fontSize: 14.0,
+          fontSize: robotoStandardFontSize,
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isSeriesLabelEditable
               ? ColorPalette.accentColor

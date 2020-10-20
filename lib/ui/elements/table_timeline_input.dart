@@ -8,6 +8,7 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/dot.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -45,7 +46,7 @@ abstract class TableOrTimelineInput extends StatefulWidget {
 
 class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   Repository _repository;
-  final _rows = List<LabeledStringList>();
+  var _rows = List<LabeledStringList>();
 
   @override
   void didChangeDependencies() {
@@ -82,7 +83,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        HorizontalSpacer(45.0),
+        HorizontalSpacer(51.0),
         Expanded(
           child: Container(
             height: 44,
@@ -97,8 +98,9 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
     return Positioned.fill(
       child: Row(
         children: [
-          // for some reason, +1.5 is needed to center dot
-          HorizontalSpacer(45.5),
+          // for some reason, this weird spacer is needed to center dot
+          // TODO: check this layout
+          HorizontalSpacer(51),
           Flexible(
             flex: 1,
             child: Container(),
@@ -138,17 +140,27 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
               key: UniqueKey(),
-              child: EditableTableRow(
-                labeledStringList: lsl,
-                showDot: widget.style == TableInputStyle.timeline,
-                dotSize: 8.0,
-                key: Key('$index'),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: EditableTableRow(
+                  labeledStringList: lsl,
+                  showDot: widget.style == TableInputStyle.timeline,
+                  dotSize: 8.0,
+                  key: Key('$index'),
+                ),
               ),
             ),
             widget.style == TableInputStyle.table && index < _rows.length - 1
-                ? Divider(
-                    color: ColorPalette.accentColor,
-                    height: 1,
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kHorizontalContentPadding,
+                    ),
+                    child: Divider(
+                      color: ColorPalette.accentColor,
+                      height: 1,
+                    ),
                   )
                 : Container(),
           ],
@@ -172,8 +184,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   }
 
   void _loadItems() {
-    _rows.clear();
-    _rows.addAll(widget.slide.tableRows.map(
+    _rows = List.of(widget.slide.tableRows.map(
       (row) => LabeledStringList(
         label: row.header,
         strings: [row.content],
@@ -215,6 +226,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
   @override
   void initState() {
     super.initState();
+    print(widget.labeledStringList);
     _titleController.text = widget.labeledStringList.label;
     _contentController.text = widget.labeledStringList.values[0];
     _titleFocusNode.selectAllOnFocus(_titleController);
@@ -225,7 +237,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
   Widget build(BuildContext context) {
     return Row(children: [
       Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: const EdgeInsets.only(right: 14.0),
         child: Icon(PppIcons.ui_reorder, size: 20.0),
       ),
       Expanded(
@@ -235,7 +247,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             contentPadding: EdgeInsets.only(
               top: 16.0,
               bottom: 16.0,
-              right: 8.0,
+              right: 14.0,
             ),
             border: InputBorder.none,
             focusedBorder: InputBorder.none,
@@ -259,7 +271,8 @@ class _EditableTableRowState extends State<EditableTableRow> {
             widget.labeledStringList.label = text;
           },
           style: GoogleFonts.roboto(
-            fontSize: 14.0,
+            fontSize: robotoStandardFontSize,
+            fontWeight: FontWeight.w700,
             color: ColorPalette.accentColor,
           ),
         ),
@@ -277,7 +290,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             contentPadding: EdgeInsets.only(
               top: 16.0,
               bottom: 16.0,
-              left: 8.0,
+              left: 14.0,
             ),
             border: InputBorder.none,
             focusedBorder: InputBorder.none,
@@ -301,7 +314,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             widget.labeledStringList.setValueAt(0, text);
           },
           style: GoogleFonts.roboto(
-            fontSize: 14.0,
+            fontSize: robotoStandardFontSize,
             color: ColorPalette.accentColor,
           ),
         ),

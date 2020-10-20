@@ -12,6 +12,7 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
@@ -87,62 +88,73 @@ class PersonasSlideWidget extends StatelessWidget {
       ),
       child: NameAndContentFrame(
         slide: personasSlide,
-        child: personasSlide.personas.isNotEmpty
-            ? ColumnBuilder(
-                itemCount: personasSlide.personas.length,
-                itemBuilder: (context, index) {
-                  final persona = personasSlide.personas[index];
-                  return Column(
-                    children: [
-                      ExpansionTile(
-                        key: ValueKey(persona.getId()),
-                        title: Text(
-                          persona.name,
-                          style: GoogleFonts.oswald(
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        tilePadding: EdgeInsets.all(0.0),
-                        leading: Container(
-                          width: 60.0,
-                          height: 60.0,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: ColorPalette.primaryScaffoldBackgroundColor,
-                          ),
-                          child: Icon(
-                            PppIconUtilities.getIconDataFor(
-                              persona.avatarCodePoint,
-                            ),
-                            size: 40.0,
-                          ),
-                        ),
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
-                            child: Text(
-                              persona.story,
-                              style: GoogleFonts.roboto(
-                                fontSize: 14.0,
-                              ),
-                            ),
-                          ),
-                        ],
-                        expandedAlignment: Alignment.centerLeft,
-                        // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
-                        childrenPadding:
-                            EdgeInsets.only(left: avatarSize + 20.0),
-                      ),
-                      index < personasSlide.personas.length - 1
-                          ? Divider(color: ColorPalette.dividerColor)
-                          : Container(),
-                    ],
-                  );
-                },
-              )
-            : EmptyStateIconButton(),
+        showContent: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kHorizontalContentPadding,
+          ),
+          child: _buildChild(),
+        ),
       ),
     );
+  }
+
+  Widget _buildChild() {
+    return personasSlide.personas.isNotEmpty
+        ? ColumnBuilder(
+            itemCount: personasSlide.personas.length,
+            itemBuilder: (context, index) {
+              final persona = personasSlide.personas[index];
+              return Column(
+                children: [
+                  ExpansionTile(
+                    key: ValueKey(persona.uniqueId),
+                    title: Text(
+                      persona.name,
+                      style: GoogleFonts.oswald(
+                        fontWeight: FontWeight.w500,
+                        fontSize:
+                            oswaldStandardFontSize, // TODO: oswald standard fontSize
+                      ),
+                    ),
+                    tilePadding: EdgeInsets.all(0.0),
+                    leading: Container(
+                      width: 60.0,
+                      height: 60.0,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: ColorPalette.primaryScaffoldBackgroundColor,
+                      ),
+                      child: Icon(
+                        PppIconUtilities.getIconDataFor(
+                          persona.avatarCodePoint,
+                        ),
+                        size: 40.0,
+                      ),
+                    ),
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
+                        child: Text(
+                          persona.story,
+                          style: GoogleFonts.roboto(
+                            fontSize: robotoStandardFontSize,
+                          ),
+                        ),
+                      ),
+                    ],
+                    expandedAlignment: Alignment.centerLeft,
+                    // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
+                    childrenPadding: EdgeInsets.only(left: avatarSize + 20.0),
+                  ),
+                  index < personasSlide.personas.length - 1
+                      ? Divider(color: ColorPalette.dividerColor)
+                      : Container(),
+                ],
+              );
+            },
+          )
+        : EmptyStateIconButton();
   }
 }
 
@@ -175,6 +187,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.personasSlide,
+      showContent: false,
       child: _buildChild(),
     );
   }
@@ -208,13 +221,23 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               final personaVH = _personas[index];
               return Column(
                 children: [
-                  Divider(
-                    color: ColorPalette.dividerColor,
-                    height: 0.0,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kHorizontalContentPadding,
+                    ),
+                    child: Divider(
+                      color: ColorPalette.dividerColor,
+                      height: 0.0,
+                    ),
                   ),
                   Dismissible(
                     key: UniqueKey(),
-                    child: EditablePersonaTile(_personas[index]),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: kHorizontalContentPadding,
+                      ),
+                      child: EditablePersonaTile(_personas[index]),
+                    ),
                     onDismissed: (_) {
                       _setExpanded(
                         expanded: false,
@@ -239,7 +262,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
 
   Widget _buildAddIcon() {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
+      padding: const EdgeInsets.only(
+        left: kHorizontalContentPadding,
+        right: kHorizontalContentPadding,
+        bottom: 8.0,
+      ),
       child: Align(
         alignment: Alignment.centerLeft,
         child: AvatarIconButton(
@@ -267,12 +294,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   }
 
   void _loadItems([bool shouldSetState = false]) {
-    print('loadItems');
     _personas.clear();
     widget.personasSlide.personas.asMap().forEach((index, persona) {
       final personaVH = PersonaValueHolder(
         persona: persona,
-        isExpanded: _expandedIds.contains(persona.avatarCodePoint),
+        isExpanded: _expandedIds.contains(persona.uniqueId),
       );
       personaVH.addListener(() async {
         _setExpanded(
@@ -306,7 +332,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           (persona != null || personaValueHolder != null),
       'Provide either a Persona or a PersonaValueHolder (but not both)',
     );
-    final id = persona != null ? persona.getId() : personaValueHolder.id;
+    final id = persona != null ? persona.uniqueId : personaValueHolder.id;
     if (expanded) {
       if (!_expandedIds.contains(id)) {
         _expandedIds.add(id);
@@ -371,13 +397,13 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             isDense: true,
             hintText: I18n.of(context).personaNameHint,
             hintStyle: GoogleFonts.oswald(
-              fontSize: 14.0,
+              fontSize: oswaldStandardFontSize,
               color: ColorPalette.editableHintColor,
               fontWeight: FontWeight.w500,
             ),
           ),
           style: GoogleFonts.oswald(
-            fontSize: 14.0,
+            fontSize: oswaldStandardFontSize,
             fontWeight: FontWeight.w500,
             color: ColorPalette.accentColor,
           ),
@@ -406,7 +432,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),
             style: GoogleFonts.roboto(
-              fontSize: 14.0,
+              fontSize: robotoStandardFontSize,
               color: ColorPalette.accentColor,
             ),
             maxLines: null,

@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
-import 'package:ppp/ui/extensions.dart';
 
 /// Abstract class containing a String label and List of T.
 /// The ChangeNotifier allows you to attach listeners and get notified when
 /// label or values are changed.
 abstract class LabeledValueList<T> with ChangeNotifier {
   String _label;
-  final _values = List<T>();
+  List<T> _values = List<T>();
 
   LabeledValueList(String label, [List<T> values]) {
     _label = label;
-    if (values != null) {
-      _values.addAll(values);
-    }
+    _values = List.of(values ?? List.empty());
   }
 
   String get label => _label;
@@ -26,10 +23,7 @@ abstract class LabeledValueList<T> with ChangeNotifier {
   List<T> get values => _values;
 
   set values(List<T> newValues) {
-    _values.clear();
-    if (newValues != null) {
-      _values.addAll(newValues);
-    }
+    _values = List.of(newValues ?? List.empty());
     notifyListeners();
   }
 
@@ -59,7 +53,7 @@ abstract class LabeledValueList<T> with ChangeNotifier {
 
 class LabeledNumberList extends LabeledValueList<num> {
   LabeledNumberList({
-    String label = 'label',
+    String label = '',
     List<num> numbers,
   }) : super(label, numbers);
 
@@ -73,7 +67,7 @@ class LabeledNumberList extends LabeledValueList<num> {
 
 class LabeledStringList extends LabeledValueList<String> {
   LabeledStringList({
-    String label = 'label',
+    String label = '',
     List<String> strings,
   }) : super(label, strings);
 
@@ -87,7 +81,7 @@ class LabeledStringList extends LabeledValueList<String> {
 
 class LabeledBooleanList extends LabeledValueList<bool> {
   LabeledBooleanList({
-    String label = 'label',
+    String label = '',
     List<bool> booleans,
   }) : super(label, booleans);
 }
@@ -102,10 +96,7 @@ class PersonaValueHolder with ChangeNotifier {
   PersonaValueHolder({
     @required Persona persona,
     bool isExpanded = false,
-    // TODO: id is final, that means as long as the avatarIconCodePoint is used
-    //  via the extension function getId() this is messed up and will have side
-    //  effects when changing icon
-  }) : id = persona.getId() {
+  }) : id = persona.uniqueId {
     _avatarCodePoint = persona.avatarCodePoint;
     _name = persona.name;
     _story = persona.story;

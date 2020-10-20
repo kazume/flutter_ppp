@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 class ColorPalette {
   // general colors
+  static const iosKeyboardColor = Color.fromRGBO(214, 215, 218, 1.0);
   static const primaryColor = Colors.white;
   static const primaryScaffoldBackgroundColor = Color(0xFFF1F0EE);
   static const secondaryScaffoldBackgroundColor = Colors.white;
+  static const fullscreenDialogScaffoldBackgroundColor = Colors.white;
   static const primaryTextColor = Color(0xFF171717);
   static const secondaryTextColor = Color(0xFF2E2B2C);
   static const accentColor = Color(0xFFD95B23);
@@ -12,6 +14,9 @@ class ColorPalette {
   static Color editableHintColor = accentColor.withOpacity(0.6);
   static const dividerColor = Colors.black26;
   static const alternateRowTextColor = Color(0xFF78645E);
+  static const snackBarBackgroundColor = Colors.black54;
+  static const snackBarContentTextColor = primaryScaffoldBackgroundColor;
+  static const snackBarButtonTextColor = primaryScaffoldBackgroundColor;
 
   // bottom bar colors
   static const primaryBottomBarColor = Color(0xFFFFFFFF);

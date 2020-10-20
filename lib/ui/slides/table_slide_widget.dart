@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -68,6 +67,7 @@ class TableSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
+      showContent: false,
       child: slide.tableRows.isNotEmpty
           ? PppTable(slide: slide)
           : EmptyStateIconButton(),
@@ -89,6 +89,7 @@ class _TableSlideEditWidgetState extends State<TableSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.slide,
+      showContent: false,
       child: PppTableInput(slide: widget.slide),
     );
   }

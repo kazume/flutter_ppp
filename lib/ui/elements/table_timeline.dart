@@ -5,6 +5,7 @@ import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/dot.dart';
 
 enum TableStyle { table, timeline }
@@ -37,76 +38,84 @@ abstract class TableOrTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        _buildSeparator(),
-        ColumnBuilder(
-          itemCount: slide.tableRows.length,
-          itemBuilder: (context, index) {
-            return Column(
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    Expanded(
-                      flex: columnOneFlex,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          top: 20.0,
-                          bottom: 20.0,
-                          right: 14.0,
-                        ),
-                        child: Text(
-                          slide.tableRows[index].header,
-                          style: GoogleFonts.oswald(
-                            fontSize: 13.0,
-                            color: index % 2 == 0
-                                ? ColorPalette.primaryTextColor
-                                : ColorPalette.alternateRowTextColor,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Stack(
+        children: [
+          _buildSeparator(),
+          ColumnBuilder(
+            itemCount: slide.tableRows.length,
+            itemBuilder: (context, index) {
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: columnOneFlex,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            top: 20.0,
+                            bottom: 20.0,
+                            right: 14.0,
+                          ),
+                          child: Text(
+                            slide.tableRows[index].header,
+                            style: GoogleFonts.roboto(
+                              fontSize: robotoStandardFontSize,
+                              fontWeight: FontWeight.w700,
+                              color:
+                                  style == TableStyle.timeline && index % 2 == 0
+                                      ? ColorPalette.alternateRowTextColor
+                                      : ColorPalette.primaryTextColor,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    style == TableStyle.timeline
-                        ? Dot(
-                            size: 8.0,
-                            color: index % 2 == 0
-                                ? ColorPalette.primaryTextColor
-                                : ColorPalette.alternateRowTextColor,
-                          )
-                        : Container(),
-                    Expanded(
-                      flex: columnTwoFlex,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          top: 20.0,
-                          bottom: 20.0,
-                          left: 14.0,
-                        ),
-                        child: Text(
-                          slide.tableRows[index].content,
-                          style: GoogleFonts.roboto(
-                            fontSize: 13.0,
-                            color: index % 2 == 0
-                                ? ColorPalette.primaryTextColor
-                                : ColorPalette.alternateRowTextColor,
+                      style == TableStyle.timeline
+                          ? Dot(
+                              size: 8.0,
+                              color: index % 2 == 0
+                                  ? ColorPalette.primaryTextColor
+                                  : ColorPalette.alternateRowTextColor,
+                            )
+                          : Container(),
+                      Expanded(
+                        flex: columnTwoFlex,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            top: 20.0,
+                            bottom: 20.0,
+                            left: 14.0,
+                          ),
+                          child: Text(
+                            slide.tableRows[index].content,
+                            style: GoogleFonts.roboto(
+                              fontSize: robotoStandardFontSize,
+                              color:
+                                  style == TableStyle.timeline && index % 2 != 0
+                                      ? ColorPalette.alternateRowTextColor
+                                      : ColorPalette.primaryTextColor,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                style == TableStyle.table && index < slide.tableRows.length - 1
-                    ? Divider(
-                        color: ColorPalette.dividerColor,
-                        height: 1,
-                      )
-                    : Container(),
-              ],
-            );
-          },
-        ),
-      ],
+                    ],
+                  ),
+                  style == TableStyle.table &&
+                          index < slide.tableRows.length - 1
+                      ? Divider(
+                          color: ColorPalette.dividerColor,
+                          height: 1,
+                        )
+                      : Container(),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 

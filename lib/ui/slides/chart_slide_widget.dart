@@ -6,6 +6,7 @@ import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
@@ -67,51 +68,55 @@ class ChartSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: chartSlide,
-      child: _buildChart(context),
+      child: Padding(
+        padding: const EdgeInsets.only(
+          right: kHorizontalContentPadding,
+          left: kHorizontalContentPadding - 10.0,
+        ),
+        child: _buildChart(context),
+      ),
     );
   }
 
   Widget _buildChart(BuildContext context) {
     return chartSlide.numberOfSeries > 0
-        ? AspectRatio(
-            aspectRatio: 1.5,
-            child: SfCartesianChart(
-              primaryXAxis: CategoryAxis(
-                //majorTickLines: MajorTickLines(width: 0.0),
-                majorGridLines: MajorGridLines(width: 0.0),
-              ),
-              series: List.generate(
-                chartSlide.seriesSource.length,
-                (i) {
-                  final series = chartSlide.seriesSource[i];
-                  return SplineSeries(
-                    name: series.name,
-                    dataSource: series.dataSource,
-                    xValueMapper: series.xValueMapper,
-                    yValueMapper: series.yValueMapper,
-                    //dashArray: [10.0, 5.0, 2.0, 5.0],
-                    markerSettings: MarkerSettings(
-                      isVisible: false,
-                      //height: 10.0,
-                      //width: 10.0,
-                    ),
-                    color: ColorPalette.newChartColors[i],
-                    //width: (i * 2.0) + 1.0,
-                    legendIconType: LegendIconType.circle,
-                    //LegendIconType.values[i],
-                    enableTooltip: true,
-                  );
-                },
-              ),
-              legend: Legend(
-                isVisible: true,
-                itemPadding: 10.0,
-                position: LegendPosition.bottom,
-                overflowMode: LegendItemOverflowMode.wrap,
-              ),
-              tooltipBehavior: TooltipBehavior(
-                enable: true,
-              ),
+        ? SfCartesianChart(
+            plotAreaBorderWidth: 0.0,
+            primaryXAxis: CategoryAxis(
+              majorTickLines: MajorTickLines(width: 1.0),
+              majorGridLines: MajorGridLines(width: 0.0),
+            ),
+            series: List.generate(
+              chartSlide.seriesSource.length,
+              (i) {
+                final series = chartSlide.seriesSource[i];
+                return SplineSeries(
+                  name: series.name,
+                  dataSource: series.dataSource,
+                  xValueMapper: series.xValueMapper,
+                  yValueMapper: series.yValueMapper,
+                  //dashArray: [10.0, 5.0, 2.0, 5.0],
+                  markerSettings: MarkerSettings(
+                    isVisible: true,
+                    height: 10.0,
+                    width: 10.0,
+                  ),
+                  color: ColorPalette.newChartColors[i],
+                  //width: (i * 2.0) + 1.0,
+                  legendIconType: LegendIconType.circle,
+                  //LegendIconType.values[i],
+                  enableTooltip: true,
+                );
+              },
+            ),
+            legend: Legend(
+              isVisible: true,
+              itemPadding: 30.0,
+              position: LegendPosition.bottom,
+              overflowMode: LegendItemOverflowMode.wrap,
+            ),
+            tooltipBehavior: TooltipBehavior(
+              enable: true,
             ),
           )
         : EmptyStateIconButton();
@@ -129,7 +134,7 @@ class ChartSlideEditWidget extends StatelessWidget {
       slide: chartSlide,
       child: EntryTable(
         entryTableConfig: EntryTableConfig(
-          maximumNumberOfDataColumns: 2,
+          maximumNumberOfDataColumns: 3,
           minimumNumberOfDataColumns: 2,
         ),
         slide: chartSlide,
@@ -151,7 +156,8 @@ class ChartSlideEditWidget extends StatelessWidget {
         },
         onRemoveX: (index) => chartSlide.removeXAt(index),
         onAddSeries: (name) => chartSlide.addSeries(name),
-        onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
+        onRenameSeries: (index, name) =>
+            chartSlide.renameSeriesAt(index, name),
         onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
         seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
         xLabelHints: [I18n.of(context).chartSlideXLabelHint],

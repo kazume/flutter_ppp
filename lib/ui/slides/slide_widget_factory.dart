@@ -125,7 +125,7 @@ class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildWidget(Slide slide) {
     return OliverNotImplementedNett();
-    return ErrorContainer('DefaultWidget for type $type');
+    //return ErrorContainer('DefaultWidget for type $type');
   }
 
   @override
