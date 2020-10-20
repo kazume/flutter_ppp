@@ -53,6 +53,13 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
         debugPrint('something wrong with restoring backup of slide');
       } else {
         debugPrint('should have restored the slide...');
+
+        if (backup.briefingEdit != null) {
+          final slide = await get(id);
+          await (update(briefings)
+                ..where((tbl) => tbl.id.equals(slide.briefing)))
+              .write(BriefingsCompanion(lastEdit: Value(backup.briefingEdit)));
+        }
       }
       await (delete(slideBackups)..where((s) => s.slideId.equals(id))).go();
     });
