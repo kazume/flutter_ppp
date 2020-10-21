@@ -19,9 +19,9 @@ void main() {
   test('fromPercentage()', () async {
     String percentageString = '12.23 %';
     String anotherPercentageString = '12 %';
-    String numberString = percentageString.fromPercentage();
     String anotherNumberString = anotherPercentageString.fromPercentage();
-    expect(numberString, '0.1223');
+    expect(percentageString.fromPercentage(round: true), '0.12');
+    expect(percentageString.fromPercentage(), '0.1223');
     expect(anotherNumberString, '0.12');
   });
 

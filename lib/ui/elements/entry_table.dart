@@ -339,7 +339,7 @@ class _EntryTableState extends State<EntryTable> {
     }
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: kHorizontalContentPadding,
+        horizontal: kHorizontalContentPadding - 16.0,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.max,
@@ -503,8 +503,11 @@ class _EntryRowState extends State<EntryRow> {
           }
         });
         focusNode.doOnFocusLost(
-          () => seriesControllers[index].text =
-              seriesControllers[index].text.dropDecimals().addPercentage(),
+          () => seriesControllers[index].text = seriesControllers[index]
+              .text
+              .removePercentage()
+              .dropDecimals()
+              .addPercentage(),
         );
       } else {
         focusNode.selectAllOnFocus(seriesController);

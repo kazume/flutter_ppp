@@ -45,9 +45,17 @@ extension StringUtilities on String {
         : resultAsString.removePercentage();
   }
 
-  String fromPercentage() {
+  String fromPercentage({bool round = false}) {
+    //print('fromPercentage');
+    //print(this);
     String result = this.removePercentage();
-    return ((num.tryParse(result) ?? 0).round() / 100).toString();
+    num resultNumber = num.tryParse(result) ?? 0;
+    if (round) {
+      resultNumber = resultNumber.round();
+    }
+    String resultString = (resultNumber / 100).toString();
+    //print(resultString);
+    return resultString;
   }
 
   String removePercentage() {
