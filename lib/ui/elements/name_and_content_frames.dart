@@ -131,7 +131,7 @@ class _EditableNameAndContentFrameState
                     hintStyle: GoogleFonts.roboto(
                       fontSize: robotoStandardFontSize,
                       color: ColorPalette.accentColor,
-                      height: 2.5,
+                      height: 1.75,
                     ),
                   ),
                   controller: _contentController,
@@ -145,7 +145,7 @@ class _EditableNameAndContentFrameState
                   style: GoogleFonts.roboto(
                     fontSize: robotoStandardFontSize,
                     color: ColorPalette.accentColor,
-                    height: 2.5,
+                    height: 1.75,
                   ),
                   onChanged: (newText) => _repository.updateSlideContentOf(
                     widget.slide,
@@ -240,7 +240,7 @@ class NameAndContentFrame extends StatelessWidget {
                     style: GoogleFonts.roboto(
                       fontSize: robotoStandardFontSize,
                       color: ColorPalette.secondaryTextColor,
-                      height: 2.5,
+                      height: 1.75,
                     ),
                   ),
                 ),

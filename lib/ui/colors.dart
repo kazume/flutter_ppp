@@ -10,7 +10,7 @@ class ColorPalette {
   static const primaryTextColor = Color(0xFF171717);
   static const secondaryTextColor = Color(0xFF2E2B2C);
   static const accentColor = Color(0xFFD95B23);
-  static const dismissibleBackgroundColor = Color(0xFFA40000);
+  static const dismissibleBackgroundColor = Color(0xFFD91111);
   static Color editableHintColor = accentColor.withOpacity(0.6);
   static const dividerColor = Colors.black26;
   static const alternateRowTextColor = Color(0xFF78645E);
