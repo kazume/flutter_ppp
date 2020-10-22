@@ -502,13 +502,13 @@ class _EntryRowState extends State<EntryRow> {
             );
           }
         });
-        focusNode.doOnFocusLost(
-          () => seriesControllers[index].text = seriesControllers[index]
+        focusNode.doOnFocusLost(() {
+          return seriesControllers[index].text = seriesControllers[index]
               .text
               .removePercentage()
               .dropDecimals()
-              .addPercentage(),
-        );
+              .addPercentage();
+        });
       } else {
         focusNode.selectAllOnFocus(seriesController);
         if (!widget.isHeader) {
@@ -617,6 +617,7 @@ class _EntryRowState extends State<EntryRow> {
           if (!widget.isHeader) {
             if (widget.usePercentageValue) {
               text = text.fromPercentage();
+              print(text);
             } else {
               text = text.dropDecimals();
             }

@@ -16,13 +16,19 @@ void main() {
     expect(numberToPercentageNoSign, '24');
   });
 
-  test('fromPercentage()', () async {
+  test('fromPercentage() - rounded', () async {
     String percentageString = '12.23 %';
-    String anotherPercentageString = '12 %';
-    String anotherNumberString = anotherPercentageString.fromPercentage();
     expect(percentageString.fromPercentage(round: true), '0.12');
+  });
+
+  test('fromPercentage() - not rounded', () async {
+    String percentageString = '12.23 %';
     expect(percentageString.fromPercentage(), '0.1223');
-    expect(anotherNumberString, '0.12');
+  });
+
+  test('fromPercentage() - comma', () async {
+    String commaPercentageString = '12,3 %';
+    expect(commaPercentageString.fromPercentage(), '0.123');
   });
 
   test('dropDecimals()', () async {

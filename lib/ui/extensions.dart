@@ -31,8 +31,9 @@ extension FocusNodeUtilities on FocusNode {
   }
 }
 
-extension StringUtilities on String {
+extension StringNumberUtilities on String {
   static const String _percentage = '%';
+  static const double _precision = 10000;
 
   String toPercentage({
     bool showPercentage = true,
@@ -46,16 +47,13 @@ extension StringUtilities on String {
   }
 
   String fromPercentage({bool round = false}) {
-    //print('fromPercentage');
-    //print(this);
     String result = this.removePercentage();
+    result = result.replaceCommaWithPoint();
     num resultNumber = num.tryParse(result) ?? 0;
     if (round) {
-      resultNumber = resultNumber.round();
+      resultNumber = resultNumber.roundToDouble();
     }
-    String resultString = (resultNumber / 100).toString();
-    //print(resultString);
-    return resultString;
+    return (resultNumber / 100).roundTo(_precision).toString();
   }
 
   String removePercentage() {
@@ -64,9 +62,17 @@ extension StringUtilities on String {
 
   String addPercentage() => this.removePercentage() + ' $_percentage';
 
-  String dropDecimals() {
-    return (num.tryParse(this) ?? 0).round().toString();
+  String replaceCommaWithPoint() {
+    return this.replaceAll(',', '.');
   }
+
+  String dropDecimals() {
+    return (num.tryParse(this.replaceCommaWithPoint()) ?? 0).round().toString();
+  }
+}
+
+extension on num {
+  num roundTo(double precision) => (this * precision).round() / precision;
 }
 
 extension PppIconUtilities on PppIcons {
