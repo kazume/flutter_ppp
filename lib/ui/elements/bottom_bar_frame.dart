@@ -90,6 +90,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
           visible: snapshot.data == true,
           child: FloatingActionButton(
             child: widget.fabIcon,
+            //heroTag: UniqueKey(),
             elevation: 0.0,
             backgroundColor: widget.fabBackgroundColor,
             onPressed: widget.fabAction,
