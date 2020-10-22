@@ -615,12 +615,9 @@ class _EntryRowState extends State<EntryRow> {
         focusNode: seriesFocusNodes[index],
         onChanged: (text) {
           if (!widget.isHeader) {
-            if (widget.usePercentageValue) {
-              text = text.fromPercentage();
-              print(text);
-            } else {
-              text = text.dropDecimals();
-            }
+            text = widget.usePercentageValue
+                ? text.fromPercentage()
+                : text.dropDecimals();
           }
           widget.row.setValueAt(index, text);
         },
