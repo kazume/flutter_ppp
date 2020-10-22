@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/data/management/data_file_import.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -156,6 +158,88 @@ class PppEntryDialog {
               ],
             );
           },
+        );
+      },
+    );
+  }
+}
+
+class PppImportDialog {
+  final Stream<DataFileImportEvent> importEvents;
+  final AsyncCallback onImport;
+  final AsyncCallback onCancel;
+
+  PppImportDialog({
+    @required this.importEvents,
+    @required this.onImport,
+    @required this.onCancel,
+  });
+
+  Future<void> show(BuildContext context) async {
+    return await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return SimpleDialog(
+          children: [
+            Text('import...', style: TextStyle(fontSize: 24.0)),
+            Divider(),
+            StreamBuilder<DataFileImportEvent>(
+                stream: importEvents,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData &&
+                      snapshot.data.status ==
+                          DataFileImportStatus.infoAvailable) {
+                    final briefing = snapshot.data.briefing;
+                    if (briefing != null) {
+                      return Text(
+                          "Import briefing on ${briefing.name}, containing ${briefing.numberOfSlides} slides?");
+                    } else {
+                      return Text('ERROR', style: TextStyle(color: Colors.red));
+                    }
+                  }
+
+                  return Center(child: CircularProgressIndicator());
+                }),
+            // Divider(),
+            // Text(theUrl),
+            Divider(),
+            StreamBuilder<DataFileImportEvent>(
+                stream: importEvents,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData &&
+                      snapshot.data.status ==
+                          DataFileImportStatus.infoAvailable) {
+                    final briefing = snapshot.data.briefing;
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        MaterialButton(
+                            child: Text('Cancel'),
+                            onPressed: () async {
+                              await onCancel();
+                              Navigator.pop(context);
+                            }),
+                        MaterialButton(
+                            child: Text('Import',
+                                style: (briefing == null)
+                                    ? TextStyle(color: Colors.grey)
+                                    : TextStyle()),
+                            onPressed: (briefing == null)
+                                ? null
+                                : () async {
+                                    await onImport();
+                                    Navigator.pop(context);
+                                  }),
+                      ],
+                    );
+                  }
+
+                  return MaterialButton(
+                      child: Text('OK'),
+                      onPressed: () => Navigator.pop(context));
+                }),
+          ],
         );
       },
     );

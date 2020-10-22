@@ -3,16 +3,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/app/ppp_app.dart';
-import 'package:ppp/app/syncfusion_license.dart';
+// import 'package:ppp/app/syncfusion_license.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:provider/provider.dart';
-import 'package:syncfusion_flutter_core/core.dart';
+// import 'package:syncfusion_flutter_core/core.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  SyncfusionLicense.registerLicense(syncfusionLicenseKey);
+  //SyncfusionLicense.registerLicense(syncfusionLicenseKey);
   registerGoogleFontsLicenses();
 
   final dataStore =

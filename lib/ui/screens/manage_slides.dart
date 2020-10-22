@@ -66,6 +66,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                     text: 'Slide deleted',
                     buttonText: 'undo',
                     onTap: () {
+                      repo.undoLastSlideDelete();
                       // undo slide delete
                       Scaffold.of(context).hideCurrentSnackBar();
                     },
