@@ -66,12 +66,11 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     final query = select(briefings).join([
       leftOuterJoin(
         slides,
-        slides.briefing.equalsExp(briefings.id),
+        slides.briefing.equalsExp(briefings.id) & slides.deleted.equals(false),
       ),
     ]);
 
     query
-      ..where(slides.deleted.equals(false))
       ..addColumns([maxLastEdit, countSlides])
       ..groupBy([briefings.id]);
 
