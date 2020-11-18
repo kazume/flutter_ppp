@@ -48,3 +48,6 @@ app.*.map.json
 
 # keystore
 /android/key.properties
+
+# local only
+/ios/Flutter/.last_build_id

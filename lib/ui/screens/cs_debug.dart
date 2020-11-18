@@ -16,6 +16,7 @@ import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/screens/cs_pdf_gen.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -390,6 +391,25 @@ class CsDebugScreen extends StatelessWidget {
                     child: Text('SWOT'),
                   ),
                   Divider(),
+                  Row(
+                    children: [
+                      MaterialButton(
+                        color: ColorPalette.cheatSheet2,
+                        onPressed: () async {
+                          print('Create PDF');
+
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => CsPdfGen()),
+                          );
+                        },
+                        child: Text(
+                          'Create PDF',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
