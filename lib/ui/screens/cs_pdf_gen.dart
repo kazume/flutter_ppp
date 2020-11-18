@@ -3,15 +3,16 @@ import 'dart:ui' as dart_ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
-import '../../data/model/slide.dart';
-import '../../data/repository.dart';
-import '../slides/chart_slide_widget.dart';
-import '../slides/donut_slide_widget.dart';
+import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/slides/chart_slide_widget.dart';
+import 'package:ppp/ui/slides/donut_slide_widget.dart';
 
 class CsPdfGen extends StatelessWidget {
   @override
@@ -51,7 +52,7 @@ class PdfGenBody extends StatelessWidget {
     final key = _slidesPaintKeysList[index];
 
     RenderRepaintBoundary boundary = key.currentContext.findRenderObject();
-    dart_ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+    dart_ui.Image image = await boundary.toImage(pixelRatio: 5.0);
     final bytes = await image.toByteData(format: dart_ui.ImageByteFormat.png);
     final imageBytes =
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
@@ -66,14 +67,39 @@ class PdfGenBody extends StatelessWidget {
     document.pageSettings.size = PdfPageSize.a4;
     var page = document.pages.add();
 
-    page.graphics.drawImage(
-      await _bitmapForPaintAtIndex(0),
-      Rect.fromLTWH(0, 0, 300, 300),
-    );
+    final image1 = await _bitmapForPaintAtIndex(0);
+
+    print('${image1.physicalDimension}');
 
     page.graphics.drawImage(
-      await _bitmapForPaintAtIndex(1),
-      Rect.fromLTWH(0, 400, 300, 300),
+      image1,
+      Rect.fromLTWH(0, 0, 300, image1.height / image1.width * 300),
+    );
+
+    final image2 = await _bitmapForPaintAtIndex(1);
+
+    page.graphics.drawImage(
+      image2,
+      Rect.fromLTWH(0, image1.height / image1.width * 300 + 20,
+          300 * image2.width / image2.height, 300),
+    );
+
+    final fontByteData =
+        await rootBundle.load('assets/google_fonts/Roboto-Thin.ttf');
+
+    final fontBytes = fontByteData.buffer.asUint8List();
+
+    final myFont = PdfTrueTypeFont(fontBytes, 32);
+    // final standardFont = PdfStandardFont(PdfFontFamily.helvetica, 24);
+
+    final message = 'What\'s up, dude?';
+
+    final messageSize = myFont.measureString(message);
+
+    page.graphics.drawString(
+      message,
+      myFont,
+      bounds: Rect.fromLTWH(320, 40, messageSize.width, messageSize.height),
     );
 
     var byteData = document.save();
@@ -87,7 +113,7 @@ class PdfGenBody extends StatelessWidget {
     OpenFile.open(file.path);
   }
 
-  List<GlobalKey> _slidesPaintKeysList = [];
+  final List<GlobalKey> _slidesPaintKeysList = [];
 
   Widget _buildBelowLayers(BuildContext context, Repository repo) {
     final chartSlides = repo
