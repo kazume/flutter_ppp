@@ -30,18 +30,19 @@ class PdfGenBody extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            IconButton(
-              icon: Icon(Icons.arrow_back),
-              onPressed: () {
-                Navigator.pop(context);
-              },
-            ),
-            SizedBox(width: 20),
-            FlatButton(
-              color: Colors.yellow,
-              onPressed: _generateAndOpenPdf,
-              child: Text('open...'),
-            ),
+            // IconButton(
+            //   icon: Icon(Icons.arrow_back),
+            //   onPressed: () {
+            //     Navigator.pop(context);
+            //   },
+            // ),
+            // SizedBox(width: 20),
+            // FlatButton(
+            //   color: Colors.yellow,
+            //   onPressed: _generateAndOpenPdf,
+            //   child: Text('open...'),
+            // ),
+            CircularProgressIndicator(),
           ],
         ),
       ],
@@ -51,32 +52,50 @@ class PdfGenBody extends StatelessWidget {
   Future<PdfBitmap> _bitmapForPaintAtIndex(int index) async {
     final key = _slidesPaintKeysList[index];
 
+    print('requesting image for Index $index');
     RenderRepaintBoundary boundary = key.currentContext.findRenderObject();
     dart_ui.Image image = await boundary.toImage(pixelRatio: 5.0);
     final bytes = await image.toByteData(format: dart_ui.ImageByteFormat.png);
     final imageBytes =
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 
-    return PdfBitmap(imageBytes);
+    print('now, just put it into an object');
+
+    final theBitmap = PdfBitmap(imageBytes);
+    print('returning it.');
+    return theBitmap;
   }
 
-  void _generateAndOpenPdf() async {
+  Future<void> _generateAndOpenPdf(BuildContext context) async {
     print('generate and open PDF');
 
     var document = PdfDocument();
     document.pageSettings.size = PdfPageSize.a4;
+    document.pageSettings.margins.all = 10;
     var page = document.pages.add();
 
-    final image1 = await _bitmapForPaintAtIndex(0);
+    final pageSize = page.graphics.size;
+    final clientSize = page.graphics.clientSize;
+    print('pageSize = $pageSize, clientSize = $clientSize');
 
-    print('${image1.physicalDimension}');
+    PdfPen pen = PdfPens.coral;
+
+    final image1 = await _bitmapForPaintAtIndex(0);
+    print('got image1');
+    final image2 = await _bitmapForPaintAtIndex(1);
+    print('got image2');
+
+    //print('${image1.physicalDimension}');
 
     page.graphics.drawImage(
       image1,
       Rect.fromLTWH(0, 0, 300, image1.height / image1.width * 300),
     );
 
-    final image2 = await _bitmapForPaintAtIndex(1);
+    page.graphics.drawRectangle(
+      bounds: Rect.fromLTWH(0, 0, 575, 822),
+      pen: pen,
+    );
 
     page.graphics.drawImage(
       image2,
@@ -110,7 +129,8 @@ class PdfGenBody extends StatelessWidget {
     File file = File('$path/testOutput.pdf');
     await file.writeAsBytes(byteData);
 
-    OpenFile.open(file.path);
+    await OpenFile.open(file.path);
+    Navigator.pop(context);
   }
 
   final List<GlobalKey> _slidesPaintKeysList = [];
@@ -131,6 +151,13 @@ class PdfGenBody extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.hasData) {
           final slides = snapshot.data;
+
+          WidgetsBinding.instance
+              .addPostFrameCallback((Duration timeStamp) async {
+            // print('futureBuilder rendered in $timeStamp');
+            await _generateAndOpenPdf(context);
+          });
+
           return Stack(
             children: slides.map((slide) {
               if (slide.type == SlideType.Chart) {
@@ -167,6 +194,10 @@ class PdfGenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Repository repo = Provider.of(context, listen: false);
+
+    // WidgetsBinding.instance.addPostFrameCallback((Duration timeStamp) {
+    //   print('frame rendered in $timeStamp');
+    // });
 
     return Stack(
       children: [

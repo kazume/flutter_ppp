@@ -91,6 +91,7 @@ class ChartSlideWidget extends StatelessWidget {
               (i) {
                 final series = chartSlide.seriesSource[i];
                 return SplineSeries(
+                  animationDuration: 0,
                   name: series.name,
                   dataSource: series.dataSource,
                   xValueMapper: series.xValueMapper,
@@ -156,8 +157,7 @@ class ChartSlideEditWidget extends StatelessWidget {
         },
         onRemoveX: (index) => chartSlide.removeXAt(index),
         onAddSeries: (name) => chartSlide.addSeries(name),
-        onRenameSeries: (index, name) =>
-            chartSlide.renameSeriesAt(index, name),
+        onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
         onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
         seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
         xLabelHints: [I18n.of(context).chartSlideXLabelHint],

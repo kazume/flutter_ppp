@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/cs_debug.dart';
+import 'package:ppp/ui/screens/try_something_screen.dart';
 
 class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
@@ -47,7 +48,11 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   List<Widget> _buildActions(BuildContext context) {
     // TODO: remove debug button for release
-    return [...?actions, if (kDebugMode) _buildDebugButton(context)];
+    return [
+      ...?actions,
+      if (kDebugMode) _buildDebugButton(context),
+      if (kDebugMode) _buildTrySomethingButton(context),
+    ];
   }
 
   Widget _buildDebugButton(BuildContext context) {
@@ -57,6 +62,16 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
         Navigator.push(
             context, MaterialPageRoute(builder: (_) => CsDebugScreen()));
         print('debug me');
+      },
+    );
+  }
+
+  Widget _buildTrySomethingButton(BuildContext context) {
+    return IconButton(
+      icon: Icon(Icons.local_drink),
+      onPressed: () {
+        Navigator.push(
+            context, MaterialPageRoute(builder: (_) => TrySomethingScreen()));
       },
     );
   }

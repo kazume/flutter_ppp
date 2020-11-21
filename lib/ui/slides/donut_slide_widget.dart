@@ -85,6 +85,7 @@ class DonutSlideWidget extends StatelessWidget {
             child: SfCircularChart(
               series: [
                 DoughnutSeries(
+                  animationDuration: 0,
                   dataSource: slide.slices,
                   xValueMapper: (data, _) => (data.name.length > 11)
                       ? '${data.name.substring(0, 10)}…'
