@@ -14,6 +14,7 @@ import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
+import 'package:ppp/data/pdf/pdf_generator.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/cs_pdf_gen.dart';
@@ -408,6 +409,25 @@ class CsDebugScreen extends StatelessWidget {
                           style: TextStyle(color: Colors.white),
                         ),
                       ),
+                      SizedBox(width: 24),
+                      MaterialButton(
+                        onPressed: () async {
+                          final pdfGen = PdfGenerator();
+
+                          final briefings = await repository.allBriefings();
+                          final briefingId = briefings.last.id;
+                          await pdfGen.printBriefing(
+                            id: briefingId,
+                            repository: repository,
+                          );
+
+                          final dir = await getApplicationDocumentsDirectory();
+                          pdfGen.save('${dir.path}/testOutput.pdf');
+                          print('doc written.');
+                        },
+                        color: ColorPalette.cheatSheet2,
+                        child: Text('PDF styled...'),
+                      )
                     ],
                   ),
                 ],
