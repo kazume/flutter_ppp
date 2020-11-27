@@ -30,47 +30,42 @@ class PdfGenBody extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // IconButton(
-            //   icon: Icon(Icons.arrow_back),
-            //   onPressed: () {
-            //     Navigator.pop(context);
-            //   },
-            // ),
-            // SizedBox(width: 20),
-            // FlatButton(
-            //   color: Colors.yellow,
-            //   onPressed: _generateAndOpenPdf,
-            //   child: Text('open...'),
-            // ),
-            CircularProgressIndicator(),
+            //CircularProgressIndicator(), // cannot use, will stutter :(
+            Text('please wait...'),
           ],
         ),
       ],
     );
   }
 
-  Future<PdfBitmap> _bitmapForPaintAtIndex(int index) async {
+  Future<PdfBitmap> _bitmapForPaintAtIndex(int index,
+      [int startMillis = 0]) async {
     final key = _slidesPaintKeysList[index];
 
-    print('requesting image for Index $index');
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t requesting image for Index $index');
     RenderRepaintBoundary boundary = key.currentContext.findRenderObject();
-    dart_ui.Image image = await boundary.toImage(pixelRatio: 5.0);
+    dart_ui.Image image = await boundary.toImage(pixelRatio: 2.0);
     final bytes = await image.toByteData(format: dart_ui.ImageByteFormat.png);
     final imageBytes =
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 
-    print('now, just put it into an object');
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t now, just put it into an object');
 
     final theBitmap = PdfBitmap(imageBytes);
-    print('returning it.');
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t returning it.');
     return theBitmap;
   }
 
   Future<void> _generateAndOpenPdf(BuildContext context) async {
     print('generate and open PDF');
+    final startMillis = DateTime.now().millisecondsSinceEpoch;
 
     var document = PdfDocument();
     document.pageSettings.size = PdfPageSize.a4;
+    document.pageSettings.orientation = PdfPageOrientation.landscape;
     document.pageSettings.margins.all = 10;
     var page = document.pages.add();
 
@@ -80,10 +75,14 @@ class PdfGenBody extends StatelessWidget {
 
     PdfPen pen = PdfPens.coral;
 
-    final image1 = await _bitmapForPaintAtIndex(0);
-    print('got image1');
-    final image2 = await _bitmapForPaintAtIndex(1);
-    print('got image2');
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t setup complete.');
+    final image1 = await _bitmapForPaintAtIndex(0, startMillis);
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t got image1');
+    final image2 = await _bitmapForPaintAtIndex(1, startMillis);
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t got image2');
 
     //print('${image1.physicalDimension}');
 
@@ -129,7 +128,10 @@ class PdfGenBody extends StatelessWidget {
     File file = File('$path/testOutput.pdf');
     await file.writeAsBytes(byteData);
 
-    await OpenFile.open(file.path);
+    final filename = file.path;
+    print(
+        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t the PDF is at $filename');
+    await OpenFile.open(filename);
     Navigator.pop(context);
   }
 
