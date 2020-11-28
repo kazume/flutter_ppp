@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -16,7 +19,7 @@ class PdfGenerator {
     final pageHeight = PdfPageSize.a4.height;
     final pageWidth = PdfPageSize.a4.width;
 
-    print('PDF size = $pageHeight x $pageWidth');
+    //print('PDF size = $pageHeight x $pageWidth');
 
     //_addDemoPage();
     //_addTestPage();
@@ -87,6 +90,10 @@ class PdfGenerator {
   }
 
   save(String filename) {
+    while (document.pages.count < 14) {
+      document.pages.add();
+    }
+
     File(filename).writeAsBytesSync(document.save());
   }
 
@@ -99,13 +106,33 @@ class PdfGenerator {
 
     final robotoThinBytes = robotoThinByteData.buffer.asUint8List();
 
-    final oswaldBoldBytes =
-        (await rootBundle.load('assets/google_fonts/Oswald-Bold.ttf'))
+    final oswaldMediumBytes =
+        (await rootBundle.load('assets/google_fonts/Oswald-Medium.ttf'))
+            .buffer
+            .asUint8List();
+
+    final robotoRegularBytes =
+        (await rootBundle.load('assets/google_fonts/Roboto-Regular.ttf'))
+            .buffer
+            .asUint8List();
+
+    final robotoBoldBytes =
+        (await rootBundle.load('assets/google_fonts/Roboto-Bold.ttf'))
+            .buffer
+            .asUint8List();
+
+    final oswaldLightBytes =
+        (await rootBundle.load('assets/google_fonts/Oswald-Light.ttf'))
             .buffer
             .asUint8List();
 
     final robotoThin24 = PdfTrueTypeFont(robotoThinBytes, 24);
-    final oswaldBold20 = PdfTrueTypeFont(oswaldBoldBytes, 20);
+    final robotoRegular10 = PdfTrueTypeFont(robotoRegularBytes, 10);
+    final robotoBold12 = PdfTrueTypeFont(robotoBoldBytes, 12);
+    final oswaldMedium17 = PdfTrueTypeFont(oswaldMediumBytes, 18);
+    final briefingNameFont = oswaldMedium17;
+    final oswaldLight15 = PdfTrueTypeFont(oswaldLightBytes, 15);
+    final oswaldLight20 = PdfTrueTypeFont(oswaldLightBytes, 20);
     final standardFont = PdfStandardFont(PdfFontFamily.helvetica, 12);
 
     int count = 0;
@@ -113,28 +140,106 @@ class PdfGenerator {
     final briefingName = '${briefing.name.toUpperCase()}';
     final briefingMeasure = robotoThin24.measureString(briefingName);
 
+    // layout setup
+    final double leftStart = 42;
+
+    final double briefingNamePositionTop = 7;
+    final double pageCounterPositionTop = 36;
+
+    final double linePositionTop = 66;
+    final double lineWidth = 396;
+
+    final double slideNamePositionTop = 81;
+
+    final double contentPositionTop = 127;
+
     for (final slide in slides) {
       final page = document.pages.add();
-      final slideName = slide.name.toUpperCase();
-      final slideNameMeasure = oswaldBold20.measureString(slideName);
+      final graphics = page.graphics;
 
-      page.graphics.drawString(slideName, oswaldBold20,
-          bounds: Rect.fromLTWH(
-            briefingMeasure.height + 10,
-            0,
-            slideNameMeasure.width,
-            slideNameMeasure.height,
-          ));
+      // draw slide 'scaffold'
 
-      final font = robotoThin24;
-      final bounds = Rect.fromLTWH(
-        -page.graphics.clientSize.height,
-        0,
-        briefingMeasure.width,
-        briefingMeasure.height,
+      graphics.drawString(
+        briefingName,
+        briefingNameFont,
+        bounds: Rect.fromLTWH(
+          leftStart,
+          briefingNamePositionTop,
+          briefingMeasure.width,
+          briefingMeasure.height,
+        ),
       );
 
-      if (slide.content?.isNotEmpty == true) {
+      final pageCounter = '${count + 1} / ${slides.length} PAGES';
+      final pageCounterMeasure = oswaldLight15.measureString(pageCounter);
+      // print('h = ${graphics.clientSize.height}');
+      page.graphics.drawString(
+        pageCounter,
+        oswaldLight15,
+        bounds: Rect.fromLTWH(
+          leftStart,
+          pageCounterPositionTop,
+          pageCounterMeasure.width,
+          pageCounterMeasure.height,
+        ),
+      );
+
+      graphics.drawLine(
+        PdfPen(PdfColor(30, 30, 30), width: 0.3),
+        Offset(leftStart, linePositionTop),
+        Offset(leftStart + lineWidth, linePositionTop),
+      );
+
+      final slideName = slide.name.toUpperCase();
+      final slideNameMeasure = oswaldLight20.measureString(slideName);
+
+      graphics.drawString(
+        slideName,
+        oswaldLight20,
+        bounds: Rect.fromLTWH(
+          leftStart,
+          slideNamePositionTop,
+          slideNameMeasure.width,
+          slideNameMeasure.height,
+        ),
+      );
+
+      // and now the content
+
+      // page.graphics.drawString(slideName, oswaldMedium16,
+      //     bounds: Rect.fromLTWH(
+      //       briefingMeasure.height + 10,
+      //       0,
+      //       slideNameMeasure.width,
+      //       slideNameMeasure.height,
+      //     ));
+      //
+      // final font = robotoThin24;
+      // final bounds = Rect.fromLTWH(
+      //   -page.graphics.clientSize.height,
+      //   0,
+      //   briefingMeasure.width,
+      //   briefingMeasure.height,
+      // );
+
+      if (slide.type == SlideType.Text) {
+        PdfTextElement(
+          text: slide.content,
+          font: robotoRegular10,
+          format: PdfStringFormat(
+            lineSpacing: 6.2,
+            //alignment: PdfTextAlignment.justify,
+          ),
+        ).draw(
+          page: page,
+          bounds: Rect.fromLTWH(
+            leftStart,
+            contentPositionTop,
+            page.graphics.clientSize.width / 2,
+            page.graphics.clientSize.height - contentPositionTop,
+          ),
+        );
+      } else if (slide.content?.isNotEmpty == true) {
         PdfTextElement(
           text: slide.content,
           font: standardFont,
@@ -148,24 +253,153 @@ class PdfGenerator {
           ),
         );
       }
+      if (slide.type == SlideType.Timeline) {
+        final double leftTimelineLine1 = 136;
 
-      final lineBrush = PdfSolidBrush(ColorPalette.accentColor.toPdfColor());
+        final linePen = PdfPen(
+          PdfColor(180, 180, 180),
+          width: 0.6,
+          //dashStyle: PdfDashStyle.dashDotDot,
+          //dashStyle: PdfDashStyle.custom,
+        );
+        linePen.dashPattern = [10.0, 4.0];
 
-      final leftRect = Rect.fromLTWH(
-          briefingMeasure.height + 1, 0, 3, page.graphics.clientSize.height);
+        graphics.drawLine(
+          linePen,
+          Offset(leftTimelineLine1, contentPositionTop),
+          Offset(leftTimelineLine1, page.graphics.clientSize.height - 20),
+        );
+      }
 
-      page.graphics.drawRectangle(brush: lineBrush, bounds: leftRect);
+      if (slide.type == SlideType.Table) {
+        var columnOffsetFactor = 0;
+        final columnOffsetValue = 376;
 
-      final state = page.graphics.save();
-      //page.graphics.rotateTransform(-40);
+        final contentFont = robotoRegular10;
+        final headerFont = robotoBold12;
 
-      page.graphics.rotateTransform(-90);
+        final double leftLine1 = 136;
+        final double maxContentHeight = 321;
 
-      page.graphics.drawString(
-        briefingName,
-        font,
-        bounds: bounds,
-      );
+        final linePen = PdfPen(
+          PdfColor(150, 150, 150),
+          width: 0.6,
+          //dashStyle: PdfDashStyle.dashDotDot,
+          //dashStyle: PdfDashStyle.custom,
+        );
+
+        final tableSlide = slide as TableSlide;
+        final double textMargin = 11.2;
+        final double tableTextLeft1 = 160;
+        final double tableContentMaxWidth = 220;
+        final double lineSpace = 4.5;
+        var currentPos = contentPositionTop;
+        var firstInColumn = true;
+
+        final lastRow = tableSlide.tableRows?.last;
+
+        for (final row in tableSlide.tableRows) {
+          final measureContent = contentFont.measureString(row.content);
+          final measureHeader = headerFont.measureString(row.header);
+          final numRows = (measureContent.width / tableContentMaxWidth).ceil();
+          final textBoxHeight =
+              numRows * (measureContent.height) + (numRows) * lineSpace + 1;
+
+          if (currentPos + textBoxHeight >
+              contentPositionTop + maxContentHeight) {
+            linePen.dashPattern = [11.0, 4.0];
+
+            graphics.drawLine(
+              linePen,
+              Offset((columnOffsetValue * columnOffsetFactor) + leftLine1,
+                  contentPositionTop),
+              Offset((columnOffsetValue * columnOffsetFactor) + leftLine1,
+                  currentPos - textMargin),
+            );
+
+            if (columnOffsetFactor < 1) {
+              columnOffsetFactor = 1;
+              currentPos = contentPositionTop;
+              firstInColumn = true;
+            } else
+              break;
+          }
+
+          if (firstInColumn) {
+            firstInColumn = false;
+          } else {
+            linePen.dashPattern = [11.0, 4.0];
+            graphics.drawLine(
+              linePen,
+              Offset((columnOffsetValue * columnOffsetFactor) + leftStart,
+                  currentPos),
+              Offset(
+                  (columnOffsetValue * columnOffsetFactor) +
+                      tableTextLeft1 +
+                      tableContentMaxWidth,
+                  currentPos),
+            );
+          }
+
+          graphics.drawString(
+            row.header,
+            headerFont,
+            bounds: Rect.fromLTWH(
+              (columnOffsetValue * columnOffsetFactor) + leftStart,
+              currentPos +
+                  textMargin +
+                  (textBoxHeight - measureHeader.height) / 2,
+              measureHeader.width + 1,
+              measureHeader.height + 1,
+            ),
+          );
+
+          PdfTextElement(
+            text: row.content,
+            font: contentFont,
+            format: PdfStringFormat(lineSpacing: lineSpace),
+          ).draw(
+            page: page,
+            bounds: Rect.fromLTWH(
+              (columnOffsetValue * columnOffsetFactor) + tableTextLeft1,
+              currentPos + textMargin,
+              tableContentMaxWidth,
+              textBoxHeight,
+            ),
+          );
+
+          currentPos = currentPos + textBoxHeight + 2 * textMargin;
+
+          if (row == lastRow) {
+            linePen.dashPattern = [11.0, 4.0];
+            graphics.drawLine(
+              linePen,
+              Offset((columnOffsetValue * columnOffsetFactor) + leftLine1,
+                  contentPositionTop),
+              Offset((columnOffsetValue * columnOffsetFactor) + leftLine1,
+                  currentPos - textMargin),
+            );
+          }
+        }
+      }
+
+      // final lineBrush = PdfSolidBrush(ColorPalette.accentColor.toPdfColor());
+      //
+      // final leftRect = Rect.fromLTWH(
+      //     briefingMeasure.height + 1, 0, 3, page.graphics.clientSize.height);
+      //
+      // page.graphics.drawRectangle(brush: lineBrush, bounds: leftRect);
+      //
+      // final state = page.graphics.save();
+      // //page.graphics.rotateTransform(-40);
+      //
+      // page.graphics.rotateTransform(-90);
+      //
+      // page.graphics.drawString(
+      //   briefingName,
+      //   font,
+      //   bounds: bounds,
+      // );
 
       // final graphics = page.graphics;
       // final messageSize = font.measureString(theString);
@@ -214,23 +448,11 @@ class PdfGenerator {
       //     brush: PdfBrushes.red,
       //     bounds: Rect.fromLTWH(-150, 450, 0, 0));
 
-      page.graphics.restore(state);
-
-      final pageCounter = '${count + 1} / ${slides.length}';
-      final fontA = PdfStandardFont(PdfFontFamily.helvetica, 10);
-      final sizeA = fontA.measureString(pageCounter);
-      page.graphics.drawString(
-        pageCounter,
-        fontA,
-        bounds: Rect.fromLTWH(
-          page.graphics.clientSize.width - sizeA.width,
-          page.graphics.clientSize.height - sizeA.height,
-          sizeA.width,
-          sizeA.height,
-        ),
-      );
+      // page.graphics.restore(state);
 
       count = count + 1;
+
+      //if (count == 4) break;
     }
   }
 }

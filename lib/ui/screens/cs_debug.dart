@@ -422,8 +422,9 @@ class CsDebugScreen extends StatelessWidget {
                           );
 
                           final dir = await getApplicationDocumentsDirectory();
-                          pdfGen.save('${dir.path}/testOutput.pdf');
-                          print('doc written.');
+                          final docFileName = '${dir.path}/testOutput.pdf';
+                          pdfGen.save(docFileName);
+                          print('doc written\n$docFileName');
                         },
                         color: ColorPalette.cheatSheet2,
                         child: Text('PDF styled...'),
