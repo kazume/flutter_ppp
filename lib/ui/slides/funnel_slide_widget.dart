@@ -54,24 +54,23 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n
-        .of(context)
-        .funnelSlideDefaultName;
+    return I18n.of(context).funnelSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n
-        .of(context)
-        .funnelSlideEditHint
-        .toLowerCase();
+    return I18n.of(context).funnelSlideEditHint.toLowerCase();
   }
 }
 
 class FunnelSlideWidget extends StatelessWidget {
   final FunnelSlide slide;
+  final GlobalKey repaintBoundaryKey;
 
-  const FunnelSlideWidget(this.slide);
+  const FunnelSlideWidget(
+    this.slide, {
+    this.repaintBoundaryKey,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +81,12 @@ class FunnelSlideWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(
           horizontal: kHorizontalContentPadding,
         ),
-        child: _buildFunnel(context),
+        child: (repaintBoundaryKey == null)
+            ? _buildFunnel(context)
+            : RepaintBoundary(
+                key: repaintBoundaryKey,
+                child: _buildFunnel(context),
+              ),
       ),
     );
   }
@@ -95,91 +99,91 @@ class FunnelSlideWidget extends StatelessWidget {
 
     final initialName = slide.steps.isNotEmpty
         ? Container(
-      height: textContainerHeight,
-      child: Align(
-        alignment: Alignment.center,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 2.0),
-          child: Text(
-            slide.steps[0].name,
-            style: GoogleFonts.oswald(
-              fontSize: oswaldStandardFontSize,
-              fontWeight: FontWeight.w500,
-              color: ColorPalette.funnelColors[nameColorCounter++],
+            height: textContainerHeight,
+            child: Align(
+              alignment: Alignment.center,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 2.0),
+                child: Text(
+                  slide.steps[0].name,
+                  style: GoogleFonts.oswald(
+                    fontSize: oswaldStandardFontSize,
+                    fontWeight: FontWeight.w500,
+                    color: ColorPalette.funnelColors[nameColorCounter++],
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
-    )
+          )
         : Container();
 
     final stepNames = slide.steps
         .asMap()
         .map((index, funnelValue) {
-      return MapEntry(
-        index,
-        Column(
-          children: [
-            index != 0
-                ? Container(
-              height: textContainerHeight,
-              child: Align(
-                alignment: Alignment.center,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 2.0),
-                  child: Text(
-                    funnelValue.name,
-                    style: GoogleFonts.oswald(
-                      fontSize: oswaldStandardFontSize,
-                      fontWeight: FontWeight.w500,
-                      color: ColorPalette
-                          .funnelColors[nameColorCounter++],
-                    ),
-                  ),
-                ),
-              ),
-            )
-                : Container(),
-            VerticalSpacer(barContainerHeight),
-          ],
-        ),
-      );
-    })
+          return MapEntry(
+            index,
+            Column(
+              children: [
+                index != 0
+                    ? Container(
+                        height: textContainerHeight,
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 2.0),
+                            child: Text(
+                              funnelValue.name,
+                              style: GoogleFonts.oswald(
+                                fontSize: oswaldStandardFontSize,
+                                fontWeight: FontWeight.w500,
+                                color: ColorPalette
+                                    .funnelColors[nameColorCounter++],
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                    : Container(),
+                VerticalSpacer(barContainerHeight),
+              ],
+            ),
+          );
+        })
         .values
         .toList();
 
     final coloredBars = slide.steps
         .asMap()
         .map((index, funnelValue) {
-      return MapEntry(
-        index,
-        Column(
-          children: [
-            VerticalSpacer(index == 0 ? 0.0 : textContainerHeight),
-            Container(
-              alignment: Alignment.center,
-              color: ColorPalette.funnelColors[barColorCounter++],
-              height: barContainerHeight,
-              width: double.infinity,
-              child: Text(
-                (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
-                    ? funnelValue.estimate.round().toString()
-                    : '${funnelValue.estimate.toString().toPercentage()}',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+          return MapEntry(
+            index,
+            Column(
+              children: [
+                VerticalSpacer(index == 0 ? 0.0 : textContainerHeight),
+                Container(
+                  alignment: Alignment.center,
+                  color: ColorPalette.funnelColors[barColorCounter++],
+                  height: barContainerHeight,
+                  width: double.infinity,
+                  child: Text(
+                    (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
+                        ? funnelValue.estimate.round().toString()
+                        : '${funnelValue.estimate.toString().toPercentage()}',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
-        ),
-      );
-    })
+          );
+        })
         .values
         .toList();
 
     num result =
-    slide.steps.fold<double>(1.0, (prev, cur) => prev * cur.estimate);
+        slide.steps.fold<double>(1.0, (prev, cur) => prev * cur.estimate);
 
     // TODO: me no like :P
     String resultString = result < 1 ? '1' : result.round().toString();
@@ -198,22 +202,22 @@ class FunnelSlideWidget extends StatelessWidget {
         ),
         slide.steps?.isNotEmpty ?? false
             ? Column(
-          children: [
-            VerticalSpacer(8.0),
-            Transform.rotate(
-              angle: pi / 2,
-              child: Icon(PppIcons.ui_arrow),
-            ),
-            VerticalSpacer(2.0),
-            Text(
-              resultString,
-              style: GoogleFonts.roboto(
-                fontSize: 20.0,
-                fontWeight: FontWeight.w500,
-              ),
-            )
-          ],
-        )
+                children: [
+                  VerticalSpacer(8.0),
+                  Transform.rotate(
+                    angle: pi / 2,
+                    child: Icon(PppIcons.ui_arrow),
+                  ),
+                  VerticalSpacer(2.0),
+                  Text(
+                    resultString,
+                    style: GoogleFonts.roboto(
+                      fontSize: 20.0,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  )
+                ],
+              )
             : EmptyStateIconButton(),
       ],
     );
@@ -236,20 +240,14 @@ class FunnelSlideEditWidget extends StatelessWidget {
           firstColumnFlex: 2,
           isFunnel: true,
         ),
-        topLeftLabel: I18n
-            .of(context)
-            .funnelEntryTableTopLeftLabel,
+        topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
         slide: slide,
-        initialSeriesNames: [I18n
-            .of(context)
-            .funnelEntryTableSeriesLabel
-        ],
+        initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
         initialValues: slide.steps
-            .map((funnelValue) =>
-            LabeledNumberList(
-              label: funnelValue.name,
-              numbers: [funnelValue.estimate],
-            ))
+            .map((funnelValue) => LabeledNumberList(
+                  label: funnelValue.name,
+                  numbers: [funnelValue.estimate],
+                ))
             .toList(),
         onSetValue: (_, index, estimate) {
           //print('estimate = $estimate, estimate >= 1 is ${estimate >= 1}');
@@ -264,12 +262,8 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
         valueHints: [
-          I18n
-              .of(context)
-              .funnelSlideInitialValueHint,
-          I18n
-              .of(context)
-              .funnelSlideStepValueHint,
+          I18n.of(context).funnelSlideInitialValueHint,
+          I18n.of(context).funnelSlideStepValueHint,
         ],
       ),
     );
@@ -277,18 +271,12 @@ class FunnelSlideEditWidget extends StatelessWidget {
 
   List<String> _createXLabelHints(BuildContext context) {
     final list = List<String>();
-    list.add(I18n
-        .of(context)
-        .funnelSlideInitialXLabelHint);
+    list.add(I18n.of(context).funnelSlideInitialXLabelHint);
     for (int i = 0; i < 20; i++) {
-      list.add('${I18n
-          .of(context)
-          .funnelSlideStepXLabelHint} ${i + 1}');
+      list.add('${I18n.of(context).funnelSlideStepXLabelHint} ${i + 1}');
     }
     // add fall-back
-    list.add(I18n
-        .of(context)
-        .funnelSlideFallbackXLabelHint);
+    list.add(I18n.of(context).funnelSlideFallbackXLabelHint);
     return list;
   }
 }

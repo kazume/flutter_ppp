@@ -61,8 +61,12 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
 class DonutSlideWidget extends StatelessWidget {
   final DonutSlide slide;
+  final GlobalKey repaintBoundaryKey;
 
-  DonutSlideWidget(this.slide);
+  DonutSlideWidget(
+    this.slide, {
+    this.repaintBoundaryKey,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +77,12 @@ class DonutSlideWidget extends StatelessWidget {
         padding: const EdgeInsets.only(
           right: kHorizontalContentPadding,
         ),
-        child: _buildChild(),
+        child: (repaintBoundaryKey == null)
+            ? _buildChild()
+            : RepaintBoundary(
+                key: repaintBoundaryKey,
+                child: _buildChild(),
+              ),
       ),
     );
   }
@@ -85,7 +94,7 @@ class DonutSlideWidget extends StatelessWidget {
             child: SfCircularChart(
               series: [
                 DoughnutSeries(
-                  animationDuration: 0,
+                  animationDuration: (repaintBoundaryKey != null) ? 0 : null,
                   dataSource: slide.slices,
                   xValueMapper: (data, _) => (data.name.length > 11)
                       ? '${data.name.substring(0, 10)}…'

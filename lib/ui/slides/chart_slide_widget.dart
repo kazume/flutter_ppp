@@ -61,8 +61,9 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 
 class ChartSlideWidget extends StatelessWidget {
   final ChartSlide chartSlide;
+  final GlobalKey repaintBoundaryKey;
 
-  ChartSlideWidget(this.chartSlide);
+  ChartSlideWidget(this.chartSlide, {this.repaintBoundaryKey});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +74,12 @@ class ChartSlideWidget extends StatelessWidget {
           right: kHorizontalContentPadding,
           left: kHorizontalContentPadding - 10.0,
         ),
-        child: _buildChart(context),
+        child: (repaintBoundaryKey == null)
+            ? _buildChart(context)
+            : RepaintBoundary(
+                key: repaintBoundaryKey,
+                child: _buildChart(context),
+              ),
       ),
     );
   }
@@ -91,7 +97,7 @@ class ChartSlideWidget extends StatelessWidget {
               (i) {
                 final series = chartSlide.seriesSource[i];
                 return SplineSeries(
-                  animationDuration: 0,
+                  animationDuration: (repaintBoundaryKey != null) ? 0 : null,
                   name: series.name,
                   dataSource: series.dataSource,
                   xValueMapper: series.xValueMapper,
