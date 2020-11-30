@@ -77,8 +77,8 @@ abstract class TableOrTimeline extends StatelessWidget {
                           ? Dot(
                               size: 8.0,
                               color: index % 2 == 0
-                                  ? ColorPalette.primaryTextColor
-                                  : ColorPalette.alternateRowTextColor,
+                                  ? ColorPalette.alternateRowTextColor
+                                  : ColorPalette.primaryTextColor,
                             )
                           : Container(),
                       Expanded(
@@ -94,7 +94,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                             style: GoogleFonts.roboto(
                               fontSize: robotoStandardFontSize,
                               color:
-                                  style == TableStyle.timeline && index % 2 != 0
+                                  style == TableStyle.timeline && index % 2 == 0
                                       ? ColorPalette.alternateRowTextColor
                                       : ColorPalette.primaryTextColor,
                             ),
