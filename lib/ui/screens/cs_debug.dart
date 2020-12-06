@@ -414,12 +414,14 @@ class CsDebugScreen extends StatelessWidget {
                         onPressed: () async {
                           final pdfGen = PdfGenerator();
 
-                          final briefings = await repository.allBriefings();
-                          final briefingId = briefings.last.id;
-                          await pdfGen.printBriefing(
-                            id: briefingId,
-                            repository: repository,
-                          );
+                          // final briefings = await repository.allBriefings();
+                          // final briefingId = briefings.last.id;
+                          // await pdfGen.printBriefing(
+                          //   id: briefingId,
+                          //   repository: repository,
+                          // );
+
+                          pdfGen.generateTestPage();
 
                           final dir = await getApplicationDocumentsDirectory();
                           final docFileName = '${dir.path}/testOutput.pdf';
