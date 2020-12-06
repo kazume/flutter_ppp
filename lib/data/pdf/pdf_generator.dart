@@ -94,7 +94,7 @@ class PdfGenerator {
     return font[size] ?? _initFontWithSize(name, size);
   }
 
-  bool _showBoundBoxes = true;
+  Color _boundBoxColor = Colors.lightGreenAccent;
 
   PdfFont _robotoThin24;
   PdfFont _robotoRegular10;
@@ -141,17 +141,17 @@ class PdfGenerator {
     //
     // final double linePositionTop = 66;
     // final double lineWidth = 396;
-    //
+    // be mapped to in a chat window
     // final double slideNamePositionTop = 81;
 
     final double contentPositionTop = 127;
 
     for (int i = 0; i < slides.length; i += 1) {
       final slide = slides[i];
-      if ([SlideType.Text, SlideType.Chart, SlideType.Donut, SlideType.Funnel]
-          .contains(slide.type)) {
-        continue;
-      }
+      // if ([SlideType.Text, SlideType.Chart, SlideType.Donut, SlideType.Funnel]
+      //     .contains(slide.type)) {
+      //   continue;
+      // }
 
       final page = document.pages.add();
       final graphics = page.graphics;
@@ -207,8 +207,25 @@ class PdfGenerator {
           break;
 
         // two column basic layout
-        case SlideType.Timeline:
         case SlideType.Table:
+          _twoColumnContent(
+            page,
+            (maxW) => _contentPartsFor(slide, maxW),
+            (maxW) => _separator(
+              maxW,
+              type: _SeparatorType.DashedLine,
+              color: Colors.grey,
+            ),
+            verticalGen: (maxH) => _verticalSeperator(
+              maxH,
+              type: _SeparatorType.DashedLine,
+              color: Colors.grey,
+            ),
+            verticalGenPosition: 3.2,
+          );
+          break;
+
+        case SlideType.Timeline:
         case SlideType.Journey:
         case SlideType.Personas:
         case SlideType.BusinessIdeaPlan:
@@ -382,7 +399,7 @@ class PdfGenerator {
         //     ));
       }
 
-      if (slide.type == SlideType.Table) {
+      if (slide.type == SlideType.Table && false) {
         var columnOffsetFactor = 0;
         final columnOffsetValue = 376;
 
@@ -662,8 +679,8 @@ class PdfGenerator {
       brush: PdfSolidBrush(color.toPdfColor()),
     );
 
-    if (_showBoundBoxes) {
-      final pen = PdfPen(PdfColor(50, 50, 50), width: 0.5);
+    if (_boundBoxColor != null) {
+      final pen = PdfPen(_boundBoxColor.toPdfColor(), width: 0.5);
       page.graphics.drawRectangle(pen: pen, bounds: containingBox);
     }
   }
@@ -694,8 +711,8 @@ class PdfGenerator {
     final containingBox = Rect.fromLTWH(_fromCm(left - _marginLeft),
         _fromCm(top - _marginTop), _fromCm(left2 - left), _fromCm(top2 - top));
 
-    if (_showBoundBoxes) {
-      final pen = PdfPen(PdfColor(50, 50, 50), width: 0.5);
+    if (_boundBoxColor != null) {
+      final pen = PdfPen(_boundBoxColor.toPdfColor(), width: 0.5);
       page.graphics.drawRectangle(pen: pen, bounds: containingBox);
     }
 
@@ -754,6 +771,140 @@ class PdfGenerator {
       );
     }
   }
+
+  PdfTemplate _separator(
+    double maxWidth, {
+    _SeparatorType type = _SeparatorType.SolidLine,
+    Color color = Colors.black,
+  }) {
+    final sep = PdfTemplate(maxWidth, 1);
+    final pen = PdfPen(color.toPdfColor(), width: 1);
+    if (type == _SeparatorType.DashedLine) {
+      pen.dashPattern = [_fromCm(0.2), _fromCm(0.1)];
+    }
+    sep.graphics.drawLine(pen, Offset.zero, Offset(maxWidth, 0));
+    return sep;
+  }
+
+  PdfTemplate _verticalSeperator(
+    double maxHeight, {
+    _SeparatorType type = _SeparatorType.SolidLine,
+    Color color = Colors.black,
+  }) {
+    final sep = PdfTemplate(1, maxHeight);
+    final pen = PdfPen(color.toPdfColor(), width: 1);
+    if (type == _SeparatorType.DashedLine) {
+      pen.dashPattern = [_fromCm(0.2), _fromCm(0.1)];
+    }
+    sep.graphics.drawLine(pen, Offset.zero, Offset(0, maxHeight));
+    return sep;
+  }
+
+  List<PdfTemplate> _contentPartsFor(Slide slide, double maxWidth) {
+    if (slide.type == SlideType.Table) {
+      final tableSlide = slide as TableSlide;
+
+      final paddingTopBottom = _fromCm(0.7);
+
+      return tableSlide.tableRows.map((e) {
+        final s = _robotoRegular10.measureString(e.content);
+        final numRows = (s.width / (maxWidth * 0.66)).ceil();
+        final totHeight = numRows * (s.height);
+
+        final sHead = _robotoBold12.measureString(e.header);
+
+        final t = PdfTemplate(maxWidth, totHeight + paddingTopBottom);
+        t.graphics.drawString(e.header, _robotoBold12,
+            bounds: Rect.fromLTWH(
+                0,
+                (paddingTopBottom + totHeight - sHead.height) / 2,
+                double.infinity,
+                double.infinity));
+        t.graphics.drawString(
+          e.content,
+          _robotoRegular10,
+          bounds: Rect.fromLTWH(0.33 * maxWidth, paddingTopBottom / 2,
+              0.66 * maxWidth, double.infinity),
+        );
+        return t;
+      }).toList();
+    }
+    return [];
+  }
+
+  void _twoColumnContent(
+    PdfPage page,
+    List<PdfTemplate> Function(double) contentGen,
+    PdfTemplate Function(double) separatorGen, {
+    PdfTemplate Function(double) verticalGen,
+    double verticalGenPosition,
+  }) {
+    final colHeight = 13.5 - 3;
+    final colWidth = 11.7;
+    final colSpacing = 0.5;
+    final numColumns = 2;
+
+    const leftInset = 3.1;
+    const topInset = 6.0;
+
+    int startIndex = 0;
+    double usedHeight = 0.0;
+    int currentColumn = 0;
+
+    final content = contentGen(_fromCm(colWidth));
+    final separator = separatorGen(_fromCm(colWidth));
+
+    verticalGenPosition ??= colWidth / 2 * 1 / _fromCm(1);
+
+    for (int i = 0; i < content.length; i++) {
+      print('content $i has height ${content[i].size.height}');
+      print('usedHeight = $usedHeight / available = ${_fromCm(colHeight)}');
+      final c = content[i];
+      final lastContent = (i == content.length - 1);
+      if (lastContent || usedHeight + c.size.height > _fromCm(colHeight)) {
+        if (currentColumn < numColumns) {
+          _box(
+            page,
+            leftInset + currentColumn * (colWidth + colSpacing),
+            topInset,
+            leftInset + currentColumn * (colWidth + colSpacing) + colWidth,
+            topInset + colHeight,
+            (g) {
+              double runningOffset = 0.0;
+              g.drawPdfTemplate(content[startIndex], Offset.zero);
+              runningOffset += content[startIndex].size.height;
+              final sublistEnd = lastContent ? content.length : i;
+              content.sublist(startIndex + 1, sublistEnd).forEach((template) {
+                g.drawPdfTemplate(separator, Offset(0, runningOffset));
+                runningOffset += separator.size.height;
+                g.drawPdfTemplate(template, Offset(0, runningOffset));
+                runningOffset += template.size.height;
+
+                if (verticalGen != null) {
+                  g.drawPdfTemplate(
+                    verticalGen(/*usedHeight*/ runningOffset),
+                    Offset(_fromCm(verticalGenPosition), 0),
+                  );
+                }
+              });
+            },
+          );
+          print('box drawn.');
+
+          currentColumn += 1;
+          usedHeight = c.size.height;
+          startIndex = i;
+        }
+      } else {
+        usedHeight += separator.size.height + c.size.height;
+      }
+    }
+  }
+}
+
+enum _SeparatorType {
+  SolidLine,
+  DashedLine,
 }
 
 extension ColorTranslation on Color {
