@@ -15,7 +15,7 @@ class BottomBarFrame extends StatefulWidget {
   final PppBottomAppBar bottomAppBar;
   final Color _scaffoldBackgroundColor;
 
-  BottomBarFrame.colored({
+  BottomBarFrame.briefing({
     this.appBar,
     this.bottomAppBar,
     this.content,
@@ -25,7 +25,7 @@ class BottomBarFrame extends StatefulWidget {
   }) : this._scaffoldBackgroundColor =
             ColorPalette.secondaryScaffoldBackgroundColor;
 
-  BottomBarFrame.white({
+  BottomBarFrame.home({
     @required this.content,
     this.fabAction,
     this.fabIcon,

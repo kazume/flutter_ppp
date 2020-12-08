@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BottomBarFrame.white(
+    return BottomBarFrame.home(
       appBar: PppAppBar(
         title: StreamBuilder<int>(
           stream: _repository.watchAllBriefings().map((list) => list.length),

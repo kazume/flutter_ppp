@@ -19,7 +19,7 @@ class EditSlideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final repository = Provider.of<Repository>(context);
-    return BottomBarFrame.colored(
+    return BottomBarFrame.briefing(
       appBar: PppAppBar(
         leadingIcon: Icon(PppIcons.ui_undo),
         leadingAction: () => repository.discardEditOfSlide(slide),

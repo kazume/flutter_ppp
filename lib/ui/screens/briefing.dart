@@ -42,7 +42,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
       stream:
           _briefingBloc.slides.map((listOfSlides) => listOfSlides.length == 0),
       builder: (context, noSlidesSnapshot) {
-        final bottomBarFrame = BottomBarFrame.colored(
+        final bottomBarFrame = BottomBarFrame.briefing(
           appBar: PppAppBar(
             actions: [
               IconButton(
