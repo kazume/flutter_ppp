@@ -7,8 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
+import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class PdfGenerator {
@@ -74,8 +77,11 @@ class PdfGenerator {
 
   Map<String, Uint8List> _fontByteCache = {};
 
-  Future<Map<double, PdfTrueTypeFont>> _loadFont(String fontName) async {
-    final byteData = await rootBundle.load('assets/google_fonts/$fontName.ttf');
+  Future<Map<double, PdfTrueTypeFont>> _loadFont(String fontName,
+      [String directory]) async {
+    final fontsDirectory = directory ?? 'google_fonts';
+    final byteData =
+        await rootBundle.load('assets/$fontsDirectory/$fontName.ttf');
     final bytes = byteData.buffer.asUint8List();
     _fontByteCache[fontName] = bytes;
     return _fontCache[fontName] = {};
@@ -89,8 +95,9 @@ class PdfGenerator {
     return font;
   }
 
-  Future<PdfTrueTypeFont> _getFont(String name, double size) async {
-    final font = _fontCache[name] ?? await _loadFont(name);
+  Future<PdfTrueTypeFont> _getFont(String name, double size,
+      {String directory}) async {
+    final font = _fontCache[name] ?? await _loadFont(name, directory);
     return font[size] ?? _initFontWithSize(name, size);
   }
 
@@ -104,6 +111,7 @@ class PdfGenerator {
   PdfFont _oswaldMedium14;
   PdfFont _oswaldLight15;
   PdfFont _oswaldLight20;
+  PdfFont _icons36;
 
   Future<void> printBriefing({
     int id,
@@ -123,6 +131,7 @@ class PdfGenerator {
     _oswaldMedium14 = await _getFont('Oswald-Medium', 14);
     _oswaldLight15 = await _getFont('Oswald-Light', 15);
     _oswaldLight20 = await _getFont('Oswald-Light', 20);
+    _icons36 = await _getFont('PppIcons', 36, directory: 'icons');
 
 ////
 
@@ -226,8 +235,29 @@ class PdfGenerator {
           break;
 
         case SlideType.Timeline:
-        case SlideType.Journey:
+          _twoColumnContent(
+            page,
+            (w) => _contentPartsFor(slide, w),
+            null,
+            verticalGen: (height) => _verticalSeperator(
+              height,
+              color: Colors.grey,
+            ),
+            verticalGenPosition: 3.1,
+          );
+          break;
         case SlideType.Personas:
+          _twoColumnContent(
+            page,
+            (w) => _contentPartsFor(slide, w),
+            (w) => _separator(
+              w,
+              color: Colors.grey,
+              type: _SeparatorType.DashedLine,
+            ),
+          );
+          break;
+        case SlideType.Journey:
         case SlideType.BusinessIdeaPlan:
           _box(page, 3.1, 6.0, 14.8, 19.5,
               (g) => g.drawString('Column one', _robotoRegular10));
@@ -328,23 +358,23 @@ class PdfGenerator {
       //   );
       // }
 
-      if (slide.type == SlideType.Timeline) {
-        final double leftTimelineLine1 = 136;
+      // if (slide.type == SlideType.Timeline) {
+      //   final double leftTimelineLine1 = 136;
 
-        final linePen = PdfPen(
-          PdfColor(180, 180, 180),
-          width: 0.6,
-          //dashStyle: PdfDashStyle.dashDotDot,
-          //dashStyle: PdfDashStyle.custom,
-        );
-        linePen.dashPattern = [10.0, 4.0];
+      //   final linePen = PdfPen(
+      //     PdfColor(180, 180, 180),
+      //     width: 0.6,
+      //     //dashStyle: PdfDashStyle.dashDotDot,
+      //     //dashStyle: PdfDashStyle.custom,
+      //   );
+      //   linePen.dashPattern = [10.0, 4.0];
 
-        graphics.drawLine(
-          linePen,
-          Offset(leftTimelineLine1, contentPositionTop),
-          Offset(leftTimelineLine1, page.graphics.clientSize.height - 20),
-        );
-      }
+      //   graphics.drawLine(
+      //     linePen,
+      //     Offset(leftTimelineLine1, contentPositionTop),
+      //     Offset(leftTimelineLine1, page.graphics.clientSize.height - 20),
+      //   );
+      // }
 
       if (slide.type == SlideType.Chart ||
           slide.type == SlideType.Donut ||
@@ -513,6 +543,8 @@ class PdfGenerator {
 
       if (slide.type != SlideType.Text &&
           slide.type != SlideType.Table &&
+          slide.type != SlideType.Timeline &&
+          slide.type != SlideType.Personas &&
           slide.type != SlideType.Chart &&
           slide.type != SlideType.Donut &&
           slide.type != SlideType.Funnel) {
@@ -791,8 +823,8 @@ class PdfGenerator {
     _SeparatorType type = _SeparatorType.SolidLine,
     Color color = Colors.black,
   }) {
-    final sep = PdfTemplate(1, maxHeight);
-    final pen = PdfPen(color.toPdfColor(), width: 1);
+    final sep = PdfTemplate(10, maxHeight);
+    final pen = PdfPen(color.toPdfColor(), width: 1.0);
     if (type == _SeparatorType.DashedLine) {
       pen.dashPattern = [_fromCm(0.2), _fromCm(0.1)];
     }
@@ -800,35 +832,112 @@ class PdfGenerator {
     return sep;
   }
 
-  List<PdfTemplate> _contentPartsFor(Slide slide, double maxWidth) {
-    if (slide.type == SlideType.Table) {
-      final tableSlide = slide as TableSlide;
+  double _textHeight(String s, PdfFont font, double maxWidth) {
+    final measure = font.measureString(s);
+    final numRows = (measure.width / maxWidth).ceil();
+    return numRows * measure.height;
+  }
 
+  List<PdfTemplate> _contentPartsFor(Slide slide, double maxWidth) {
+    if (slide.type == SlideType.Personas) {
+      final personasSlide = slide as PersonasSlide;
+      final margin = _fromCm(1.4);
+      final textPaddingTop = _fromCm(0.3);
+      return personasSlide.personas.map((persona) {
+        final name = persona.name.toUpperCase();
+        final textHeight =
+            _textHeight(persona.story, _robotoRegular10, maxWidth * 0.8);
+        final nameHeight = _textHeight(name, _oswaldMedium14, maxWidth * 0.8);
+
+        final t = PdfTemplate(
+            maxWidth, textHeight + nameHeight + margin + textPaddingTop);
+
+        t.graphics.drawString(
+          String.fromCharCode(persona.avatarCodePoint),
+          _icons36,
+          bounds: Rect.fromLTWH(_fromCm(0.3), margin / 2, 70, 70),
+        );
+
+        t.graphics.drawString(name, _oswaldMedium14,
+            bounds: Rect.fromLTWH(
+              0.2 * maxWidth,
+              margin / 2,
+              0.8 * maxWidth + 1,
+              nameHeight + 1,
+            ));
+
+        t.graphics.drawString(
+          persona.story,
+          _robotoRegular10,
+          bounds: Rect.fromLTWH(
+            0.2 * maxWidth,
+            margin / 2 + nameHeight + textPaddingTop,
+            0.8 * maxWidth + 1,
+            textHeight + 1,
+          ),
+        );
+
+        return t;
+      }).toList();
+    }
+
+    if (slide.type == SlideType.Table || slide.type == SlideType.Timeline) {
+      List<HeaderAndContent> tableRows;
+      if (slide.type == SlideType.Table) {
+        tableRows = (slide as TableSlide).tableRows;
+      } else {
+        tableRows = (slide as TimelineSlide).tableRows;
+      }
       final paddingTopBottom = _fromCm(0.7);
 
-      return tableSlide.tableRows.map((e) {
-        final s = _robotoRegular10.measureString(e.content);
-        final numRows = (s.width / (maxWidth * 0.66)).ceil();
-        final totHeight = numRows * (s.height);
+      bool alternate = false;
+      return tableRows.map((e) {
+        final color = (SlideType.Table == slide.type)
+            ? Colors.black
+            : (alternate ? ColorPalette.alternateRowTextColor : Colors.black);
+        final coloredBrush = PdfSolidBrush(color.toPdfColor());
+
+        // final s = _robotoRegular10.measureString(e.content);
+        // final numRows = (s.width / (maxWidth * 0.66)).ceil();
+        // final totHeight = numRows * (s.height);
+        final totHeight =
+            _textHeight(e.content, _robotoRegular10, maxWidth * 0.66);
 
         final sHead = _robotoBold12.measureString(e.header);
 
         final t = PdfTemplate(maxWidth, totHeight + paddingTopBottom);
         t.graphics.drawString(e.header, _robotoBold12,
+            brush: coloredBrush,
             bounds: Rect.fromLTWH(
                 0,
                 (paddingTopBottom + totHeight - sHead.height) / 2,
                 double.infinity,
                 double.infinity));
+
         t.graphics.drawString(
           e.content,
           _robotoRegular10,
+          brush: coloredBrush,
           bounds: Rect.fromLTWH(0.33 * maxWidth, paddingTopBottom / 2,
               0.66 * maxWidth, double.infinity),
         );
+
+        if (slide.type == SlideType.Timeline) {
+          t.graphics.drawEllipse(
+            Rect.fromCircle(
+              center: Offset(
+                  _fromCm(3.1) + 0.25, (totHeight + paddingTopBottom) / 2),
+              radius: _fromCm(0.1),
+            ),
+            brush: coloredBrush,
+          );
+          alternate = !alternate;
+        }
+
         return t;
       }).toList();
     }
+
     return [];
   }
 
@@ -839,7 +948,7 @@ class PdfGenerator {
     PdfTemplate Function(double) verticalGen,
     double verticalGenPosition,
   }) {
-    final colHeight = 13.5 - 3;
+    final colHeight = 13.5;
     final colWidth = 11.7;
     final colSpacing = 0.5;
     final numColumns = 2;
@@ -852,16 +961,26 @@ class PdfGenerator {
     int currentColumn = 0;
 
     final content = contentGen(_fromCm(colWidth));
-    final separator = separatorGen(_fromCm(colWidth));
+    final separator =
+        (separatorGen != null) ? separatorGen(_fromCm(colWidth)) : null;
 
     verticalGenPosition ??= colWidth / 2 * 1 / _fromCm(1);
 
     for (int i = 0; i < content.length; i++) {
-      print('content $i has height ${content[i].size.height}');
-      print('usedHeight = $usedHeight / available = ${_fromCm(colHeight)}');
+      // print('content $i has height ${content[i].size.height}');
+      // print('usedHeight = $usedHeight / available = ${_fromCm(colHeight)}');
       final c = content[i];
       final lastContent = (i == content.length - 1);
-      if (lastContent || usedHeight + c.size.height > _fromCm(colHeight)) {
+      // TODO re-think this: if last content is too large, it has to go to other col!
+      if ((usedHeight + c.size.height > _fromCm(colHeight)) || lastContent) {
+        // how tall is the content?
+        final contentHeight = (lastContent)
+            ? (usedHeight + c.size.height + (separator?.size?.height ?? 0))
+            : usedHeight;
+        final lastOneShouldGoIntoItsOwnColumn =
+            (contentHeight > _fromCm(colHeight));
+        //print('last one should go into next? $lastOneShouldGoIntoItsOwnColumn');
+
         if (currentColumn < numColumns) {
           _box(
             page,
@@ -870,22 +989,26 @@ class PdfGenerator {
             leftInset + currentColumn * (colWidth + colSpacing) + colWidth,
             topInset + colHeight,
             (g) {
+              if (verticalGen != null) {
+                g.drawPdfTemplate(
+                  verticalGen(contentHeight),
+                  Offset(_fromCm(verticalGenPosition), 0),
+                );
+              }
               double runningOffset = 0.0;
               g.drawPdfTemplate(content[startIndex], Offset.zero);
               runningOffset += content[startIndex].size.height;
-              final sublistEnd = lastContent ? content.length : i;
+              final sublistEnd =
+                  (lastContent && !lastOneShouldGoIntoItsOwnColumn)
+                      ? content.length
+                      : i;
               content.sublist(startIndex + 1, sublistEnd).forEach((template) {
-                g.drawPdfTemplate(separator, Offset(0, runningOffset));
-                runningOffset += separator.size.height;
+                if (separator != null) {
+                  g.drawPdfTemplate(separator, Offset(0, runningOffset));
+                  runningOffset += separator.size.height;
+                }
                 g.drawPdfTemplate(template, Offset(0, runningOffset));
                 runningOffset += template.size.height;
-
-                if (verticalGen != null) {
-                  g.drawPdfTemplate(
-                    verticalGen(/*usedHeight*/ runningOffset),
-                    Offset(_fromCm(verticalGenPosition), 0),
-                  );
-                }
               });
             },
           );
@@ -894,9 +1017,12 @@ class PdfGenerator {
           currentColumn += 1;
           usedHeight = c.size.height;
           startIndex = i;
+          if (lastOneShouldGoIntoItsOwnColumn) {
+            i = i - 1; // caution, this is hacky!
+          }
         }
       } else {
-        usedHeight += separator.size.height + c.size.height;
+        usedHeight += (separator?.size?.height ?? 0) + c.size.height;
       }
     }
   }
