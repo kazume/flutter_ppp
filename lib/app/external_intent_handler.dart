@@ -1,17 +1,10 @@
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_archive/flutter_archive.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/management/data_file_import.dart';
-import 'package:ppp/data/model/briefing.dart';
-import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
 
 class ExternalIntentHandler extends StatefulWidget {
   final Widget child;
