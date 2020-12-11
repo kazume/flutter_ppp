@@ -216,6 +216,7 @@ class NameAndContentFrame extends StatelessWidget {
   }
 
   Widget _buildChildAndContent(BuildContext context) {
+    print(slide.content);
     final spacerAndChild = child != null
         ? Column(
             children: [
@@ -235,6 +236,9 @@ class NameAndContentFrame extends StatelessWidget {
                 ),
                 child: Container(
                   width: double.infinity,
+                  //child: MarkdownBody(
+                  //  data: slide.content ?? I18n.of(context).defaultSlideContent,
+                  //),
                   child: Text(
                     slide.content ?? I18n.of(context).defaultSlideContent,
                     style: GoogleFonts.roboto(
