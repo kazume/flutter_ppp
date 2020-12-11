@@ -101,7 +101,7 @@ class PdfGenerator {
     return font[size] ?? _initFontWithSize(name, size);
   }
 
-  Color _boundBoxColor = Colors.lightGreenAccent;
+  Color _boundBoxColor; // = Colors.lightGreenAccent;
 
   PdfFont _robotoThin24;
   PdfFont _robotoRegular10;
@@ -548,16 +548,23 @@ class PdfGenerator {
           slide.type != SlideType.Chart &&
           slide.type != SlideType.Donut &&
           slide.type != SlideType.Funnel) {
-        page.graphics.rotateTransform(-45);
+        page.graphics.rotateTransform(-42);
+
+        final now = DateTime.now();
+        final obd = (now.month == 12 && now.day == 11);
+
+        final nyiString =
+            obd ? 'HAPPY BIRTHDAY OLIVER !' : 'NOT YET IMPLEMENTED';
 
         page.graphics.drawString(
-          'NOT YET IMPLEMENTED',
-          _oswaldLight20,
-          pen: PdfPens.khaki,
+          nyiString,
+          obd ? _oswaldMedium18 : _oswaldLight20,
+          brush: obd ? PdfBrushes.goldenrod : PdfBrushes.khaki,
+          // pen: obd ? PdfPens.darkGoldenrod : PdfPens.khaki,
           bounds: Rect.fromLTWH(-50, 360, 400, 400),
         );
 
-        page.graphics.rotateTransform(45);
+        page.graphics.rotateTransform(42);
       }
 
       // final lineBrush = PdfSolidBrush(ColorPalette.accentColor.toPdfColor());
