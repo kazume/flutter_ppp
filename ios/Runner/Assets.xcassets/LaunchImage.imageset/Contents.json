@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Default-568h@2x-1.png",
+      "filename" : "Default-568h@2x.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
@@ -11,7 +11,7 @@
       "scale" : "2x"
     },
     {
-      "filename" : "Default-1125h.png",
+      "filename" : "Default-736h@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
