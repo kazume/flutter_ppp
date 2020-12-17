@@ -34,7 +34,7 @@ class ExportSlidesStack extends StatelessWidget {
           return Stack(
             children: slides.map((slide) {
               if (slide.type == SlideType.Chart) {
-                print('add key for chart, length before is ${keysList.length}');
+                //print('add key for chart, length before is ${keysList.length}');
                 final key = GlobalKey();
                 keysList.add(key);
                 return ChartSlideWidget(

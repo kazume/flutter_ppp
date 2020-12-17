@@ -45,7 +45,7 @@ class EditSlideScreen extends StatelessWidget {
       ),
       fabIcon: Icon(Icons.check),
       fabAction: () async {
-        print(slide);
+        //print(slide);
         await repository.commitEditOfSlide(slide);
         Navigator.of(context).pop();
       },
