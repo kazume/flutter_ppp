@@ -212,7 +212,7 @@ class PdfGenerator {
 
           break;
         case SlideType.MinimumViableProduct:
-          _twoColumnContent(
+          _contentInColumns(
             page,
             (maxW) => _contentPartsFor(slide, maxW),
             null,
@@ -221,7 +221,9 @@ class PdfGenerator {
               color: Colors.grey,
               type: _SeparatorType.DashedLine,
             ),
-            verticalGenPosition: 11.7 / 2,
+            numColumns: 1,
+            colWidth: 13.9,
+            verticalGenPosition: 13.9 / 2,
           );
 
           break;
@@ -230,7 +232,7 @@ class PdfGenerator {
 
         // two column basic layout
         case SlideType.Table:
-          _twoColumnContent(
+          _contentInColumns(
             page,
             (maxW) => _contentPartsFor(slide, maxW),
             (maxW) => _separator(
@@ -248,7 +250,7 @@ class PdfGenerator {
           break;
 
         case SlideType.Timeline:
-          _twoColumnContent(
+          _contentInColumns(
             page,
             (w) => _contentPartsFor(slide, w),
             null,
@@ -260,7 +262,7 @@ class PdfGenerator {
           );
           break;
         case SlideType.Personas:
-          _twoColumnContent(
+          _contentInColumns(
             page,
             (w) => _contentPartsFor(slide, w),
             (w) => _separator(
@@ -1035,17 +1037,17 @@ class PdfGenerator {
     return [];
   }
 
-  void _twoColumnContent(
+  void _contentInColumns(
     PdfPage page,
     List<PdfTemplate> Function(double) contentGen,
     PdfTemplate Function(double) separatorGen, {
     PdfTemplate Function(double) verticalGen,
     double verticalGenPosition,
+    int numColumns = 2,
+    double colWidth = 11.7,
   }) {
     final colHeight = 13.5;
-    final colWidth = 11.7;
     final colSpacing = 0.5;
-    final numColumns = 2;
 
     const leftInset = 3.1;
     const topInset = 6.0;
