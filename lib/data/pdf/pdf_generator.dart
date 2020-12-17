@@ -2,11 +2,11 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as dart_ui;
 
-// import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
@@ -211,8 +211,21 @@ class PdfGenerator {
           _notesAndComments(page, slide);
 
           break;
-        case SlideType.SwotAnalysis:
         case SlideType.MinimumViableProduct:
+          _twoColumnContent(
+            page,
+            (maxW) => _contentPartsFor(slide, maxW),
+            null,
+            verticalGen: (height) => _verticalSeperator(
+              height,
+              color: Colors.grey,
+              type: _SeparatorType.DashedLine,
+            ),
+            verticalGenPosition: 11.7 / 2,
+          );
+
+          break;
+        case SlideType.SwotAnalysis:
           break;
 
         // two column basic layout
@@ -547,6 +560,7 @@ class PdfGenerator {
           slide.type != SlideType.Personas &&
           slide.type != SlideType.Chart &&
           slide.type != SlideType.Donut &&
+          slide.type != SlideType.MinimumViableProduct &&
           slide.type != SlideType.Funnel) {
         page.graphics.rotateTransform(-42);
 
@@ -846,6 +860,79 @@ class PdfGenerator {
   }
 
   List<PdfTemplate> _contentPartsFor(Slide slide, double maxWidth) {
+    if (slide.type == SlideType.MinimumViableProduct) {
+      final mvpSlide = slide as MinimumViableProductSlide;
+
+      final itMust = mvpSlide.mustHaves.iterator;
+      final itNice = mvpSlide.niceToHaves.iterator;
+
+      final _middlePadding = _fromCm(0.7);
+      final _rowPaddingVertical = _fromCm(0.45);
+      final _maxWidthInColumn = maxWidth / 2 - _middlePadding;
+      bool alternate = false;
+
+      List<PdfTemplate> templates = [];
+
+      final _headerHeight =
+          _textHeight('MUST-HAVE', _oswaldMedium14, _maxWidthInColumn);
+      final header =
+          PdfTemplate(maxWidth, _headerHeight + _rowPaddingVertical + 1);
+      header.graphics.drawString('MUST-HAVE', _oswaldMedium14,
+          bounds: Rect.fromLTWH(0, 0, _maxWidthInColumn, double.infinity));
+      header.graphics.drawString('NICE-TO-HAVE', _oswaldMedium14,
+          bounds: Rect.fromLTWH(maxWidth / 2 + _middlePadding, 0,
+              _maxWidthInColumn, double.infinity));
+
+      header.graphics.drawPdfTemplate(
+          _separator(
+            maxWidth,
+            type: _SeparatorType.DashedLine,
+            color: Colors.grey,
+          ),
+          Offset(0, _headerHeight + _rowPaddingVertical));
+
+      templates.add(header);
+
+      bool must = itMust.moveNext();
+      bool nice = itNice.moveNext();
+      while (must || nice) {
+        final color =
+            alternate ? ColorPalette.alternateRowTextColor : Colors.black;
+        final brush = PdfSolidBrush(color.toPdfColor());
+
+        var mustHeight = must
+            ? _textHeight(itMust.current, _robotoRegular10, _maxWidthInColumn)
+            : 0.0;
+        var niceHeight = nice
+            ? _textHeight(itNice.current, _robotoRegular10, _maxWidthInColumn)
+            : 0.0;
+
+        final rowHeight = 2 * _rowPaddingVertical +
+            ((mustHeight > niceHeight) ? mustHeight : niceHeight);
+
+        final t = PdfTemplate(maxWidth, rowHeight);
+        if (must) {
+          t.graphics.drawString(itMust.current, _robotoRegular10,
+              brush: brush,
+              bounds: Rect.fromLTWH(
+                  0, _rowPaddingVertical, _maxWidthInColumn, double.infinity));
+        }
+        if (nice) {
+          t.graphics.drawString(itNice.current, _robotoRegular10,
+              brush: brush,
+              bounds: Rect.fromLTWH(maxWidth / 2 + _middlePadding,
+                  _rowPaddingVertical, _maxWidthInColumn, double.infinity));
+        }
+        templates.add(t);
+
+        must = itMust.moveNext();
+        nice = itNice.moveNext();
+        alternate = !alternate;
+      }
+
+      return templates;
+    }
+
     if (slide.type == SlideType.Personas) {
       final personasSlide = slide as PersonasSlide;
       final margin = _fromCm(1.4);
@@ -1019,7 +1106,7 @@ class PdfGenerator {
               });
             },
           );
-          print('box drawn.');
+          // print('box drawn.');
 
           currentColumn += 1;
           usedHeight = c.size.height;
