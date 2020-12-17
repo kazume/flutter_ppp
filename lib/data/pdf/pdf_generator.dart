@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
@@ -112,6 +113,8 @@ class PdfGenerator {
   PdfFont _oswaldLight15;
   PdfFont _oswaldLight20;
   PdfFont _icons36;
+  PdfBitmap _checkedBitmap;
+  PdfBitmap _uncheckedBitmap;
 
   Future<void> printBriefing({
     int id,
@@ -132,6 +135,16 @@ class PdfGenerator {
     _oswaldLight15 = await _getFont('Oswald-Light', 15);
     _oswaldLight20 = await _getFont('Oswald-Light', 20);
     _icons36 = await _getFont('PppIcons', 36, directory: 'icons');
+
+    _checkedBitmap = PdfBitmap(
+        (await rootBundle.load('assets/icons/checked.png'))
+            .buffer
+            .asUint8List());
+
+    _uncheckedBitmap = PdfBitmap(
+        (await rootBundle.load('assets/icons/unchecked.png'))
+            .buffer
+            .asUint8List());
 
 ////
 
@@ -284,6 +297,14 @@ class PdfGenerator {
         case SlideType.Images:
           break;
         case SlideType.Checklist:
+          _contentInColumns(
+            page,
+            (w) => _contentPartsFor(slide, w),
+            (w) => _separator(w, type: _SeparatorType.DashedLine),
+            numColumns: 3,
+            colWidth: 6.9,
+            colSpacing: 0.7,
+          );
           break;
 
         // still unknown
@@ -562,6 +583,7 @@ class PdfGenerator {
           slide.type != SlideType.Personas &&
           slide.type != SlideType.Chart &&
           slide.type != SlideType.Donut &&
+          slide.type != SlideType.Checklist &&
           slide.type != SlideType.MinimumViableProduct &&
           slide.type != SlideType.Funnel) {
         page.graphics.rotateTransform(-42);
@@ -862,6 +884,35 @@ class PdfGenerator {
   }
 
   List<PdfTemplate> _contentPartsFor(Slide slide, double maxWidth) {
+    if (slide.type == SlideType.Checklist) {
+      final checklistSlide = slide as ChecklistSlide;
+
+      final _verticalPadding = _fromCm(0.4);
+      final _iconSpaceWidth = _fromCm(1.1);
+
+      return checklistSlide.items.map((item) {
+        final textHeight = _textHeight(
+            item.name, _robotoRegular10, maxWidth - _iconSpaceWidth);
+        final height = textHeight + 2 * _verticalPadding;
+        final t = PdfTemplate(maxWidth, height);
+
+        if (item.checked) {
+          t.graphics.setTransparency(0.3);
+        }
+
+        t.graphics.drawString(item.name, _robotoRegular10,
+            bounds: Rect.fromLTWH(_iconSpaceWidth, _verticalPadding,
+                maxWidth - _iconSpaceWidth, textHeight));
+
+        t.graphics.drawImage(
+          item.checked ? _checkedBitmap : _uncheckedBitmap,
+          Rect.fromLTWH(0, (height - 18) / 2, 18, 18),
+        );
+
+        return t;
+      }).toList();
+    }
+
     if (slide.type == SlideType.MinimumViableProduct) {
       final mvpSlide = slide as MinimumViableProductSlide;
 
@@ -1044,10 +1095,10 @@ class PdfGenerator {
     PdfTemplate Function(double) verticalGen,
     double verticalGenPosition,
     int numColumns = 2,
+    double colSpacing = 0.5,
     double colWidth = 11.7,
   }) {
     final colHeight = 13.5;
-    final colSpacing = 0.5;
 
     const leftInset = 3.1;
     const topInset = 6.0;
