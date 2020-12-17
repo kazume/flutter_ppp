@@ -11,8 +11,9 @@ import io.flutter.plugin.common.EventChannel
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import android.os.Bundle
 
-class MainActivity: FlutterActivity() {
+class MainActivity : FlutterActivity() {
     private val CHANNEL = "com.widgetworkshop.ppp/openUrlEvents"
 
     companion object {
@@ -25,7 +26,7 @@ class MainActivity: FlutterActivity() {
         val urlOpenEventChannel = EventChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
         urlOpenEventChannel.setStreamHandler(handler)
 
-        intent.data?.let {uri ->
+        intent.data?.let { uri ->
             copyTemp(uri)?.let { file -> handler.passAMessage(file) }
         }
     }
@@ -60,12 +61,19 @@ class MainActivity: FlutterActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
 
-        intent.data?.let {uri ->
+        intent.data?.let { uri ->
             copyTemp(uri)?.let { file -> handler.passAMessage(file) }
         }
     }
 
-
+    //private fun configureStatusBarForFullscreenFlutterExperience() {
+    //    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+    //        val window = getWindow()
+    //        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+    //        window.setStatusBarColor(0x00000000)
+    //        window.getDecorView().setSystemUiVisibility(PlatformPlugin.DEFAULT_SYSTEM_UI)
+    //    }
+    //}
 }
 
 class UrlOpenEventStreamHandler() : EventChannel.StreamHandler {
