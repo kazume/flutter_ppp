@@ -216,7 +216,7 @@ class NameAndContentFrame extends StatelessWidget {
   }
 
   Widget _buildChildAndContent(BuildContext context) {
-    print(slide.content);
+    //print(slide.content);
     final spacerAndChild = child != null
         ? Column(
             children: [

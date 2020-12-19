@@ -86,6 +86,8 @@ flutter:
 
   assets:
     - assets/google_fonts/
+    - assets/icons/checked.png
+    - assets/icons/unchecked.png
 
   fonts:
     - family: PppIcons
