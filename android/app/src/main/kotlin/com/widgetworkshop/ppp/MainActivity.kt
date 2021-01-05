@@ -11,12 +11,22 @@ import io.flutter.plugin.common.EventChannel
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import android.os.Bundle
+import android.os.Build
+import android.view.View
+import android.view.Window
+import android.view.WindowManager
 
-class MainActivity: FlutterActivity() {
+class MainActivity : FlutterActivity() {
     private val CHANNEL = "com.widgetworkshop.ppp/openUrlEvents"
 
     companion object {
         val handler = UrlOpenEventStreamHandler()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        configureStatusBarForFullscreenFlutterExperience()
     }
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
@@ -25,7 +35,7 @@ class MainActivity: FlutterActivity() {
         val urlOpenEventChannel = EventChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
         urlOpenEventChannel.setStreamHandler(handler)
 
-        intent.data?.let {uri ->
+        intent.data?.let { uri ->
             copyTemp(uri)?.let { file -> handler.passAMessage(file) }
         }
     }
@@ -60,12 +70,20 @@ class MainActivity: FlutterActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
 
-        intent.data?.let {uri ->
+        intent.data?.let { uri ->
             copyTemp(uri)?.let { file -> handler.passAMessage(file) }
         }
     }
 
-
+    private fun configureStatusBarForFullscreenFlutterExperience() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            //https://github.com/flutter/flutter/issues/64001
+            val window: Window = getWindow()
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+            window.statusBarColor = 0x00000000
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        }
+    }
 }
 
 class UrlOpenEventStreamHandler() : EventChannel.StreamHandler {
