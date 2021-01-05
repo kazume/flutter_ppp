@@ -16,6 +16,26 @@ import 'package:ppp/ui/colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class PdfGenerator {
+  final decoLineLeft = 1.552;
+  final decoLineTop = 3.845;
+  final decoLineLength = 26.596;
+  final decoLineColor = Color(0xff8A8A8A);
+
+  final briefingNameTop = 1.587;
+  final slideNameTop = 2.575;
+  final lastEditRight = 1.552;
+  final lastEditTop = 2.963;
+  final textLeft = 3.069;
+  final headersColor = Color(0xff171717);
+
+  final textColor = Color(0xff2E2B2C);
+
+  final textTop = 4.974;
+  final colHeight = 12.658;
+
+  final colWidth = 11.4285;
+  final colSpace = 2.222;
+
   final PdfDocument document;
 
   PdfGenerator() : document = PdfDocument() {
@@ -24,10 +44,17 @@ class PdfGenerator {
 
     _marginTop = document.pageSettings.margins.top / _fromCm(1);
     _marginLeft = document.pageSettings.margins.left / _fromCm(1);
+    _marginRight = document.pageSettings.margins.right / _fromCm(1);
+    _marginBottom = document.pageSettings.margins.bottom / _fromCm(1);
+
+    // print(
+    //     'margins are (L T R B): $_marginLeft $_marginTop $_marginRight $_marginBottom');
   }
 
   double _marginTop;
   double _marginLeft;
+  double _marginRight;
+  double _marginBottom;
 
   generateTestPage() {
     document.pageSettings.margins.all = 0;
@@ -66,6 +93,7 @@ class PdfGenerator {
     }
   }
 
+  // 595 x 842 <==> 21,0 x 29,7 //
   double _fromCm(double cm) => (cm == null) ? null : cm * (85.0) / 3.0;
 
   save(String filename) {
@@ -106,10 +134,12 @@ class PdfGenerator {
 
   PdfFont _robotoThin24;
   PdfFont _robotoRegular10;
-  PdfFont _robotoRegular105;
+  PdfFont _robotoRegular103;
   PdfFont _robotoBold12;
   PdfFont _oswaldMedium18;
   PdfFont _oswaldMedium14;
+  PdfFont _oswaldMedium21;
+  PdfFont _oswaldLight11;
   PdfFont _oswaldLight15;
   PdfFont _oswaldLight20;
   PdfFont _icons36;
@@ -128,10 +158,12 @@ class PdfGenerator {
     // setup fonts
     _robotoThin24 = await _getFont('Roboto-Thin', 24);
     _robotoRegular10 = await _getFont('Roboto-Regular', 10);
-    _robotoRegular105 = await _getFont('Roboto-Regular', 10.5);
+    _robotoRegular103 = await _getFont('Roboto-Regular', 10.3);
     _robotoBold12 = await _getFont('Roboto-Bold', 12);
+    _oswaldMedium21 = await _getFont('Oswald-Medium', 21);
     _oswaldMedium18 = await _getFont('Oswald-Medium', 18);
     _oswaldMedium14 = await _getFont('Oswald-Medium', 14);
+    _oswaldLight11 = await _getFont('Oswald-Light', 11);
     _oswaldLight15 = await _getFont('Oswald-Light', 15);
     _oswaldLight20 = await _getFont('Oswald-Light', 20);
     _icons36 = await _getFont('PppIcons', 36, directory: 'icons');
@@ -178,33 +210,103 @@ class PdfGenerator {
       final page = document.pages.add();
       final graphics = page.graphics;
 
+      // HEADER
+
       // Title
-      _printStringOnto(page, briefingName, _oswaldMedium18, 3.1, 1.7, w: 13.9);
-
-      // Page Counter
-      final pageCounter = '${i + 1} / ${slides.length} PAGES';
-      _printStringOnto(page, pageCounter, _oswaldLight15, 3.1, 2.8, w: 13.9);
-
-      // Horizontal Line
-      _drawLineOnto(page, 3.1, 3.75, 17, 3.75);
+      _printStringOnto(
+          page, briefingName, _oswaldMedium21, textLeft, briefingNameTop,
+          color: headersColor);
 
       // Slide Name
       final slideName = slide.name.toUpperCase();
-      _printStringOnto(page, slideName, _oswaldLight20, 3.1, 4.5, w: 13.9);
+      _printStringOnto(page, slideName, _oswaldLight20, textLeft, slideNameTop,
+          color: headersColor);
+
+      // Last Edit
+      String lastEdit =
+          'LAST EDIT ${slide.lastEdit.day.toString().padLeft(2, '0')}.${slide.lastEdit.month.toString().padLeft(2, '0')}.${slide.lastEdit.year}';
+      _printStringOnto(
+        page,
+        lastEdit,
+        _oswaldLight11,
+        double.nan,
+        lastEditTop,
+        color: headersColor,
+        right: lastEditRight,
+      );
+      // Horizontal Line
+      _drawLineOnto(page, decoLineLeft, decoLineTop,
+          decoLineLeft + decoLineLength, decoLineTop,
+          color: decoLineColor);
 
       // Slide Content
       switch (slide.type) {
         // single main column basic layout
         case SlideType.Text:
-          _columnOneContent(
-            page,
-            (g) => _textInto(g, slide.content, _robotoRegular10),
-            // (PdfGraphics g) => textElement.draw(
-            //   graphics: g,
-            //   bounds:
-            //       Rect.fromLTWH(0, 0, g.clientSize.width, g.clientSize.height),
-            // ),
+          final spacing = 18.0 -
+              _robotoRegular10
+                  .measureString(slide.content.substring(0, 3))
+                  .height;
+
+          final pdfStringFormat = PdfStringFormat(
+            lineSpacing: spacing,
+            alignment: PdfTextAlignment.left,
           );
+
+          PdfTextElement textElement = PdfTextElement(
+            text: slide.content,
+            font: _robotoRegular10,
+            brush: PdfSolidBrush(textColor.toPdfColor()),
+            format: pdfStringFormat,
+          );
+
+          PdfLayoutFormat layoutFormat = PdfLayoutFormat(
+            layoutType: PdfLayoutType.onePage,
+            breakType: PdfLayoutBreakType.fitColumnsToPage,
+          );
+
+          dynamic layoutResult = textElement.draw(
+            page: page,
+            format: layoutFormat,
+            bounds: Rect.fromLTWH(
+              _fromCm(textLeft - _marginLeft),
+              _fromCm(textTop - _marginTop),
+              _fromCm(colWidth),
+              _fromCm(colHeight),
+            ),
+          );
+
+          // note to self: I don't really like the Syncfusion PDF library here...
+          String remainder = layoutResult.remainder;
+          //print('remainder = $remainder');
+
+          textElement = PdfTextElement(
+            text: remainder.trim(),
+            font: _robotoRegular10,
+            brush: PdfSolidBrush(textColor.toPdfColor()),
+            format: pdfStringFormat,
+          );
+
+          layoutResult = textElement.draw(
+            page: page,
+            format: layoutFormat,
+            bounds: Rect.fromLTWH(
+              _fromCm(textLeft - _marginLeft + colWidth + colSpace),
+              _fromCm(textTop - _marginTop),
+              _fromCm(colWidth),
+              _fromCm(colHeight),
+            ),
+          );
+
+          // _columnOneContent(
+          //   page,
+          //   (g) => _textInto(g, slide.content, _robotoRegular10),
+          //   // (PdfGraphics g) => textElement.draw(
+          //   //   graphics: g,
+          //   //   bounds:
+          //   //       Rect.fromLTWH(0, 0, g.clientSize.width, g.clientSize.height),
+          //   // ),
+          // );
           break;
         case SlideType.Chart:
         case SlideType.Donut:
@@ -300,9 +402,11 @@ class PdfGenerator {
           _contentInColumns(
             page,
             (w) => _contentPartsFor(slide, w),
-            (w) => _separator(w, type: _SeparatorType.DashedLine),
-            numColumns: 3,
-            colWidth: 6.9,
+            (w) => _separator(
+              w, /* type: _SeparatorType.DashedLine */
+            ),
+            // numColumns: 3,
+            // colWidth: 6.9,
             colSpacing: 0.7,
           );
           break;
@@ -737,13 +841,21 @@ class PdfGenerator {
     PdfTrueTypeFont font,
     double left,
     double top, {
+    double right,
     Color color = Colors.black,
     double w,
   }) {
     final measure = font.measureString(s);
 
+    final stringLeft = (right == null)
+        ? _fromCm(left - _marginLeft)
+        : page.size.width -
+            _fromCm(_marginLeft) -
+            _fromCm(right) -
+            measure.width;
+
     final containingBox = Rect.fromLTWH(
-      _fromCm(left - _marginLeft),
+      stringLeft,
       _fromCm(top - _marginTop),
       _fromCm(w) ?? measure.width + 1,
       measure.height + 1,
@@ -844,7 +956,7 @@ class PdfGenerator {
         7.3,
         28.0,
         19.5,
-        (g) => _textInto(g, slide.content, _robotoRegular105, lineSpacing: 2.5),
+        (g) => _textInto(g, slide.content, _robotoRegular103, lineSpacing: 2.5),
       );
     }
   }
