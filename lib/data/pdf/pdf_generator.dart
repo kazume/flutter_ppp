@@ -16,25 +16,25 @@ import 'package:ppp/ui/colors.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class PdfGenerator {
-  final decoLineLeft = 1.552;
-  final decoLineTop = 3.845;
-  final decoLineLength = 26.596;
-  final decoLineColor = Color(0xff8A8A8A);
+  final _decoLineLeft = 1.552;
+  final _decoLineTop = 3.845;
+  final _decoLineLength = 26.596;
+  final _decoLineColor = Color(0xff8A8A8A);
 
-  final briefingNameTop = 1.587;
-  final slideNameTop = 2.575;
-  final lastEditRight = 1.552;
-  final lastEditTop = 2.963;
-  final textLeft = 3.069;
-  final headersColor = Color(0xff171717);
+  final _briefingNameTop = 1.587;
+  final _slideNameTop = 2.575;
+  final _lastEditRight = 1.552;
+  final _lastEditTop = 2.963;
+  final _textLeft = 3.069;
+  final _headersColor = Color(0xff171717);
 
-  final textColor = Color(0xff2E2B2C);
+  final _textColor = Color(0xff2E2B2C);
 
-  final textTop = 4.974;
-  final colHeight = 12.658;
+  final _textTop = 4.974;
+  final _colHeight = 12.658;
 
-  final colWidth = 11.4285;
-  final colSpace = 2.222;
+  final _colWidth = 11.4285;
+  final _colSpace = 2.222;
 
   final PdfDocument document;
 
@@ -202,42 +202,17 @@ class PdfGenerator {
 
     for (int i = 0; i < slides.length; i += 1) {
       final slide = slides[i];
-      // if ([SlideType.Text, SlideType.Chart, SlideType.Donut, SlideType.Funnel]
-      //     .contains(slide.type)) {
-      //   continue;
-      // }
 
-      final page = document.pages.add();
-      final graphics = page.graphics;
-
-      // HEADER
-
-      // Title
-      _printStringOnto(
-          page, briefingName, _oswaldMedium21, textLeft, briefingNameTop,
-          color: headersColor);
-
-      // Slide Name
       final slideName = slide.name.toUpperCase();
-      _printStringOnto(page, slideName, _oswaldLight20, textLeft, slideNameTop,
-          color: headersColor);
-
-      // Last Edit
       String lastEdit =
           'LAST EDIT ${slide.lastEdit.day.toString().padLeft(2, '0')}.${slide.lastEdit.month.toString().padLeft(2, '0')}.${slide.lastEdit.year}';
-      _printStringOnto(
-        page,
-        lastEdit,
-        _oswaldLight11,
-        double.nan,
-        lastEditTop,
-        color: headersColor,
-        right: lastEditRight,
-      );
-      // Horizontal Line
-      _drawLineOnto(page, decoLineLeft, decoLineTop,
-          decoLineLeft + decoLineLength, decoLineTop,
-          color: decoLineColor);
+
+      int pageForSlide = 1;
+
+      PdfPage page = document.pages.add();
+      PdfGraphics graphics = page.graphics;
+
+      _printHeader(page, briefingName, slideName, lastEdit, pageForSlide);
 
       // Slide Content
       switch (slide.type) {
@@ -250,53 +225,63 @@ class PdfGenerator {
 
           final pdfStringFormat = PdfStringFormat(
             lineSpacing: spacing,
-            alignment: PdfTextAlignment.left,
+            alignment: PdfTextAlignment.justify,
           );
 
-          PdfTextElement textElement = PdfTextElement(
-            text: slide.content,
-            font: _robotoRegular10,
-            brush: PdfSolidBrush(textColor.toPdfColor()),
-            format: pdfStringFormat,
-          );
-
+          String remainingText = slide.content;
           PdfLayoutFormat layoutFormat = PdfLayoutFormat(
             layoutType: PdfLayoutType.onePage,
             breakType: PdfLayoutBreakType.fitColumnsToPage,
           );
+          while (remainingText != null && remainingText.isNotEmpty) {
+            PdfTextElement textElement = PdfTextElement(
+              text: remainingText,
+              font: _robotoRegular10,
+              brush: PdfSolidBrush(_textColor.toPdfColor()),
+              format: pdfStringFormat,
+            );
+            dynamic layoutResult = textElement.draw(
+              page: page,
+              format: layoutFormat,
+              bounds: Rect.fromLTWH(
+                _fromCm(_textLeft - _marginLeft),
+                _fromCm(_textTop - _marginTop),
+                _fromCm(_colWidth),
+                _fromCm(_colHeight),
+              ),
+            );
+            remainingText = layoutResult.remainder?.trim();
 
-          dynamic layoutResult = textElement.draw(
-            page: page,
-            format: layoutFormat,
-            bounds: Rect.fromLTWH(
-              _fromCm(textLeft - _marginLeft),
-              _fromCm(textTop - _marginTop),
-              _fromCm(colWidth),
-              _fromCm(colHeight),
-            ),
-          );
+            if (remainingText != null && remainingText.isNotEmpty) {
+              textElement = PdfTextElement(
+                text: remainingText,
+                font: _robotoRegular10,
+                brush: PdfSolidBrush(_textColor.toPdfColor()),
+                format: pdfStringFormat,
+              );
 
-          // note to self: I don't really like the Syncfusion PDF library here...
-          String remainder = layoutResult.remainder;
-          //print('remainder = $remainder');
+              layoutResult = textElement.draw(
+                page: page,
+                format: layoutFormat,
+                bounds: Rect.fromLTWH(
+                  _fromCm(_textLeft - _marginLeft + _colWidth + _colSpace),
+                  _fromCm(_textTop - _marginTop),
+                  _fromCm(_colWidth),
+                  _fromCm(_colHeight),
+                ),
+              );
+              remainingText = layoutResult.remainder?.trim();
 
-          textElement = PdfTextElement(
-            text: remainder.trim(),
-            font: _robotoRegular10,
-            brush: PdfSolidBrush(textColor.toPdfColor()),
-            format: pdfStringFormat,
-          );
+              if (remainingText != null && remainingText.isNotEmpty) {
+                pageForSlide++;
+                page = document.pages.add();
+                graphics = page.graphics;
 
-          layoutResult = textElement.draw(
-            page: page,
-            format: layoutFormat,
-            bounds: Rect.fromLTWH(
-              _fromCm(textLeft - _marginLeft + colWidth + colSpace),
-              _fromCm(textTop - _marginTop),
-              _fromCm(colWidth),
-              _fromCm(colHeight),
-            ),
-          );
+                _printHeader(
+                    page, briefingName, slideName, lastEdit, pageForSlide);
+              }
+            }
+          }
 
           // _columnOneContent(
           //   page,
@@ -781,6 +766,39 @@ class PdfGenerator {
       // print('show overlay on page $i');
       // _showOverlayOn(page);
     }
+  }
+
+  void _printHeader(PdfPage page, String briefingName, String slideName,
+      String lastEdit, int pageForSlide) {
+    // Title
+    _printStringOnto(
+        page, briefingName, _oswaldMedium21, _textLeft, _briefingNameTop,
+        color: _headersColor);
+
+    // Slide Name
+    _printStringOnto(
+      page,
+      (pageForSlide == 1) ? slideName : '$slideName /$pageForSlide',
+      _oswaldLight20,
+      _textLeft,
+      _slideNameTop,
+      color: _headersColor,
+    );
+
+    // Last Edit
+    _printStringOnto(
+      page,
+      lastEdit,
+      _oswaldLight11,
+      double.nan,
+      _lastEditTop,
+      color: _headersColor,
+      right: _lastEditRight,
+    );
+    // Horizontal Line
+    _drawLineOnto(page, _decoLineLeft, _decoLineTop,
+        _decoLineLeft + _decoLineLength, _decoLineTop,
+        color: _decoLineColor, width: 0.5);
   }
 
   // void _showOverlayOn(PdfPage page) {
