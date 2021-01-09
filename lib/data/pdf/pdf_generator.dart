@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as dart_ui;
-import 'dart:math' as math show max;
+import 'dart:math' as math show max, min;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -67,6 +67,8 @@ class PdfGenerator {
   final __overflowPppIconCodePoint = PppIcons.ui_arrow.codePoint;
   final __symbolsSize = 16.0;
 
+  final __notesAndCommentsWidth = 245.0;
+
   final PdfPen ___debugBoxPen = null; //PdfPens.brown;
 
   Future<void> printBriefing({
@@ -81,16 +83,89 @@ class PdfGenerator {
 
     await _setupFonts();
 
-    for (final slide in slides) {
+    for (int i = 0; i < slides.length; i += 1) {
+      final slide = slides[i];
       final slideName = slide.name.toUpperCase();
       String lastEdit =
           'LAST EDIT ${slide.lastEdit.day.toString().padLeft(2, '0')}.${slide.lastEdit.month.toString().padLeft(2, '0')}.${slide.lastEdit.year}';
 
-      _fillContent(
+      PdfPage page = _newSlide(briefingName, slideName, lastEdit);
+
+      await _fillContent(
         slide: slide,
-        page: _newSlide(briefingName, slideName, lastEdit),
+        page: page,
         addPage: _addPageForSlide,
       );
+
+      if ((const [
+        SlideType.Chart,
+        SlideType.Donut,
+        SlideType.Funnel,
+      ]).contains(slide.type)) {
+        RenderRepaintBoundary boundary =
+            renderKeys[i].currentContext?.findRenderObject();
+
+        dart_ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
+        final imageBytes =
+            (await image.toByteData(format: dart_ui.ImageByteFormat.png))
+                .buffer
+                .asUint8List();
+        final pdfBitmap = PdfBitmap(imageBytes);
+        final bmpWidth = pdfBitmap.width;
+        final bmpHeight = pdfBitmap.height;
+
+        final availableWidth =
+            page.size.width - (__left + __right + __notesAndCommentsWidth);
+
+        double maxHeight = page.size.height - (__top + __topContent + __bottom);
+        double maxWidth = 385.5; // as per spec?
+
+        switch (slide.type) {
+          case SlideType.Funnel:
+            maxWidth = 240.56;
+            break;
+          case SlideType.Donut:
+            maxWidth = 310.0;
+            break;
+          case SlideType.Chart:
+            break;
+          default:
+        }
+
+        double scaleFactor = 1.0;
+        final widthRatio = bmpWidth / maxWidth;
+        final heightRatio = bmpHeight / maxHeight;
+
+        scaleFactor = 1.0 / math.max(widthRatio, heightRatio);
+
+        double leftOffset = (availableWidth - bmpWidth * scaleFactor) / 2;
+        leftOffset = 0.0;
+
+        // page.graphics.drawRectangle(
+        //   bounds: Rect.fromLTWH(
+        //     __left,
+        //     __top + __topContent,
+        //     availableWidth,
+        //     maxHeight,
+        //   ),
+        //   pen: PdfPens.blue,
+        // );
+        //
+        // page.graphics.drawRectangle(
+        //   brush: PdfBrushes.whiteSmoke,
+        //   bounds: Rect.fromLTWH(__left, __top + __topContent,
+        //       bmpWidth * scaleFactor, bmpHeight * scaleFactor),
+        // );
+
+        page.graphics.drawImage(
+            pdfBitmap,
+            Rect.fromLTWH(
+              __left + leftOffset,
+              __top + __topContent,
+              bmpWidth * scaleFactor,
+              bmpHeight * scaleFactor,
+            ));
+      }
     }
   }
 
@@ -155,7 +230,8 @@ class PdfGenerator {
     }
   }
 
-  void _fillContent({Slide slide, PdfPage page, PdfPage Function() addPage}) {
+  Future<void> _fillContent(
+      {Slide slide, PdfPage page, PdfPage Function() addPage}) async {
     PdfPage currentPage;
 
     if (slide.type == SlideType.Text) {
@@ -209,7 +285,36 @@ class PdfGenerator {
           text = layoutResult?.remainder?.trim();
         }
       }
+    } else {
+      if (slide.content != null && slide.content.isNotEmpty) {
+        final notesCommentsHeadHeight = 42.0;
+        final notesCommentsLeft =
+            page.size.width - __right - __notesAndCommentsWidth;
+        // print Notes And Comments...
+        page.graphics.drawString(
+          'NOTES & COMMENTS',
+          _oswaldMedium13,
+          bounds: Rect.fromLTWH(
+            notesCommentsLeft,
+            __top + __topContent,
+            __notesAndCommentsWidth,
+            notesCommentsHeadHeight,
+          ),
+        );
+
+        page.graphics.drawString(
+          slide.content,
+          _robotoRegular10,
+          bounds: Rect.fromLTWH(
+            notesCommentsLeft,
+            __top + __topContent + notesCommentsHeadHeight,
+            __notesAndCommentsWidth,
+            page.size.height - (__top + __topContent + notesCommentsHeadHeight),
+          ),
+        );
+      }
     }
+
     if ((const [
       SlideType.Timeline,
       SlideType.Table,
@@ -507,7 +612,7 @@ class PdfGenerator {
             _textHeight(persona.story, _robotoRegular9, textWidth);
 
         final nameStorySpace = 5.0; // as per spec
-        final bottomMargin = 7.0; // as per spec
+        final bottomMargin = 11.0; //7.0; // as per spec
 
         final height = math.max(
             nameHeight + nameStorySpace + storyHeight + bottomMargin,
