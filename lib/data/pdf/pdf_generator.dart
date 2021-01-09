@@ -6,6 +6,7 @@ import 'dart:math' as math show max;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
@@ -36,11 +37,10 @@ class PdfGenerator {
 
   final __topContent = 95.0;
 
-  final __textColWidth = 324.0;
-  //final __textColHeight = 365.0;
-  final __textColSpacer = 63.0;
+  final __columnWidth = 324.0;
+  final __columnSpacer = 63.0;
 
-  final __cellMinHeight = 39.0;
+  final __cellMinHeight = 43.4375; //39.0;
   final __cellTopBottomPad = 10.0;
 
   final __cellHeaderWidth = 110.0; //90.0;
@@ -49,7 +49,23 @@ class PdfGenerator {
 
   final __rowBrush = PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
   final __alternateRowBrush = PdfSolidBrush(Color(0xff78645E).toPdfColor());
-  final __timelinePen = PdfPen(Color(0xff8A8A8A).toPdfColor(), width: 0.5);
+  final __verticalLinePen = PdfPen(Color(0xff8A8A8A).toPdfColor(), width: 0.5);
+
+  final __checklistCheckedBrush = PdfSolidBrush(Color(0xffD3C5B5).toPdfColor());
+  final __checklistUncheckedBrush =
+      PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
+
+  final __mvpColumnWidth = 170.0;
+  final __mvpSpacer = 51.0;
+
+  final __personaTextLeft = 66.0;
+  final __personaMinHeight = 94.0;
+  final __personaAvatarSize = 50.0;
+  final __personaAvatarBackgroundBrush =
+      PdfSolidBrush(Color(0xffF1F0EE).toPdfColor());
+
+  final __overflowPppIconCodePoint = PppIcons.ui_arrow.codePoint;
+  final __symbolsSize = 16.0;
 
   final PdfPen ___debugBoxPen = null; //PdfPens.brown;
 
@@ -173,7 +189,7 @@ class PdfGenerator {
           page: currentPage,
           format: pdfLayoutFormat,
           bounds: Rect.fromLTWH(
-              __left, __top + __topContent, __textColWidth, textColHeight),
+              __left, __top + __topContent, __columnWidth, textColHeight),
         );
         text = layoutResult?.remainder?.trim();
 
@@ -187,120 +203,369 @@ class PdfGenerator {
           layoutResult = textElement.draw(
             page: currentPage,
             format: pdfLayoutFormat,
-            bounds: Rect.fromLTWH(__left + __textColWidth + __textColSpacer,
-                __top + __topContent, __textColWidth, textColHeight),
+            bounds: Rect.fromLTWH(__left + __columnWidth + __columnSpacer,
+                __top + __topContent, __columnWidth, textColHeight),
           );
           text = layoutResult?.remainder?.trim();
         }
       }
     }
-    if ((const [SlideType.Timeline]).contains(slide.type)) {
-      final contentColWidth = 292.5;
-      final contentColSpacing = 40.5;
-      final overflowSymHeight = 18.5;
+    if ((const [
+      SlideType.Timeline,
+      SlideType.Table,
+      SlideType.Checklist,
+      SlideType.MinimumViableProduct,
+      SlideType.Personas,
+    ]).contains(slide.type)) {
+      //
+      int numberOfColumns = 2;
+      double columnWidth = __columnWidth;
+      double columnSpacer = __columnSpacer;
+      double columnMarginVertical = 10.0;
+      double verticalLineIndent = __left + __cellHeaderWidth + 4.0;
+      bool drawVerticalLine = true;
+      bool drawHorizontalSeparator = false;
+      double columnHeight =
+          page.size.height - (__top + __topContent + __symbolsSize + __bottom);
+      bool justifyColumns = false;
+      double cellVerticalPadding = __cellTopBottomPad;
+      double minHeight = __cellMinHeight;
+      bool hasAHeader = false;
+      //
+      switch (slide.type) {
+        case SlideType.Table:
+          drawHorizontalSeparator = true;
+          break;
+        case SlideType.Timeline:
+          justifyColumns = true;
+          break;
+        case SlideType.Checklist:
+          columnWidth = 196.0;
+          columnSpacer = 59.0;
+          minHeight = 22.0;
+          cellVerticalPadding = 5.0;
+          verticalLineIndent = __left + 8.0;
+          drawVerticalLine = false;
+          drawHorizontalSeparator = true;
+          break;
+        case SlideType.MinimumViableProduct:
+          columnWidth = 391.0;
+          hasAHeader = true;
+          numberOfColumns = 1;
+          verticalLineIndent = __left + __mvpColumnWidth;
+          break;
+        case SlideType.Personas:
+          minHeight = __personaMinHeight;
+          drawHorizontalSeparator = false;
+          drawVerticalLine = false;
+          columnMarginVertical = 27.0;
+          break;
+        default:
+          break;
+      }
+      //
 
-      final colMarginVertical = 0.0;
-
-      final verticalLineIndent = __left + __cellHeaderWidth + 4.0;
-
-      List<PdfTemplate> cells = _getCellsFrom(slide);
+      List<PdfTemplate> cells =
+          _getCellsFrom(slide, columnWidth, minHeight, cellVerticalPadding);
       if ((cells?.length ?? 0) == 0) return;
 
-      final colHeight = page.size.height - (__top + __topContent + __bottom);
-      int colNumber = 0;
-
+      int currentColumn = 0;
       PdfPage currentPage;
 
       while (cells.isNotEmpty) {
-        if (colNumber == 0) {
+        if (currentColumn == 0) {
           currentPage = (currentPage == null) ? page : addPage();
         }
-        print('layout cells...');
         int index = 0;
         double usedHeight = 0.0;
+        PdfTemplate header =
+            (hasAHeader) ? _getHeaderFor(slide, columnWidth) : null;
+
+        if (hasAHeader) {
+          usedHeight += header.size.height;
+        }
+
         while (index < cells.length &&
-            (usedHeight + cells[index].size.height) < colHeight) {
-          usedHeight += cells[index].size.height + colMarginVertical;
+            (usedHeight + cells[index].size.height) < columnHeight) {
+          usedHeight += cells[index].size.height + columnMarginVertical;
           index += 1;
         }
         if (usedHeight > 0.0) {
-          usedHeight -= colMarginVertical;
+          usedHeight -= columnMarginVertical;
         }
         double justifyMarginPlus =
-            (index < 2) ? 0.0 : (colHeight - usedHeight) / (index - 1);
+            (index < 2) ? 0.0 : (columnHeight - usedHeight) / (index - 1);
 
         if (index > 0) {
           double offset = __top + __topContent;
           final lastColumn = (index == cells.length);
-          final justifyColumns = false;
 
-          final curVertLineIndent = verticalLineIndent +
-              colNumber * (__textColWidth + __textColSpacer);
-          currentPage.graphics.drawLine(
-            __timelinePen,
-            Offset(
-              curVertLineIndent,
-              __top + __topContent,
-            ),
-            Offset(
-              curVertLineIndent,
-              (justifyColumns && !lastColumn)
-                  ? __top + __topContent + colHeight
-                  : __top + __topContent + usedHeight,
-            ),
-          );
+          final curVertLineIndent =
+              verticalLineIndent + currentColumn * (columnWidth + columnSpacer);
+          if (drawVerticalLine) {
+            currentPage.graphics.drawLine(
+              __verticalLinePen,
+              Offset(
+                curVertLineIndent,
+                __top + __topContent,
+              ),
+              Offset(
+                curVertLineIndent,
+                (justifyColumns && !lastColumn)
+                    ? __top + __topContent + columnHeight
+                    : __top + __topContent + usedHeight,
+              ),
+            );
+          }
+
+          if (hasAHeader) {
+            currentPage.graphics.drawPdfTemplate(
+                header,
+                Offset(__left + currentColumn * (columnWidth + columnSpacer),
+                    offset));
+            offset += header.size.height;
+          }
 
           PdfTemplate curTemplate = cells.removeAt(0);
 
           currentPage.graphics.drawPdfTemplate(
               curTemplate,
-              Offset(__left + colNumber * (__textColWidth + __textColSpacer),
+              Offset(__left + currentColumn * (columnWidth + columnSpacer),
                   offset));
           offset += curTemplate.size.height;
 
           for (int i = 1; i < index; i += 1) {
             curTemplate = cells.removeAt(0);
-            offset += colMarginVertical;
+            offset += columnMarginVertical / 2;
+            if (drawHorizontalSeparator) {
+              currentPage.graphics.drawLine(
+                __verticalLinePen,
+                Offset(__left + currentColumn * (columnWidth + columnSpacer),
+                    offset),
+                Offset(
+                    __left +
+                        columnWidth +
+                        currentColumn * (columnWidth + columnSpacer),
+                    offset),
+              );
+            }
+            offset += columnMarginVertical / 2;
             if (justifyColumns && !lastColumn) {
               offset += justifyMarginPlus;
             }
             currentPage.graphics.drawPdfTemplate(
                 curTemplate,
-                Offset(__left + colNumber * (__textColWidth + __textColSpacer),
+                Offset(__left + currentColumn * (columnWidth + columnSpacer),
                     offset));
             offset += curTemplate.size.height;
           }
 
-          colNumber = (colNumber + 1) % 2;
+          if (cells.isNotEmpty && __overflowPppIconCodePoint != null) {
+            currentPage.graphics.drawString(
+              String.fromCharCode(__overflowPppIconCodePoint),
+              _icons16,
+              bounds: Rect.fromLTWH(curVertLineIndent, offset, 18, 18),
+            );
+          }
+
+          currentColumn = (currentColumn + 1) % numberOfColumns;
         }
       }
-
-      // final cellIterator = cells.iterator;
-      //
-      // double offset = __top + __topContent;
-      // while (offset < page.size.height - __bottom && cellIterator.moveNext()) {
-      //   page.graphics.drawPdfTemplate(
-      //     cellIterator.current,
-      //     Offset(__left, offset),
-      //   );
-      //   offset += cellIterator.current.size.height;
-      // }
-
     }
   }
 
-  List<PdfTemplate> _getCellsFrom(Slide slide) {
+  PdfTemplate _getHeaderFor(Slide slide, double maxWidth) {
+    if (slide.type == SlideType.MinimumViableProduct) {
+      final height = 36.0;
+      final lineTop = 28.0;
+      final secondColLeft = __mvpColumnWidth + __mvpSpacer;
+
+      PdfTemplate header = PdfTemplate(maxWidth, height);
+      header.graphics.drawString(
+        'MUST-HAVE',
+        _oswaldMedium13,
+        bounds: Rect.fromLTWH(0, 0, secondColLeft, height),
+      );
+      header.graphics.drawString(
+        'NICE-TO-HAVE',
+        _oswaldMedium13,
+        bounds:
+            Rect.fromLTWH(secondColLeft, 0, maxWidth - secondColLeft, height),
+      );
+
+      header.graphics.drawLine(
+        __verticalLinePen,
+        Offset(0, lineTop),
+        Offset(maxWidth, lineTop),
+      );
+
+      return header;
+    }
+    return null;
+  }
+
+  List<PdfTemplate> _getCellsFrom(Slide slide, double maxWidth,
+      double minHeight, double cellVerticalPadding) {
     final cells = <PdfTemplate>[];
 
-    if (slide.type == SlideType.Timeline) {
-      final cellContentWidth =
-          __textColWidth - (__cellHeaderWidth + __cellDividerWidth);
+    if (slide.type == SlideType.MinimumViableProduct) {
+      bool alternateRow = false;
+      final stringCenterVertical =
+          PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle);
 
-      bool alternateRow = true;
+      final musts = (slide as MinimumViableProductSlide).mustHaves.iterator;
+      final nices = (slide as MinimumViableProductSlide).niceToHaves.iterator;
 
-      (slide as TimelineSlide).tableRows.forEach((tableRow) {
+      bool haveMust = musts.moveNext();
+      bool haveNice = nices.moveNext();
+      while (haveMust || haveNice) {
+        PdfBrush brush = alternateRow ? __alternateRowBrush : __rowBrush;
+        final must = musts.current;
+        final nice = nices.current;
+
+        final mustHeight = (must != null)
+            ? _textHeight(must, _robotoRegular10, __mvpColumnWidth)
+            : 0.0;
+        final niceHeight = (nice != null)
+            ? _textHeight(nice, _robotoRegular10, __mvpColumnWidth)
+            : 0.0;
+
+        final height =
+            math.max(mustHeight, niceHeight) + 2 * cellVerticalPadding;
+
+        final cell = PdfTemplate(maxWidth, height);
+        cells.add(cell);
+
+        if (must != null) {
+          cell.graphics.drawString(
+            must,
+            _robotoRegular10,
+            bounds: Rect.fromLTWH(0, 0, __mvpColumnWidth, height),
+            brush: brush,
+            format: stringCenterVertical,
+          );
+        }
+        if (nice != null) {
+          cell.graphics.drawString(
+            nice,
+            _robotoRegular10,
+            bounds: Rect.fromLTWH(
+                __mvpColumnWidth + __mvpSpacer, 0, __mvpColumnWidth, height),
+            brush: brush,
+            format: stringCenterVertical,
+          );
+        }
+
         alternateRow = !alternateRow;
+        haveMust = musts.moveNext();
+        haveNice = nices.moveNext();
+      }
+    }
 
+    if (slide.type == SlideType.Checklist) {
+      (slide as ChecklistSlide).items.forEach((checklistItem) {
+        PdfBrush brush = (checklistItem.checked)
+            ? __checklistCheckedBrush
+            : __checklistUncheckedBrush;
+        int iconCodePoint = (checklistItem.checked)
+            ? PppIcons.ui_ok.codePoint
+            : PppIcons.ui_help.codePoint;
+
+        final contentWidth = maxWidth - 2 * __symbolsSize;
+        final contentHeight =
+            _textHeight(checklistItem.name, _icons16, contentWidth);
+        final height =
+            math.max(contentHeight + 2 * cellVerticalPadding, minHeight);
+
+        final cell = PdfTemplate(maxWidth, height);
+        cells.add(cell);
+
+        cell.graphics.drawString(
+          String.fromCharCode(iconCodePoint),
+          _icons16,
+          bounds: Rect.fromLTWH(0.0, 0.0, 20.0, height),
+          brush: brush,
+          format: PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle),
+        );
+        cell.graphics.drawString(
+          checklistItem.name,
+          _robotoRegular10,
+          bounds: Rect.fromLTWH(30.0, 0.0, contentWidth, height),
+          brush: brush,
+          format: PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle),
+        );
+      });
+    }
+
+    if (slide.type == SlideType.Personas) {
+      final textWidth = maxWidth - __personaTextLeft;
+
+      (slide as PersonasSlide).personas.forEach((persona) {
+        final nameHeight =
+            _textHeight(persona.name, _oswaldMedium13, textWidth);
+        final storyHeight =
+            _textHeight(persona.story, _robotoRegular9, textWidth);
+
+        final nameStorySpace = 5.0; // as per spec
+        final bottomMargin = 7.0; // as per spec
+
+        final height = math.max(
+            nameHeight + nameStorySpace + storyHeight + bottomMargin,
+            minHeight);
+
+        final cell = PdfTemplate(maxWidth, height);
+        cells.add(cell);
+
+        cell.graphics.drawEllipse(
+          Rect.fromCircle(
+              center: Offset(__personaAvatarSize / 2, __personaAvatarSize / 2),
+              radius: __personaAvatarSize / 2),
+          brush: __personaAvatarBackgroundBrush,
+        );
+
+        cell.graphics.drawString(
+          String.fromCharCode(persona.avatarCodePoint),
+          _icons36,
+          bounds: Rect.fromLTWH(0, 0, __personaAvatarSize, __personaAvatarSize),
+          format: PdfStringFormat(
+            lineAlignment: PdfVerticalAlignment.middle,
+            alignment: PdfTextAlignment.center,
+          ),
+        );
+
+        cell.graphics.drawString(
+          persona.name,
+          _oswaldMedium13,
+          bounds:
+              Rect.fromLTWH(__personaTextLeft, 0, textWidth, double.infinity),
+        );
+
+        cell.graphics.drawString(
+          persona.story,
+          _robotoRegular9,
+          bounds: Rect.fromLTWH(__personaTextLeft, nameHeight + nameStorySpace,
+              textWidth, double.infinity),
+        );
+
+        cell.graphics.drawLine(
+          __verticalLinePen,
+          Offset(0, height - (__verticalLinePen.width / 2)),
+          Offset(maxWidth, height - (__verticalLinePen.width / 2)),
+        );
+      });
+    }
+
+    if (slide.type == SlideType.Timeline || slide.type == SlideType.Table) {
+      final cellContentWidth =
+          maxWidth - (__cellHeaderWidth + __cellDividerWidth);
+
+      bool alternateRow = false;
+
+      final tableRows = (slide.type == SlideType.Timeline)
+          ? (slide as TimelineSlide).tableRows
+          : (slide as TableSlide).tableRows;
+
+      tableRows.forEach((tableRow) {
         PdfBrush brush = alternateRow ? __alternateRowBrush : __rowBrush;
 
         final header = tableRow.header?.trim();
@@ -312,18 +577,19 @@ class PdfGenerator {
             _textHeight(content, _robotoRegular10, cellContentWidth);
 
         final cellHeight = math.max(
-            math.max(headerHeight, contentHeight) + __cellTopBottomPad * 2,
-            __cellMinHeight);
+            math.max(headerHeight, contentHeight) + cellVerticalPadding * 2,
+            minHeight);
+        // print('cellHeight = $cellHeight');
 
-        final cell = PdfTemplate(__textColWidth, cellHeight);
+        final cell = PdfTemplate(maxWidth, cellHeight);
         cells.add(cell);
 
         final headerBounds = Rect.fromLTWH(0, 0, __cellHeaderWidth, cellHeight);
-        final contentBounds = Rect.fromLTWH(
-            (__cellHeaderWidth + __cellDividerWidth),
-            0.0,
-            cellContentWidth,
-            cellHeight);
+        final contentLeft = (slide.type == SlideType.Timeline)
+            ? (__cellHeaderWidth + __cellDividerWidth)
+            : (__cellHeaderWidth + __cellDividerWidth - 10.0);
+        final contentBounds =
+            Rect.fromLTWH(contentLeft, 0.0, cellContentWidth, cellHeight);
 
         if (___debugBoxPen != null) {
           cell.graphics
@@ -340,12 +606,14 @@ class PdfGenerator {
           brush: brush,
         );
 
-        cell.graphics.drawEllipse(
-          Rect.fromCircle(
-              center: Offset(__cellHeaderWidth + 4.0, cellHeight / 2),
-              radius: 4.0),
-          brush: brush,
-        );
+        if (slide.type == SlideType.Timeline) {
+          cell.graphics.drawEllipse(
+            Rect.fromCircle(
+                center: Offset(__cellHeaderWidth + 4.0, cellHeight / 2),
+                radius: 4.0),
+            brush: brush,
+          );
+        }
 
         cell.graphics.drawString(
           content,
@@ -354,34 +622,14 @@ class PdfGenerator {
           bounds: contentBounds,
           brush: brush,
         );
+
+        if (slide.type == SlideType.Timeline) {
+          alternateRow = !alternateRow;
+        }
       });
     }
 
     return cells;
-  }
-
-  // PdfTemplate _newContentPage() => PdfTemplate(
-  //     PdfPageSize.a4.height - (__left + __right),
-  //     PdfPageSize.a4.width - (__top + __topContent + __bottom));
-  //
-  // List<PdfTemplate> _contentPagesFor(Slide slide) {
-  //   List<PdfTemplate> contentPages = [];
-  //
-  //   if (slide.type == SlideType.Text) {
-  //     String text = slide.content;
-  //     while (text != null && text.isNotEmpty) {
-  //       final cp = _newContentPage();
-  //       contentPages.add(cp);
-  //
-  //       text = _textAfterFilling(text, cp);
-  //     }
-  //   }
-  //
-  //   return contentPages;
-  // }
-
-  String _textAfterFilling(String text, PdfTemplate template) {
-    return text;
   }
 
   // // old
@@ -511,31 +759,37 @@ class PdfGenerator {
   Color _boundBoxColor; // = Colors.lightGreenAccent;
 
   PdfFont _robotoThin24;
+  PdfFont _robotoRegular9;
   PdfFont _robotoRegular10;
   PdfFont _robotoRegular103;
   PdfFont _robotoBold12;
   PdfFont _oswaldMedium18;
   PdfFont _oswaldMedium14;
+  PdfFont _oswaldMedium13;
   PdfFont _oswaldMedium21;
   PdfFont _oswaldLight11;
   PdfFont _oswaldLight15;
   PdfFont _oswaldLight20;
   PdfFont _icons36;
+  PdfFont _icons16;
   PdfBitmap _checkedBitmap;
   PdfBitmap _uncheckedBitmap;
 
   Future<void> _setupFonts() async {
     _robotoThin24 = await _getFont('Roboto-Thin', 24);
+    _robotoRegular9 = await _getFont('Roboto-Regular', 9);
     _robotoRegular10 = await _getFont('Roboto-Regular', 10);
     _robotoRegular103 = await _getFont('Roboto-Regular', 10.3);
     _robotoBold12 = await _getFont('Roboto-Bold', 12);
     _oswaldMedium21 = await _getFont('Oswald-Medium', 21);
     _oswaldMedium18 = await _getFont('Oswald-Medium', 18);
     _oswaldMedium14 = await _getFont('Oswald-Medium', 14);
+    _oswaldMedium13 = await _getFont('Oswald-Medium', 13);
     _oswaldLight11 = await _getFont('Oswald-Light', 11);
     _oswaldLight15 = await _getFont('Oswald-Light', 15);
     _oswaldLight20 = await _getFont('Oswald-Light', 20);
     _icons36 = await _getFont('PppIcons', 36, directory: 'icons');
+    _icons16 = await _getFont('PppIcons', __symbolsSize, directory: 'icons');
 
     _checkedBitmap = PdfBitmap(
         (await rootBundle.load('assets/icons/checked.png'))
