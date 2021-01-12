@@ -15,6 +15,7 @@ import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
+import 'package:ppp/ui/elements/ppp_snack_bar.dart';
 import 'package:ppp/ui/screens/pdf/export_slides_stack.dart';
 import 'package:provider/provider.dart';
 import 'package:share/share.dart';
@@ -178,33 +179,61 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       },
                     ),
                   ),
-                  ListTile(
-                    contentPadding: EdgeInsets.all(0.0),
-                    leading: Icon(
-                      Icons.picture_as_pdf,
-                      color: _exportAvailable ? Colors.black : Colors.grey,
-                    ),
-                    title: Text(
-                      'Generate PDF',
-                      style: TextStyle(
-                        color: _exportAvailable ? Colors.black : Colors.grey,
-                      ),
-                    ),
-                    onTap: () async {
-                      PdfGenerator pdf = PdfGenerator();
-                      await pdf.printBriefing(
-                          repository: repo,
-                          id: widget.briefingId,
-                          pixelRatio:
-                              2.0, // TODO for [ez] let this be set in a dialog or settings before creating the PDF
-                          renderKeys: _pdfExportKeys);
+                  Builder(
+                    builder: (BuildContext ctx) {
+                      return ListTile(
+                        contentPadding: EdgeInsets.all(0.0),
+                        leading: Icon(
+                          Icons.picture_as_pdf,
+                          color: _exportAvailable ? Colors.black : Colors.grey,
+                        ),
+                        title: Text(
+                          'Generate PDF',
+                          style: TextStyle(
+                            color:
+                                _exportAvailable ? Colors.black : Colors.grey,
+                          ),
+                        ),
+                        onTap: () async {
+                          final pixelRationDialog = PppEntryDialog(
+                            title: 'Enter pixel ratio value between 1.0 and 5.0',
+                            positiveButtonText: 'OK',
+                            negativeButtonText: 'CANCEL',
+                            currentValue: '2.0',
+                            hint: 'value btn 1.0 and 5.0',
+                          );
+                          final pixelRatioString =
+                              await pixelRationDialog.show(context);
+                          print('pixelRatioString = $pixelRatioString');
+                          if (pixelRatioString == null) return;
+                          double pixelRatio = double.tryParse(pixelRatioString);
+                          if (pixelRatio == null || pixelRatio < 1.0 || pixelRatio > 5.0) {
+                            Scaffold.of(ctx).removeCurrentSnackBar();
+                            Scaffold.of(ctx).showSnackBar(
+                              PppSnackBar(
+                                text: 'Invalid pixel ratio - using 2.0',
+                                buttonText: '',
+                              ),
+                            );
+                            pixelRatio = 2.0;
+                            // let the user read the Snackbar :P
+                            await Future.delayed(Duration(milliseconds: 1000));
+                          }
+                          PdfGenerator pdf = PdfGenerator();
+                          await pdf.printBriefing(
+                              repository: repo,
+                              id: widget.briefingId,
+                              pixelRatio: pixelRatio,
+                              renderKeys: _pdfExportKeys);
 
-                      final dir = await getApplicationDocumentsDirectory();
-                      final docFileName = '${dir.path}/testOutput.pdf';
-                      pdf.save(docFileName);
-                      print('doc written\n$docFileName');
-                      await OpenFile.open(docFileName);
-                      Navigator.pop(context);
+                          final dir = await getApplicationDocumentsDirectory();
+                          final docFileName = '${dir.path}/testOutput.pdf';
+                          pdf.save(docFileName);
+                          print('doc written\n$docFileName');
+                          await OpenFile.open(docFileName);
+                          Navigator.pop(context);
+                        },
+                      );
                     },
                   ),
                   ListTile(
