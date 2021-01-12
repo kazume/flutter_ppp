@@ -81,7 +81,7 @@ class MvpSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: mvpSlide,
-      showContent: false,
+      //showContent: false,
       child: mvpSlide.all?.isNotEmpty == true
           ? Padding(
               padding: const EdgeInsets.symmetric(
@@ -222,7 +222,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.mvpSlide,
-      showContent: false,
+      //showContent: false,
       child: _buildChild(),
     );
   }

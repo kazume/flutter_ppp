@@ -75,7 +75,7 @@ class FunnelSlideWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NameAndContentFrame(
-      showContent: false,
+      //showContent: false,
       slide: slide,
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -233,7 +233,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
-      showContent: false,
+      //showContent: false,
       child: EntryTable(
         entryTableConfig: EntryTableConfig(
           alignFirstColumnLeft: true,
