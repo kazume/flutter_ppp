@@ -195,6 +195,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       await pdf.printBriefing(
                           repository: repo,
                           id: widget.briefingId,
+                          pixelRatio:
+                              2.0, // TODO for [ez] let this be set in a dialog or settings before creating the PDF
                           renderKeys: _pdfExportKeys);
 
                       final dir = await getApplicationDocumentsDirectory();
