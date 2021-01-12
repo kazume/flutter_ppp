@@ -573,8 +573,8 @@ class PdfGenerator {
             ? __checklistCheckedBrush
             : __checklistUncheckedBrush;
         int iconCodePoint = (checklistItem.checked)
-            ? PppIcons.ui_ok.codePoint
-            : PppIcons.ui_help.codePoint;
+            ? PppIcons.ui_checked_box.codePoint
+            : PppIcons.ui_check_box.codePoint;
 
         final contentWidth = maxWidth - 2 * __symbolsSize;
         final contentHeight =
