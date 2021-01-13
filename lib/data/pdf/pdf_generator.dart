@@ -63,12 +63,30 @@ class PdfGenerator {
   final __personaAvatarBackgroundBrush =
       PdfSolidBrush(Color(0xffF1F0EE).toPdfColor());
 
-  final __overflowPppIconCodePoint = PppIcons.ui_arrow.codePoint;
   final __symbolsSize = 16.0;
 
   final __notesAndCommentsWidth = 245.0;
 
   final PdfPen ___debugBoxPen = null; //PdfPens.brown;
+
+  PdfTemplate _overflow;
+  void _setupOverflowIcon() {
+    _overflow = PdfTemplate(18, 18);
+
+    // _overflow.graphics.drawRectangle(
+    //   pen: PdfPens.red,
+    //   bounds: Rect.fromLTWH(0, 0, 18, 18),
+    // );
+
+    _overflow.graphics.rotateTransform(180);
+    _overflow.graphics.drawString(
+      String.fromCharCode(PppIcons.ui_undo.codePoint),
+      _icons16,
+      // brush: PdfSolidBrush(Color(0xff8A8A8A).toPdfColor()),
+      // pen: __verticalLinePen,
+      bounds: Rect.fromLTWH(-18 + 4.0, -18, 18, 18),
+    );
+  }
 
   Future<void> printBriefing({
     int id,
@@ -81,6 +99,7 @@ class PdfGenerator {
     final slides = await repository.getAllSlidesForBriefing(id);
 
     await _setupFonts();
+    _setupOverflowIcon();
 
     for (int i = 0; i < slides.length; i += 1) {
       final slide = slides[i];
@@ -364,6 +383,7 @@ class PdfGenerator {
           drawHorizontalSeparator = false;
           drawVerticalLine = false;
           columnMarginVertical = 27.0;
+          verticalLineIndent = __left + __personaTextLeft;
           break;
         default:
           break;
@@ -465,11 +485,10 @@ class PdfGenerator {
             offset += curTemplate.size.height;
           }
 
-          if (cells.isNotEmpty && __overflowPppIconCodePoint != null) {
-            currentPage.graphics.drawString(
-              String.fromCharCode(__overflowPppIconCodePoint),
-              _icons16,
-              bounds: Rect.fromLTWH(curVertLineIndent, offset, 18, 18),
+          if (cells.isNotEmpty && _overflow != null) {
+            currentPage.graphics.drawPdfTemplate(
+              _overflow,
+              Offset(curVertLineIndent, offset),
             );
           }
 
