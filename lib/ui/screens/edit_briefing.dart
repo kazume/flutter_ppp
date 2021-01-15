@@ -196,7 +196,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         ),
                         onTap: () async {
                           final pixelRationDialog = PppEntryDialog(
-                            title: 'Enter pixel ratio value between 1.0 and 5.0',
+                            title:
+                                'Enter pixel ratio value between 1.0 and 5.0',
                             positiveButtonText: 'OK',
                             negativeButtonText: 'CANCEL',
                             currentValue: '2.0',
@@ -207,7 +208,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           print('pixelRatioString = $pixelRatioString');
                           if (pixelRatioString == null) return;
                           double pixelRatio = double.tryParse(pixelRatioString);
-                          if (pixelRatio == null || pixelRatio < 1.0 || pixelRatio > 5.0) {
+                          if (pixelRatio == null ||
+                              pixelRatio < 1.0 ||
+                              pixelRatio > 5.0) {
                             Scaffold.of(ctx).removeCurrentSnackBar();
                             Scaffold.of(ctx).showSnackBar(
                               PppSnackBar(
@@ -226,8 +229,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                               pixelRatio: pixelRatio,
                               renderKeys: _pdfExportKeys);
 
+                          final briefingName =
+                              (await repo.getBriefing(widget.briefingId)).name;
                           final dir = await getApplicationDocumentsDirectory();
-                          final docFileName = '${dir.path}/testOutput.pdf';
+                          final docFileName = '${dir.path}/$briefingName.pdf';
                           pdf.save(docFileName);
                           print('doc written\n$docFileName');
                           await OpenFile.open(docFileName);
