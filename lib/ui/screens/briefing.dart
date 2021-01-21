@@ -64,7 +64,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           ),
           content: _buildContent(),
           bottomAppBar: PppBottomAppBar.colored(
-            leftIconButton: noSlidesSnapshot.data == false
+            rightIconButton: noSlidesSnapshot.data == false
                 ? IconButton(
                     icon: Icon(PppIcons.ui_manage_slides),
                     onPressed: () async {
@@ -83,7 +83,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
                     },
                   )
                 : null,
-            rightIconButton: IconButton(
+            leftIconButton: IconButton(
               icon: Icon(PppIcons.ui_add),
               onPressed: () => Navigator.of(context).push(
                 FadingRoute(
