@@ -27,7 +27,7 @@ class ColorPalette {
   //fab colors
   static const homeScreenFabColor = Color(0xFFFFFFFF);
   static const homeScreenFabIconColor = Color(0xFF2E2B2C);
-  static const briefingScreenFabColor = Color(0xFFB9B0A2);
+  static const briefingScreenFabColor = accentColor;//Color(0xFFB9B0A2);
   static const editScreenFabColor = Color(0xFF849D7D);
 
   // home screen colors

@@ -8,7 +8,7 @@ import 'package:ppp/ui/extensions.dart';
 
 class PppConfirmationDialog {
   final String title;
-  final String contentText;
+  final Widget content;
   final String negativeButtonText;
   final String positiveButtonText;
 
@@ -16,7 +16,7 @@ class PppConfirmationDialog {
     @required this.title,
     @required this.negativeButtonText,
     @required this.positiveButtonText,
-    this.contentText = '',
+    this.content,
   });
 
   Future<bool> show(BuildContext context) async {
@@ -35,7 +35,7 @@ class PppConfirmationDialog {
           ),
           content: Theme(
             data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-            child: Text(contentText),
+            child: content,
           ),
           actions: [
             FlatButton(

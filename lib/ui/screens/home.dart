@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:package_info/package_info.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/numbers_to_words.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -82,24 +83,47 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       bottomAppBar: PppBottomAppBar.white(
-        leftIconButton: IconButton(
-          icon: Icon(
-            PppIcons.ui_settings,
-            color: ColorPalette.primaryBottomBarIconColor,
-            size: kHomeScreenBottomBarIconSize,
-          ),
-          onPressed: () {},
-        ),
+        //leftIconButton: IconButton(
+        //  icon: Icon(
+        //    PppIcons.ui_settings,
+        //    color: ColorPalette.primaryBottomBarIconColor,
+        //    size: kHomeScreenBottomBarIconSize,
+        //  ),
+        //  onPressed: () {},
+        //),
         rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
             size: kHomeScreenBottomBarIconSize,
           ),
-          onPressed: () {},
+          onPressed: _showAbout,
         ),
       ),
     );
+  }
+
+  void _showAbout() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    PppConfirmationDialog(
+      title: 'App info',
+      positiveButtonText: 'OK',
+      negativeButtonText: '',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [Text('Version:'), Text(packageInfo.version)],
+          ),
+          SizedBox(height: 8.0),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [Text('Build:'), Text(packageInfo.buildNumber)],
+          )
+        ],
+      ),
+    ).show(context);
   }
 
   @override
