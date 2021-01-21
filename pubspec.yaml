@@ -38,7 +38,7 @@ dependencies:
   image_picker: ^0.6.7+4
   json_annotation: ^3.0.1
   keyboard_actions: ^3.2.1+1
-  keyboard_visibility: ^0.5.6
+  keyboard_visibility: ^0.5.6 # TODO: migrate to flutter_keyboard_visibility: ^4.0.0
   moor: ^3.3.1
   #moor_ffi: ^0.5.0
   #number_to_words_spelling: ^0.0.5
