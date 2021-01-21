@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
               //  },
               //);
             }
-            return Center(child: CircularProgressIndicator());
+            return Container(child: Text('no data - for debug'));
           },
         ),
       ),
