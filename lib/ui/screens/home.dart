@@ -8,6 +8,7 @@ import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
@@ -26,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return BottomBarFrame.home(
       appBar: PppAppBar(
         title: StreamBuilder<int>(
@@ -48,19 +50,32 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
-      content: StreamBuilder<List<Briefing>>(
-        stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return ListView.builder(
-              itemCount: snapshot.data.length,
-              itemBuilder: (BuildContext context, int index) {
-                return _buildBriefingTile(snapshot.data[index], index);
-              },
-            );
-          }
-          return Center(child: CircularProgressIndicator());
-        },
+      content: SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(),
+        child: StreamBuilder<List<Briefing>>(
+          stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              return Container(
+                constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
+                child: ColumnBuilder(
+                  itemBuilder: (BuildContext context, int index) {
+                    return _buildBriefingTile(snapshot.data[index], index);
+                  },
+                  itemCount: snapshot.data.length,
+                ),
+              );
+              return ListView.builder(
+                shrinkWrap: true,
+                itemCount: snapshot.data.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return _buildBriefingTile(snapshot.data[index], index);
+                },
+              );
+            }
+            return Center(child: CircularProgressIndicator());
+          },
+        ),
       ),
       fabIcon: Icon(
         Icons.add,

@@ -51,33 +51,37 @@ class _EditableNameAndContentFrameState
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     final child = SingleChildScrollView(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: kHorizontalContentPadding,
-            ),
-            child: TextField(
-              textCapitalization: TextCapitalization.characters,
-              decoration: null,
-              controller: _nameController,
-              focusNode: _nameFocusNode,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.accentColor,
+      child: Container(
+        constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
               ),
-              onChanged: (newText) => _repository.renameSlide(
-                widget.slide,
-                newText,
+              child: TextField(
+                textCapitalization: TextCapitalization.characters,
+                decoration: null,
+                controller: _nameController,
+                focusNode: _nameFocusNode,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.accentColor,
+                ),
+                onChanged: (newText) => _repository.renameSlide(
+                  widget.slide,
+                  newText,
+                ),
               ),
             ),
-          ),
-          _buildChildAndContent(),
-        ],
+            _buildChildAndContent(),
+          ],
+        ),
       ),
     );
     return Platform.isIOS
@@ -189,28 +193,32 @@ class NameAndContentFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: kHorizontalContentPadding,
-            ),
-            child: Container(
-              width: double.infinity,
-              child: Text(
-                slide.name?.toUpperCase() ?? 'unexpected',
-                style: GoogleFonts.oswald(
-                  fontSize: 22.0,
-                  fontWeight: FontWeight.w300,
-                  color: ColorPalette.primaryTextColor,
+      child: Container(
+        constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: Container(
+                width: double.infinity,
+                child: Text(
+                  slide.name?.toUpperCase() ?? 'unexpected',
+                  style: GoogleFonts.oswald(
+                    fontSize: 22.0,
+                    fontWeight: FontWeight.w300,
+                    color: ColorPalette.primaryTextColor,
+                  ),
                 ),
               ),
             ),
-          ),
-          _buildChildAndContent(context),
-        ],
+            _buildChildAndContent(context),
+          ],
+        ),
       ),
     );
   }

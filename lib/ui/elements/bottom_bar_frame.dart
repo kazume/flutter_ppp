@@ -62,14 +62,34 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
         data: Theme.of(context).copyWith(
           scaffoldBackgroundColor: widget._scaffoldBackgroundColor,
         ),
-        child: Scaffold(
-          appBar: widget.appBar,
-          body: widget.content,
-          floatingActionButton: _buildFab(),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerDocked,
-          bottomNavigationBar: widget.bottomAppBar,
-        ),
+        child: StreamBuilder<bool>(
+            stream: _bloc._fabFullyScaled,
+            builder: (context, snapshot) {
+              return Scaffold(
+                extendBody: true,
+                appBar: widget.appBar,
+                body: NotificationListener<ScrollNotification>(
+                  onNotification: (scrollNotification) {
+                    if (scrollNotification is ScrollUpdateNotification) {
+                      final scrollDelta = scrollNotification.scrollDelta;
+                      if (scrollDelta.abs() > 1 &&
+                          !scrollNotification.metrics.outOfRange) {
+                        //print(
+                        //    'scrollDelta.isNegative = ${scrollDelta.isNegative}');
+                        _bloc.setFabFullyScaled(scrollDelta.isNegative);
+                      }
+                    }
+                    return true;
+                  },
+                  child: widget.content,
+                ),
+                floatingActionButton:
+                    snapshot.data == true ? _buildFab() : null,
+                floatingActionButtonLocation:
+                    FloatingActionButtonLocation.centerDocked,
+                bottomNavigationBar: widget.bottomAppBar,
+              );
+            }),
       ),
     );
   }
@@ -85,9 +105,9 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
     if (widget.fabIcon == null) return null;
     return StreamBuilder<bool>(
       stream: _bloc.isFabVisible,
-      builder: (context, snapshot) {
+      builder: (context, visibleSnapshot) {
         return Visibility(
-          visible: snapshot.data == true,
+          visible: visibleSnapshot.data == true,
           child: FloatingActionButton(
             child: widget.fabIcon,
             elevation: 0.0,
@@ -102,14 +122,22 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
 
 class BottomBarFrameBloc {
   final _fabVisibility = BehaviorSubject.seeded(true);
+  final _fabFullyScaled = BehaviorSubject.seeded(true);
 
   ValueStream<bool> get isFabVisible => _fabVisibility.stream;
 
+  ValueStream<bool> get isFabFullyScaled => _fabFullyScaled.stream;
+
   void dispose() {
     _fabVisibility.close();
+    _fabFullyScaled.close();
   }
 
   void setFabVisible(bool visible) {
     _fabVisibility.add(visible);
+  }
+
+  void setFabFullyScaled(bool scaled) {
+    _fabFullyScaled.add(scaled);
   }
 }
