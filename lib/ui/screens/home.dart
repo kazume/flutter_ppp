@@ -65,13 +65,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemCount: snapshot.data.length,
                 ),
               );
-              return ListView.builder(
-                shrinkWrap: true,
-                itemCount: snapshot.data.length,
-                itemBuilder: (BuildContext context, int index) {
-                  return _buildBriefingTile(snapshot.data[index], index);
-                },
-              );
+              //return ListView.builder(
+              //  shrinkWrap: true,
+              //  itemCount: snapshot.data.length,
+              //  itemBuilder: (BuildContext context, int index) {
+              //    return _buildBriefingTile(snapshot.data[index], index);
+              //  },
+              //);
             }
             return Center(child: CircularProgressIndicator());
           },
