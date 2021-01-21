@@ -1,90 +1,90 @@
-keys,en,de
-addFirstSlideTitle,Add your first slide!,Füge die erste Slide hinzu!
-addFirstSlideContent,Press the \'+\' icon on the bottom right.,Drücke das \'+\' Symbol unten rechts.
-addSlideTitle,Add slide,Slide hinzufügen
-addPersonaScreenTitle,Avatar,Avatar
-addPersonaScreenSubtitle,tap to choose,tap to choos auf Deutsch
-briefing,Briefing,Briefing
-briefingWordSingular,Briefing,Briefing
-briefingWordPlural,Briefings,Briefings
-briefingDeleteTitle,Delete,Löschen
-briefingDeleteDialogContentText,The entire content (including all slides) will be lost.,Der gesamte Inhalt (inklusive alle Slides) werden gelöscht.
-briefingDeleteDialogTitle,Really delete briefing?,Das Briefing wirklich löschen?
-briefingDeleteDialogPositiveButtonText,Delete,Löschen
-briefingEmailTitle,E-mail,E-Mail
-briefingEmailSubject,Your PPP Briefing,Dein PPP Briefing
-briefingEmailBody,Please find attached a copy of your work on,In Beilage eine Kopie zu deiner Arbeit zu
-briefingEmailNoMailerFound,No mailer found,Keine E-Mail-App gefunden
-briefingLastEdit,last edit,geändert
-briefingNewNameTitle,New name,Neuer Name
-briefingNewNameHint,My awesome name,Mein neuer Name
-briefingOptionsTitle,Briefing options,Briefing Optionen
-briefingRename,Rename,Namen ändern
-briefingRenameDialogPositiveButtonText,Rename,Ändern
-briefingDialogNegativeButtonText,Cancel,Abbrechen
-briefingCreateDialogPositiveButtonText,Create,Erstellen
-briefingShare,Share,Teilen
-briefingStarted,started,gestartet
-cardinality0,zero,null
-cardinality1,one,ein
-cardinality2,two,zwei
-cardinality3,three,drei
-cardinality4,four,vier
-cardinality5,five,fünf
-cardinality6,six,sechs
-cardinality7,seven,sieben
-cardinality8,eight,acht
-cardinality9,nine,neun
-cardinality10,ten,zehn
-chartEntryTableTopLeftLabel,X axis,X-Achse
-chartSlideDefaultName,Chart,Diagramm
-chartSlideSeriesLabelHint,Series label,Kurvenname
-chartSlideXLabelHint,x label,X-Name
-chartSlideValueHint,value,Wert
-chartSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
-checklistSlideDefaultName,Checklist,Checkliste
-checklistSlideEditHint,"arrange, tap to rename, swipe to delete","arrange, tap to rename, swipe to delete auf deutsch"
-checklistSlideHintText,Enter text,Text eintragen
-defaultSlideContent,This is the content of the slide. Click the edit icon on the bottom to make changes.,Dies ist der Inhalt der Slide. Drücke das Bearbeiten Symbol um Veränderungen vorzunehmen.
-donutEntryTableTopLeftLabel,Label,Name
-donutEntryTableSeriesLabel,Value,Wert
-donutSlideXLabelHint,Label,Name
-donutSlideValueHint,Value,Wert
-donutSlideDefaultName,Donut,Donut
-donutSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
-entryTableSeriesLabelHint,Series label,Series Name
-entryTableValueHint,value,Wert
-entryTableXLabelHint,X label,X-Name
-funnelEntryTableTopLeftLabel,Step,Schritt
-funnelEntryTableSeriesLabel,value,Wert
-funnelSlideDefaultName,Funnel,Funnel
-funnelSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
-funnelSlideInitialXLabelHint,Initial text,Ausgangstext
-funnelSlideInitialValueHint,Initial value,Ausgangswert
-funnelSlideStepXLabelHint,Text step,Text Schritt
-funnelSlideStepValueHint,value in %,Wert in %
-funnelSlideFallbackXLabelHint,Text next step,Text nächster Schritt
-imagesSlideDefaultName,Images,Bilder
-imagesSlideEditHint,"arrange, tap to type, swipe to delete","arrange, tap to type, swipe to delete"
-keyboardDoneButtonText,Done,Fertig
-manageSlides,Manage slides,Slides verwalten
-manageSlidesHint,"drag to reorder, swipe to delete","drag to reorder, swipe to delete auf Deutsch"
-mvpSlideDefaultName,MVP,MVP
-mvpSlideEditHint,missing,missing auf deutsch
-mvpSlideMustHaveLabel,must-have,unbedingt
-mvpSlideNiceToHaveLabel,nice-to-have,eh nett
-personasSlideDefaultName,Personas,Personas
-personasSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutch"
-personaNameHint,Name,Name
-personaStoryHint,Story,Story
-slideWordSingular,slide,slide
-slideWordPlural,slides,slides
-slideWordNoSlides,No slides,Keine Slides
-swotSlideDefaultName,Swot, Swot
-swotSlideEditHint,"tap & type, swipe to delete","tap & type, swipe to delete auf deutsch"
-textSlideDefaultName,Text,Text
-textSlideEditHint,tap & type, tap & type auf deutsch
-tableSlideDefaultName,Table, Tabelle
-tableSlideEditHint,"arange, tap & type, swipe to delete","arange, tap & type, swipe to delete"
-timelineSlideDefaultName,Timeline,Timeline
-timelideSlideEditHint,"arange, tap & type, swipe to delete","arange, tap & type, swipe to delete"
+keys,en
+addFirstSlideTitle,Add your first slide!
+addFirstSlideContent,Press the \'+\' icon on the bottom left.
+addSlideTitle,Add slide
+addPersonaScreenTitle,Avatar
+addPersonaScreenSubtitle,tap to choose
+briefing,Briefing
+briefingWordSingular,Briefing
+briefingWordPlural,Briefings
+briefingDeleteTitle,Delete
+briefingDeleteDialogContentText,The entire content (including all slides) will be lost.
+briefingDeleteDialogTitle,Really delete briefing?
+briefingDeleteDialogPositiveButtonText,Delete
+briefingEmailTitle,E-mail
+briefingEmailSubject,Your PPP Briefing
+briefingEmailBody,Please find attached a copy of your work on
+briefingEmailNoMailerFound,No mailer found
+briefingLastEdit,last edit
+briefingNewNameTitle,New name
+briefingNewNameHint,My awesome name
+briefingOptionsTitle,Briefing options
+briefingRename,Rename
+briefingRenameDialogPositiveButtonText,Rename
+briefingDialogNegativeButtonText,Cancel
+briefingCreateDialogPositiveButtonText,Create
+briefingShare,Share
+briefingStarted,started
+cardinality0,zero
+cardinality1,one
+cardinality2,two
+cardinality3,three
+cardinality4,four
+cardinality5,five
+cardinality6,six
+cardinality7,seven
+cardinality8,eight
+cardinality9,nine
+cardinality10,ten
+chartEntryTableTopLeftLabel,X axis
+chartSlideDefaultName,Chart
+chartSlideSeriesLabelHint,Series label
+chartSlideXLabelHint,x label
+chartSlideValueHint,value
+chartSlideEditHint,"tap & type, swipe to delete"
+checklistSlideDefaultName,Checklist
+checklistSlideEditHint,"arrange, tap to rename, swipe to delete"
+checklistSlideHintText,Enter text
+defaultSlideContent,This is the content of the slide. Click the edit icon on the bottom to make changes.
+donutEntryTableTopLeftLabel,Label
+donutEntryTableSeriesLabel,Value
+donutSlideXLabelHint,Label
+donutSlideValueHint,Value
+donutSlideDefaultName,Donut
+donutSlideEditHint,"tap & type, swipe to delete"
+entryTableSeriesLabelHint,Series label
+entryTableValueHint,value
+entryTableXLabelHint,X label
+funnelEntryTableTopLeftLabel,Step
+funnelEntryTableSeriesLabel,value
+funnelSlideDefaultName,Funnel
+funnelSlideEditHint,"tap & type, swipe to delete"
+funnelSlideInitialXLabelHint,Initial text
+funnelSlideInitialValueHint,Initial value
+funnelSlideStepXLabelHint,Text step
+funnelSlideStepValueHint,value in %
+funnelSlideFallbackXLabelHint,Text next step
+imagesSlideDefaultName,Images
+imagesSlideEditHint,"arrange, tap to type, swipe to delete"
+keyboardDoneButtonText,Done
+manageSlides,Manage slides
+manageSlidesHint,"drag to reorder, swipe to delete"
+mvpSlideDefaultName,MVP
+mvpSlideEditHint,missing
+mvpSlideMustHaveLabel,must-have
+mvpSlideNiceToHaveLabel,nice-to-have
+personasSlideDefaultName,Personas
+personasSlideEditHint,"tap & type, swipe to delete"
+personaNameHint,Name
+personaStoryHint,Story
+slideWordSingular,slide
+slideWordPlural,slides
+slideWordNoSlides,No slides
+swotSlideDefaultName,Swot
+swotSlideEditHint,"tap & type, swipe to delete"
+textSlideDefaultName,Text
+textSlideEditHint,tap & type
+tableSlideDefaultName,Table
+tableSlideEditHint,"arrange, tap & type, swipe to delete"
+timelineSlideDefaultName,Timeline
+timelideSlideEditHint,"arrange, tap & type, swipe to delete"
