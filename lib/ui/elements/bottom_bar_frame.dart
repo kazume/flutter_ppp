@@ -72,11 +72,15 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
                   onNotification: (scrollNotification) {
                     if (scrollNotification is ScrollUpdateNotification) {
                       final scrollDelta = scrollNotification.scrollDelta;
-                      if (scrollDelta.abs() > 1 &&
-                          !scrollNotification.metrics.outOfRange) {
-                        //print(
-                        //    'scrollDelta.isNegative = ${scrollDelta.isNegative}');
-                        _bloc.setFabFullyScaled(scrollDelta.isNegative);
+                      if (scrollNotification.metrics.axis == Axis.horizontal) {
+                        if (scrollDelta.abs() > 10) {
+                          _bloc.setFabFullyScaled(true);
+                        }
+                      } else {
+                        if (scrollDelta.abs() > 1 &&
+                            !scrollNotification.metrics.outOfRange) {
+                          _bloc.setFabFullyScaled(scrollDelta.isNegative);
+                        }
                       }
                     }
                     return true;
