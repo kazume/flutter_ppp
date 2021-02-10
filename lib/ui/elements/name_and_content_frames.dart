@@ -217,6 +217,7 @@ class NameAndContentFrame extends StatelessWidget {
               ),
             ),
             _buildChildAndContent(context),
+            SizedBox(height: kBottomNavigationBarHeight),
           ],
         ),
       ),

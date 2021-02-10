@@ -17,6 +17,8 @@ import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
 
+const alwaysScrollableExtend = 40.0;
+
 class HomeScreen extends StatefulWidget {
   @override
   _HomeScreenState createState() => _HomeScreenState();
@@ -28,6 +30,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    final topPadding = MediaQuery.of(context).padding.top;
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final contentHeight = screenHeight - topPadding - bottomPadding;
     return BottomBarFrame.home(
       appBar: PppAppBar(
         title: StreamBuilder<int>(
@@ -58,13 +63,20 @@ class _HomeScreenState extends State<HomeScreen> {
             if (snapshot.hasData) {
               return Container(
                 constraints: BoxConstraints(
-                  minHeight: screenHeight - kToolbarHeight,
+                  minHeight: contentHeight + alwaysScrollableExtend,
                 ),
-                child: ColumnBuilder(
-                  itemBuilder: (BuildContext context, int index) {
-                    return _buildBriefingTile(snapshot.data[index], index);
-                  },
-                  itemCount: snapshot.data.length,
+                child: Column(
+                  children: [
+                    ColumnBuilder(
+                      itemBuilder: (BuildContext context, int index) {
+                        return _buildBriefingTile(
+                            snapshot.data[index], index);
+                      },
+                      itemCount: snapshot.data.length,
+                    ),
+                    // TODO: margins are weird
+                    SizedBox(height: kBottomNavigationBarHeight),
+                  ],
                 ),
               );
             }
@@ -93,14 +105,6 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       bottomAppBar: PppBottomAppBar.white(
-        //leftIconButton: IconButton(
-        //  icon: Icon(
-        //    PppIcons.ui_settings,
-        //    color: ColorPalette.primaryBottomBarIconColor,
-        //    size: kHomeScreenBottomBarIconSize,
-        //  ),
-        //  onPressed: () {},
-        //),
         rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,

@@ -114,7 +114,10 @@ class EditSlideScreen extends StatelessWidget {
             ),
             Divider(height: 36.0),
             Expanded(
-              child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
+              child: ColoredSafeArea(
+                bottomColor: Colors.white,
+                child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
+              ),
             ),
           ],
         ),
