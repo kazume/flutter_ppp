@@ -1,16 +1,13 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/elements/ppp_keyboard_action.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:provider/provider.dart';
 
@@ -52,7 +49,7 @@ class _EditableNameAndContentFrameState
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final child = SingleChildScrollView(
+    return SingleChildScrollView(
       child: Container(
         constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
         child: Column(
@@ -84,18 +81,6 @@ class _EditableNameAndContentFrameState
         ),
       ),
     );
-    return Platform.isIOS
-        ? KeyboardActions(
-            config: KeyboardActionsConfig(
-              keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
-              actions: [
-                PppKeyboardAction(
-                    focusNode: _contentFocusNode, context: context),
-              ],
-            ),
-            child: child,
-          )
-        : child;
   }
 
   @override
