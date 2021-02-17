@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:package_info/package_info.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/numbers_to_words.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
@@ -14,6 +16,8 @@ import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:provider/provider.dart';
+
+const alwaysScrollableExtend = 40.0;
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -25,6 +29,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final topPadding = MediaQuery.of(context).padding.top;
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final contentHeight = screenHeight - topPadding - bottomPadding;
     return BottomBarFrame.home(
       appBar: PppAppBar(
         title: StreamBuilder<int>(
@@ -47,19 +55,34 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
-      content: StreamBuilder<List<Briefing>>(
-        stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return ListView.builder(
-              itemCount: snapshot.data.length,
-              itemBuilder: (BuildContext context, int index) {
-                return _buildBriefingTile(snapshot.data[index], index);
-              },
-            );
-          }
-          return Center(child: CircularProgressIndicator());
-        },
+      content: SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(),
+        child: StreamBuilder<List<Briefing>>(
+          stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              return Container(
+                constraints: BoxConstraints(
+                  minHeight: contentHeight + alwaysScrollableExtend,
+                ),
+                child: Column(
+                  children: [
+                    ColumnBuilder(
+                      itemBuilder: (BuildContext context, int index) {
+                        return _buildBriefingTile(
+                            snapshot.data[index], index);
+                      },
+                      itemCount: snapshot.data.length,
+                    ),
+                    // TODO: margins are weird
+                    SizedBox(height: kBottomNavigationBarHeight),
+                  ],
+                ),
+              );
+            }
+            return Container(child: Text('no data - for debug'));
+          },
+        ),
       ),
       fabIcon: Icon(
         Icons.add,
@@ -82,24 +105,39 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       bottomAppBar: PppBottomAppBar.white(
-        leftIconButton: IconButton(
-          icon: Icon(
-            PppIcons.ui_settings,
-            color: ColorPalette.primaryBottomBarIconColor,
-            size: kHomeScreenBottomBarIconSize,
-          ),
-          onPressed: () {},
-        ),
         rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
             size: kHomeScreenBottomBarIconSize,
           ),
-          onPressed: () {},
+          onPressed: _showAbout,
         ),
       ),
     );
+  }
+
+  void _showAbout() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    PppConfirmationDialog(
+      title: 'App info',
+      positiveButtonText: 'OK',
+      negativeButtonText: '',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [Text('Version:'), Text(packageInfo.version)],
+          ),
+          SizedBox(height: 8.0),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [Text('Build:'), Text(packageInfo.buildNumber)],
+          )
+        ],
+      ),
+    ).show(context);
   }
 
   @override

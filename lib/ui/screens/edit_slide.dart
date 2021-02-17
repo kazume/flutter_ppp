@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:ppp/app/ppp_icons.dart';
-import 'package:ppp/data/model/briefing.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/common/fading_route.dart';
-import 'package:ppp/ui/elements/bottom_bar_frame.dart';
-import 'package:ppp/ui/elements/ppp_app_bars.dart';
-import 'package:ppp/ui/elements/slide_screen_header.dart';
+import 'package:ppp/ui/common/colored_safe_area.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
@@ -19,49 +15,132 @@ class EditSlideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final repository = Provider.of<Repository>(context);
-    return BottomBarFrame.briefing(
-      appBar: PppAppBar(
-        leadingIcon: Icon(PppIcons.ui_undo),
-        leadingAction: () => repository.discardEditOfSlide(slide),
-      ),
-      content: Column(
-        children: <Widget>[
-          StreamBuilder<Briefing>(
-            stream: repository.watchBriefing(slide.briefingId),
-            builder: (context, briefingSnapshot) {
-              return SlideScreenHeader(
-                briefingName: briefingSnapshot.data?.name ?? '',
-                editHint: SlideWidgetFactory.getEditHintFor(
-                  context: context,
-                  type: slide.type,
+    return ColoredSafeArea(
+      topColor: ColorPalette.primaryColor,
+      child: Scaffold(
+        backgroundColor: ColorPalette.primaryColor,
+        //appBar: PppAppBar(
+        //  leadingIcon: Icon(PppIcons.ui_undo),
+        //  leadingAction: () => repository.discardEditOfSlide(slide),
+        //),
+        body: Column(
+          children: <Widget>[
+            Stack(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 17.0,
+                        top: 10.0,
+                      ),
+                      child: ButtonTheme(
+                        padding: EdgeInsets.symmetric(
+                            vertical: 4.0, horizontal: 8.0),
+                        //adds padding inside the button
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        //limits the touch area to the button area
+                        minWidth: 0,
+                        //wraps child's width
+                        height: 0,
+                        child: FlatButton(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6.0),
+                          ),
+                          child: Text('Discard'),
+                          onPressed: () async {
+                            await repository.discardEditOfSlide(slide);
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        right: 22.0,
+                        top: 10.0,
+                      ),
+                      child: ButtonTheme(
+                        padding: EdgeInsets.symmetric(
+                            vertical: 4.0, horizontal: 8.0),
+                        //adds padding inside the button
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        //limits the touch area to the button area
+                        minWidth: 0,
+                        //wraps child's width
+                        height: 0,
+                        //wraps child's height
+                        child: FlatButton(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6.0),
+                            side: BorderSide(
+                              color: ColorPalette.editScreenFabColor,
+                            ),
+                          ),
+                          color: ColorPalette.editScreenFabColor,
+                          child: Text(
+                            'Save',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                          onPressed: () async {
+                            //print(slide);
+                            await repository.commitEditOfSlide(slide);
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              );
-            },
-          ),
-          Expanded(
-            child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
-          ),
-        ],
-      ),
-      fabIcon: Icon(Icons.check),
-      fabAction: () async {
-        //print(slide);
-        await repository.commitEditOfSlide(slide);
-        Navigator.of(context).pop();
-      },
-      fabBackgroundColor: ColorPalette.editScreenFabColor,
-      bottomAppBar: PppBottomAppBar.colored(
-        rightIconButton: IconButton(
-          icon: Icon(Icons.help),
-          onPressed: () => Navigator.of(context).push(
-            FadingRoute(
-              widget: SlideWidgetFactory.getInfoWidgetFor(
-                context: context,
-                type: slide.type,
+                Center(
+                  child: Column(
+                    children: [
+                      Text(
+                        'Edit slide',
+                        style: GoogleFonts.roboto(fontWeight: FontWeight.w500),
+                      ),
+                      Text(
+                        SlideWidgetFactory.getEditHintFor(
+                          context: context,
+                          type: slide.type,
+                        ),
+                        style: GoogleFonts.roboto(fontSize: 11.0),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            Divider(height: 36.0),
+            Expanded(
+              child: ColoredSafeArea(
+                bottomColor: Colors.white,
+                child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
               ),
             ),
-          ),
+          ],
         ),
+        //fabIcon: Icon(Icons.check),
+        //fabAction: () async {
+        //  //print(slide);
+        //  await repository.commitEditOfSlide(slide);
+        //  Navigator.of(context).pop();
+        //},
+        //fabBackgroundColor: ColorPalette.editScreenFabColor,
+        //bottomAppBar: PppBottomAppBar.colored(
+        //  rightIconButton: IconButton(
+        //    icon: Icon(Icons.help),
+        //    onPressed: () => Navigator.of(context).push(
+        //      FadingRoute(
+        //        widget: SlideWidgetFactory.getInfoWidgetFor(
+        //          context: context,
+        //          type: slide.type,
+        //        ),
+        //      ),
+        //    ),
+        //  ),
+        //),
       ),
     );
   }

@@ -257,8 +257,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         negativeButtonText: I18n.of(context)
                             .briefingDialogNegativeButtonText
                             .toUpperCase(),
-                        contentText:
-                            I18n.of(context).briefingDeleteDialogContentText,
+                        content: Text(
+                            I18n.of(context).briefingDeleteDialogContentText),
                       ).show(context);
                       if (shouldBeDeleted) {
                         final isDeleted =
