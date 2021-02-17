@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
@@ -46,7 +47,19 @@ class Repository {
   Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
 
   Future<Slide> addSlideForBriefing(int id, SlideType type, String name,
-      [String content]) {
+      [String content]) async {
+    if ((content == null) && (await StandardContent.existsFor(type))) {
+      final standardSlide = StandardContent.of(type);
+
+      return dataStore.createSlide(
+        id,
+        standardSlide.name,
+        type,
+        content: standardSlide.content,
+        data: standardSlide.data,
+      );
+    }
+
     switch (type) {
       case SlideType.Text:
         return dataStore.createSlide(

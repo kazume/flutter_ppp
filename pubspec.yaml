@@ -89,6 +89,7 @@ flutter:
     - assets/google_fonts/
     - assets/icons/checked.png
     - assets/icons/unchecked.png
+    - assets/standard_content/s.json
 
   fonts:
     - family: PppIcons
