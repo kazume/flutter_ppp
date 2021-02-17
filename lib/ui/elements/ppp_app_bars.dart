@@ -5,15 +5,13 @@ import 'package:ppp/ui/screens/cs_debug.dart';
 
 class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget title;
-  final Icon leadingIcon;
-  final VoidCallback leadingAction;
+  final bool showLeading;
   final List<Widget> actions;
 
   const PppAppBar({
     Key key,
     this.title,
-    this.leadingIcon = const Icon(Icons.close),
-    this.leadingAction,
+    this.showLeading = false,
     this.actions,
   }) : super(key: key);
 
@@ -22,22 +20,14 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final leading = Navigator.canPop(context)
-        ? Padding(
-            padding: const EdgeInsets.only(left: 8.0),
-            child: IconButton(
-              icon: leadingIcon,
-              onPressed: () {
-                if (leadingAction != null) {
-                  leadingAction();
-                }
-                Navigator.of(context).pop();
-              },
-            ),
-          )
-        : null;
     return AppBar(
-      leading: leading,
+      leading: showLeading ? Padding(
+        padding: const EdgeInsets.only(left: 8.0),
+        child: IconButton(
+          icon: Icon(Icons.close),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ) : null,
       centerTitle: false,
       title: title,
       elevation: 0.0,

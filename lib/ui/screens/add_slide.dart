@@ -24,7 +24,7 @@ class AddSlideScreen extends StatelessWidget {
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
         child: Scaffold(
-          appBar: PppAppBar(),
+          appBar: PppAppBar(showLeading: true),
           body: _buildCards(context),
         ),
       ),

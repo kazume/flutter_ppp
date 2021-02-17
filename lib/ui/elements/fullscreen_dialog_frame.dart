@@ -28,7 +28,9 @@ class FullscreenDialogFrame extends StatelessWidget {
               ColorPalette.fullscreenDialogScaffoldBackgroundColor,
         ),
         child: Scaffold(
-          appBar: PppAppBar(),
+          appBar: PppAppBar(
+            showLeading: true,
+          ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
