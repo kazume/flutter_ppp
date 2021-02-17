@@ -48,7 +48,7 @@ class DataFileImportBloc {
   List<Slide> _slides;
 
   Future<void> processIncoming(String url) async {
-    if ((_importStatus.value ?? DataFileImportStatus.done) ==
+    if ((_importStatus.value?.status ?? DataFileImportStatus.done) ==
         DataFileImportStatus.done) {
       _intentReceived.add(true);
     }

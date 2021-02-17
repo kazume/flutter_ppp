@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/data/management/data_file_import.dart';
@@ -29,10 +28,6 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
 
     _repository = Provider.of<Repository>(context, listen: false);
 
-    openUrlEvents
-        .receiveBroadcastStream()
-        .listen((event) => _dataFileImportBloc.processIncoming(event));
-
     _dataFileImportBloc.intentReceived.listen((trigger) {
       if (trigger) {
         final dialog = PppImportDialog(
@@ -44,6 +39,10 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
         dialog.show(context);
       }
     });
+
+    openUrlEvents
+        .receiveBroadcastStream()
+        .listen((event) => _dataFileImportBloc.processIncoming(event));
   }
 
   @override
