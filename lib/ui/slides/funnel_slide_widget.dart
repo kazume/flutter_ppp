@@ -166,7 +166,7 @@ class FunnelSlideWidget extends StatelessWidget {
                   height: barContainerHeight,
                   width: double.infinity,
                   child: Text(
-                    (funnelValue.estimate > 1.0 || funnelValue.estimate == 0.0)
+                    (index == 0)
                         ? funnelValue.estimate.round().toString()
                         : '${funnelValue.estimate.toString().toPercentage()}',
                     style: TextStyle(
@@ -185,8 +185,7 @@ class FunnelSlideWidget extends StatelessWidget {
     num result =
         slide.steps.fold<double>(1.0, (prev, cur) => prev * cur.estimate);
 
-    // TODO: me no like :P
-    String resultString = result < 1 ? '1' : result.round().toString();
+    String resultString = result.round().toString();
 
     return Column(
       children: [
@@ -270,7 +269,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
   }
 
   List<String> _createXLabelHints(BuildContext context) {
-    final list = List<String>();
+    final list = List.empty(growable: true);
     list.add(I18n.of(context).funnelSlideInitialXLabelHint);
     for (int i = 0; i < 20; i++) {
       list.add('${I18n.of(context).funnelSlideStepXLabelHint} ${i + 1}');
