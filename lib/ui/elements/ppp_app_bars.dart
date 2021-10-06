@@ -4,12 +4,12 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/cs_debug.dart';
 
 class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final Widget title;
+  final Widget? title;
   final bool showLeading;
-  final List<Widget> actions;
+  final List<Widget>? actions;
 
   const PppAppBar({
-    Key key,
+    Key? key,
     this.title,
     this.showLeading = false,
     this.actions,
@@ -57,13 +57,13 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 class PppBottomAppBar extends StatelessWidget {
   final Color bottomBarColor;
-  final IconButton leftIconButton;
-  final IconButton rightIconButton;
+  final IconButton? leftIconButton;
+  final IconButton? rightIconButton;
 
   PppBottomAppBar.colored({
     this.leftIconButton,
     this.rightIconButton,
-    Color color,
+    Color? color,
   }) : this.bottomBarColor =
             color != null ? color : ColorPalette.secondaryBottomBarColor;
 

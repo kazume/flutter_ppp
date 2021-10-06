@@ -7,12 +7,12 @@ import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:rxdart/rxdart.dart';
 
 class BottomBarFrame extends StatefulWidget {
-  final Widget content;
-  final VoidCallback fabAction;
-  final Icon fabIcon;
-  final Color fabBackgroundColor;
-  final PppAppBar appBar;
-  final PppBottomAppBar bottomAppBar;
+  final Widget? content;
+  final VoidCallback? fabAction;
+  final Icon? fabIcon;
+  final Color? fabBackgroundColor;
+  final PppAppBar? appBar;
+  final PppBottomAppBar? bottomAppBar;
   final Color _scaffoldBackgroundColor;
 
   BottomBarFrame.briefing({
@@ -26,7 +26,7 @@ class BottomBarFrame extends StatefulWidget {
             ColorPalette.secondaryScaffoldBackgroundColor;
 
   BottomBarFrame.home({
-    @required this.content,
+    required this.content,
     this.fabAction,
     this.fabIcon,
     this.fabBackgroundColor,
@@ -66,11 +66,11 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
                         final scrollDelta = scrollNotification.scrollDelta;
                         if (scrollNotification.metrics.axis ==
                             Axis.horizontal) {
-                          if (scrollDelta.abs() > 10) {
+                          if (scrollDelta!.abs() > 10) {
                             _bloc.setFabVisible(true);
                           }
                         } else {
-                          if (scrollDelta.abs() > 1 &&
+                          if (scrollDelta!.abs() > 1 &&
                               !scrollNotification.metrics.outOfRange) {
                             _bloc.setFabVisible(scrollDelta.isNegative);
                           }
@@ -78,7 +78,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
                       }
                       return true;
                     },
-                    child: widget.content,
+                    child: widget.content!,
                   ),
                   floatingActionButton:
                       snapshot.data == true ? _buildFab() : null,
@@ -100,7 +100,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
     super.dispose();
   }
 
-  Widget _buildFab() {
+  Widget? _buildFab() {
     if (widget.fabIcon == null) return null;
     return FloatingActionButton(
       child: widget.fabIcon,

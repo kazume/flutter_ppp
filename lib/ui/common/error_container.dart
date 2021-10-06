@@ -12,7 +12,7 @@ class ErrorContainer extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             border: Border.all(
-              color: Colors.red[900],
+              color: Colors.red[900]!,
               width: 3.0,
             ),
           ),

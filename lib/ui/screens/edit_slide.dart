@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 class EditSlideScreen extends StatelessWidget {
   final Slide slide;
 
-  EditSlideScreen({@required this.slide});
+  EditSlideScreen({required this.slide});
 
   @override
   Widget build(BuildContext context) {

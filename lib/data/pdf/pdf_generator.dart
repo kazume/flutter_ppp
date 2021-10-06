@@ -67,9 +67,9 @@ class PdfGenerator {
 
   final __notesAndCommentsWidth = 245.0;
 
-  final PdfPen ___debugBoxPen = null; //PdfPens.brown;
+  final PdfPen? ___debugBoxPen = null; //PdfPens.brown;
 
-  PdfTemplate _overflow;
+  PdfTemplate? _overflow;
   void _setupOverflowIcon() {
     _overflow = PdfTemplate(18, 18);
 
@@ -78,8 +78,8 @@ class PdfGenerator {
     //   bounds: Rect.fromLTWH(0, 0, 18, 18),
     // );
 
-    _overflow.graphics.rotateTransform(180);
-    _overflow.graphics.drawString(
+    _overflow!.graphics!.rotateTransform(180);
+    _overflow!.graphics!.drawString(
       String.fromCharCode(PppIcons.ui_undo.codePoint),
       _icons16,
       // brush: PdfSolidBrush(Color(0xff8A8A8A).toPdfColor()),
@@ -89,12 +89,16 @@ class PdfGenerator {
   }
 
   Future<void> printBriefing({
-    int id,
-    Repository repository,
-    List<GlobalKey> renderKeys,
+    required int id,
+    required Repository repository,
+    List<GlobalKey>? renderKeys,
     double pixelRatio = 2.0,
   }) async {
-    final briefing = await repository.getBriefing(id);
+    final briefing = await (repository.getBriefing(id));
+    if (briefing == null) {
+      return null;
+    }
+
     final briefingName = '${briefing.name.toUpperCase()}';
     final slides = await repository.getAllSlidesForBriefing(id);
 
@@ -105,7 +109,7 @@ class PdfGenerator {
       final slide = slides[i];
       final slideName = slide.name.toUpperCase();
       String lastEdit =
-          'LAST EDIT ${slide.lastEdit.day.toString().padLeft(2, '0')}.${slide.lastEdit.month.toString().padLeft(2, '0')}.${slide.lastEdit.year}';
+          'LAST EDIT ${slide.lastEdit!.day.toString().padLeft(2, '0')}.${slide.lastEdit!.month.toString().padLeft(2, '0')}.${slide.lastEdit!.year}';
 
       PdfPage page = _newSlide(briefingName, slideName, lastEdit);
 
@@ -120,12 +124,13 @@ class PdfGenerator {
         SlideType.Donut,
         SlideType.Funnel,
       ]).contains(slide.type)) {
-        RenderRepaintBoundary boundary =
-            renderKeys[i].currentContext?.findRenderObject();
+        RenderRepaintBoundary boundary = renderKeys![i]
+            .currentContext
+            ?.findRenderObject() as RenderRepaintBoundary;
 
         dart_ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
         final imageBytes =
-            (await image.toByteData(format: dart_ui.ImageByteFormat.png))
+            (await image.toByteData(format: dart_ui.ImageByteFormat.png))!
                 .buffer
                 .asUint8List();
         final pdfBitmap = PdfBitmap(imageBytes);
@@ -188,9 +193,9 @@ class PdfGenerator {
   }
 
   int _pageHeaderSlidePageCounter;
-  String _pageHeaderBriefingName;
-  String _pageHeaderSlideName;
-  String _pageHeaderLastEdit;
+  late String _pageHeaderBriefingName;
+  late String _pageHeaderSlideName;
+  late String _pageHeaderLastEdit;
 
   PdfPage _newSlide(String briefingName, String slideName, String lastEdit) {
     _pageHeaderBriefingName = briefingName;
@@ -243,20 +248,22 @@ class PdfGenerator {
 
     if (___debugBoxPen != null) {
       page.graphics.drawLine(
-          ___debugBoxPen,
+          ___debugBoxPen!,
           Offset(0, page.size.height - __bottom),
           Offset(page.size.width, page.size.height - __bottom));
     }
   }
 
   Future<void> _fillContent(
-      {Slide slide, PdfPage page, PdfPage Function() addPage}) async {
-    PdfPage currentPage;
+      {required Slide slide,
+      PdfPage? page,
+      PdfPage Function()? addPage}) async {
+    PdfPage? currentPage;
 
     if (slide.type == SlideType.Text) {
-      String text = slide.content;
+      String? text = slide.content;
 
-      final spacing = 18.0 - _robotoRegular10.height;
+      final spacing = 18.0 - _robotoRegular10!.height;
 
       final pdfStringFormat = PdfStringFormat(
         lineSpacing: spacing,
@@ -269,10 +276,10 @@ class PdfGenerator {
       );
 
       final textColHeight =
-          page.size.height - (__top + __topContent + __bottom);
+          page!.size.height - (__top + __topContent + __bottom);
 
       while (text != null && text.isNotEmpty) {
-        currentPage = (currentPage == null) ? page : addPage();
+        currentPage = (currentPage == null) ? page : addPage!();
 
         PdfTextElement textElement = PdfTextElement(
           text: text,
@@ -305,10 +312,10 @@ class PdfGenerator {
         }
       }
     } else {
-      if (slide.content != null && slide.content.isNotEmpty) {
+      if (slide.content != null && slide.content!.isNotEmpty) {
         final notesCommentsHeadHeight = 42.0;
         final notesCommentsLeft =
-            page.size.width - __right - __notesAndCommentsWidth;
+            page!.size.width - __right - __notesAndCommentsWidth;
         // print Notes And Comments...
         page.graphics.drawString(
           'NOTES & COMMENTS',
@@ -322,8 +329,8 @@ class PdfGenerator {
         );
 
         page.graphics.drawString(
-          slide.content,
-          _robotoRegular10,
+          slide.content!,
+          _robotoRegular10!,
           bounds: Rect.fromLTWH(
             notesCommentsLeft,
             __top + __topContent + notesCommentsHeadHeight,
@@ -350,7 +357,7 @@ class PdfGenerator {
       bool drawVerticalLine = true;
       bool drawHorizontalSeparator = false;
       double columnHeight =
-          page.size.height - (__top + __topContent + __symbolsSize + __bottom);
+          page!.size.height - (__top + __topContent + __symbolsSize + __bottom);
       bool justifyColumns = false;
       double cellVerticalPadding = __cellTopBottomPad;
       double minHeight = __cellMinHeight;
@@ -392,22 +399,22 @@ class PdfGenerator {
 
       List<PdfTemplate> cells =
           _getCellsFrom(slide, columnWidth, minHeight, cellVerticalPadding);
-      if ((cells?.length ?? 0) == 0) return;
+      if (cells.isEmpty) return;
 
       int currentColumn = 0;
-      PdfPage currentPage;
+      PdfPage? currentPage;
 
       while (cells.isNotEmpty) {
         if (currentColumn == 0) {
-          currentPage = (currentPage == null) ? page : addPage();
+          currentPage = (currentPage == null) ? page : addPage!();
         }
         int index = 0;
         double usedHeight = 0.0;
-        PdfTemplate header =
+        PdfTemplate? header =
             (hasAHeader) ? _getHeaderFor(slide, columnWidth) : null;
 
         if (hasAHeader) {
-          usedHeight += header.size.height;
+          usedHeight += header!.size.height;
         }
 
         while (index < cells.length &&
@@ -428,7 +435,7 @@ class PdfGenerator {
           final curVertLineIndent =
               verticalLineIndent + currentColumn * (columnWidth + columnSpacer);
           if (drawVerticalLine) {
-            currentPage.graphics.drawLine(
+            currentPage!.graphics.drawLine(
               __verticalLinePen,
               Offset(
                 curVertLineIndent,
@@ -444,8 +451,8 @@ class PdfGenerator {
           }
 
           if (hasAHeader) {
-            currentPage.graphics.drawPdfTemplate(
-                header,
+            currentPage!.graphics.drawPdfTemplate(
+                header!,
                 Offset(__left + currentColumn * (columnWidth + columnSpacer),
                     offset));
             offset += header.size.height;
@@ -453,7 +460,7 @@ class PdfGenerator {
 
           PdfTemplate curTemplate = cells.removeAt(0);
 
-          currentPage.graphics.drawPdfTemplate(
+          currentPage!.graphics.drawPdfTemplate(
               curTemplate,
               Offset(__left + currentColumn * (columnWidth + columnSpacer),
                   offset));
@@ -487,7 +494,7 @@ class PdfGenerator {
 
           if (cells.isNotEmpty && _overflow != null) {
             currentPage.graphics.drawPdfTemplate(
-              _overflow,
+              _overflow!,
               Offset(curVertLineIndent, offset),
             );
           }
@@ -498,26 +505,26 @@ class PdfGenerator {
     }
   }
 
-  PdfTemplate _getHeaderFor(Slide slide, double maxWidth) {
+  PdfTemplate? _getHeaderFor(Slide slide, double maxWidth) {
     if (slide.type == SlideType.MinimumViableProduct) {
       final height = 36.0;
       final lineTop = 28.0;
       final secondColLeft = __mvpColumnWidth + __mvpSpacer;
 
       PdfTemplate header = PdfTemplate(maxWidth, height);
-      header.graphics.drawString(
+      header.graphics!.drawString(
         'MUST-HAVE',
         _oswaldMedium13,
         bounds: Rect.fromLTWH(0, 0, secondColLeft, height),
       );
-      header.graphics.drawString(
+      header.graphics!.drawString(
         'NICE-TO-HAVE',
         _oswaldMedium13,
         bounds:
             Rect.fromLTWH(secondColLeft, 0, maxWidth - secondColLeft, height),
       );
 
-      header.graphics.drawLine(
+      header.graphics!.drawLine(
         __verticalLinePen,
         Offset(0, lineTop),
         Offset(maxWidth, lineTop),
@@ -538,7 +545,7 @@ class PdfGenerator {
           PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle);
 
       final musts = (slide as MinimumViableProductSlide).mustHaves.iterator;
-      final nices = (slide as MinimumViableProductSlide).niceToHaves.iterator;
+      final nices = slide.niceToHaves.iterator;
 
       bool haveMust = musts.moveNext();
       bool haveNice = nices.moveNext();
@@ -548,10 +555,10 @@ class PdfGenerator {
         final nice = nices.current;
 
         final mustHeight = (must != null)
-            ? _textHeight(must, _robotoRegular10, __mvpColumnWidth)
+            ? _textHeight(must, _robotoRegular10!, __mvpColumnWidth)
             : 0.0;
         final niceHeight = (nice != null)
-            ? _textHeight(nice, _robotoRegular10, __mvpColumnWidth)
+            ? _textHeight(nice, _robotoRegular10!, __mvpColumnWidth)
             : 0.0;
 
         final height =
@@ -561,18 +568,18 @@ class PdfGenerator {
         cells.add(cell);
 
         if (must != null) {
-          cell.graphics.drawString(
+          cell.graphics!.drawString(
             must,
-            _robotoRegular10,
+            _robotoRegular10!,
             bounds: Rect.fromLTWH(0, 0, __mvpColumnWidth, height),
             brush: brush,
             format: stringCenterVertical,
           );
         }
         if (nice != null) {
-          cell.graphics.drawString(
+          cell.graphics!.drawString(
             nice,
-            _robotoRegular10,
+            _robotoRegular10!,
             bounds: Rect.fromLTWH(
                 __mvpColumnWidth + __mvpSpacer, 0, __mvpColumnWidth, height),
             brush: brush,
@@ -597,23 +604,23 @@ class PdfGenerator {
 
         final contentWidth = maxWidth - 2 * __symbolsSize;
         final contentHeight =
-            _textHeight(checklistItem.name, _icons16, contentWidth);
+            _textHeight(checklistItem.name!, _icons16, contentWidth);
         final height =
             math.max(contentHeight + 2 * cellVerticalPadding, minHeight);
 
         final cell = PdfTemplate(maxWidth, height);
         cells.add(cell);
 
-        cell.graphics.drawString(
+        cell.graphics!.drawString(
           String.fromCharCode(iconCodePoint),
           _icons16,
           bounds: Rect.fromLTWH(0.0, 0.0, 20.0, height),
           brush: brush,
           format: PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle),
         );
-        cell.graphics.drawString(
-          checklistItem.name,
-          _robotoRegular10,
+        cell.graphics!.drawString(
+          checklistItem.name!,
+          _robotoRegular10!,
           bounds: Rect.fromLTWH(30.0, 0.0, contentWidth, height),
           brush: brush,
           format: PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle),
@@ -626,9 +633,9 @@ class PdfGenerator {
 
       (slide as PersonasSlide).personas.forEach((persona) {
         final nameHeight =
-            _textHeight(persona.name, _oswaldMedium13, textWidth);
+            _textHeight(persona.name!, _oswaldMedium13, textWidth);
         final storyHeight =
-            _textHeight(persona.story, _robotoRegular9, textWidth);
+            _textHeight(persona.story!, _robotoRegular9, textWidth);
 
         final nameStorySpace = 5.0; // as per spec
         final bottomMargin = 11.0; //7.0; // as per spec
@@ -640,15 +647,15 @@ class PdfGenerator {
         final cell = PdfTemplate(maxWidth, height);
         cells.add(cell);
 
-        cell.graphics.drawEllipse(
+        cell.graphics!.drawEllipse(
           Rect.fromCircle(
               center: Offset(__personaAvatarSize / 2, __personaAvatarSize / 2),
               radius: __personaAvatarSize / 2),
           brush: __personaAvatarBackgroundBrush,
         );
 
-        cell.graphics.drawString(
-          String.fromCharCode(persona.avatarCodePoint),
+        cell.graphics!.drawString(
+          String.fromCharCode(persona.avatarCodePoint!),
           _icons36,
           bounds: Rect.fromLTWH(0, 0, __personaAvatarSize, __personaAvatarSize),
           format: PdfStringFormat(
@@ -657,21 +664,21 @@ class PdfGenerator {
           ),
         );
 
-        cell.graphics.drawString(
-          persona.name,
+        cell.graphics!.drawString(
+          persona.name!,
           _oswaldMedium13,
           bounds:
               Rect.fromLTWH(__personaTextLeft, 0, textWidth, double.infinity),
         );
 
-        cell.graphics.drawString(
-          persona.story,
+        cell.graphics!.drawString(
+          persona.story!,
           _robotoRegular9,
           bounds: Rect.fromLTWH(__personaTextLeft, nameHeight + nameStorySpace,
               textWidth, double.infinity),
         );
 
-        cell.graphics.drawLine(
+        cell.graphics!.drawLine(
           __verticalLinePen,
           Offset(0, height - (__verticalLinePen.width / 2)),
           Offset(maxWidth, height - (__verticalLinePen.width / 2)),
@@ -686,19 +693,19 @@ class PdfGenerator {
       bool alternateRow = false;
 
       final tableRows = (slide.type == SlideType.Timeline)
-          ? (slide as TimelineSlide).tableRows
-          : (slide as TableSlide).tableRows;
+          ? (slide as TimelineSlide).tableRows!
+          : (slide as TableSlide).tableRows!;
 
       tableRows.forEach((tableRow) {
         PdfBrush brush = alternateRow ? __alternateRowBrush : __rowBrush;
 
-        final header = tableRow.header?.trim();
-        final content = tableRow.content?.trim();
+        final String header = tableRow.header.trim();
+        final String content = tableRow.content?.trim() ?? '';
 
         final headerHeight =
             _textHeight(header, _robotoBold12, __cellHeaderWidth);
         final contentHeight =
-            _textHeight(content, _robotoRegular10, cellContentWidth);
+            _textHeight(content, _robotoRegular10!, cellContentWidth);
 
         final cellHeight = math.max(
             math.max(headerHeight, contentHeight) + cellVerticalPadding * 2,
@@ -716,13 +723,13 @@ class PdfGenerator {
             Rect.fromLTWH(contentLeft, 0.0, cellContentWidth, cellHeight);
 
         if (___debugBoxPen != null) {
-          cell.graphics
+          cell.graphics!
               .drawRectangle(pen: ___debugBoxPen, bounds: headerBounds);
-          cell.graphics
+          cell.graphics!
               .drawRectangle(pen: ___debugBoxPen, bounds: contentBounds);
         }
 
-        cell.graphics.drawString(
+        cell.graphics!.drawString(
           header,
           _robotoBold12,
           format: PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle),
@@ -731,7 +738,7 @@ class PdfGenerator {
         );
 
         if (slide.type == SlideType.Timeline) {
-          cell.graphics.drawEllipse(
+          cell.graphics!.drawEllipse(
             Rect.fromCircle(
                 center: Offset(__cellHeaderWidth + 4.0, cellHeight / 2),
                 radius: 4.0),
@@ -739,9 +746,9 @@ class PdfGenerator {
           );
         }
 
-        cell.graphics.drawString(
+        cell.graphics!.drawString(
           content,
-          _robotoRegular10,
+          _robotoRegular10!,
           format: PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle),
           bounds: contentBounds,
           brush: brush,
@@ -758,14 +765,16 @@ class PdfGenerator {
 
   final PdfDocument document;
 
-  PdfGenerator() : document = PdfDocument() {
+  PdfGenerator()
+      : document = PdfDocument(),
+        _pageHeaderSlidePageCounter = 0 {
     document.pageSettings.size = PdfPageSize.a4;
     document.pageSettings.margins.all = 0.0;
     document.pageSettings.orientation = PdfPageOrientation.landscape;
   }
 
   generateTestPage() {
-    double _fromCm(double cm) => (cm == null) ? null : cm * (85.0) / 3.0;
+    double? _fromCm(double cm) => (cm == null) ? null : cm * (85.0) / 3.0;
 
     document.pageSettings.margins.all = 0;
     final page = document.pages.add();
@@ -784,7 +793,7 @@ class PdfGenerator {
     graphics.drawString(
       'Top Left',
       defaultFont,
-      bounds: Rect.fromLTWH(_fromCm(1), _fromCm(1), 100, 50),
+      bounds: Rect.fromLTWH(_fromCm(1)!, _fromCm(1)!, 100, 50),
     );
     graphics.drawString(
       'Bottom Right',
@@ -796,8 +805,8 @@ class PdfGenerator {
     final linePen = PdfPen(PdfColor(0, 0, 0), width: 1.0);
 
     for (int i = 0; i < 7; i++) {
-      final offsetLineStart = Offset(_fromCm(0.1 * i), _fromCm(3.0 * i));
-      final offsetLineEnd = Offset(_fromCm(0.1 * i), _fromCm(3.0 * (i + 1)));
+      final offsetLineStart = Offset(_fromCm(0.1 * i)!, _fromCm(3.0 * i)!);
+      final offsetLineEnd = Offset(_fromCm(0.1 * i)!, _fromCm(3.0 * (i + 1))!);
 
       graphics.drawLine(linePen, offsetLineStart, offsetLineEnd);
     }
@@ -814,7 +823,7 @@ class PdfGenerator {
   Map<String, Uint8List> _fontByteCache = {};
 
   Future<Map<double, PdfTrueTypeFont>> _loadFont(String fontName,
-      [String directory]) async {
+      [String? directory]) async {
     final fontsDirectory = directory ?? 'google_fonts';
     final byteData =
         await rootBundle.load('assets/$fontsDirectory/$fontName.ttf');
@@ -826,26 +835,26 @@ class PdfGenerator {
   Map<String, Map<double, PdfTrueTypeFont>> _fontCache = {};
 
   PdfTrueTypeFont _initFontWithSize(String name, double size) {
-    final font = PdfTrueTypeFont(_fontByteCache[name], size);
-    _fontCache[name][size] = font;
+    final font = PdfTrueTypeFont(_fontByteCache[name]!, size);
+    _fontCache[name]![size] = font;
     return font;
   }
 
   Future<PdfTrueTypeFont> _getFont(String name, double size,
-      {String directory}) async {
+      {String? directory}) async {
     final font = _fontCache[name] ?? await _loadFont(name, directory);
     return font[size] ?? _initFontWithSize(name, size);
   }
 
-  PdfFont _robotoRegular9;
-  PdfFont _robotoRegular10;
-  PdfFont _robotoBold12;
-  PdfFont _oswaldLight11;
-  PdfFont _oswaldLight20;
-  PdfFont _oswaldMedium13;
-  PdfFont _oswaldMedium21;
-  PdfFont _icons16;
-  PdfFont _icons36;
+  late PdfFont _robotoRegular9;
+  PdfFont? _robotoRegular10;
+  late PdfFont _robotoBold12;
+  late PdfFont _oswaldLight11;
+  late PdfFont _oswaldLight20;
+  late PdfFont _oswaldMedium13;
+  late PdfFont _oswaldMedium21;
+  late PdfFont _icons16;
+  late PdfFont _icons36;
 
   Future<void> _setupFonts() async {
     _robotoRegular9 = await _getFont('Roboto-Regular', 9);

@@ -21,7 +21,7 @@ class Briefings extends Table {
 
 class BriefingWithStats {
   final Briefing briefing;
-  final DateTime lastEdit;
+  final DateTime? lastEdit;
   final int slidesCount;
 
   BriefingWithStats(this.briefing, this.lastEdit, this.slidesCount);

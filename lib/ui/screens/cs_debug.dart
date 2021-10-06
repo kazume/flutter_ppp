@@ -241,7 +241,7 @@ class CsDebugScreen extends StatelessWidget {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
                         final slide = await repository.addSlideForBriefing(
-                            briefings.first.id,
+                            briefings.first!.id,
                             SlideType.Checklist,
                             'Che(e)cky List',
                             null);
@@ -269,7 +269,7 @@ class CsDebugScreen extends StatelessWidget {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
                         final slide = await repository.addSlideForBriefing(
-                            briefings.first.id,
+                            briefings.first!.id,
                             SlideType.Personas,
                             'who is who',
                             null);
@@ -322,7 +322,7 @@ class CsDebugScreen extends StatelessWidget {
                     onPressed: () async {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
-                        final briefing = briefings.first;
+                        final briefing = briefings.first!;
                         final s = await repository.addSlideForBriefing(
                             briefing.id, SlideType.Timeline, 'A Time Line');
                         if (s is TimelineSlide) {
@@ -348,7 +348,7 @@ class CsDebugScreen extends StatelessWidget {
                     onPressed: () async {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
-                        final briefing = briefings.first;
+                        final briefing = briefings.first!;
                         final s = await repository.addSlideForBriefing(
                             briefing.id,
                             SlideType.MinimumViableProduct,
@@ -372,7 +372,7 @@ class CsDebugScreen extends StatelessWidget {
                     onPressed: () async {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
-                        final briefing = briefings.first;
+                        final briefing = briefings.first!;
                         final s = await repository.addSlideForBriefing(
                             briefing.id,
                             SlideType.SwotAnalysis,
@@ -481,11 +481,11 @@ class CsDebugScreen extends StatelessWidget {
 // //    print('dbUpload resulst = $dbUploadResult');
 //   }
 
-  Future<File> _generateFile(Repository repository) async {
+  Future<File?> _generateFile(Repository repository) async {
     final allBriefings = await repository.allBriefings();
     if (allBriefings.isNotEmpty) {
       final allSlides =
-          await repository.getAllSlidesForBriefing(allBriefings.first.id);
+          await repository.getAllSlidesForBriefing(allBriefings.first!.id);
 
       final json = jsonEncode(allSlides);
 
@@ -494,8 +494,8 @@ class CsDebugScreen extends StatelessWidget {
       print(json);
 //      }
 
-      final briefingId = allBriefings.first.id;
-      final briefingName = allBriefings.first.name;
+      final briefingId = allBriefings.first!.id;
+      final briefingName = allBriefings.first!.name;
 
       final documentsDir = await getApplicationDocumentsDirectory();
       final briefingDir = Directory('${documentsDir.path}/$briefingId');
@@ -886,13 +886,13 @@ class CsDebugScreen2 extends StatefulWidget {
 class SfChartData {
   final String x;
   final double y;
-  final Color color;
+  final Color? color;
 
   SfChartData(this.x, this.y, [this.color]);
 }
 
 class _CsDebugScreen2State extends State<CsDebugScreen2> {
-  File _image;
+  File? _image;
 
 //  Directory _thisTempDirectory;
   final imagePicker = ImagePicker();
@@ -983,7 +983,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
               if (!snapshot.hasData)
                 return Center(child: Text('to be implemented'));
               //print('there is some data.');
-              final imageFiles = snapshot.data
+              final imageFiles = snapshot.data!
                   .where((element) => element.path.endsWith('png'))
                   .toList();
               //print('should be ${imageFiles.length} files');
@@ -994,7 +994,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
 //                  runSpacing: 20.0,
                   children: imageFiles
                       .map((e) => Image.file(
-                            e,
+                            e as File,
                             height: 100.0,
                             width: 100.0,
                             //fit: BoxFit.cover,
@@ -1045,7 +1045,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       final picked = File(pickedFile.path);
 //      _thisTempDirectory = picked.parent;
 
-      final image = img.decodeImage(await picked.readAsBytes());
+      final image = img.decodeImage(await picked.readAsBytes())!;
       print('image is of size ${image.width} x ${image.height}');
 
       final resizedImage = (image.width > image.height)
@@ -1069,7 +1069,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
       final slide = await repo.getSlideWithId(12);
       if (slide is ImagesSlide) {
         print('we got an images slide');
-        final fileName = _image.path;
+        final fileName = _image!.path;
         final random =
             fileName.substring(fileName.length - 8, fileName.length - 4);
         slide.addImage(

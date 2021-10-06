@@ -16,14 +16,14 @@ const columnTwoFlex = 5;
 class Timeline extends TableOrTimeline {
   final TimelineSlide slide;
 
-  Timeline({@required this.slide})
+  Timeline({required this.slide})
       : super(slide: slide, style: TableStyle.timeline);
 }
 
 class PppTable extends TableOrTimeline {
   final TableSlide slide;
 
-  PppTable({@required this.slide})
+  PppTable({required this.slide})
       : super(slide: slide, style: TableStyle.table);
 }
 
@@ -32,8 +32,8 @@ abstract class TableOrTimeline extends StatelessWidget {
   final TableStyle style;
 
   TableOrTimeline({
-    @required this.slide,
-    @required this.style,
+    required this.slide,
+    required this.style,
   });
 
   @override
@@ -46,7 +46,7 @@ abstract class TableOrTimeline extends StatelessWidget {
         children: [
           _buildSeparator(),
           ColumnBuilder(
-            itemCount: slide.tableRows.length,
+            itemCount: slide.tableRows!.length,
             itemBuilder: (context, index) {
               return Column(
                 children: [
@@ -61,7 +61,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                             right: 14.0,
                           ),
                           child: Text(
-                            slide.tableRows[index].header,
+                            slide.tableRows![index].header!,
                             style: GoogleFonts.roboto(
                               fontSize: robotoStandardFontSize,
                               fontWeight: FontWeight.w700,
@@ -90,7 +90,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                             left: 14.0,
                           ),
                           child: Text(
-                            slide.tableRows[index].content,
+                            slide.tableRows![index].content!,
                             style: GoogleFonts.roboto(
                               fontSize: robotoStandardFontSize,
                               color:
@@ -104,7 +104,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                     ],
                   ),
                   style == TableStyle.table &&
-                          index < slide.tableRows.length - 1
+                          index < slide.tableRows!.length - 1
                       ? Divider(
                           color: ColorPalette.dividerColor,
                           height: 1,

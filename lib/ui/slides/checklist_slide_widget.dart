@@ -55,12 +55,12 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).checklistSlideDefaultName.toUpperCase();
+    return I18n.of(context)!.checklistSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).checklistSlideEditHint.toLowerCase();
+    return I18n.of(context)!.checklistSlideEditHint.toLowerCase();
   }
 }
 
@@ -97,7 +97,7 @@ class ChecklistSlideWidget extends StatelessWidget {
                           bottom: 8.0,
                         ),
                         child: Text(
-                          item.name,
+                          item.name!,
                           style: style,
                         ),
                       ),
@@ -156,7 +156,7 @@ class ChecklistSlideEditWidget extends StatefulWidget {
 
 class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   var _items = List<LabeledBooleanList>();
-  Repository _repository;
+  late Repository _repository;
 
   @override
   void initState() {
@@ -283,7 +283,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
 class EditableChecklistTile extends StatefulWidget {
   final LabeledBooleanList item;
 
-  EditableChecklistTile(this.item, {Key key}) : super(key: key);
+  EditableChecklistTile(this.item, {Key? key}) : super(key: key);
 
   @override
   _EditableChecklistTileState createState() => _EditableChecklistTileState();
@@ -296,7 +296,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
   @override
   void initState() {
     super.initState();
-    _textController.text = widget.item.label;
+    _textController.text = widget.item.label!;
     _focusNode.selectAllOnFocus(_textController);
   }
 
@@ -326,7 +326,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context).checklistSlideHintText,
+            hintText: I18n.of(context)!.checklistSlideHintText,
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),

@@ -5,17 +5,17 @@ import 'package:ppp/data/model/slides/personas_slide.dart';
 /// The ChangeNotifier allows you to attach listeners and get notified when
 /// label or values are changed.
 abstract class LabeledValueList<T> with ChangeNotifier {
-  String _label;
+  String? _label;
   List<T> _values = List<T>();
 
-  LabeledValueList(String label, [List<T> values]) {
+  LabeledValueList(String? label, [List<T>? values]) {
     _label = label;
     _values = List.of(values ?? List.empty());
   }
 
-  String get label => _label;
+  String? get label => _label;
 
-  set label(String newLabel) {
+  set label(String? newLabel) {
     _label = newLabel;
     notifyListeners();
   }
@@ -53,8 +53,8 @@ abstract class LabeledValueList<T> with ChangeNotifier {
 
 class LabeledNumberList extends LabeledValueList<num> {
   LabeledNumberList({
-    String label = '',
-    List<num> numbers,
+    String? label = '',
+    List<num>? numbers,
   }) : super(label, numbers);
 
   LabeledStringList toLabeledStringList() {
@@ -65,36 +65,36 @@ class LabeledNumberList extends LabeledValueList<num> {
   }
 }
 
-class LabeledStringList extends LabeledValueList<String> {
+class LabeledStringList extends LabeledValueList<String?> {
   LabeledStringList({
-    String label = '',
-    List<String> strings,
+    String? label = '',
+    List<String?>? strings,
   }) : super(label, strings);
 
   LabeledNumberList toLabeledNumberList() {
     return LabeledNumberList(
       label: _label,
-      numbers: _values.map((string) => num.tryParse(string) ?? 0).toList(),
+      numbers: _values.map((string) => num.tryParse(string!) ?? 0).toList(),
     );
   }
 }
 
 class LabeledBooleanList extends LabeledValueList<bool> {
   LabeledBooleanList({
-    String label = '',
-    List<bool> booleans,
+    String? label = '',
+    List<bool>? booleans,
   }) : super(label, booleans);
 }
 
 class PersonaValueHolder with ChangeNotifier {
   final int id;
-  int _avatarCodePoint;
-  String _name;
-  String _story;
-  bool _isExpanded;
+  int? _avatarCodePoint;
+  String? _name;
+  String? _story;
+  bool? _isExpanded;
 
   PersonaValueHolder({
-    @required Persona persona,
+    required Persona persona,
     bool isExpanded = false,
   }) : id = persona.uniqueId {
     _avatarCodePoint = persona.avatarCodePoint;
@@ -103,30 +103,30 @@ class PersonaValueHolder with ChangeNotifier {
     _isExpanded = isExpanded;
   }
 
-  int get avatarCodePoint => _avatarCodePoint;
+  int? get avatarCodePoint => _avatarCodePoint;
 
-  String get name => _name;
+  String? get name => _name;
 
-  String get story => _story;
+  String? get story => _story;
 
-  bool get isExpanded => _isExpanded;
+  bool? get isExpanded => _isExpanded;
 
-  set avatarCodePoint(int codePoint) {
+  set avatarCodePoint(int? codePoint) {
     _avatarCodePoint = codePoint;
     notifyListeners();
   }
 
-  set name(String name) {
+  set name(String? name) {
     _name = name;
     notifyListeners();
   }
 
-  set story(String story) {
+  set story(String? story) {
     _story = story;
     notifyListeners();
   }
 
-  set isExpanded(bool isExpanded) {
+  set isExpanded(bool? isExpanded) {
     _isExpanded = isExpanded;
     notifyListeners();
   }

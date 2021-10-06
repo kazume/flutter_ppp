@@ -9,10 +9,10 @@ import 'package:ppp/ui/elements/ppp_app_bars.dart';
 class FullscreenDialogFrame extends StatelessWidget {
   final String title;
   final String subtitle;
-  final Widget content;
+  final Widget? content;
 
   FullscreenDialogFrame({
-    @required this.title,
+    required this.title,
     this.subtitle = '',
     this.content,
   });

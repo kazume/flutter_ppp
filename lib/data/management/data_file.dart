@@ -1,17 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/repository.dart';
 
 class DataFile {
-  static Future<File> generate({
-    @required Repository repository,
-    @required int briefingId,
+  static Future<File?> generate({
+    required Repository repository,
+    required int briefingId,
   }) async {
-    final briefing = await repository.getBriefing(briefingId);
+    final briefing = await (repository.getBriefing(briefingId));
+
+    if (briefing == null) {
+      return null;
+    }
+
     final allSlides = await repository.getAllSlidesForBriefing(briefingId);
     briefing.numberOfSlides = allSlides.length;
     final jsonBriefing = jsonEncode(briefing);

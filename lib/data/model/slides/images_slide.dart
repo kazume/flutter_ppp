@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
@@ -8,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:uuid/uuid.dart';
 
-Future<String> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
+Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
   final imagePicker = ImagePicker();
   final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
   if (pickedFile != null) {
@@ -26,7 +25,7 @@ Future<String> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
     //start = Timeline.now;
 
     final picked = File(pickedFile.path);
-    final image = img.decodeImage(await picked.readAsBytes());
+    final image = img.decodeImage(await picked.readAsBytes())!;
     //print('file read  ${Timeline.now - start} ms');
     //start = Timeline.now;
 
@@ -62,10 +61,10 @@ class ImagesSlide extends Slide {
   final Directory documentsDirectory;
 
   ImagesSlide(
-      {@required int id,
-      @required int briefingId,
-      @required String name,
-      @required this.documentsDirectory})
+      {required int id,
+      required int briefingId,
+      required String name,
+      required this.documentsDirectory})
       : super(
             id: id, briefingId: briefingId, type: SlideType.Images, name: name);
 
@@ -73,7 +72,7 @@ class ImagesSlide extends Slide {
     if (!(data?.hasTable == true)) {
       return [];
     }
-    return data.tableRows
+    return data!.tableRows!
         .map((row) => ImageWithDescription(
             (row.content != null) ? File(_fullFilePath(row.content)) : null,
             row.header))
@@ -81,19 +80,19 @@ class ImagesSlide extends Slide {
   }
 
   ImageWithDescription addImage(
-      {@required String image, @required String description}) {
-    data.addTableRow(description, image);
+      {required String? image, required String description}) {
+    data!.addTableRow(description, image);
     return ImageWithDescription(
         (image != null) ? File(_fullFilePath(image)) : null, description);
   }
 
-  void moveImage({@required int from, @required int to}) {
-    data.moveTableRow(from: from, to: to);
+  void moveImage({required int from, required int to}) {
+    data!.moveTableRow(from: from, to: to);
   }
 
   void removeImageAt(int index) {
-    final file = File(_fullFilePath(data.tableRows[index].content));
-    data.deleteTableRow(index);
+    final file = File(_fullFilePath(data!.tableRows![index].content));
+    data!.deleteTableRow(index);
     file.delete().then(
           (value) => print('File $file deleted.'),
           onError: (err) => print('couldn\'t delete $file, because $err'),
@@ -101,11 +100,11 @@ class ImagesSlide extends Slide {
   }
 
   void setDescriptionAt(int position, String description) {
-    data.tableRows[position].header = description;
+    data!.tableRows![position].header = description;
   }
 
-  void setImageAt(int position, String image) {
-    final oldFilename = data.tableRows[position].content;
+  void setImageAt(int position, String? image) {
+    final oldFilename = data!.tableRows![position].content;
     if (oldFilename != null) {
       final oldFile = File(_fullFilePath(oldFilename));
       oldFile.delete().then(
@@ -113,16 +112,16 @@ class ImagesSlide extends Slide {
             onError: (err) => print('couldn\'t delete $oldFile, because $err'),
           );
     }
-    data.tableRows[position].content = image;
+    data!.tableRows![position].content = image;
   }
 
-  _fullFilePath(String filename) =>
-      p.join(documentsDirectory.path, briefingId.toString(), filename);
+  _fullFilePath(String? filename) =>
+      p.join(documentsDirectory!.path, briefingId.toString(), filename);
 }
 
 class ImageWithDescription {
-  final File imageFile;
-  final String description;
+  final File? imageFile;
+  final String? description;
 
   ImageWithDescription(this.imageFile, this.description);
 

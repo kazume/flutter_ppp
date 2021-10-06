@@ -3,9 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
 
 class PppSnackBar extends SnackBar {
-  final String text;
-  final String buttonText;
-  final VoidCallback onTap;
+  final String? text;
+  final String? buttonText;
+  final VoidCallback? onTap;
 
   PppSnackBar({
     this.text,

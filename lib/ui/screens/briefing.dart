@@ -23,9 +23,9 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
 class BriefingScreen extends StatefulWidget {
-  final int briefingId;
+  final int? briefingId;
 
-  BriefingScreen({Key key, this.briefingId}) : super(key: key);
+  BriefingScreen({Key? key, this.briefingId}) : super(key: key);
 
   @override
   _BriefingScreenState createState() => _BriefingScreenState();
@@ -33,8 +33,8 @@ class BriefingScreen extends StatefulWidget {
 
 class _BriefingScreenState extends State<BriefingScreen> {
   final _pageController = PageController();
-  Repository _repository;
-  BriefingScreenBloc _briefingBloc;
+  late Repository _repository;
+  late BriefingScreenBloc _briefingBloc;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +133,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
         _briefingBloc.numberOfSlides = newNumberOfSlides;
       } else {
         final lastPageIndex = _briefingBloc.lastPageIndex.value;
-        if (newNumberOfSlides > _briefingBloc.numberOfSlides) {
+        if (newNumberOfSlides > _briefingBloc.numberOfSlides!) {
           // slide added - go to last page
           if (_pageController.hasClients) {
             _pageController.jumpToPage(lastPageIndex);
@@ -162,7 +162,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
   void initState() {
     super.initState();
     _pageController.addListener(
-      () => _briefingBloc.setCurrentPageIndex(_pageController.page.round()),
+      () => _briefingBloc.setCurrentPageIndex(_pageController.page!.round()),
     );
   }
 
@@ -175,12 +175,12 @@ class _BriefingScreenState extends State<BriefingScreen> {
           child: StreamBuilder<List<Slide>>(
             stream: _briefingBloc.slides,
             builder: (context, snapshot) {
-              if (!snapshot.hasData || snapshot.data.isEmpty) {
+              if (!snapshot.hasData || snapshot.data!.isEmpty) {
                 return _buildNoSlidesContent();
               }
               return PageView(
                 controller: _pageController,
-                children: snapshot.data
+                children: snapshot.data!
                     .map((slide) =>
                         SlideWidgetFactory.getWidgetFor(slide: slide))
                     .toList(),
@@ -194,9 +194,9 @@ class _BriefingScreenState extends State<BriefingScreen> {
 
   Widget _buildHeader() {
     String subtitle =
-        I18n.of(context).slideWordNoSlides?.toUpperCase() ?? 'NO SLIDES';
-    return StreamBuilder<String>(
-      stream: _briefingBloc.briefing.map((briefing) => briefing.name),
+        I18n.of(context)!.slideWordNoSlides?.toUpperCase() ?? 'NO SLIDES';
+    return StreamBuilder<String?>(
+      stream: _briefingBloc.briefing.map((briefing) => briefing!.name),
       builder: (context, briefingSnapshot) {
         return StreamBuilder<int>(
           stream: _briefingBloc.slides.map((list) => list.length),
@@ -208,7 +208,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
                 final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                 if (numberOfSlides > 0) {
                   subtitle =
-                      '${I18n.of(context).slideWordSingular.toUpperCase()} $slideNumber/$numberOfSlides';
+                      '${I18n.of(context)!.slideWordSingular.toUpperCase()} $slideNumber/$numberOfSlides';
                 }
                 return SlideScreenHeader(
                   briefingName: briefingSnapshot.data?.toUpperCase() ?? '',
@@ -230,7 +230,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            I18n.of(context).addFirstSlideTitle.toUpperCase(),
+            I18n.of(context)!.addFirstSlideTitle.toUpperCase(),
             style: GoogleFonts.oswald(
               fontSize: 22.0,
               fontWeight: FontWeight.w300,
@@ -238,7 +238,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           ),
           VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
           Text(
-            I18n.of(context).addFirstSlideContent,
+            I18n.of(context)!.addFirstSlideContent,
             style: GoogleFonts.roboto(
               fontSize: robotoStandardFontSize,
             ),
@@ -251,18 +251,18 @@ class _BriefingScreenState extends State<BriefingScreen> {
 
 class BriefingScreenBloc {
   final Repository repository;
-  final _briefing = BehaviorSubject<Briefing>();
+  final _briefing = BehaviorSubject<Briefing?>();
   final _slides = BehaviorSubject<List<Slide>>();
   final _currentPageIndex = BehaviorSubject.seeded(0);
   final _lastPageIndex = BehaviorSubject.seeded(0);
-  StreamSubscription _briefingWatcher;
-  StreamSubscription _slidesWatcher;
+  late StreamSubscription _briefingWatcher;
+  late StreamSubscription _slidesWatcher;
 
   // track number of slides to detect whether a slide got added or not
   // when the BLoC's slide number changes
-  int numberOfSlides;
+  int? numberOfSlides;
 
-  BriefingScreenBloc({@required this.repository, @required int briefingId}) {
+  BriefingScreenBloc({required this.repository, required int? briefingId}) {
     _briefingWatcher = repository
         .watchBriefing(briefingId)
         .listen((briefing) => _briefing.add(briefing));
@@ -273,7 +273,7 @@ class BriefingScreenBloc {
     });
   }
 
-  ValueStream<Briefing> get briefing => _briefing.stream;
+  ValueStream<Briefing?> get briefing => _briefing.stream;
 
   ValueStream<int> get currentPageIndex => _currentPageIndex.stream;
 

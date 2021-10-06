@@ -49,12 +49,12 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).timelineSlideDefaultName;
+    return I18n.of(context)!.timelineSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).timelideSlideEditHint;
+    return I18n.of(context)!.timelideSlideEditHint;
   }
 }
 
@@ -68,7 +68,7 @@ class TimelineSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: slide,
       //showContent: false,
-      child: slide.tableRows.isNotEmpty
+      child: slide.tableRows!.isNotEmpty
           ? Timeline(slide: slide)
           : EmptyStateIconButton(),
     );

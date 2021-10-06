@@ -13,12 +13,12 @@ import 'package:provider/provider.dart';
 
 class EditableNameAndContentFrame extends StatefulWidget {
   final Slide slide;
-  final Widget child;
+  final Widget? child;
   final bool showContent;
   final bool showContentAboveChild;
 
   EditableNameAndContentFrame({
-    @required this.slide,
+    required this.slide,
     this.child,
     this.showContent = true,
     this.showContentAboveChild = false,
@@ -31,7 +31,7 @@ class EditableNameAndContentFrame extends StatefulWidget {
 
 class _EditableNameAndContentFrameState
     extends State<EditableNameAndContentFrame> {
-  Repository _repository;
+  late Repository _repository;
   final _nameController = TextEditingController();
   final _nameFocusNode = FocusNode();
   final _contentController = TextEditingController();
@@ -99,7 +99,7 @@ class _EditableNameAndContentFrameState
             ? Column(
                 children: [
                   VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-                  widget.child,
+                  widget.child!,
                 ],
               )
             : Container(),
@@ -116,7 +116,7 @@ class _EditableNameAndContentFrameState
                 child: TextField(
                   // TODO: use normal input decoration to support multi-line
                   decoration: InputDecoration.collapsed(
-                    hintText: I18n.of(context).defaultSlideContent,
+                    hintText: I18n.of(context)!.defaultSlideContent,
                     hintStyle: GoogleFonts.roboto(
                       fontSize: robotoStandardFontSize,
                       color: ColorPalette.accentColor,
@@ -163,13 +163,13 @@ class _EditableNameAndContentFrameState
 
 class NameAndContentFrame extends StatelessWidget {
   final Slide slide;
-  final Widget child;
+  final Widget? child;
   final bool showContent;
   final bool showContentAboveChild;
   final double spaceBetweenNameAndContent;
 
   NameAndContentFrame({
-    @required this.slide,
+    required this.slide,
     this.child,
     this.showContent = true,
     this.showContentAboveChild = false,
@@ -215,7 +215,7 @@ class NameAndContentFrame extends StatelessWidget {
         ? Column(
             children: [
               VerticalSpacer(spaceBetweenNameAndContent),
-              child,
+              child!,
             ],
           )
         : Container();
@@ -234,7 +234,7 @@ class NameAndContentFrame extends StatelessWidget {
                   //  data: slide.content ?? I18n.of(context).defaultSlideContent,
                   //),
                   child: Text(
-                    slide.content ?? I18n.of(context).defaultSlideContent,
+                    slide.content ?? I18n.of(context)!.defaultSlideContent,
                     style: GoogleFonts.roboto(
                       fontSize: robotoStandardFontSize,
                       color: ColorPalette.secondaryTextColor,

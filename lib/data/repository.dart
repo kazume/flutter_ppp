@@ -9,26 +9,26 @@ import 'package:rxdart/rxdart.dart';
 
 class Repository {
   final MoorDataStore dataStore;
-  List<StreamSubscription> _streamSubscriptions = List();
+  List<StreamSubscription> _streamSubscriptions = [];
 
-  Repository({@required this.dataStore});
+  Repository({required this.dataStore});
 
   // Briefings
-  Future<List<Briefing>> allBriefings() => dataStore.getAllBriefings();
+  Future<List<Briefing?>> allBriefings() => dataStore.getAllBriefings();
 
-  ValueStream<List<Briefing>> watchAllBriefings() {
+  ValueStream<List<Briefing?>> watchAllBriefings() {
     final stream = dataStore.watchAllBriefings();
     final valueStream = ValueConnectableStream(stream);
     _streamSubscriptions.add(valueStream.connect());
     return valueStream;
   }
 
-  Future<Briefing> createBriefing(String name, {DateTime creationDate}) =>
+  Future<Briefing?> createBriefing(String name, {DateTime? creationDate}) =>
       dataStore.createBriefing(name, creationDate);
 
-  Future<Briefing> getBriefing(int id) => dataStore.getBriefing(id);
+  Future<Briefing?> getBriefing(int id) => dataStore.getBriefing(id);
 
-  Stream<Briefing> watchBriefing(int id) => dataStore.watchBriefing(id);
+  Stream<Briefing?> watchBriefing(int id) => dataStore.watchBriefing(id);
 
   Future<bool> deleteBriefing(int id) => dataStore.deleteBriefing(id);
 
@@ -38,18 +38,18 @@ class Repository {
   // TODO: @CS implement COPY BRIEFING
 
   // Slides
-  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+  Stream<List<Slide>> watchAllSlidesForBriefing(int? id) =>
       dataStore.watchAllSlidesForBriefing(id);
 
-  Future<List<Slide>> getAllSlidesForBriefing(int id) =>
+  Future<List<Slide>> getAllSlidesForBriefing(int? id) =>
       dataStore.getAllSlidesForBriefing(id);
 
   Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
 
   Future<Slide> addSlideForBriefing(int id, SlideType type, String name,
-      [String content]) async {
+      [String? content]) async {
     if ((content == null) && (await StandardContent.existsFor(type))) {
-      final standardSlide = StandardContent.of(type);
+      final standardSlide = StandardContent.of(type)!;
 
       return dataStore.createSlide(
         id,
@@ -143,10 +143,10 @@ class Repository {
   Future<void> startEditOfSlide(Slide slide) =>
       dataStore.startEditOfSlide(slide.id);
 
-  Future<void> discardEditOfSlide(Slide slide) =>
+  Future<void>? discardEditOfSlide(Slide slide) =>
       dataStore.discardEditOfSlide(slide.id);
 
-  Future<void> commitEditOfSlide(Slide slide) =>
+  Future<void>? commitEditOfSlide(Slide slide) =>
       dataStore.commitEditOfSlide(slide.id);
 
   // housekeeping

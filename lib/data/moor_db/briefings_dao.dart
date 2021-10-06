@@ -7,7 +7,7 @@ part 'briefings_dao.g.dart';
 class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
   BriefingsDao(Database db) : super(db);
 
-  Future<int> create(String name, [DateTime creationDate]) async {
+  Future<int> create(String name, [DateTime? creationDate]) async {
     final maxPosition = await _maxSortPosition() ?? -1;
 
     final insertCompanion = BriefingsCompanion.insert(
@@ -19,7 +19,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     return into(briefings).insert(insertCompanion);
   }
 
-  Future<Briefing> get(int id) =>
+  Future<Briefing> get(int? id) =>
       (select(briefings)..where((briefing) => briefing.id.equals(id)))
           .getSingle();
 
@@ -87,7 +87,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     });
   }
 
-  Stream<BriefingWithStats> watchWithStats(int id) {
+  Stream<BriefingWithStats> watchWithStats(int? id) {
     final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
     final countSlides = slides.id.count();
 
@@ -114,7 +114,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     });
   }
 
-  Future<int> _maxSortPosition() async {
+  Future<int?> _maxSortPosition() async {
     final lastPosition = briefings.sortPosition.max();
     return (selectOnly(briefings)..addColumns([lastPosition]))
         .map((r) => r.read(lastPosition))

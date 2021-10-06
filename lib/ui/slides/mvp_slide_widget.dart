@@ -63,12 +63,12 @@ class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).mvpSlideDefaultName.toUpperCase();
+    return I18n.of(context)!.mvpSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).mvpSlideEditHint.toLowerCase();
+    return I18n.of(context)!.mvpSlideEditHint.toLowerCase();
   }
 }
 
@@ -104,8 +104,8 @@ class MvpSlideWidget extends StatelessWidget {
           children: [
             _buildRow(
               context: context,
-              firstString: I18n.of(context).mvpSlideMustHaveLabel,
-              secondString: I18n.of(context).mvpSlideNiceToHaveLabel,
+              firstString: I18n.of(context)!.mvpSlideMustHaveLabel,
+              secondString: I18n.of(context)!.mvpSlideNiceToHaveLabel,
               isHeader: true,
             ),
             VerticalSpacer(22.0),
@@ -114,11 +114,11 @@ class MvpSlideWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               itemCount: numberOfRows,
               itemBuilder: (context, index) {
-                String mustHave = '';
+                String? mustHave = '';
                 try {
                   mustHave = mustHaves[index];
                 } catch (e) {}
-                String niceToHave = '';
+                String? niceToHave = '';
                 try {
                   niceToHave = niceToHaves[index];
                 } catch (e) {}
@@ -137,10 +137,10 @@ class MvpSlideWidget extends StatelessWidget {
   }
 
   Widget _buildRow({
-    @required BuildContext context,
+    required BuildContext context,
     int index = -1,
-    @required String firstString,
-    @required String secondString,
+    required String? firstString,
+    required String? secondString,
     bool isHeader = false,
   }) {
     final style = isHeader
@@ -154,8 +154,8 @@ class MvpSlideWidget extends StatelessWidget {
           );
 
     if (isHeader) {
-      firstString = firstString.toUpperCase();
-      secondString = secondString.toUpperCase();
+      firstString = firstString!.toUpperCase();
+      secondString = secondString!.toUpperCase();
     }
     return Padding(
       padding: isHeader
@@ -166,14 +166,14 @@ class MvpSlideWidget extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              firstString,
+              firstString!,
               style: style,
             ),
           ),
           HorizontalSpacer(24.0),
           Expanded(
             child: Text(
-              secondString,
+              secondString!,
               style: style,
             ),
           ),
@@ -208,7 +208,7 @@ class MvpSlideEditWidget extends StatefulWidget {
 }
 
 class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
-  Repository _repository;
+  late Repository _repository;
   final _allItems = List<LabeledBooleanList>();
 
   @override
@@ -255,8 +255,8 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   }
 
   Widget _buildTitleRow() {
-    final mustHaveTitle = I18n.of(context).mvpSlideMustHaveLabel;
-    final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
+    final mustHaveTitle = I18n.of(context)!.mvpSlideMustHaveLabel;
+    final niceToHaveTitle = I18n.of(context)!.mvpSlideNiceToHaveLabel;
     return Row(
       children: [
         HorizontalSpacer(kHorizontalContentPadding + 18.0),
@@ -409,7 +409,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
 class EditableMvpTile extends StatefulWidget {
   final LabeledBooleanList item;
 
-  EditableMvpTile(this.item, {Key key}) : super(key: key);
+  EditableMvpTile(this.item, {Key? key}) : super(key: key);
 
   @override
   _EditableMvpTileState createState() => _EditableMvpTileState();
@@ -422,13 +422,13 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
   @override
   void initState() {
     super.initState();
-    _textController.text = widget.item.label;
+    _textController.text = widget.item.label!;
     _focusNode.selectAllOnFocus(_textController);
   }
 
   @override
   Widget build(BuildContext context) {
-    final isMustHave = widget.item.values[0];
+    final bool isMustHave = widget.item.values[0];
     return Row(
       children: [
         HorizontalSpacer(kHorizontalContentPadding),

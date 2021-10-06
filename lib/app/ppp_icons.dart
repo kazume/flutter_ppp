@@ -19,7 +19,7 @@ class PppIcons {
   PppIcons._();
 
   static const _kFontFam = 'PppIcons';
-  static const String _kFontPkg = null;
+  static const String? _kFontPkg = null;
 
   static const IconData add_slide_bars = IconData(0xe800, fontFamily: _kFontFam, fontPackage: _kFontPkg);
   static const IconData add_slide_businessplan = IconData(0xe801, fontFamily: _kFontFam, fontPackage: _kFontPkg);

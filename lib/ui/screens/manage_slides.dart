@@ -12,9 +12,9 @@ import 'package:ppp/ui/elements/ppp_snack_bar.dart';
 import 'package:provider/provider.dart';
 
 class ManageSlidesScreen extends StatefulWidget {
-  final int briefingId;
+  final int? briefingId;
 
-  ManageSlidesScreen({@required this.briefingId});
+  ManageSlidesScreen({required this.briefingId});
 
   @override
   _ManageSlidesScreenState createState() => _ManageSlidesScreenState();
@@ -26,8 +26,8 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
     final repo = Provider.of<Repository>(context);
     return FullscreenDialogFrame(
       content: _buildSlideList(repo),
-      title: I18n.of(context).manageSlides,
-      subtitle: I18n.of(context).manageSlidesHint,
+      title: I18n.of(context)!.manageSlides,
+      subtitle: I18n.of(context)!.manageSlidesHint,
     );
   }
 
@@ -40,7 +40,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 80.0),
               child: Text(
-                I18n.of(context).slideWordNoSlides.toUpperCase(),
+                I18n.of(context)!.slideWordNoSlides.toUpperCase(),
                 style: GoogleFonts.oswald(
                   fontSize: 20.0,
                 ),
@@ -51,7 +51,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
         return ReorderableListView(
           scrollDirection: Axis.vertical,
           onReorder: (int oldIndex, int newIndex) {
-            repo.moveSlide(snapshot.data[oldIndex], oldIndex, newIndex);
+            repo.moveSlide(snapshot.data![oldIndex], oldIndex, newIndex);
           },
           children: List.generate(
             snapshot.data?.length ?? 0,
@@ -72,7 +72,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                   ),
                 );
                 if (shouldDelete) {
-                  repo.deleteSlide(snapshot.data[index]);
+                  repo.deleteSlide(snapshot.data![index]);
                 } else {
                   setState(() {});
                 }
@@ -99,7 +99,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                       ),
                     ),
                     title: Text(
-                      (snapshot.data[index].name ?? '').toUpperCase(),
+                      (snapshot.data![index].name ?? '').toUpperCase(),
                       style: GoogleFonts.oswald(
                         fontSize: oswaldStandardFontSize,
                         fontWeight: FontWeight.w500,

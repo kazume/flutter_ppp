@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 class AppProviders extends StatelessWidget {
   final MoorDataStore dataStore;
 
-  AppProviders({@required this.dataStore});
+  AppProviders({required this.dataStore});
 
   @override
   Widget build(BuildContext context) {

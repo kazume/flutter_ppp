@@ -12,11 +12,11 @@ class AvatarIconButton extends StatelessWidget {
   final Color iconColor;
   final bool fitIcon;
   final double iconPadding;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   AvatarIconButton({
-    @required this.iconData,
-    @required this.buttonSize,
+    required this.iconData,
+    required this.buttonSize,
     this.iconSize = 24.0,
     this.backgroundColor = ColorPalette.primaryScaffoldBackgroundColor,
     this.iconColor = ColorPalette.primaryTextColor,

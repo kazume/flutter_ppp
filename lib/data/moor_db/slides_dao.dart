@@ -9,13 +9,13 @@ part 'slides_dao.g.dart';
 class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   SlidesDao(Database db) : super(db);
 
-  Future<bool> changeContent(int id, String to) async =>
+  Future<bool> changeContent(int? id, String to) async =>
       1 ==
       await (update(slides)..where((slide) => slide.id.equals(id))).write(
           SlidesCompanion(content: Value(to), lastEdit: Value(DateTime.now())));
 
   Future<int> create(int briefingId, SlideType type, String name,
-      {String content, SlideData data}) async {
+      {String? content, SlideData? data}) async {
     final insertPosition = (await _maxSortPosition(briefingId)) ?? -1;
 
     var insertCompanion = SlidesCompanion.insert(
@@ -34,7 +34,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     return into(slides).insert(insertCompanion);
   }
 
-  Future<void> discardEdit(int id) async {
+  Future<void> discardEdit(int? id) async {
     transaction(() async {
       final backup = await (select(slideBackups)
             ..where((s) => s.slideId.equals(id)))
@@ -46,7 +46,9 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
           content:
               (backup.content != null) ? Value(backup.content) : Value.absent(),
           data: (backup.data != null) ? Value(backup.data) : Value.absent(),
-          lastEdit: Value(backup.lastEdit),
+          lastEdit: (backup.lastEdit != null)
+              ? Value(backup.lastEdit!)
+              : Value.absent(),
         ),
       );
       if (rowCount != 1) {
@@ -58,14 +60,14 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
           final slide = await get(id);
           await (update(briefings)
                 ..where((tbl) => tbl.id.equals(slide.briefing)))
-              .write(BriefingsCompanion(lastEdit: Value(backup.briefingEdit)));
+              .write(BriefingsCompanion(lastEdit: Value(backup.briefingEdit!)));
         }
       }
       await (delete(slideBackups)..where((s) => s.slideId.equals(id))).go();
     });
   }
 
-  Future<void> doBackup(int id, {DateTime briefingLastEdit}) async {
+  Future<void> doBackup(int id, {DateTime? briefingLastEdit}) async {
     Slide slide = await get(id);
     if (briefingLastEdit != null) {
       print('Briefing last Edit = $briefingLastEdit');
@@ -84,17 +86,17 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     //debugPrint('slides_dao: made backup of Slide "${slide.name}"');
   }
 
-  Future<Slide> get(int id) =>
+  Future<Slide> get(int? id) =>
       (select(slides)..where((slide) => slide.id.equals(id))).getSingle();
 
-  Future<List<Slide>> getAllForBriefing(int id) => (select(slides)
+  Future<List<Slide>> getAllForBriefing(int? id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
         ..where((slide) => slide.deleted.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
       .get();
 
   Future<void> move(
-      int briefingId, int slideId, int fromPosition, int toPosition) async {
+      int? briefingId, int? slideId, int fromPosition, int toPosition) async {
     print('move from $fromPosition to $toPosition');
     final movePosition =
         (fromPosition < toPosition) ? toPosition - 1 : toPosition;
@@ -142,18 +144,18 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       (update(slides)..where((s) => s.id.equals(id)))
           .write(SlidesCompanion(sortPosition: Value(i)));
 
-  Future<bool> updateData(int id, SlideData data) async =>
+  Future<bool> updateData(int? id, SlideData? data) async =>
       1 ==
       await (update(slides)..where((slide) => slide.id.equals(id)))
           .write(SlidesCompanion(data: Value(data)));
 
-  Stream<List<Slide>> watchAllForBriefing(int id) => (select(slides)
+  Stream<List<Slide>> watchAllForBriefing(int? id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
         ..where((slide) => slide.deleted.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
       .watch();
 
-  Future<int> _maxSortPosition(int briefingId) async {
+  Future<int?> _maxSortPosition(int? briefingId) async {
     final lastPosition = slides.sortPosition.max();
     return (selectOnly(slides)
           ..addColumns([lastPosition])
@@ -165,7 +167,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   Future<bool> undoLastSlideDelete() async {
     final query = select(slideBackups)
         .join([innerJoin(slides, slideBackups.slideId.equalsExp(slides.id))])
-          ..where(slides.deleted.equals(true));
+      ..where(slides.deleted.equals(true));
     final queryResult = await query.getSingle();
     final slideBackup = queryResult.readTable(slideBackups);
 

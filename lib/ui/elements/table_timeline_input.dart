@@ -20,20 +20,20 @@ enum TableInputStyle { table, timeline }
 class PppTableInput extends TableOrTimelineInput {
   final TableSlide slide;
 
-  PppTableInput({@required this.slide})
+  PppTableInput({required this.slide})
       : super(slide: slide, style: TableInputStyle.table);
 }
 
 class TimelineInput extends TableOrTimelineInput {
   final TimelineSlide slide;
 
-  TimelineInput({@required this.slide})
+  TimelineInput({required this.slide})
       : super(slide: slide, style: TableInputStyle.timeline);
 }
 
 abstract class TableOrTimelineInput extends StatefulWidget {
-  final TableSlide slide;
-  final TableInputStyle style;
+  final TableSlide? slide;
+  final TableInputStyle? style;
 
   TableOrTimelineInput({
     this.slide,
@@ -45,7 +45,7 @@ abstract class TableOrTimelineInput extends StatefulWidget {
 }
 
 class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
-  Repository _repository;
+  late Repository _repository;
   var _rows = List<LabeledStringList>();
 
   @override
@@ -65,9 +65,9 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
             ReorderableColumn(
               scrollController: ScrollController(),
               onReorder: (oldIndex, newIndex) {
-                widget.slide.move(from: oldIndex, to: newIndex);
+                widget.slide!.move(from: oldIndex, to: newIndex);
                 _repository
-                    .updateSlideDataOf(widget.slide)
+                    .updateSlideDataOf(widget.slide!)
                     .then((value) => _loadItems());
               },
               children: _buildTiles(),
@@ -132,9 +132,9 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
           children: [
             Dismissible(
               onDismissed: (_) {
-                widget.slide.deleteAt(index);
+                widget.slide!.deleteAt(index);
                 _repository
-                    .updateSlideDataOf(widget.slide)
+                    .updateSlideDataOf(widget.slide!)
                     .then((value) => _loadItems());
               },
               direction: DismissDirection.endToStart,
@@ -171,20 +171,20 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   }
 
   void _addEntryRow() {
-    widget.slide.add('', '');
-    _repository.updateSlideDataOf(widget.slide).then((value) => _loadItems());
+    widget.slide!.add('', '');
+    _repository.updateSlideDataOf(widget.slide!).then((value) => _loadItems());
   }
 
   void _saveRows() {
     _rows.asMap().forEach((index, labeledStringList) {
-      widget.slide.changeTitleAt(index, labeledStringList.label);
-      widget.slide.changeContentAt(index, labeledStringList.values[0]);
+      widget.slide!.changeTitleAt(index, labeledStringList.label);
+      widget.slide!.changeContentAt(index, labeledStringList.values[0]);
     });
-    _repository.updateSlideDataOf(widget.slide);
+    _repository.updateSlideDataOf(widget.slide!);
   }
 
   void _loadItems() {
-    _rows = List.of(widget.slide.tableRows.map(
+    _rows = List.of(widget.slide!.tableRows!.map(
       (row) => LabeledStringList(
         label: row.header,
         strings: [row.content],
@@ -196,14 +196,14 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
 
 class EditableTableRow extends StatefulWidget {
   final LabeledStringList labeledStringList;
-  final double dotSize;
+  final double? dotSize;
   final bool showDot;
 
   EditableTableRow({
-    @required this.labeledStringList,
+    required this.labeledStringList,
     this.dotSize,
     this.showDot = false,
-    Key key,
+    Key? key,
   }) : super(key: key) {
     if (showDot) {
       assert(
@@ -227,7 +227,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
   void initState() {
     super.initState();
     // print(widget.labeledStringList);
-    _titleController.text = widget.labeledStringList.label;
+    _titleController.text = widget.labeledStringList.label!;
     _contentController.text = widget.labeledStringList.values[0];
     _titleFocusNode.selectAllOnFocus(_titleController);
     _contentFocusNode.selectAllOnFocus(_contentController);
@@ -255,7 +255,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context).checklistSlideHintText,
+            hintText: I18n.of(context)!.checklistSlideHintText,
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
@@ -298,7 +298,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context).checklistSlideHintText,
+            hintText: I18n.of(context)!.checklistSlideHintText,
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),

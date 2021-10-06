@@ -5,7 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:ppp/data/model/slide.dart';
 
 class StandardContent {
-  static List<Slide> _slides;
+  static List<Slide>? _slides;
 
   static Future<void> _loadData() async {
     final json = await rootBundle.loadString('assets/standard_content/s.json',
@@ -14,12 +14,12 @@ class StandardContent {
     _slides = slidesIterable.map((e) => Slide.fromJson(e)).toList();
   }
 
-  static Future<bool> existsFor(SlideType type) async {
+  static Future<bool> existsFor(SlideType? type) async {
     if (_slides == null) {
       await _loadData();
     }
 
-    for (final slide in _slides) {
+    for (final slide in _slides!) {
       if (slide.type == type) {
         return true;
       }
@@ -28,8 +28,8 @@ class StandardContent {
     return false;
   }
 
-  static Slide of(SlideType type) {
-    for (final slide in _slides) {
+  static Slide? of(SlideType? type) {
+    for (final slide in _slides!) {
       if (slide.type == type) return slide;
     }
     return null;

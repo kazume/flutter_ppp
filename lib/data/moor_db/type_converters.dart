@@ -7,7 +7,7 @@ class SlideDataConverter extends TypeConverter<SlideData, String> {
   const SlideDataConverter();
 
   @override
-  SlideData mapToDart(String fromDb) {
+  SlideData? mapToDart(String? fromDb) {
     if (fromDb == null) {
       return null;
     }
@@ -15,7 +15,7 @@ class SlideDataConverter extends TypeConverter<SlideData, String> {
   }
 
   @override
-  String mapToSql(SlideData value) {
+  String? mapToSql(SlideData? value) {
     if (value == null) {
       return null;
     }

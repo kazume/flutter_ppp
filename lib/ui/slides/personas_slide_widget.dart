@@ -60,12 +60,12 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).personasSlideDefaultName.toUpperCase();
+    return I18n.of(context)!.personasSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).personasSlideEditHint.toLowerCase();
+    return I18n.of(context)!.personasSlideEditHint.toLowerCase();
   }
 }
 
@@ -110,7 +110,7 @@ class PersonasSlideWidget extends StatelessWidget {
                   ExpansionTile(
                     key: ValueKey(persona.uniqueId),
                     title: Text(
-                      persona.name,
+                      persona.name!,
                       style: GoogleFonts.oswald(
                         fontWeight: FontWeight.w500,
                         fontSize:
@@ -127,7 +127,7 @@ class PersonasSlideWidget extends StatelessWidget {
                       ),
                       child: Icon(
                         PppIconUtilities.getIconDataFor(
-                          persona.avatarCodePoint,
+                          persona.avatarCodePoint!,
                         ),
                         size: 40.0,
                       ),
@@ -136,7 +136,7 @@ class PersonasSlideWidget extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
                         child: Text(
-                          persona.story,
+                          persona.story!,
                           style: GoogleFonts.roboto(
                             fontSize: robotoStandardFontSize,
                           ),
@@ -161,7 +161,7 @@ class PersonasSlideWidget extends StatelessWidget {
 const iconSize = 36.0;
 const avatarSize = 56.0;
 
-Future<IconData> _choosePersona(BuildContext context) async {
+Future<IconData?> _choosePersona(BuildContext context) async {
   final result = await Navigator.of(context).push(
     FadingRoute(widget: AddPersonaScreen()),
   );
@@ -179,7 +179,7 @@ class PersonasSlideEditWidget extends StatefulWidget {
 }
 
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
-  Repository _repository;
+  late Repository _repository;
   final _personas = List<PersonaValueHolder>();
   final _expandedIds = List<int>();
 
@@ -302,7 +302,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
       );
       personaVH.addListener(() async {
         _setExpanded(
-          expanded: personaVH.isExpanded,
+          expanded: personaVH.isExpanded!,
           personaValueHolder: personaVH,
         );
         widget.personasSlide
@@ -317,22 +317,23 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
       });
       _personas.add(personaVH);
     });
+    // TODO: fix focus lost after avatar change
     if (shouldSetState) {
       setState(() {});
     }
   }
 
   void _setExpanded({
-    PersonaValueHolder personaValueHolder,
-    Persona persona,
-    @required bool expanded,
+    PersonaValueHolder? personaValueHolder,
+    Persona? persona,
+    required bool expanded,
   }) {
     assert(
       (persona == null || personaValueHolder == null) &&
           (persona != null || personaValueHolder != null),
       'Provide either a Persona or a PersonaValueHolder (but not both)',
     );
-    final id = persona != null ? persona.uniqueId : personaValueHolder.id;
+    final id = persona != null ? persona.uniqueId : personaValueHolder!.id;
     if (expanded) {
       if (!_expandedIds.contains(id)) {
         _expandedIds.add(id);
@@ -361,8 +362,8 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
   @override
   void initState() {
     super.initState();
-    _nameController.text = widget.personaValueHolder.name;
-    _storyController.text = widget.personaValueHolder.story;
+    _nameController.text = widget.personaValueHolder.name!;
+    _storyController.text = widget.personaValueHolder.story!;
     _nameFocusNode.selectAllOnFocus(_nameController);
     _storyFocusNode.selectAllOnFocus(_storyController);
   }
@@ -373,12 +374,12 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ExpansionTile(
-        initiallyExpanded: personaVH.isExpanded,
+        initiallyExpanded: personaVH.isExpanded!,
         key: ValueKey(personaVH.id),
         leading: AvatarIconButton(
           iconSize: iconSize,
           buttonSize: avatarSize,
-          iconData: PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint),
+          iconData: PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint!),
           onPressed: () async {
             final result = await _choosePersona(context);
             if (result is IconData) {
@@ -395,7 +396,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context).personaNameHint,
+            hintText: I18n.of(context)!.personaNameHint,
             hintStyle: GoogleFonts.oswald(
               fontSize: oswaldStandardFontSize,
               color: ColorPalette.editableHintColor,
@@ -427,7 +428,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
               errorBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
               isDense: true,
-              hintText: I18n.of(context).personaStoryHint,
+              hintText: I18n.of(context)!.personaStoryHint,
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),

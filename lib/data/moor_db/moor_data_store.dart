@@ -11,11 +11,11 @@ import 'package:ppp/data/moor_db/database.dart' as db;
 
 class MoorDataStore {
   // ignore: unused_element
-  db.Database _db;
+  late db.Database _db;
 
-  Directory _documentsDir;
+  late Directory _documentsDir;
 
-  final bool enableDiscard;
+  final bool? enableDiscard;
 
   MoorDataStore.inMemory({bool logSql = false, this.enableDiscard}) {
 //    print('in memory DB');
@@ -34,24 +34,25 @@ class MoorDataStore {
 
   MoorDataStore._() : enableDiscard = false;
 
-  Future<bool> changeSlideContent(int id, String content) =>
+  Future<bool> changeSlideContent(int? id, String content) =>
       _db.slidesDao.changeContent(id, content);
 
   // Briefings
-  Future<void> cleanUpSlideBackups() => null;
+  Future<void>? cleanUpSlideBackups() => null;
 
-  Future<void> commitEditOfSlide(int id) => null;
+  Future<void>? commitEditOfSlide(int? id) => null;
 
   // TODO: update all briefing calls to include the stats!
 
-  Future<Briefing> createBriefing(String name, [DateTime creationDate]) async {
+  Future<Briefing?> createBriefing(String name,
+      [DateTime? creationDate]) async {
     final insertedId = await _db.briefingsDao.create(name, creationDate);
     final dbBriefing = await _db.briefingsDao.get(insertedId);
     return fromDatabase(dbBriefing);
   }
 
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
-      {String content, SlideData data}) async {
+      {String? content, SlideData? data}) async {
 //    SlideData data;
 //    switch (type) {
 //      case SlideType.Chart:
@@ -82,22 +83,22 @@ class MoorDataStore {
   Future<bool> deleteSlide(int id) => _db.slidesDao.remove(id);
   Future<bool> undoLastSlideDelete() => _db.slidesDao.undoLastSlideDelete();
 
-  Future<void> discardEditOfSlide(int id) =>
-      enableDiscard ? _db.slidesDao.discardEdit(id) : null;
+  Future<void>? discardEditOfSlide(int? id) =>
+      enableDiscard! ? _db.slidesDao.discardEdit(id) : null;
 
   // Slides
-  Future<List<Briefing>> getAllBriefings() async {
+  Future<List<Briefing?>> getAllBriefings() async {
     final dbBriefings = await _db.briefingsDao.getAll();
     final mapped = dbBriefings.map((e) => fromDatabase(e)).toList();
     return mapped;
   }
 
-  Future<List<Slide>> getAllSlidesForBriefing(int id) async {
+  Future<List<Slide>> getAllSlidesForBriefing(int? id) async {
     final dbSlides = await _db.slidesDao.getAllForBriefing(id);
     return dbSlides.map((s) => slideFromDatabase(s, _documentsDir)).toList();
   }
 
-  Future<Briefing> getBriefing(int id) async {
+  Future<Briefing?> getBriefing(int id) async {
     return fromDatabase(await _db.briefingsDao.get(id));
   }
 
@@ -115,21 +116,21 @@ class MoorDataStore {
 
   Future<void> startEditOfSlide(int id) => _db.slidesDao.doBackup(id);
 
-  Future<bool> updateSlideData(int id, SlideData data) =>
+  Future<bool> updateSlideData(int id, SlideData? data) =>
       _db.slidesDao.updateData(id, data);
 
   // simple commit/discard
-  Stream<List<Briefing>> watchAllBriefings() {
+  Stream<List<Briefing?>> watchAllBriefings() {
     final dbBriefings = _db.briefingsDao.watchAllWithStats();
     final mapped =
         dbBriefings.map((list) => list.map((e) => fromDatabase(e)).toList());
     return mapped;
   }
 
-  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
+  Stream<List<Slide>> watchAllSlidesForBriefing(int? id) =>
       _db.slidesDao.watchAllForBriefing(id).map((list) =>
           list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
-  Stream<Briefing> watchBriefing(int id) {
+  Stream<Briefing?> watchBriefing(int? id) {
     return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
   }
 

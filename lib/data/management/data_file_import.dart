@@ -19,7 +19,7 @@ enum DataFileImportStatus {
 
 class DataFileImportEvent {
   final DataFileImportStatus status;
-  final Briefing briefing;
+  final Briefing? briefing;
 
   DataFileImportEvent(this.status, [this.briefing]);
 
@@ -43,9 +43,9 @@ class DataFileImportBloc {
   final _importStatus = BehaviorSubject<DataFileImportEvent>();
   ValueStream<DataFileImportEvent> get importStatus => _importStatus.stream;
 
-  Directory _temporaryDirectory;
-  Briefing briefing;
-  List<Slide> _slides;
+  Directory? _temporaryDirectory;
+  Briefing? briefing;
+  List<Slide>? _slides;
 
   Future<void> processIncoming(String url) async {
     if ((_importStatus.value?.status ?? DataFileImportStatus.done) ==
@@ -74,10 +74,10 @@ class DataFileImportBloc {
           Directory(tempDir.absolute.path + '/' + 'unzip_incoming');
     }
 
-    if (await _temporaryDirectory.exists()) {
-      await _temporaryDirectory.delete(recursive: true);
+    if (await _temporaryDirectory!.exists()) {
+      await _temporaryDirectory!.delete(recursive: true);
     }
-    await _temporaryDirectory.create();
+    await _temporaryDirectory!.create();
 
     //print('should extract to: $_temporaryDirectory');
 
@@ -87,7 +87,7 @@ class DataFileImportBloc {
     try {
       await ZipFile.extractToDirectory(
         zipFile: zipFile,
-        destinationDir: _temporaryDirectory,
+        destinationDir: _temporaryDirectory!,
         // onExtracting: (zipEntry, progress) {
         //   print('${zipEntry.name} \t $progress');
         //   return ExtractOperation.extract;
@@ -98,8 +98,8 @@ class DataFileImportBloc {
       return;
     }
 
-    final briefingJson = File(_temporaryDirectory.absolute.path + '/b.json');
-    final slidesJson = File(_temporaryDirectory.absolute.path + '/s.json');
+    final briefingJson = File(_temporaryDirectory!.absolute.path + '/b.json');
+    final slidesJson = File(_temporaryDirectory!.absolute.path + '/s.json');
     if (await briefingJson.exists() && await slidesJson.exists()) {
       briefing =
           Briefing.fromJson(jsonDecode(await briefingJson.readAsString()));
@@ -122,17 +122,17 @@ class DataFileImportBloc {
     _importStatus.add(DataFileImportEvent.done());
   }
 
-  Future<void> import({@required Repository repository}) async {
+  Future<void> import({required Repository repository}) async {
     _importStatus.add(DataFileImportEvent.importing());
 
     final newBriefing = await repository.createBriefing(
-      briefing.name,
-      creationDate: briefing.createdAt,
+      briefing!.name,
+      creationDate: briefing!.createdAt,
     );
 
-    for (final slide in _slides) {
+    for (final slide in _slides!) {
       Slide newSlide = await repository.addSlideForBriefing(
-          newBriefing.id, slide.type, slide.name, slide.content);
+          newBriefing!.id, slide.type, slide.name, slide.content);
       newSlide.data = slide.data;
       newSlide.lastEdit = slide.lastEdit;
       await repository.updateSlideDataOf(newSlide);

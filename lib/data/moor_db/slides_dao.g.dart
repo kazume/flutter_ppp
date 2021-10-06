@@ -11,14 +11,14 @@ mixin _$SlidesDaoMixin on DatabaseAccessor<Database> {
   $SlidesTable get slides => attachedDatabase.slides;
   $SlideBackupsTable get slideBackups => attachedDatabase.slideBackups;
   Future<int> updateSlidePosition(
-      int updateValue, int briefing, int lowerBound, int upperBound) {
+      int updateValue, int? briefing, int? lowerBound, int? upperBound) {
     return customUpdate(
       'UPDATE slides\n    SET sort_position = sort_position + :updateValue\n    WHERE briefing = :briefing AND sort_position >= :lowerBound AND sort_position <= :upperBound',
       variables: [
-        Variable.withInt(updateValue),
-        Variable.withInt(briefing),
-        Variable.withInt(lowerBound),
-        Variable.withInt(upperBound)
+        Variable<int>(updateValue),
+        Variable<int?>(briefing),
+        Variable<int?>(lowerBound),
+        Variable<int?>(upperBound)
       ],
       updates: {slides},
       updateKind: UpdateKind.update,

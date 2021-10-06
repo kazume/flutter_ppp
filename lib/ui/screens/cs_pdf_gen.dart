@@ -43,9 +43,9 @@ class PdfGenBody extends StatelessWidget {
 
     print(
         '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t requesting image for Index $index');
-    RenderRepaintBoundary boundary = key.currentContext.findRenderObject();
+    RenderRepaintBoundary boundary = key.currentContext!.findRenderObject() as RenderRepaintBoundary;
     dart_ui.Image image = await boundary.toImage(pixelRatio: 2.0);
-    final bytes = await image.toByteData(format: dart_ui.ImageByteFormat.png);
+    final bytes = await (image.toByteData(format: dart_ui.ImageByteFormat.png) as FutureOr<ByteData>);
     final imageBytes =
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 
@@ -151,9 +151,9 @@ class PdfGenBody extends StatelessWidget {
       future: chartSlides,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          final slides = snapshot.data;
+          final slides = snapshot.data!;
 
-          WidgetsBinding.instance
+          WidgetsBinding.instance!
               .addPostFrameCallback((Duration timeStamp) async {
             // print('futureBuilder rendered in $timeStamp');
             await _generateAndOpenPdf(context);
@@ -171,7 +171,7 @@ class PdfGenBody extends StatelessWidget {
                       color: Colors.black,
                       child: Container(
                         color: Colors.white,
-                        child: ChartSlideWidget(slide),
+                        child: ChartSlideWidget(slide as ChartSlide),
                       )),
                 );
               }
@@ -180,10 +180,10 @@ class PdfGenBody extends StatelessWidget {
                 _slidesPaintKeysList.add(key);
                 return RepaintBoundary(
                   key: key,
-                  child: DonutSlideWidget(slide),
+                  child: DonutSlideWidget(slide as DonutSlide),
                 );
               }
-              return Text(slide.name);
+              return Text(slide.name!);
             }).toList(),
           );
         }

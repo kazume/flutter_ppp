@@ -15,7 +15,7 @@ import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
-Briefing fromDatabase(dynamic briefing) {
+Briefing? fromDatabase(dynamic briefing) {
   if (briefing != null) {
     if (briefing is db.Briefing) return fromDatabaseBriefing(briefing);
     if (briefing is db.BriefingWithStats)
@@ -26,24 +26,19 @@ Briefing fromDatabase(dynamic briefing) {
 }
 
 Briefing fromDatabaseBriefing(db.Briefing briefing) {
-  if (briefing == null) return null;
-
   var b =
       Briefing(id: briefing.id, name: briefing.name, starred: briefing.starred);
 
-  b.lastEdit = briefing.lastEdit ?? briefing.created;
+  b.lastEdit = briefing.lastEdit;
   b.createdAt = briefing.created;
   return b;
 }
 
 Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefingWithStats) {
-  if (briefingWithStats == null) return null;
-
   var briefing = fromDatabaseBriefing(briefingWithStats.briefing);
-  if (briefing == null) return null;
 
   if ((briefingWithStats.lastEdit?.millisecondsSinceEpoch ?? 0) >
-      briefing.lastEdit.millisecondsSinceEpoch) {
+      briefing.lastEdit!.millisecondsSinceEpoch) {
     briefing.lastEdit = briefingWithStats.lastEdit;
   }
   briefing.numberOfSlides = briefingWithStats.slidesCount;

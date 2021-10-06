@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class Dot extends StatelessWidget {
-  final double size;
+  final double? size;
   final Color color;
 
   Dot({
-    @required this.size,
-    @required this.color,
+    required this.size,
+    required this.color,
   });
 
   @override

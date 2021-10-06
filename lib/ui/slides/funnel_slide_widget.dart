@@ -54,18 +54,18 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).funnelSlideDefaultName;
+    return I18n.of(context)!.funnelSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).funnelSlideEditHint.toLowerCase();
+    return I18n.of(context)!.funnelSlideEditHint.toLowerCase();
   }
 }
 
 class FunnelSlideWidget extends StatelessWidget {
   final FunnelSlide slide;
-  final GlobalKey repaintBoundaryKey;
+  final GlobalKey? repaintBoundaryKey;
 
   const FunnelSlideWidget(
     this.slide, {
@@ -239,9 +239,9 @@ class FunnelSlideEditWidget extends StatelessWidget {
           firstColumnFlex: 2,
           isFunnel: true,
         ),
-        topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
+        topLeftLabel: I18n.of(context)!.funnelEntryTableTopLeftLabel,
         slide: slide,
-        initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
+        initialSeriesNames: [I18n.of(context)!.funnelEntryTableSeriesLabel],
         initialValues: slide.steps
             .map((funnelValue) => LabeledNumberList(
                   label: funnelValue.name,
@@ -261,8 +261,8 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
         valueHints: [
-          I18n.of(context).funnelSlideInitialValueHint,
-          I18n.of(context).funnelSlideStepValueHint,
+          I18n.of(context)!.funnelSlideInitialValueHint,
+          I18n.of(context)!.funnelSlideStepValueHint,
         ],
       ),
     );
@@ -270,20 +270,20 @@ class FunnelSlideEditWidget extends StatelessWidget {
 
   List<String> _createXLabelHints(BuildContext context) {
     final list = List.empty(growable: true);
-    list.add(I18n.of(context).funnelSlideInitialXLabelHint);
+    list.add(I18n.of(context)!.funnelSlideInitialXLabelHint);
     for (int i = 0; i < 20; i++) {
-      list.add('${I18n.of(context).funnelSlideStepXLabelHint} ${i + 1}');
+      list.add('${I18n.of(context)!.funnelSlideStepXLabelHint} ${i + 1}');
     }
     // add fall-back
-    list.add(I18n.of(context).funnelSlideFallbackXLabelHint);
-    return list;
+    list.add(I18n.of(context)!.funnelSlideFallbackXLabelHint);
+    return list as List<String>;
   }
 }
 
 /// when providing topWidth, the provided angle will be ignored
 class _FunnelClipper extends CustomClipper<Path> {
   final bottomCornerRadius;
-  final double topWidth;
+  final double? topWidth;
   final double bottomWidth;
   final double angle;
 
@@ -302,7 +302,7 @@ class _FunnelClipper extends CustomClipper<Path> {
     double actualAngle = angle;
 
     if (topWidth != null) {
-      actualTopWidth = min(topWidth, size.width);
+      actualTopWidth = min(topWidth!, size.width);
     } else {
       actualTopWidth =
           min(size.width, bottomWidth + 2 * size.height * tan(angle));

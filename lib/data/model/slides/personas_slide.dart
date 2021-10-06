@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
 
 // TODO: can we have a unique id for each Persona in the DB?
@@ -16,7 +15,7 @@ class Persona {
 
 class PersonasSlide extends Slide {
   PersonasSlide(
-      {@required int id, @required int briefingId, @required String name})
+      {required int id, required int briefingId, required String name})
       : super(
           id: id,
           briefingId: briefingId,
@@ -26,27 +25,27 @@ class PersonasSlide extends Slide {
 
   List<Persona> get personas => (data?.tableRows == null)
       ? []
-      : data.tableRows
-          .map((e) => Persona(e.marker, e.header, e.content, e.timestamp))
+      : data!.tableRows!
+          .map((e) => Persona(e.marker, e.header, e.content ?? '', e.timestamp))
           .toList();
 
   void addPersona(Persona persona) {
-    data.addTableRow(persona.name, persona.story);
-    data.tableRows.last.marker = persona.avatarCodePoint;
+    data!.addTableRow(persona.name, persona.story);
+    data!.tableRows!.last.marker = persona.avatarCodePoint;
   }
 
-  void changeStoryAt(int index, String story) =>
-      data.tableRows[index].content = story;
+  void changeStoryAt(int index, String? story) =>
+      data!.tableRows![index].content = story;
 
-  void movePersona({@required int from, @required int to}) =>
-      data.moveTableRow(from: from, to: to);
+  void movePersona({required int from, required int to}) =>
+      data!.moveTableRow(from: from, to: to);
 
-  void removePersonaAt(int index) => data.deleteTableRow(index);
+  void removePersonaAt(int index) => data!.deleteTableRow(index);
 
   void renamePersonaAt(int index, String name) =>
-      data.tableRows[index].header = name;
+      data!.tableRows![index].header = name;
 
   void changePersonaIconAt(int index, int iconCodePoint) {
-    data.tableRows[index].marker = iconCodePoint;
+    data!.tableRows![index].marker = iconCodePoint;
   }
 }

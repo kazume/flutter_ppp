@@ -9,7 +9,7 @@ class SlideScreenHeader extends StatelessWidget {
   final String editHint;
 
   SlideScreenHeader({
-    @required this.briefingName,
+    required this.briefingName,
     this.subtitle = '',
     this.editHint = '',
   });

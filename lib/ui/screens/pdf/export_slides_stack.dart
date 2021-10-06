@@ -6,10 +6,10 @@ import 'package:ppp/ui/slides/donut_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 
 class ExportSlidesStack extends StatelessWidget {
-  final Repository repository;
-  final int briefingId;
-  final List<GlobalKey> keysList;
-  final VoidCallback onDrawFinished;
+  final Repository? repository;
+  final int? briefingId;
+  final List<GlobalKey?>? keysList;
+  final VoidCallback? onDrawFinished;
 
   const ExportSlidesStack({
     this.repository,
@@ -20,44 +20,44 @@ class ExportSlidesStack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chartSlides = repository.getAllSlidesForBriefing(briefingId);
+    final chartSlides = repository!.getAllSlidesForBriefing(briefingId);
 
     return FutureBuilder<List<Slide>>(
       future: chartSlides,
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          keysList.clear();
-          WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-            onDrawFinished();
+          keysList!.clear();
+          WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
+            onDrawFinished!();
           });
-          final slides = snapshot.data;
+          final slides = snapshot.data!;
           return Stack(
             children: slides.map((slide) {
               if (slide.type == SlideType.Chart) {
                 //print('add key for chart, length before is ${keysList.length}');
                 final key = GlobalKey();
-                keysList.add(key);
+                keysList!.add(key);
                 return ChartSlideWidget(
-                  slide,
+                  slide as ChartSlide,
                   repaintBoundaryKey: key,
                 );
               } else if (slide.type == SlideType.Donut) {
                 final key = GlobalKey();
-                keysList.add(key);
+                keysList!.add(key);
                 return DonutSlideWidget(
-                  slide,
+                  slide as DonutSlide,
                   repaintBoundaryKey: key,
                 );
               } else if (slide.type == SlideType.Funnel) {
                 final key = GlobalKey();
-                keysList.add(key);
+                keysList!.add(key);
                 return FunnelSlideWidget(
-                  slide,
+                  slide as FunnelSlide,
                   repaintBoundaryKey: key,
                 );
               } else {
-                keysList.add(null);
-                return Text(slide.name);
+                keysList!.add(null);
+                return Text(slide.name!);
               }
             }).toList(),
           );

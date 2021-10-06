@@ -25,7 +25,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  Repository _repository;
+  late Repository _repository;
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +41,8 @@ class _HomeScreenState extends State<HomeScreen> {
             final word = NumbersToWords.getString(context, (snapshot.data ?? 0))
                 .toUpperCase();
             final briefingString = snapshot.data == 1
-                ? I18n.of(context).briefingWordSingular.toUpperCase()
-                : I18n.of(context).briefingWordPlural.toUpperCase();
+                ? I18n.of(context)!.briefingWordSingular.toUpperCase()
+                : I18n.of(context)!.briefingWordPlural.toUpperCase();
             return Text(
               '$word $briefingString',
               style: GoogleFonts.oswald(
@@ -57,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       content: SingleChildScrollView(
         physics: AlwaysScrollableScrollPhysics(),
-        child: StreamBuilder<List<Briefing>>(
+        child: StreamBuilder<List<Briefing?>>(
           stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
@@ -70,9 +70,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ColumnBuilder(
                       itemBuilder: (BuildContext context, int index) {
                         return _buildBriefingTile(
-                            snapshot.data[index], index);
+                            snapshot.data![index]!, index);
                       },
-                      itemCount: snapshot.data.length,
+                      itemCount: snapshot.data!.length,
                     ),
                     // TODO: margins are weird
                     SizedBox(height: kBottomNavigationBarHeight),
@@ -92,13 +92,13 @@ class _HomeScreenState extends State<HomeScreen> {
       fabBackgroundColor: ColorPalette.homeScreenFabColor,
       fabAction: () async {
         final name = await PppEntryDialog(
-          title: I18n.of(context).briefingNewNameTitle,
-          hint: I18n.of(context).briefingNewNameHint.toUpperCase(),
-          positiveButtonText: I18n.of(context)
+          title: I18n.of(context)!.briefingNewNameTitle,
+          hint: I18n.of(context)!.briefingNewNameHint.toUpperCase(),
+          positiveButtonText: I18n.of(context)!
               .briefingCreateDialogPositiveButtonText
               .toUpperCase(),
           negativeButtonText:
-              I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
+              I18n.of(context)!.briefingDialogNegativeButtonText.toUpperCase(),
         ).show(context);
         if (name != null) {
           _repository.createBriefing(name);
@@ -151,8 +151,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ? ColorPalette.evenBackgroundColor
         : ColorPalette.oddBackgroundColor;
     final slidesWord = briefing.numberOfSlides == 1
-        ? I18n.of(context).slideWordSingular
-        : I18n.of(context).slideWordPlural;
+        ? I18n.of(context)!.slideWordSingular
+        : I18n.of(context)!.slideWordPlural;
     return GestureDetector(
       onTap: () {
         Navigator.of(context)
@@ -168,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 36),
                 child: Text(
-                  briefing.name.toUpperCase(),
+                  briefing.name!.toUpperCase(),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                   style: GoogleFonts.oswald(
@@ -200,7 +200,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Row(
                           children: <Widget>[
                             Text(
-                              '${I18n.of(context).briefingLastEdit} ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
+                              '${I18n.of(context)!.briefingLastEdit} ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
                               style: GoogleFonts.roboto(
                                 textStyle: TextStyle(
                                   fontSize: robotoStandardFontSize,

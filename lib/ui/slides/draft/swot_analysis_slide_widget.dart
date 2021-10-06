@@ -37,12 +37,12 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).swotSlideDefaultName;
+    return I18n.of(context)!.swotSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).swotSlideEditHint.toLowerCase();
+    return I18n.of(context)!.swotSlideEditHint.toLowerCase();
   }
 }
 

@@ -7,12 +7,12 @@ import 'package:rxdart/rxdart.dart';
 const alwaysScrollingExtend = 40.0;
 
 class FabHidingScaffold extends StatefulWidget {
-  final PreferredSizeWidget appBar;
-  final Widget bottomBar;
-  final Widget body;
+  final PreferredSizeWidget? appBar;
+  final Widget? bottomBar;
+  final Widget? body;
   final bool extendBody;
-  final FloatingActionButtonLocation floatingActionButtonLocation;
-  final FloatingActionButton floatingActionButton;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final FloatingActionButton? floatingActionButton;
 
   FabHidingScaffold({
     this.appBar,
@@ -48,11 +48,11 @@ class _FabHidingScaffoldState extends State<FabHidingScaffold> {
                   if (scrollNotification is ScrollUpdateNotification) {
                     final scrollDelta = scrollNotification.scrollDelta;
                     if (scrollNotification.metrics.axis == Axis.horizontal) {
-                      if (scrollDelta.abs() > 10) {
+                      if (scrollDelta!.abs() > 10) {
                         _bloc.setFabVisible(true);
                       }
                     } else {
-                      if (scrollDelta.abs() > 1 &&
+                      if (scrollDelta!.abs() > 1 &&
                           !scrollNotification.metrics.outOfRange) {
                         _bloc.setFabVisible(scrollDelta.isNegative);
                       }
@@ -72,7 +72,7 @@ class _FabHidingScaffoldState extends State<FabHidingScaffold> {
                         Container(
                           height: kToolbarHeight + statusBarHeight,
                         ),
-                        widget.body,
+                        widget.body!,
                         Container(
                           height: kToolbarHeight + navigationBarHeight,
                         ),

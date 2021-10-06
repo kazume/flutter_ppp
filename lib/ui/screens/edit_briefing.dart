@@ -23,7 +23,7 @@ import 'package:share/share.dart';
 class EditBriefingScreen extends StatefulWidget {
   final int briefingId;
 
-  EditBriefingScreen({@required this.briefingId});
+  EditBriefingScreen({required this.briefingId});
 
   @override
   _EditBriefingScreenState createState() => _EditBriefingScreenState();
@@ -39,7 +39,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
     final dateFormat = DateFormat.yMMMd().add_Hm();
 
     return FullscreenDialogFrame(
-      title: I18n.of(context).briefingOptionsTitle.toUpperCase(),
+      title: I18n.of(context)!.briefingOptionsTitle.toUpperCase(),
       content: Stack(
         children: [
           ExportSlidesStack(
@@ -65,10 +65,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  StreamBuilder<String>(
+                  StreamBuilder<String?>(
                       stream: repo
                           .watchBriefing(widget.briefingId)
-                          .map((briefing) => briefing.name),
+                          .map((briefing) => briefing!.name),
                       builder: (context, snapshot) {
                         return Text(
                           snapshot.data ?? '',
@@ -87,13 +87,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('${I18n.of(context).briefingStarted}:'),
+                            Text('${I18n.of(context)!.briefingStarted}:'),
                             VerticalSpacer(4.0),
-                            Text('${I18n.of(context).briefingLastEdit}:'),
+                            Text('${I18n.of(context)!.briefingLastEdit}:'),
                           ],
                         ),
                         SizedBox(width: 6.0),
-                        StreamBuilder<Briefing>(
+                        StreamBuilder<Briefing?>(
                             stream: repo.watchBriefing(widget.briefingId),
                             builder: (context, briefingSnapshot) {
                               final briefing = briefingSnapshot.data;
@@ -101,11 +101,11 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(briefing != null
-                                      ? dateFormat.format(briefing.createdAt)
+                                      ? dateFormat.format(briefing.createdAt!)
                                       : '-'),
                                   VerticalSpacer(4.0),
                                   Text(briefing != null
-                                      ? dateFormat.format(briefing.lastEdit)
+                                      ? dateFormat.format(briefing.lastEdit!)
                                       : '-'),
                                 ],
                               );
@@ -120,20 +120,20 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       PppIcons.ui_edit,
                       color: Colors.black,
                     ),
-                    title: Text(I18n.of(context).briefingRename),
+                    title: Text(I18n.of(context)!.briefingRename),
                     onTap: () async {
                       final currentName = await repo
                           .getBriefing(widget.briefingId)
-                          .then((briefing) => briefing.name);
+                          .then((briefing) => briefing!.name!);
                       final newName = await PppEntryDialog(
-                        title: I18n.of(context).briefingNewNameTitle,
+                        title: I18n.of(context)!.briefingNewNameTitle,
                         currentValue: currentName,
                         hint:
-                            I18n.of(context).briefingNewNameHint.toUpperCase(),
-                        negativeButtonText: I18n.of(context)
+                            I18n.of(context)!.briefingNewNameHint.toUpperCase(),
+                        negativeButtonText: I18n.of(context)!
                             .briefingDialogNegativeButtonText
                             .toUpperCase(),
-                        positiveButtonText: I18n.of(context)
+                        positiveButtonText: I18n.of(context)!
                             .briefingRenameDialogPositiveButtonText
                             .toUpperCase(),
                       ).show(context);
@@ -150,13 +150,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         color: Colors.black, //Theme.of(context).disabledColor,
                       ),
                       title: Text(
-                        I18n.of(context).briefingShare,
+                        I18n.of(context)!.briefingShare,
                         // style: TextStyle(color: Colors.grey),
                       ),
                       onTap: () async {
                         // print('generating file...');
-                        final file = await DataFile.generate(
-                            repository: repo, briefingId: widget.briefingId);
+                        final file = await (DataFile.generate(
+                            repository: repo, briefingId: widget.briefingId) as FutureOr<File>);
                         // final briefing = await repo.getBriefing(widget.briefingId);
                         // print('file complete - let\'s send it');
 
@@ -207,7 +207,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                               await pixelRationDialog.show(context);
                           print('pixelRatioString = $pixelRatioString');
                           if (pixelRatioString == null) return;
-                          double pixelRatio = double.tryParse(pixelRatioString);
+                          double? pixelRatio = double.tryParse(pixelRatioString);
                           if (pixelRatio == null ||
                               pixelRatio < 1.0 ||
                               pixelRatio > 5.0) {
@@ -230,7 +230,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                               renderKeys: _pdfExportKeys);
 
                           final briefingName =
-                              (await repo.getBriefing(widget.briefingId)).name;
+                              (await repo.getBriefing(widget.briefingId))!.name;
                           final dir = await getApplicationDocumentsDirectory();
                           final docFileName = '${dir.path}/$briefingName.pdf';
                           pdf.save(docFileName);
@@ -247,19 +247,19 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       PppIcons.ui_delete,
                       color: ColorPalette.accentColor,
                     ),
-                    title: Text(I18n.of(context).briefingDeleteTitle),
+                    title: Text(I18n.of(context)!.briefingDeleteTitle),
                     onTap: () async {
-                      final shouldBeDeleted = await PppConfirmationDialog(
-                        title: I18n.of(context).briefingDeleteDialogTitle,
-                        positiveButtonText: I18n.of(context)
+                      final shouldBeDeleted = await (PppConfirmationDialog(
+                        title: I18n.of(context)!.briefingDeleteDialogTitle,
+                        positiveButtonText: I18n.of(context)!
                             .briefingDeleteDialogPositiveButtonText
                             .toUpperCase(),
-                        negativeButtonText: I18n.of(context)
+                        negativeButtonText: I18n.of(context)!
                             .briefingDialogNegativeButtonText
                             .toUpperCase(),
                         content: Text(
-                            I18n.of(context).briefingDeleteDialogContentText),
-                      ).show(context);
+                            I18n.of(context)!.briefingDeleteDialogContentText),
+                      ).show(context) as FutureOr<bool>);
                       if (shouldBeDeleted) {
                         final isDeleted =
                             await repo.deleteBriefing(widget.briefingId);

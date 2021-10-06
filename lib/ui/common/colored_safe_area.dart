@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 class ColoredSafeArea extends StatelessWidget {
   final Widget child;
-  final Color topColor;
-  final Color bottomColor;
+  final Color? topColor;
+  final Color? bottomColor;
   final bool _top;
   final bool _bottom;
 
   ColoredSafeArea({
-    @required this.child,
+    required this.child,
     this.topColor,
     this.bottomColor,
   })  : _top = topColor != null,
@@ -21,7 +21,7 @@ class ColoredSafeArea extends StatelessWidget {
     );
   }
 
-  Widget _buildTop({@required Widget child}) {
+  Widget _buildTop({required Widget child}) {
     if (_top) {
       return Container(
         color: topColor,
@@ -35,7 +35,7 @@ class ColoredSafeArea extends StatelessWidget {
     }
   }
 
-  Widget _buildBottom({@required Widget child}) {
+  Widget _buildBottom({required Widget child}) {
     if (_bottom) {
       return Container(
         color: bottomColor,

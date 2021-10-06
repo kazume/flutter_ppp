@@ -29,49 +29,49 @@ abstract class SlideWidgetBuilder {
 
 class SlideWidgetFactory {
   static String getDefaultNameFor({
-    @required BuildContext context,
-    @required SlideType type,
+    required BuildContext context,
+    required SlideType type,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
     return slideWidgetBuilder.getDefaultName(context);
   }
 
   static String getEditHintFor({
-    @required BuildContext context,
-    @required SlideType type,
+    required BuildContext context,
+    required SlideType? type,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
     return slideWidgetBuilder.getEditHint(context);
   }
 
-  static Widget getEditWidgetFor({@required Slide slide}) {
+  static Widget getEditWidgetFor({required Slide slide}) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(slide?.type);
     return slideWidgetBuilder.buildEditWidget(slide);
   }
 
   static Widget getInfoWidgetFor({
-    @required BuildContext context,
-    @required SlideType type,
+    required BuildContext context,
+    required SlideType type,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
     return slideWidgetBuilder.buildInfoWidget(context);
   }
 
   static Widget getSummaryWidgetFor({
-    @required BuildContext context,
-    @required SlideType type,
-    @required VoidCallback onTap,
+    required BuildContext context,
+    required SlideType type,
+    required VoidCallback onTap,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
     return slideWidgetBuilder.buildSummaryWidget(context, onTap);
   }
 
-  static Widget getWidgetFor({@required Slide slide}) {
+  static Widget getWidgetFor({required Slide slide}) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(slide?.type);
     return slideWidgetBuilder.buildWidget(slide);
   }
 
-  static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType type) {
+  static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType? type) {
     switch (type) {
       case SlideType.Text:
         return TextSlideWidgetBuilder();
@@ -103,7 +103,7 @@ class SlideWidgetFactory {
 
 /// Default Strategy implementation
 class DefaultSlideWidgetBuilder implements SlideWidgetBuilder {
-  final SlideType type;
+  final SlideType? type;
 
   DefaultSlideWidgetBuilder({this.type});
 

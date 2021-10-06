@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 class ExternalIntentHandler extends StatefulWidget {
   final Widget child;
 
-  const ExternalIntentHandler({Key key, @required this.child})
+  const ExternalIntentHandler({Key? key, required this.child})
       : super(key: key);
 
   @override
@@ -20,7 +20,7 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
   final openUrlEvents = EventChannel(openUrlEventChannelName);
 
   final _dataFileImportBloc = DataFileImportBloc();
-  Repository _repository;
+  late Repository _repository;
 
   @override
   void initState() {

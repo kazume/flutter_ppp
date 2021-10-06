@@ -15,77 +15,55 @@ class Briefing extends DataClass implements Insertable<Briefing> {
   final int sortPosition;
   final bool starred;
   Briefing(
-      {@required this.id,
-      @required this.name,
-      @required this.created,
-      @required this.lastEdit,
-      @required this.sortPosition,
-      @required this.starred});
+      {required this.id,
+      required this.name,
+      required this.created,
+      required this.lastEdit,
+      required this.sortPosition,
+      required this.starred});
   factory Briefing.fromData(Map<String, dynamic> data, GeneratedDatabase db,
-      {String prefix}) {
+      {String? prefix}) {
     final effectivePrefix = prefix ?? '';
-    final intType = db.typeSystem.forDartType<int>();
-    final stringType = db.typeSystem.forDartType<String>();
-    final dateTimeType = db.typeSystem.forDartType<DateTime>();
-    final boolType = db.typeSystem.forDartType<bool>();
     return Briefing(
-      id: intType.mapFromDatabaseResponse(data['${effectivePrefix}id']),
-      name: stringType.mapFromDatabaseResponse(data['${effectivePrefix}name']),
-      created: dateTimeType
-          .mapFromDatabaseResponse(data['${effectivePrefix}created']),
-      lastEdit: dateTimeType
-          .mapFromDatabaseResponse(data['${effectivePrefix}last_edit']),
-      sortPosition: intType
-          .mapFromDatabaseResponse(data['${effectivePrefix}sort_position']),
-      starred:
-          boolType.mapFromDatabaseResponse(data['${effectivePrefix}starred']),
+      id: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}id'])!,
+      name: const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}name'])!,
+      created: const DateTimeType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}created'])!,
+      lastEdit: const DateTimeType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}last_edit'])!,
+      sortPosition: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}sort_position'])!,
+      starred: const BoolType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}starred'])!,
     );
   }
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    if (!nullToAbsent || id != null) {
-      map['id'] = Variable<int>(id);
-    }
-    if (!nullToAbsent || name != null) {
-      map['name'] = Variable<String>(name);
-    }
-    if (!nullToAbsent || created != null) {
-      map['created'] = Variable<DateTime>(created);
-    }
-    if (!nullToAbsent || lastEdit != null) {
-      map['last_edit'] = Variable<DateTime>(lastEdit);
-    }
-    if (!nullToAbsent || sortPosition != null) {
-      map['sort_position'] = Variable<int>(sortPosition);
-    }
-    if (!nullToAbsent || starred != null) {
-      map['starred'] = Variable<bool>(starred);
-    }
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['created'] = Variable<DateTime>(created);
+    map['last_edit'] = Variable<DateTime>(lastEdit);
+    map['sort_position'] = Variable<int>(sortPosition);
+    map['starred'] = Variable<bool>(starred);
     return map;
   }
 
   BriefingsCompanion toCompanion(bool nullToAbsent) {
     return BriefingsCompanion(
-      id: id == null && nullToAbsent ? const Value.absent() : Value(id),
-      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
-      created: created == null && nullToAbsent
-          ? const Value.absent()
-          : Value(created),
-      lastEdit: lastEdit == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastEdit),
-      sortPosition: sortPosition == null && nullToAbsent
-          ? const Value.absent()
-          : Value(sortPosition),
-      starred: starred == null && nullToAbsent
-          ? const Value.absent()
-          : Value(starred),
+      id: Value(id),
+      name: Value(name),
+      created: Value(created),
+      lastEdit: Value(lastEdit),
+      sortPosition: Value(sortPosition),
+      starred: Value(starred),
     );
   }
 
   factory Briefing.fromJson(Map<String, dynamic> json,
-      {ValueSerializer serializer}) {
+      {ValueSerializer? serializer}) {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return Briefing(
       id: serializer.fromJson<int>(json['id']),
@@ -97,7 +75,7 @@ class Briefing extends DataClass implements Insertable<Briefing> {
     );
   }
   @override
-  Map<String, dynamic> toJson({ValueSerializer serializer}) {
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
@@ -110,12 +88,12 @@ class Briefing extends DataClass implements Insertable<Briefing> {
   }
 
   Briefing copyWith(
-          {int id,
-          String name,
-          DateTime created,
-          DateTime lastEdit,
-          int sortPosition,
-          bool starred}) =>
+          {int? id,
+          String? name,
+          DateTime? created,
+          DateTime? lastEdit,
+          int? sortPosition,
+          bool? starred}) =>
       Briefing(
         id: id ?? this.id,
         name: name ?? this.name,
@@ -147,7 +125,7 @@ class Briefing extends DataClass implements Insertable<Briefing> {
               $mrjc(lastEdit.hashCode,
                   $mrjc(sortPosition.hashCode, starred.hashCode))))));
   @override
-  bool operator ==(dynamic other) =>
+  bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Briefing &&
           other.id == this.id &&
@@ -175,20 +153,20 @@ class BriefingsCompanion extends UpdateCompanion<Briefing> {
   });
   BriefingsCompanion.insert({
     this.id = const Value.absent(),
-    @required String name,
+    required String name,
     this.created = const Value.absent(),
     this.lastEdit = const Value.absent(),
-    @required int sortPosition,
+    required int sortPosition,
     this.starred = const Value.absent(),
   })  : name = Value(name),
         sortPosition = Value(sortPosition);
   static Insertable<Briefing> custom({
-    Expression<int> id,
-    Expression<String> name,
-    Expression<DateTime> created,
-    Expression<DateTime> lastEdit,
-    Expression<int> sortPosition,
-    Expression<bool> starred,
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<DateTime>? created,
+    Expression<DateTime>? lastEdit,
+    Expression<int>? sortPosition,
+    Expression<bool>? starred,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -201,12 +179,12 @@ class BriefingsCompanion extends UpdateCompanion<Briefing> {
   }
 
   BriefingsCompanion copyWith(
-      {Value<int> id,
-      Value<String> name,
-      Value<DateTime> created,
-      Value<DateTime> lastEdit,
-      Value<int> sortPosition,
-      Value<bool> starred}) {
+      {Value<int>? id,
+      Value<String>? name,
+      Value<DateTime>? created,
+      Value<DateTime>? lastEdit,
+      Value<int>? sortPosition,
+      Value<bool>? starred}) {
     return BriefingsCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -258,118 +236,82 @@ class BriefingsCompanion extends UpdateCompanion<Briefing> {
 class $BriefingsTable extends Briefings
     with TableInfo<$BriefingsTable, Briefing> {
   final GeneratedDatabase _db;
-  final String _alias;
+  final String? _alias;
   $BriefingsTable(this._db, [this._alias]);
   final VerificationMeta _idMeta = const VerificationMeta('id');
-  GeneratedIntColumn _id;
-  @override
-  GeneratedIntColumn get id => _id ??= _constructId();
-  GeneratedIntColumn _constructId() {
-    return GeneratedIntColumn('id', $tableName, false,
-        hasAutoIncrement: true, declaredAsPrimaryKey: true);
-  }
-
+  late final GeneratedColumn<int?> id = GeneratedColumn<int?>(
+      'id', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      defaultConstraints: 'PRIMARY KEY AUTOINCREMENT');
   final VerificationMeta _nameMeta = const VerificationMeta('name');
-  GeneratedTextColumn _name;
-  @override
-  GeneratedTextColumn get name => _name ??= _constructName();
-  GeneratedTextColumn _constructName() {
-    return GeneratedTextColumn(
-      'name',
-      $tableName,
-      false,
-    );
-  }
-
+  late final GeneratedColumn<String?> name = GeneratedColumn<String?>(
+      'name', aliasedName, false,
+      typeName: 'TEXT', requiredDuringInsert: true);
   final VerificationMeta _createdMeta = const VerificationMeta('created');
-  GeneratedDateTimeColumn _created;
-  @override
-  GeneratedDateTimeColumn get created => _created ??= _constructCreated();
-  GeneratedDateTimeColumn _constructCreated() {
-    return GeneratedDateTimeColumn(
-      'created',
-      $tableName,
-      false,
-    )..clientDefault = () => DateTime.now();
-  }
-
+  late final GeneratedColumn<DateTime?> created = GeneratedColumn<DateTime?>(
+      'created', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      clientDefault: () => DateTime.now());
   final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
-  GeneratedDateTimeColumn _lastEdit;
-  @override
-  GeneratedDateTimeColumn get lastEdit => _lastEdit ??= _constructLastEdit();
-  GeneratedDateTimeColumn _constructLastEdit() {
-    return GeneratedDateTimeColumn(
-      'last_edit',
-      $tableName,
-      false,
-    )..clientDefault = () => DateTime.now();
-  }
-
+  late final GeneratedColumn<DateTime?> lastEdit = GeneratedColumn<DateTime?>(
+      'last_edit', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      clientDefault: () => DateTime.now());
   final VerificationMeta _sortPositionMeta =
       const VerificationMeta('sortPosition');
-  GeneratedIntColumn _sortPosition;
-  @override
-  GeneratedIntColumn get sortPosition =>
-      _sortPosition ??= _constructSortPosition();
-  GeneratedIntColumn _constructSortPosition() {
-    return GeneratedIntColumn(
-      'sort_position',
-      $tableName,
-      false,
-    );
-  }
-
+  late final GeneratedColumn<int?> sortPosition = GeneratedColumn<int?>(
+      'sort_position', aliasedName, false,
+      typeName: 'INTEGER', requiredDuringInsert: true);
   final VerificationMeta _starredMeta = const VerificationMeta('starred');
-  GeneratedBoolColumn _starred;
-  @override
-  GeneratedBoolColumn get starred => _starred ??= _constructStarred();
-  GeneratedBoolColumn _constructStarred() {
-    return GeneratedBoolColumn('starred', $tableName, false,
-        defaultValue: const Constant(false));
-  }
-
+  late final GeneratedColumn<bool?> starred = GeneratedColumn<bool?>(
+      'starred', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      defaultConstraints: 'CHECK (starred IN (0, 1))',
+      defaultValue: const Constant(false));
   @override
   List<GeneratedColumn> get $columns =>
       [id, name, created, lastEdit, sortPosition, starred];
   @override
-  $BriefingsTable get asDslTable => this;
+  String get aliasedName => _alias ?? 'briefings';
   @override
-  String get $tableName => _alias ?? 'briefings';
-  @override
-  final String actualTableName = 'briefings';
+  String get actualTableName => 'briefings';
   @override
   VerificationContext validateIntegrity(Insertable<Briefing> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id'], _idMeta));
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('name')) {
       context.handle(
-          _nameMeta, name.isAcceptableOrUnknown(data['name'], _nameMeta));
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('created')) {
       context.handle(_createdMeta,
-          created.isAcceptableOrUnknown(data['created'], _createdMeta));
+          created.isAcceptableOrUnknown(data['created']!, _createdMeta));
     }
     if (data.containsKey('last_edit')) {
       context.handle(_lastEditMeta,
-          lastEdit.isAcceptableOrUnknown(data['last_edit'], _lastEditMeta));
+          lastEdit.isAcceptableOrUnknown(data['last_edit']!, _lastEditMeta));
     }
     if (data.containsKey('sort_position')) {
       context.handle(
           _sortPositionMeta,
           sortPosition.isAcceptableOrUnknown(
-              data['sort_position'], _sortPositionMeta));
+              data['sort_position']!, _sortPositionMeta));
     } else if (isInserting) {
       context.missing(_sortPositionMeta);
     }
     if (data.containsKey('starred')) {
       context.handle(_starredMeta,
-          starred.isAcceptableOrUnknown(data['starred'], _starredMeta));
+          starred.isAcceptableOrUnknown(data['starred']!, _starredMeta));
     }
     return context;
   }
@@ -377,9 +319,9 @@ class $BriefingsTable extends Briefings
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Briefing map(Map<String, dynamic> data, {String tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : null;
-    return Briefing.fromData(data, _db, prefix: effectivePrefix);
+  Briefing map(Map<String, dynamic> data, {String? tablePrefix}) {
+    return Briefing.fromData(data, _db,
+        prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override
@@ -393,131 +335,109 @@ class Slide extends DataClass implements Insertable<Slide> {
   final int briefing;
   final SlideType type;
   final String name;
-  final String content;
-  final SlideData data;
+  final String? content;
+  final SlideData? data;
   final DateTime lastEdit;
   final int sortPosition;
   final bool deleted;
   Slide(
-      {@required this.id,
-      @required this.briefing,
-      @required this.type,
-      @required this.name,
+      {required this.id,
+      required this.briefing,
+      required this.type,
+      required this.name,
       this.content,
       this.data,
-      @required this.lastEdit,
-      @required this.sortPosition,
-      @required this.deleted});
+      required this.lastEdit,
+      required this.sortPosition,
+      required this.deleted});
   factory Slide.fromData(Map<String, dynamic> data, GeneratedDatabase db,
-      {String prefix}) {
+      {String? prefix}) {
     final effectivePrefix = prefix ?? '';
-    final intType = db.typeSystem.forDartType<int>();
-    final stringType = db.typeSystem.forDartType<String>();
-    final dateTimeType = db.typeSystem.forDartType<DateTime>();
-    final boolType = db.typeSystem.forDartType<bool>();
     return Slide(
-      id: intType.mapFromDatabaseResponse(data['${effectivePrefix}id']),
-      briefing:
-          intType.mapFromDatabaseResponse(data['${effectivePrefix}briefing']),
-      type: $SlidesTable.$converter0.mapToDart(
-          intType.mapFromDatabaseResponse(data['${effectivePrefix}type'])),
-      name: stringType.mapFromDatabaseResponse(data['${effectivePrefix}name']),
-      content:
-          stringType.mapFromDatabaseResponse(data['${effectivePrefix}content']),
-      data: $SlidesTable.$converter1.mapToDart(
-          stringType.mapFromDatabaseResponse(data['${effectivePrefix}data'])),
-      lastEdit: dateTimeType
-          .mapFromDatabaseResponse(data['${effectivePrefix}last_edit']),
-      sortPosition: intType
-          .mapFromDatabaseResponse(data['${effectivePrefix}sort_position']),
-      deleted:
-          boolType.mapFromDatabaseResponse(data['${effectivePrefix}deleted']),
+      id: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}id'])!,
+      briefing: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}briefing'])!,
+      type: $SlidesTable.$converter0.mapToDart(const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}type']))!,
+      name: const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}name'])!,
+      content: const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}content']),
+      data: $SlidesTable.$converter1.mapToDart(const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}data'])),
+      lastEdit: const DateTimeType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}last_edit'])!,
+      sortPosition: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}sort_position'])!,
+      deleted: const BoolType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}deleted'])!,
     );
   }
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    if (!nullToAbsent || id != null) {
-      map['id'] = Variable<int>(id);
-    }
-    if (!nullToAbsent || briefing != null) {
-      map['briefing'] = Variable<int>(briefing);
-    }
-    if (!nullToAbsent || type != null) {
+    map['id'] = Variable<int>(id);
+    map['briefing'] = Variable<int>(briefing);
+    {
       final converter = $SlidesTable.$converter0;
-      map['type'] = Variable<int>(converter.mapToSql(type));
+      map['type'] = Variable<int>(converter.mapToSql(type)!);
     }
-    if (!nullToAbsent || name != null) {
-      map['name'] = Variable<String>(name);
-    }
+    map['name'] = Variable<String>(name);
     if (!nullToAbsent || content != null) {
-      map['content'] = Variable<String>(content);
+      map['content'] = Variable<String?>(content);
     }
     if (!nullToAbsent || data != null) {
       final converter = $SlidesTable.$converter1;
-      map['data'] = Variable<String>(converter.mapToSql(data));
+      map['data'] = Variable<String?>(converter.mapToSql(data));
     }
-    if (!nullToAbsent || lastEdit != null) {
-      map['last_edit'] = Variable<DateTime>(lastEdit);
-    }
-    if (!nullToAbsent || sortPosition != null) {
-      map['sort_position'] = Variable<int>(sortPosition);
-    }
-    if (!nullToAbsent || deleted != null) {
-      map['deleted'] = Variable<bool>(deleted);
-    }
+    map['last_edit'] = Variable<DateTime>(lastEdit);
+    map['sort_position'] = Variable<int>(sortPosition);
+    map['deleted'] = Variable<bool>(deleted);
     return map;
   }
 
   SlidesCompanion toCompanion(bool nullToAbsent) {
     return SlidesCompanion(
-      id: id == null && nullToAbsent ? const Value.absent() : Value(id),
-      briefing: briefing == null && nullToAbsent
-          ? const Value.absent()
-          : Value(briefing),
-      type: type == null && nullToAbsent ? const Value.absent() : Value(type),
-      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      id: Value(id),
+      briefing: Value(briefing),
+      type: Value(type),
+      name: Value(name),
       content: content == null && nullToAbsent
           ? const Value.absent()
           : Value(content),
       data: data == null && nullToAbsent ? const Value.absent() : Value(data),
-      lastEdit: lastEdit == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastEdit),
-      sortPosition: sortPosition == null && nullToAbsent
-          ? const Value.absent()
-          : Value(sortPosition),
-      deleted: deleted == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deleted),
+      lastEdit: Value(lastEdit),
+      sortPosition: Value(sortPosition),
+      deleted: Value(deleted),
     );
   }
 
   factory Slide.fromJson(Map<String, dynamic> json,
-      {ValueSerializer serializer}) {
+      {ValueSerializer? serializer}) {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return Slide(
       id: serializer.fromJson<int>(json['id']),
       briefing: serializer.fromJson<int>(json['briefing']),
       type: serializer.fromJson<SlideType>(json['type']),
       name: serializer.fromJson<String>(json['name']),
-      content: serializer.fromJson<String>(json['content']),
-      data: serializer.fromJson<SlideData>(json['data']),
+      content: serializer.fromJson<String?>(json['content']),
+      data: serializer.fromJson<SlideData?>(json['data']),
       lastEdit: serializer.fromJson<DateTime>(json['lastEdit']),
       sortPosition: serializer.fromJson<int>(json['sortPosition']),
       deleted: serializer.fromJson<bool>(json['deleted']),
     );
   }
   @override
-  Map<String, dynamic> toJson({ValueSerializer serializer}) {
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'briefing': serializer.toJson<int>(briefing),
       'type': serializer.toJson<SlideType>(type),
       'name': serializer.toJson<String>(name),
-      'content': serializer.toJson<String>(content),
-      'data': serializer.toJson<SlideData>(data),
+      'content': serializer.toJson<String?>(content),
+      'data': serializer.toJson<SlideData?>(data),
       'lastEdit': serializer.toJson<DateTime>(lastEdit),
       'sortPosition': serializer.toJson<int>(sortPosition),
       'deleted': serializer.toJson<bool>(deleted),
@@ -525,15 +445,15 @@ class Slide extends DataClass implements Insertable<Slide> {
   }
 
   Slide copyWith(
-          {int id,
-          int briefing,
-          SlideType type,
-          String name,
-          String content,
-          SlideData data,
-          DateTime lastEdit,
-          int sortPosition,
-          bool deleted}) =>
+          {int? id,
+          int? briefing,
+          SlideType? type,
+          String? name,
+          String? content,
+          SlideData? data,
+          DateTime? lastEdit,
+          int? sortPosition,
+          bool? deleted}) =>
       Slide(
         id: id ?? this.id,
         briefing: briefing ?? this.briefing,
@@ -579,7 +499,7 @@ class Slide extends DataClass implements Insertable<Slide> {
                               $mrjc(sortPosition.hashCode,
                                   deleted.hashCode)))))))));
   @override
-  bool operator ==(dynamic other) =>
+  bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Slide &&
           other.id == this.id &&
@@ -598,8 +518,8 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   final Value<int> briefing;
   final Value<SlideType> type;
   final Value<String> name;
-  final Value<String> content;
-  final Value<SlideData> data;
+  final Value<String?> content;
+  final Value<SlideData?> data;
   final Value<DateTime> lastEdit;
   final Value<int> sortPosition;
   final Value<bool> deleted;
@@ -616,28 +536,28 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   });
   SlidesCompanion.insert({
     this.id = const Value.absent(),
-    @required int briefing,
-    @required SlideType type,
-    @required String name,
+    required int briefing,
+    required SlideType type,
+    required String name,
     this.content = const Value.absent(),
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
-    @required int sortPosition,
+    required int sortPosition,
     this.deleted = const Value.absent(),
   })  : briefing = Value(briefing),
         type = Value(type),
         name = Value(name),
         sortPosition = Value(sortPosition);
   static Insertable<Slide> custom({
-    Expression<int> id,
-    Expression<int> briefing,
-    Expression<int> type,
-    Expression<String> name,
-    Expression<String> content,
-    Expression<String> data,
-    Expression<DateTime> lastEdit,
-    Expression<int> sortPosition,
-    Expression<bool> deleted,
+    Expression<int>? id,
+    Expression<int>? briefing,
+    Expression<SlideType>? type,
+    Expression<String>? name,
+    Expression<String?>? content,
+    Expression<SlideData?>? data,
+    Expression<DateTime>? lastEdit,
+    Expression<int>? sortPosition,
+    Expression<bool>? deleted,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -653,15 +573,15 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
   }
 
   SlidesCompanion copyWith(
-      {Value<int> id,
-      Value<int> briefing,
-      Value<SlideType> type,
-      Value<String> name,
-      Value<String> content,
-      Value<SlideData> data,
-      Value<DateTime> lastEdit,
-      Value<int> sortPosition,
-      Value<bool> deleted}) {
+      {Value<int>? id,
+      Value<int>? briefing,
+      Value<SlideType>? type,
+      Value<String>? name,
+      Value<String?>? content,
+      Value<SlideData?>? data,
+      Value<DateTime>? lastEdit,
+      Value<int>? sortPosition,
+      Value<bool>? deleted}) {
     return SlidesCompanion(
       id: id ?? this.id,
       briefing: briefing ?? this.briefing,
@@ -686,17 +606,17 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
     }
     if (type.present) {
       final converter = $SlidesTable.$converter0;
-      map['type'] = Variable<int>(converter.mapToSql(type.value));
+      map['type'] = Variable<int>(converter.mapToSql(type.value)!);
     }
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
     if (content.present) {
-      map['content'] = Variable<String>(content.value);
+      map['content'] = Variable<String?>(content.value);
     }
     if (data.present) {
       final converter = $SlidesTable.$converter1;
-      map['data'] = Variable<String>(converter.mapToSql(data.value));
+      map['data'] = Variable<String?>(converter.mapToSql(data.value));
     }
     if (lastEdit.present) {
       map['last_edit'] = Variable<DateTime>(lastEdit.value);
@@ -729,109 +649,56 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
 
 class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
   final GeneratedDatabase _db;
-  final String _alias;
+  final String? _alias;
   $SlidesTable(this._db, [this._alias]);
   final VerificationMeta _idMeta = const VerificationMeta('id');
-  GeneratedIntColumn _id;
-  @override
-  GeneratedIntColumn get id => _id ??= _constructId();
-  GeneratedIntColumn _constructId() {
-    return GeneratedIntColumn('id', $tableName, false,
-        hasAutoIncrement: true, declaredAsPrimaryKey: true);
-  }
-
+  late final GeneratedColumn<int?> id = GeneratedColumn<int?>(
+      'id', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      defaultConstraints: 'PRIMARY KEY AUTOINCREMENT');
   final VerificationMeta _briefingMeta = const VerificationMeta('briefing');
-  GeneratedIntColumn _briefing;
-  @override
-  GeneratedIntColumn get briefing => _briefing ??= _constructBriefing();
-  GeneratedIntColumn _constructBriefing() {
-    return GeneratedIntColumn('briefing', $tableName, false,
-        $customConstraints: 'REFERENCES briefings(id) ON DELETE CASCADE');
-  }
-
+  late final GeneratedColumn<int?> briefing = GeneratedColumn<int?>(
+      'briefing', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: true,
+      $customConstraints: 'REFERENCES briefings(id) ON DELETE CASCADE');
   final VerificationMeta _typeMeta = const VerificationMeta('type');
-  GeneratedIntColumn _type;
-  @override
-  GeneratedIntColumn get type => _type ??= _constructType();
-  GeneratedIntColumn _constructType() {
-    return GeneratedIntColumn(
-      'type',
-      $tableName,
-      false,
-    );
-  }
-
+  late final GeneratedColumnWithTypeConverter<SlideType, int?> type =
+      GeneratedColumn<int?>('type', aliasedName, false,
+              typeName: 'INTEGER', requiredDuringInsert: true)
+          .withConverter<SlideType>($SlidesTable.$converter0);
   final VerificationMeta _nameMeta = const VerificationMeta('name');
-  GeneratedTextColumn _name;
-  @override
-  GeneratedTextColumn get name => _name ??= _constructName();
-  GeneratedTextColumn _constructName() {
-    return GeneratedTextColumn(
-      'name',
-      $tableName,
-      false,
-    );
-  }
-
+  late final GeneratedColumn<String?> name = GeneratedColumn<String?>(
+      'name', aliasedName, false,
+      typeName: 'TEXT', requiredDuringInsert: true);
   final VerificationMeta _contentMeta = const VerificationMeta('content');
-  GeneratedTextColumn _content;
-  @override
-  GeneratedTextColumn get content => _content ??= _constructContent();
-  GeneratedTextColumn _constructContent() {
-    return GeneratedTextColumn(
-      'content',
-      $tableName,
-      true,
-    );
-  }
-
+  late final GeneratedColumn<String?> content = GeneratedColumn<String?>(
+      'content', aliasedName, true,
+      typeName: 'TEXT', requiredDuringInsert: false);
   final VerificationMeta _dataMeta = const VerificationMeta('data');
-  GeneratedTextColumn _data;
-  @override
-  GeneratedTextColumn get data => _data ??= _constructData();
-  GeneratedTextColumn _constructData() {
-    return GeneratedTextColumn(
-      'data',
-      $tableName,
-      true,
-    );
-  }
-
+  late final GeneratedColumnWithTypeConverter<SlideData, String?> data =
+      GeneratedColumn<String?>('data', aliasedName, true,
+              typeName: 'TEXT', requiredDuringInsert: false)
+          .withConverter<SlideData>($SlidesTable.$converter1);
   final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
-  GeneratedDateTimeColumn _lastEdit;
-  @override
-  GeneratedDateTimeColumn get lastEdit => _lastEdit ??= _constructLastEdit();
-  GeneratedDateTimeColumn _constructLastEdit() {
-    return GeneratedDateTimeColumn(
-      'last_edit',
-      $tableName,
-      false,
-    )..clientDefault = () => DateTime.now();
-  }
-
+  late final GeneratedColumn<DateTime?> lastEdit = GeneratedColumn<DateTime?>(
+      'last_edit', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      clientDefault: () => DateTime.now());
   final VerificationMeta _sortPositionMeta =
       const VerificationMeta('sortPosition');
-  GeneratedIntColumn _sortPosition;
-  @override
-  GeneratedIntColumn get sortPosition =>
-      _sortPosition ??= _constructSortPosition();
-  GeneratedIntColumn _constructSortPosition() {
-    return GeneratedIntColumn(
-      'sort_position',
-      $tableName,
-      false,
-    );
-  }
-
+  late final GeneratedColumn<int?> sortPosition = GeneratedColumn<int?>(
+      'sort_position', aliasedName, false,
+      typeName: 'INTEGER', requiredDuringInsert: true);
   final VerificationMeta _deletedMeta = const VerificationMeta('deleted');
-  GeneratedBoolColumn _deleted;
-  @override
-  GeneratedBoolColumn get deleted => _deleted ??= _constructDeleted();
-  GeneratedBoolColumn _constructDeleted() {
-    return GeneratedBoolColumn('deleted', $tableName, false,
-        defaultValue: const Constant(false));
-  }
-
+  late final GeneratedColumn<bool?> deleted = GeneratedColumn<bool?>(
+      'deleted', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      defaultConstraints: 'CHECK (deleted IN (0, 1))',
+      defaultValue: const Constant(false));
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -845,52 +712,50 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
         deleted
       ];
   @override
-  $SlidesTable get asDslTable => this;
+  String get aliasedName => _alias ?? 'slides';
   @override
-  String get $tableName => _alias ?? 'slides';
-  @override
-  final String actualTableName = 'slides';
+  String get actualTableName => 'slides';
   @override
   VerificationContext validateIntegrity(Insertable<Slide> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id'], _idMeta));
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('briefing')) {
       context.handle(_briefingMeta,
-          briefing.isAcceptableOrUnknown(data['briefing'], _briefingMeta));
+          briefing.isAcceptableOrUnknown(data['briefing']!, _briefingMeta));
     } else if (isInserting) {
       context.missing(_briefingMeta);
     }
     context.handle(_typeMeta, const VerificationResult.success());
     if (data.containsKey('name')) {
       context.handle(
-          _nameMeta, name.isAcceptableOrUnknown(data['name'], _nameMeta));
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('content')) {
       context.handle(_contentMeta,
-          content.isAcceptableOrUnknown(data['content'], _contentMeta));
+          content.isAcceptableOrUnknown(data['content']!, _contentMeta));
     }
     context.handle(_dataMeta, const VerificationResult.success());
     if (data.containsKey('last_edit')) {
       context.handle(_lastEditMeta,
-          lastEdit.isAcceptableOrUnknown(data['last_edit'], _lastEditMeta));
+          lastEdit.isAcceptableOrUnknown(data['last_edit']!, _lastEditMeta));
     }
     if (data.containsKey('sort_position')) {
       context.handle(
           _sortPositionMeta,
           sortPosition.isAcceptableOrUnknown(
-              data['sort_position'], _sortPositionMeta));
+              data['sort_position']!, _sortPositionMeta));
     } else if (isInserting) {
       context.missing(_sortPositionMeta);
     }
     if (data.containsKey('deleted')) {
       context.handle(_deletedMeta,
-          deleted.isAcceptableOrUnknown(data['deleted'], _deletedMeta));
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
     }
     return context;
   }
@@ -898,9 +763,9 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Slide map(Map<String, dynamic> data, {String tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : null;
-    return Slide.fromData(data, _db, prefix: effectivePrefix);
+  Slide map(Map<String, dynamic> data, {String? tablePrefix}) {
+    return Slide.fromData(data, _db,
+        prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override
@@ -917,68 +782,60 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
 class SlideBackup extends DataClass implements Insertable<SlideBackup> {
   final int slideId;
   final String name;
-  final String content;
-  final SlideData data;
-  final DateTime lastEdit;
-  final DateTime briefingEdit;
+  final String? content;
+  final SlideData? data;
+  final DateTime? lastEdit;
+  final DateTime? briefingEdit;
   SlideBackup(
-      {@required this.slideId,
-      @required this.name,
+      {required this.slideId,
+      required this.name,
       this.content,
       this.data,
       this.lastEdit,
       this.briefingEdit});
   factory SlideBackup.fromData(Map<String, dynamic> data, GeneratedDatabase db,
-      {String prefix}) {
+      {String? prefix}) {
     final effectivePrefix = prefix ?? '';
-    final intType = db.typeSystem.forDartType<int>();
-    final stringType = db.typeSystem.forDartType<String>();
-    final dateTimeType = db.typeSystem.forDartType<DateTime>();
     return SlideBackup(
-      slideId:
-          intType.mapFromDatabaseResponse(data['${effectivePrefix}slide_id']),
-      name: stringType.mapFromDatabaseResponse(data['${effectivePrefix}name']),
-      content:
-          stringType.mapFromDatabaseResponse(data['${effectivePrefix}content']),
-      data: $SlideBackupsTable.$converter0.mapToDart(
-          stringType.mapFromDatabaseResponse(data['${effectivePrefix}data'])),
-      lastEdit: dateTimeType
+      slideId: const IntType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}slide_id'])!,
+      name: const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}name'])!,
+      content: const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}content']),
+      data: $SlideBackupsTable.$converter0.mapToDart(const StringType()
+          .mapFromDatabaseResponse(data['${effectivePrefix}data'])),
+      lastEdit: const DateTimeType()
           .mapFromDatabaseResponse(data['${effectivePrefix}last_edit']),
-      briefingEdit: dateTimeType
+      briefingEdit: const DateTimeType()
           .mapFromDatabaseResponse(data['${effectivePrefix}briefing_edit']),
     );
   }
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    if (!nullToAbsent || slideId != null) {
-      map['slide_id'] = Variable<int>(slideId);
-    }
-    if (!nullToAbsent || name != null) {
-      map['name'] = Variable<String>(name);
-    }
+    map['slide_id'] = Variable<int>(slideId);
+    map['name'] = Variable<String>(name);
     if (!nullToAbsent || content != null) {
-      map['content'] = Variable<String>(content);
+      map['content'] = Variable<String?>(content);
     }
     if (!nullToAbsent || data != null) {
       final converter = $SlideBackupsTable.$converter0;
-      map['data'] = Variable<String>(converter.mapToSql(data));
+      map['data'] = Variable<String?>(converter.mapToSql(data));
     }
     if (!nullToAbsent || lastEdit != null) {
-      map['last_edit'] = Variable<DateTime>(lastEdit);
+      map['last_edit'] = Variable<DateTime?>(lastEdit);
     }
     if (!nullToAbsent || briefingEdit != null) {
-      map['briefing_edit'] = Variable<DateTime>(briefingEdit);
+      map['briefing_edit'] = Variable<DateTime?>(briefingEdit);
     }
     return map;
   }
 
   SlideBackupsCompanion toCompanion(bool nullToAbsent) {
     return SlideBackupsCompanion(
-      slideId: slideId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(slideId),
-      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      slideId: Value(slideId),
+      name: Value(name),
       content: content == null && nullToAbsent
           ? const Value.absent()
           : Value(content),
@@ -993,37 +850,37 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
   }
 
   factory SlideBackup.fromJson(Map<String, dynamic> json,
-      {ValueSerializer serializer}) {
+      {ValueSerializer? serializer}) {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return SlideBackup(
       slideId: serializer.fromJson<int>(json['slideId']),
       name: serializer.fromJson<String>(json['name']),
-      content: serializer.fromJson<String>(json['content']),
-      data: serializer.fromJson<SlideData>(json['data']),
-      lastEdit: serializer.fromJson<DateTime>(json['lastEdit']),
-      briefingEdit: serializer.fromJson<DateTime>(json['briefingEdit']),
+      content: serializer.fromJson<String?>(json['content']),
+      data: serializer.fromJson<SlideData?>(json['data']),
+      lastEdit: serializer.fromJson<DateTime?>(json['lastEdit']),
+      briefingEdit: serializer.fromJson<DateTime?>(json['briefingEdit']),
     );
   }
   @override
-  Map<String, dynamic> toJson({ValueSerializer serializer}) {
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= moorRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'slideId': serializer.toJson<int>(slideId),
       'name': serializer.toJson<String>(name),
-      'content': serializer.toJson<String>(content),
-      'data': serializer.toJson<SlideData>(data),
-      'lastEdit': serializer.toJson<DateTime>(lastEdit),
-      'briefingEdit': serializer.toJson<DateTime>(briefingEdit),
+      'content': serializer.toJson<String?>(content),
+      'data': serializer.toJson<SlideData?>(data),
+      'lastEdit': serializer.toJson<DateTime?>(lastEdit),
+      'briefingEdit': serializer.toJson<DateTime?>(briefingEdit),
     };
   }
 
   SlideBackup copyWith(
-          {int slideId,
-          String name,
-          String content,
-          SlideData data,
-          DateTime lastEdit,
-          DateTime briefingEdit}) =>
+          {int? slideId,
+          String? name,
+          String? content,
+          SlideData? data,
+          DateTime? lastEdit,
+          DateTime? briefingEdit}) =>
       SlideBackup(
         slideId: slideId ?? this.slideId,
         name: name ?? this.name,
@@ -1055,7 +912,7 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
               $mrjc(data.hashCode,
                   $mrjc(lastEdit.hashCode, briefingEdit.hashCode))))));
   @override
-  bool operator ==(dynamic other) =>
+  bool operator ==(Object other) =>
       identical(this, other) ||
       (other is SlideBackup &&
           other.slideId == this.slideId &&
@@ -1069,10 +926,10 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
 class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
   final Value<int> slideId;
   final Value<String> name;
-  final Value<String> content;
-  final Value<SlideData> data;
-  final Value<DateTime> lastEdit;
-  final Value<DateTime> briefingEdit;
+  final Value<String?> content;
+  final Value<SlideData?> data;
+  final Value<DateTime?> lastEdit;
+  final Value<DateTime?> briefingEdit;
   const SlideBackupsCompanion({
     this.slideId = const Value.absent(),
     this.name = const Value.absent(),
@@ -1083,19 +940,19 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
   });
   SlideBackupsCompanion.insert({
     this.slideId = const Value.absent(),
-    @required String name,
+    required String name,
     this.content = const Value.absent(),
     this.data = const Value.absent(),
     this.lastEdit = const Value.absent(),
     this.briefingEdit = const Value.absent(),
   }) : name = Value(name);
   static Insertable<SlideBackup> custom({
-    Expression<int> slideId,
-    Expression<String> name,
-    Expression<String> content,
-    Expression<String> data,
-    Expression<DateTime> lastEdit,
-    Expression<DateTime> briefingEdit,
+    Expression<int>? slideId,
+    Expression<String>? name,
+    Expression<String?>? content,
+    Expression<SlideData?>? data,
+    Expression<DateTime?>? lastEdit,
+    Expression<DateTime?>? briefingEdit,
   }) {
     return RawValuesInsertable({
       if (slideId != null) 'slide_id': slideId,
@@ -1108,12 +965,12 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
   }
 
   SlideBackupsCompanion copyWith(
-      {Value<int> slideId,
-      Value<String> name,
-      Value<String> content,
-      Value<SlideData> data,
-      Value<DateTime> lastEdit,
-      Value<DateTime> briefingEdit}) {
+      {Value<int>? slideId,
+      Value<String>? name,
+      Value<String?>? content,
+      Value<SlideData?>? data,
+      Value<DateTime?>? lastEdit,
+      Value<DateTime?>? briefingEdit}) {
     return SlideBackupsCompanion(
       slideId: slideId ?? this.slideId,
       name: name ?? this.name,
@@ -1134,17 +991,17 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
       map['name'] = Variable<String>(name.value);
     }
     if (content.present) {
-      map['content'] = Variable<String>(content.value);
+      map['content'] = Variable<String?>(content.value);
     }
     if (data.present) {
       final converter = $SlideBackupsTable.$converter0;
-      map['data'] = Variable<String>(converter.mapToSql(data.value));
+      map['data'] = Variable<String?>(converter.mapToSql(data.value));
     }
     if (lastEdit.present) {
-      map['last_edit'] = Variable<DateTime>(lastEdit.value);
+      map['last_edit'] = Variable<DateTime?>(lastEdit.value);
     }
     if (briefingEdit.present) {
-      map['briefing_edit'] = Variable<DateTime>(briefingEdit.value);
+      map['briefing_edit'] = Variable<DateTime?>(briefingEdit.value);
     }
     return map;
   }
@@ -1166,88 +1023,43 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
 class $SlideBackupsTable extends SlideBackups
     with TableInfo<$SlideBackupsTable, SlideBackup> {
   final GeneratedDatabase _db;
-  final String _alias;
+  final String? _alias;
   $SlideBackupsTable(this._db, [this._alias]);
   final VerificationMeta _slideIdMeta = const VerificationMeta('slideId');
-  GeneratedIntColumn _slideId;
-  @override
-  GeneratedIntColumn get slideId => _slideId ??= _constructSlideId();
-  GeneratedIntColumn _constructSlideId() {
-    return GeneratedIntColumn('slide_id', $tableName, false,
-        $customConstraints: 'REFERENCES slides(id) ON DELETE CASCADE');
-  }
-
+  late final GeneratedColumn<int?> slideId = GeneratedColumn<int?>(
+      'slide_id', aliasedName, false,
+      typeName: 'INTEGER',
+      requiredDuringInsert: false,
+      $customConstraints: 'REFERENCES slides(id) ON DELETE CASCADE');
   final VerificationMeta _nameMeta = const VerificationMeta('name');
-  GeneratedTextColumn _name;
-  @override
-  GeneratedTextColumn get name => _name ??= _constructName();
-  GeneratedTextColumn _constructName() {
-    return GeneratedTextColumn(
-      'name',
-      $tableName,
-      false,
-    );
-  }
-
+  late final GeneratedColumn<String?> name = GeneratedColumn<String?>(
+      'name', aliasedName, false,
+      typeName: 'TEXT', requiredDuringInsert: true);
   final VerificationMeta _contentMeta = const VerificationMeta('content');
-  GeneratedTextColumn _content;
-  @override
-  GeneratedTextColumn get content => _content ??= _constructContent();
-  GeneratedTextColumn _constructContent() {
-    return GeneratedTextColumn(
-      'content',
-      $tableName,
-      true,
-    );
-  }
-
+  late final GeneratedColumn<String?> content = GeneratedColumn<String?>(
+      'content', aliasedName, true,
+      typeName: 'TEXT', requiredDuringInsert: false);
   final VerificationMeta _dataMeta = const VerificationMeta('data');
-  GeneratedTextColumn _data;
-  @override
-  GeneratedTextColumn get data => _data ??= _constructData();
-  GeneratedTextColumn _constructData() {
-    return GeneratedTextColumn(
-      'data',
-      $tableName,
-      true,
-    );
-  }
-
+  late final GeneratedColumnWithTypeConverter<SlideData, String?> data =
+      GeneratedColumn<String?>('data', aliasedName, true,
+              typeName: 'TEXT', requiredDuringInsert: false)
+          .withConverter<SlideData>($SlideBackupsTable.$converter0);
   final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
-  GeneratedDateTimeColumn _lastEdit;
-  @override
-  GeneratedDateTimeColumn get lastEdit => _lastEdit ??= _constructLastEdit();
-  GeneratedDateTimeColumn _constructLastEdit() {
-    return GeneratedDateTimeColumn(
-      'last_edit',
-      $tableName,
-      true,
-    );
-  }
-
+  late final GeneratedColumn<DateTime?> lastEdit = GeneratedColumn<DateTime?>(
+      'last_edit', aliasedName, true,
+      typeName: 'INTEGER', requiredDuringInsert: false);
   final VerificationMeta _briefingEditMeta =
       const VerificationMeta('briefingEdit');
-  GeneratedDateTimeColumn _briefingEdit;
-  @override
-  GeneratedDateTimeColumn get briefingEdit =>
-      _briefingEdit ??= _constructBriefingEdit();
-  GeneratedDateTimeColumn _constructBriefingEdit() {
-    return GeneratedDateTimeColumn(
-      'briefing_edit',
-      $tableName,
-      true,
-    );
-  }
-
+  late final GeneratedColumn<DateTime?> briefingEdit =
+      GeneratedColumn<DateTime?>('briefing_edit', aliasedName, true,
+          typeName: 'INTEGER', requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns =>
       [slideId, name, content, data, lastEdit, briefingEdit];
   @override
-  $SlideBackupsTable get asDslTable => this;
+  String get aliasedName => _alias ?? 'slide_backups';
   @override
-  String get $tableName => _alias ?? 'slide_backups';
-  @override
-  final String actualTableName = 'slide_backups';
+  String get actualTableName => 'slide_backups';
   @override
   VerificationContext validateIntegrity(Insertable<SlideBackup> instance,
       {bool isInserting = false}) {
@@ -1255,28 +1067,28 @@ class $SlideBackupsTable extends SlideBackups
     final data = instance.toColumns(true);
     if (data.containsKey('slide_id')) {
       context.handle(_slideIdMeta,
-          slideId.isAcceptableOrUnknown(data['slide_id'], _slideIdMeta));
+          slideId.isAcceptableOrUnknown(data['slide_id']!, _slideIdMeta));
     }
     if (data.containsKey('name')) {
       context.handle(
-          _nameMeta, name.isAcceptableOrUnknown(data['name'], _nameMeta));
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('content')) {
       context.handle(_contentMeta,
-          content.isAcceptableOrUnknown(data['content'], _contentMeta));
+          content.isAcceptableOrUnknown(data['content']!, _contentMeta));
     }
     context.handle(_dataMeta, const VerificationResult.success());
     if (data.containsKey('last_edit')) {
       context.handle(_lastEditMeta,
-          lastEdit.isAcceptableOrUnknown(data['last_edit'], _lastEditMeta));
+          lastEdit.isAcceptableOrUnknown(data['last_edit']!, _lastEditMeta));
     }
     if (data.containsKey('briefing_edit')) {
       context.handle(
           _briefingEditMeta,
           briefingEdit.isAcceptableOrUnknown(
-              data['briefing_edit'], _briefingEditMeta));
+              data['briefing_edit']!, _briefingEditMeta));
     }
     return context;
   }
@@ -1284,9 +1096,9 @@ class $SlideBackupsTable extends SlideBackups
   @override
   Set<GeneratedColumn> get $primaryKey => {slideId};
   @override
-  SlideBackup map(Map<String, dynamic> data, {String tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : null;
-    return SlideBackup.fromData(data, _db, prefix: effectivePrefix);
+  SlideBackup map(Map<String, dynamic> data, {String? tablePrefix}) {
+    return SlideBackup.fromData(data, _db,
+        prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override
@@ -1300,27 +1112,20 @@ class $SlideBackupsTable extends SlideBackups
 
 abstract class _$Database extends GeneratedDatabase {
   _$Database(QueryExecutor e) : super(SqlTypeSystem.defaultInstance, e);
-  $BriefingsTable _briefings;
-  $BriefingsTable get briefings => _briefings ??= $BriefingsTable(this);
-  $SlidesTable _slides;
-  $SlidesTable get slides => _slides ??= $SlidesTable(this);
-  $SlideBackupsTable _slideBackups;
-  $SlideBackupsTable get slideBackups =>
-      _slideBackups ??= $SlideBackupsTable(this);
-  BriefingsDao _briefingsDao;
-  BriefingsDao get briefingsDao =>
-      _briefingsDao ??= BriefingsDao(this as Database);
-  SlidesDao _slidesDao;
-  SlidesDao get slidesDao => _slidesDao ??= SlidesDao(this as Database);
+  late final $BriefingsTable briefings = $BriefingsTable(this);
+  late final $SlidesTable slides = $SlidesTable(this);
+  late final $SlideBackupsTable slideBackups = $SlideBackupsTable(this);
+  late final BriefingsDao briefingsDao = BriefingsDao(this as Database);
+  late final SlidesDao slidesDao = SlidesDao(this as Database);
   Future<int> updateSlidePosition(
-      int updateValue, int briefing, int lowerBound, int upperBound) {
+      int updateValue, int? briefing, int? lowerBound, int? upperBound) {
     return customUpdate(
       'UPDATE slides\n    SET sort_position = sort_position + :updateValue\n    WHERE briefing = :briefing AND sort_position >= :lowerBound AND sort_position <= :upperBound',
       variables: [
-        Variable.withInt(updateValue),
-        Variable.withInt(briefing),
-        Variable.withInt(lowerBound),
-        Variable.withInt(upperBound)
+        Variable<int>(updateValue),
+        Variable<int?>(briefing),
+        Variable<int?>(lowerBound),
+        Variable<int?>(upperBound)
       ],
       updates: {slides},
       updateKind: UpdateKind.update,

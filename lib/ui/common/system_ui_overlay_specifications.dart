@@ -11,11 +11,11 @@ class SystemUIOverlaySpecifications {
   final Brightness systemNavigationBarIconBrightness;
 
   SystemUIOverlaySpecifications({
-    @required this.statusBarColor,
-    @required this.statusBarBrightness,
-    @required this.statusBarIconBrightness,
-    @required this.systemNavigationBarColor,
-    @required this.systemNavigationBarIconBrightness,
+    required this.statusBarColor,
+    required this.statusBarBrightness,
+    required this.statusBarIconBrightness,
+    required this.systemNavigationBarColor,
+    required this.systemNavigationBarIconBrightness,
   });
 
   SystemUIOverlaySpecifications.transparentDark()
@@ -48,11 +48,11 @@ class SystemUIOverlaySpecifications {
   }
 
   SystemUIOverlaySpecifications copyWith({
-    Color statusBarColor,
-    Brightness statusBarBrightness,
-    Brightness statusBarIconBrightness,
-    Color systemNavigationBarColor,
-    Brightness systemNavigationBarIconBrightness,
+    Color? statusBarColor,
+    Brightness? statusBarBrightness,
+    Brightness? statusBarIconBrightness,
+    Color? systemNavigationBarColor,
+    Brightness? systemNavigationBarIconBrightness,
   }) {
     return SystemUIOverlaySpecifications(
       statusBarColor: statusBarColor ?? this.statusBarColor,

@@ -20,27 +20,27 @@ class EntryTable extends StatefulWidget {
   final List<LabeledNumberList> initialValues;
   final List<String> xLabelHints;
   final List<String> valueHints;
-  final void Function(int series, String name) onRenameSeries;
+  final void Function(int series, String? name)? onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
-  final void Function(int xIndex, String label) onRenameX;
+  final void Function(int xIndex, String? label) onRenameX;
   final void Function(int index) onRemoveX;
   final void Function(String label) onAddX;
-  final void Function(int series) onRemoveSeries;
-  final void Function(String name) onAddSeries;
+  final void Function(int series)? onRemoveSeries;
+  final void Function(String name)? onAddSeries;
   final EntryTableConfig entryTableConfig;
 
   EntryTable({
-    @required this.slide,
-    @required this.topLeftLabel,
-    @required this.initialSeriesNames,
-    @required this.initialValues,
-    @required this.onSetValue,
-    @required this.onRenameX,
-    @required this.onRemoveX,
-    @required this.onAddX,
-    @required this.xLabelHints,
-    @required this.valueHints,
-    @required this.entryTableConfig,
+    required this.slide,
+    required this.topLeftLabel,
+    required this.initialSeriesNames,
+    required this.initialValues,
+    required this.onSetValue,
+    required this.onRenameX,
+    required this.onRemoveX,
+    required this.onAddX,
+    required this.xLabelHints,
+    required this.valueHints,
+    required this.entryTableConfig,
     this.seriesLabelHint = '',
     this.onRemoveSeries,
     this.onAddSeries,
@@ -59,7 +59,7 @@ class EntryTable extends StatefulWidget {
 }
 
 class _EntryTableState extends State<EntryTable> {
-  Repository _repository;
+  Repository? _repository;
   final _header = LabeledStringList();
   final _rows = List<LabeledStringList>();
 
@@ -376,7 +376,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   void _addSeries() {
-    widget.onAddSeries('');
+    widget.onAddSeries!('');
     _header.addValue('');
     _rows.forEach((rvh) {
       rvh.addValue('');
@@ -388,7 +388,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   void _clearSeries(int index) {
-    widget.onRemoveSeries(index);
+    widget.onRemoveSeries!(index);
     _header.removeValueAt(index);
     _rows.forEach((rvh) {
       rvh.removeValueAt(index);
@@ -399,7 +399,7 @@ class _EntryTableState extends State<EntryTable> {
   void _saveHeader() {
     if (widget.onRenameSeries != null) {
       _header.values.asMap().forEach((index, name) {
-        widget.onRenameSeries(index, name);
+        widget.onRenameSeries!(index, name);
       });
       _repository?.updateSlideDataOf(widget.slide);
     }
@@ -410,7 +410,7 @@ class _EntryTableState extends State<EntryTable> {
       widget.onRenameX(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
         // fuck german keyboards and their commas for decimals
-        final correctedDecimalValue = value.replaceAll(',', '.');
+        final correctedDecimalValue = value!.replaceAll(',', '.');
         widget.onSetValue(
           index,
           xIndex,
@@ -418,24 +418,24 @@ class _EntryTableState extends State<EntryTable> {
         );
       });
     });
-    _repository.updateSlideDataOf(widget.slide);
+    _repository!.updateSlideDataOf(widget.slide);
   }
 }
 
 class EntryRow extends StatefulWidget {
   final LabeledStringList row;
   final String seriesLabelHint;
-  final String xLabelHint;
-  final String valueLabelHint;
+  final String? xLabelHint;
+  final String? valueLabelHint;
   final EntryTableConfig entryTableConfig;
   final bool isHeader;
   final bool isSeriesLabelEditable;
   final bool usePercentageValue;
-  final Key key;
+  final Key? key;
 
   EntryRow({
-    @required this.entryTableConfig,
-    @required this.row,
+    required this.entryTableConfig,
+    required this.row,
     this.seriesLabelHint = '',
     this.xLabelHint,
     this.valueLabelHint,
@@ -479,9 +479,9 @@ class _EntryRowState extends State<EntryRow> {
   @override
   void initState() {
     super.initState();
-    labelController.text = widget.row.label;
+    labelController.text = widget.row.label!;
     widget.row.values.asMap().forEach((index, value) {
-      final seriesController = TextEditingController()..text = value;
+      final seriesController = TextEditingController()..text = value!;
       if (value != '') {
         if (widget.usePercentageValue && value != '') {
           seriesController.text = value.toPercentage();
@@ -586,7 +586,7 @@ class _EntryRowState extends State<EntryRow> {
     );
   }
 
-  Widget _buildValue(int index, String value) {
+  Widget _buildValue(int index, String? value) {
     return Expanded(
       child: TextField(
         enabled: widget.isSeriesLabelEditable,

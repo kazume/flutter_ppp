@@ -49,12 +49,12 @@ class TableSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).tableSlideDefaultName;
+    return I18n.of(context)!.tableSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).tableSlideEditHint;
+    return I18n.of(context)!.tableSlideEditHint;
   }
 }
 
@@ -68,7 +68,7 @@ class TableSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: slide,
       showContent: false,
-      child: slide.tableRows.isNotEmpty
+      child: slide.tableRows!.isNotEmpty
           ? PppTable(slide: slide)
           : EmptyStateIconButton(),
     );

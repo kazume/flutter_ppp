@@ -199,7 +199,7 @@ class I18n {
 
   String get timelideSlideEditHint => _getText("timelideSlideEditHint");
 
-  static Map<String, String> _localizedValues;
+  static Map<String, String>? _localizedValues;
 
   static Map<String, String> _enValues = {
     "addFirstSlideTitle": "Add your first slide!",
@@ -304,19 +304,19 @@ class I18n {
     _localizedValues = null;
   }
 
-  Locale _locale;
+  Locale? _locale;
 
-  static I18n of(BuildContext context) {
+  static I18n? of(BuildContext context) {
     return Localizations.of<I18n>(context, I18n);
   }
 
   String _getText(String key) {
-    return _localizedValues[key] ?? '** $key not found';
+    return _localizedValues![key] ?? '** $key not found';
   }
 
-  Locale get currentLocale => _locale;
+  Locale? get currentLocale => _locale;
 
-  String get currentLanguage => _locale.languageCode;
+  String get currentLanguage => _locale!.languageCode;
 
   static Future<I18n> load(Locale locale) async {
     final translations = I18n(locale);

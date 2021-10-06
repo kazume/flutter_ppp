@@ -10,9 +10,9 @@ class SummaryWidget extends StatelessWidget {
   final VoidCallback onTap;
 
   SummaryWidget({
-    @required this.title,
-    @required this.iconData,
-    @required this.onTap,
+    required this.title,
+    required this.iconData,
+    required this.onTap,
   });
 
   @override

@@ -8,18 +8,18 @@ import 'package:ppp/ui/extensions.dart';
 
 class PppConfirmationDialog {
   final String title;
-  final Widget content;
+  final Widget? content;
   final String negativeButtonText;
   final String positiveButtonText;
 
   PppConfirmationDialog({
-    @required this.title,
-    @required this.negativeButtonText,
-    @required this.positiveButtonText,
+    required this.title,
+    required this.negativeButtonText,
+    required this.positiveButtonText,
     this.content,
   });
 
-  Future<bool> show(BuildContext context) async {
+  Future<bool?> show(BuildContext context) async {
     return await showDialog(
       context: context,
       builder: (context) {
@@ -35,7 +35,7 @@ class PppConfirmationDialog {
           ),
           content: Theme(
             data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-            child: content,
+            child: content!,
           ),
           actions: [
             FlatButton(
@@ -79,14 +79,14 @@ class PppEntryDialog {
   final String positiveButtonText;
 
   PppEntryDialog({
-    @required this.title,
-    @required this.negativeButtonText,
-    @required this.positiveButtonText,
+    required this.title,
+    required this.negativeButtonText,
+    required this.positiveButtonText,
     this.currentValue = '',
     this.hint = '',
   });
 
-  Future<String> show(BuildContext context) async {
+  Future<String?> show(BuildContext context) async {
     return await showDialog(
       context: context,
       builder: (context) {
@@ -170,9 +170,9 @@ class PppImportDialog {
   final AsyncCallback onCancel;
 
   PppImportDialog({
-    @required this.importEvents,
-    @required this.onImport,
-    @required this.onCancel,
+    required this.importEvents,
+    required this.onImport,
+    required this.onCancel,
   });
 
   Future<void> show(BuildContext context) async {
@@ -188,9 +188,9 @@ class PppImportDialog {
                 stream: importEvents,
                 builder: (context, snapshot) {
                   if (snapshot.hasData &&
-                      snapshot.data.status ==
+                      snapshot.data!.status ==
                           DataFileImportStatus.infoAvailable) {
-                    final briefing = snapshot.data.briefing;
+                    final briefing = snapshot.data!.briefing;
                     if (briefing != null) {
                       return Text(
                           "Import briefing on ${briefing.name}, containing ${briefing.numberOfSlides} slides?");
@@ -208,9 +208,9 @@ class PppImportDialog {
                 stream: importEvents,
                 builder: (context, snapshot) {
                   if (snapshot.hasData &&
-                      snapshot.data.status ==
+                      snapshot.data!.status ==
                           DataFileImportStatus.infoAvailable) {
-                    final briefing = snapshot.data.briefing;
+                    final briefing = snapshot.data!.briefing;
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [

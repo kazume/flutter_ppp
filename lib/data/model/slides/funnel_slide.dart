@@ -3,7 +3,7 @@ import 'package:ppp/data/model/slide.dart';
 
 class FunnelSlide extends Slide {
   FunnelSlide(
-      {@required int id, @required int briefingId, @required String name})
+      {required int id, required int briefingId, required String name})
       : super(
           id: id,
           briefingId: briefingId,
@@ -12,25 +12,25 @@ class FunnelSlide extends Slide {
         );
 
   int get numberOfSteps =>
-      (data?.hasChart == true) ? data.xAxisLabels.length : 0;
+      (data?.hasChart == true) ? data!.xAxisLabels!.length : 0;
 
   void addStep(String name, double estimate) {
     if (!(data?.hasChart == true)) {
       data = SlideData.emptyFunnel();
     }
-    data.addX(name);
-    data.setYValue(0, numberOfSteps - 1, estimate);
+    data!.addX(name);
+    data!.setYValue(0, numberOfSteps - 1, estimate);
   }
 
-  void removeStepAt(int index) => data.removeX(index);
+  void removeStepAt(int index) => data!.removeX(index);
 
-  void setNameAt(int index, String name) => data.renameX(index, name);
+  void setNameAt(int index, String name) => data!.renameX(index, name);
 
   void setEstimateAt(int index, double estimate) =>
-      data.setYValue(0, index, estimate);
+      data!.setYValue(0, index, estimate);
 
   List<FunnelValue> get steps => List.generate(numberOfSteps,
-      (i) => FunnelValue(data.xAxisLabels[i], data.ySeries[0][i]));
+      (i) => FunnelValue(data!.xAxisLabels![i], data!.ySeries![0][i]));
 }
 
 class FunnelValue {

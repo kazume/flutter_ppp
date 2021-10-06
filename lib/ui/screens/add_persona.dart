@@ -49,7 +49,7 @@ class AddPersonaScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      I18n.of(context).addPersonaScreenTitle.toUpperCase(),
+                      I18n.of(context)!.addPersonaScreenTitle.toUpperCase(),
                       style: GoogleFonts.oswald(
                         fontSize: 26.0,
                         fontWeight: FontWeight.w500,
@@ -57,7 +57,7 @@ class AddPersonaScreen extends StatelessWidget {
                     ),
                     VerticalSpacer(8.0),
                     Text(
-                      I18n.of(context).addPersonaScreenSubtitle.toLowerCase(),
+                      I18n.of(context)!.addPersonaScreenSubtitle.toLowerCase(),
                       style: GoogleFonts.roboto(
                         fontSize: 11.0,
                       ),

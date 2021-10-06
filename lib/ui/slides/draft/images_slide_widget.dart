@@ -25,7 +25,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
+      title: I18n.of(context)!.imagesSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_image,
       onTap: createSlide,
     );
@@ -39,12 +39,12 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context).imagesSlideDefaultName.toUpperCase();
+    return I18n.of(context)!.imagesSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context).imagesSlideEditHint.toLowerCase();
+    return I18n.of(context)!.imagesSlideEditHint.toLowerCase();
   }
 }
 
@@ -124,7 +124,7 @@ class ImagesSlideWidget extends StatelessWidget {
                         children: <Widget>[
                           (e.imageFile != null)
                               ? Image.file(
-                                  e.imageFile,
+                                  e.imageFile!,
                                   height: 120,
                                   width: 120,
                                   fit: BoxFit.cover,
@@ -147,7 +147,7 @@ class ImagesSlideWidget extends StatelessWidget {
                                 ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: Text(e.description),
+                            child: Text(e.description!),
                           ),
                         ],
                       ))
