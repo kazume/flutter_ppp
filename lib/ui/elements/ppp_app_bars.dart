@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/screens/cs_debug.dart';
 
@@ -21,13 +22,16 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      leading: showLeading ? Padding(
-        padding: const EdgeInsets.only(left: 8.0),
-        child: IconButton(
-          icon: Icon(Icons.close),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ) : null,
+      //systemOverlayStyle: SystemUiOverlayStyle.light,
+      leading: showLeading
+          ? Padding(
+              padding: const EdgeInsets.only(left: 8.0),
+              child: IconButton(
+                icon: Icon(Icons.close),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            )
+          : null,
       centerTitle: false,
       title: title,
       elevation: 0.0,

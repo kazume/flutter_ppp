@@ -26,9 +26,12 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'PPP',
-      theme: ThemeData(
-        primaryColor: ColorPalette.primaryColor,
-        accentColor: ColorPalette.accentColor,
+      theme: ThemeData.light().copyWith(
+        colorScheme: Theme.of(context).colorScheme.copyWith(
+              primary: ColorPalette.primaryColor,
+              secondary: ColorPalette.accentColor,
+              onPrimary: ColorPalette.primaryTextColor,
+            ),
         scaffoldBackgroundColor: ColorPalette.primaryScaffoldBackgroundColor,
         //textSelectionColor: blue[300],
         //textSelectionHandleColor: blue[700],

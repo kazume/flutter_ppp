@@ -111,7 +111,7 @@ class _EntryTableState extends State<EntryTable> {
       return VerticalSpacer(40.0);
     }
     final currentNumberOfSeries = _header.values.length;
-    final List<Widget> children = List.empty();
+    final List<Widget> children = [];
     // add an empty Container above the x axis
     children.add(
       Flexible(
