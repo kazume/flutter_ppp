@@ -168,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.only(top: 36),
                 child: Text(
-                  briefing.name!.toUpperCase(),
+                  briefing.name.toUpperCase(),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
                   style: GoogleFonts.oswald(

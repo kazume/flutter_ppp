@@ -32,7 +32,7 @@ class MoorDataStore {
     _db = db.Database(_openConnection(fileName, logStatements: logSql));
   }
 
-  MoorDataStore._() : enableDiscard = false;
+  //MoorDataStore._() : enableDiscard = false;
 
   Future<bool> changeSlideContent(int? id, String content) =>
       _db.slidesDao.changeContent(id, content);
@@ -87,9 +87,13 @@ class MoorDataStore {
       enableDiscard! ? _db.slidesDao.discardEdit(id) : null;
 
   // Slides
-  Future<List<Briefing?>> getAllBriefings() async {
+  Future<List<Briefing>> getAllBriefings() async {
     final dbBriefings = await _db.briefingsDao.getAll();
-    final mapped = dbBriefings.map((e) => fromDatabase(e)).toList();
+    final mapped = dbBriefings
+        .map((e) => fromDatabase(e))
+        .where((element) => element != null)
+        .map((e) => e as Briefing)
+        .toList();
     return mapped;
   }
 

@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
@@ -37,15 +39,20 @@ class PdfGenBody extends StatelessWidget {
     );
   }
 
-  Future<PdfBitmap> _bitmapForPaintAtIndex(int index,
+  Future<PdfBitmap?> _bitmapForPaintAtIndex(int index,
       [int startMillis = 0]) async {
     final key = _slidesPaintKeysList[index];
 
     print(
         '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t requesting image for Index $index');
-    RenderRepaintBoundary boundary = key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    RenderRepaintBoundary boundary =
+        key.currentContext!.findRenderObject() as RenderRepaintBoundary;
     dart_ui.Image image = await boundary.toImage(pixelRatio: 2.0);
-    final bytes = await (image.toByteData(format: dart_ui.ImageByteFormat.png) as FutureOr<ByteData>);
+    final bytes = await image.toByteData(format: dart_ui.ImageByteFormat.png);
+    if (bytes == null) {
+      return null;
+    }
+
     final imageBytes =
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 
@@ -85,21 +92,25 @@ class PdfGenBody extends StatelessWidget {
 
     //print('${image1.physicalDimension}');
 
-    page.graphics.drawImage(
-      image1,
-      Rect.fromLTWH(0, 0, 300, image1.height / image1.width * 300),
-    );
+    if (image1 != null) {
+      page.graphics.drawImage(
+        image1,
+        Rect.fromLTWH(0, 0, 300, image1.height / image1.width * 300),
+      );
+    }
 
     page.graphics.drawRectangle(
       bounds: Rect.fromLTWH(0, 0, 575, 822),
       pen: pen,
     );
 
-    page.graphics.drawImage(
-      image2,
-      Rect.fromLTWH(0, image1.height / image1.width * 300 + 20,
-          300 * image2.width / image2.height, 300),
-    );
+    if (image1 != null && image2 != null) {
+      page.graphics.drawImage(
+        image2,
+        Rect.fromLTWH(0, image1.height / image1.width * 300 + 20,
+            300 * image2.width / image2.height, 300),
+      );
+    }
 
     final fontByteData =
         await rootBundle.load('assets/google_fonts/Roboto-Thin.ttf');
@@ -183,7 +194,7 @@ class PdfGenBody extends StatelessWidget {
                   child: DonutSlideWidget(slide as DonutSlide),
                 );
               }
-              return Text(slide.name!);
+              return Text(slide.name);
             }).toList(),
           );
         }

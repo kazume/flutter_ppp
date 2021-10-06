@@ -199,7 +199,7 @@ class FunnelSlideWidget extends StatelessWidget {
             ),
           ],
         ),
-        slide.steps?.isNotEmpty ?? false
+        slide.steps.isNotEmpty
             ? Column(
                 children: [
                   VerticalSpacer(8.0),

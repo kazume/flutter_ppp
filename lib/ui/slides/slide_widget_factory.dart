@@ -38,14 +38,14 @@ class SlideWidgetFactory {
 
   static String getEditHintFor({
     required BuildContext context,
-    required SlideType? type,
+    required SlideType type,
   }) {
     final slideWidgetBuilder = _getSlideWidgetBuilder(type);
     return slideWidgetBuilder.getEditHint(context);
   }
 
   static Widget getEditWidgetFor({required Slide slide}) {
-    final slideWidgetBuilder = _getSlideWidgetBuilder(slide?.type);
+    final slideWidgetBuilder = _getSlideWidgetBuilder(slide.type);
     return slideWidgetBuilder.buildEditWidget(slide);
   }
 
@@ -67,11 +67,11 @@ class SlideWidgetFactory {
   }
 
   static Widget getWidgetFor({required Slide slide}) {
-    final slideWidgetBuilder = _getSlideWidgetBuilder(slide?.type);
+    final slideWidgetBuilder = _getSlideWidgetBuilder(slide.type);
     return slideWidgetBuilder.buildWidget(slide);
   }
 
-  static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType? type) {
+  static SlideWidgetBuilder _getSlideWidgetBuilder(SlideType type) {
     switch (type) {
       case SlideType.Text:
         return TextSlideWidgetBuilder();

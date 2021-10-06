@@ -23,9 +23,9 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
 class BriefingScreen extends StatefulWidget {
-  final int? briefingId;
+  final int briefingId;
 
-  BriefingScreen({Key? key, this.briefingId}) : super(key: key);
+  BriefingScreen({Key? key, required this.briefingId}) : super(key: key);
 
   @override
   _BriefingScreenState createState() => _BriefingScreenState();
@@ -97,8 +97,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           fabIcon: noSlidesSnapshot.data == false ? Icon(Icons.edit) : null,
           fabAction: () async {
             final currentIndex = _briefingBloc.currentPageIndex.value;
-            final slide = _briefingBloc.slides?.value[currentIndex];
-            if (slide == null) return;
+            final slide = _briefingBloc.slides.value[currentIndex];
             await _repository.startEditOfSlide(slide);
             Navigator.of(context).push(
               FadingRoute(
@@ -126,7 +125,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
     _briefingBloc.slides.listen((list) {
       // leave numberOfSlides null if list is null to ignore change from initial
       // loading
-      final newNumberOfSlides = list?.length;
+      final newNumberOfSlides = list.length;
       final prevNumberOfSlides = _briefingBloc.numberOfSlides;
       final currentPageIndex = _briefingBloc.currentPageIndex.value;
       if (prevNumberOfSlides == null) {
@@ -193,8 +192,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
   }
 
   Widget _buildHeader() {
-    String subtitle =
-        I18n.of(context)!.slideWordNoSlides?.toUpperCase() ?? 'NO SLIDES';
+    String subtitle = I18n.of(context)!.slideWordNoSlides.toUpperCase();
     return StreamBuilder<String?>(
       stream: _briefingBloc.briefing.map((briefing) => briefing!.name),
       builder: (context, briefingSnapshot) {
@@ -262,7 +260,7 @@ class BriefingScreenBloc {
   // when the BLoC's slide number changes
   int? numberOfSlides;
 
-  BriefingScreenBloc({required this.repository, required int? briefingId}) {
+  BriefingScreenBloc({required this.repository, required int briefingId}) {
     _briefingWatcher = repository
         .watchBriefing(briefingId)
         .listen((briefing) => _briefing.add(briefing));

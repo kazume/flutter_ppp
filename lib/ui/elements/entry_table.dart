@@ -20,9 +20,9 @@ class EntryTable extends StatefulWidget {
   final List<LabeledNumberList> initialValues;
   final List<String> xLabelHints;
   final List<String> valueHints;
-  final void Function(int series, String? name)? onRenameSeries;
+  final void Function(int series, String name)? onRenameSeries;
   final void Function(int series, int xIndex, double value) onSetValue;
-  final void Function(int xIndex, String? label) onRenameX;
+  final void Function(int xIndex, String label) onRenameX;
   final void Function(int index) onRemoveX;
   final void Function(String label) onAddX;
   final void Function(int series)? onRemoveSeries;
@@ -59,9 +59,9 @@ class EntryTable extends StatefulWidget {
 }
 
 class _EntryTableState extends State<EntryTable> {
-  Repository? _repository;
-  final _header = LabeledStringList();
-  final _rows = List<LabeledStringList>();
+  late final Repository _repository;
+  late final LabeledStringList _header;
+  final _rows = <LabeledStringList>[];
 
   @override
   Widget build(BuildContext context) {
@@ -88,16 +88,18 @@ class _EntryTableState extends State<EntryTable> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // TODO: check if needs to be in changeDependencies
     _repository = Provider.of<Repository>(context);
   }
 
   @override
   void initState() {
     super.initState();
-    _header.label = widget.topLeftLabel;
-    _header.values = widget.initialSeriesNames;
+    _header = LabeledStringList(
+      label: widget.topLeftLabel,
+      strings: widget.initialSeriesNames,
+    );
     _header.addListener(() => _saveHeader());
-
     _rows.addAll(widget.initialValues.map((labeledNumberList) {
       return labeledNumberList.toLabeledStringList()
         ..addListener(() => _saveRows());
@@ -109,7 +111,7 @@ class _EntryTableState extends State<EntryTable> {
       return VerticalSpacer(40.0);
     }
     final currentNumberOfSeries = _header.values.length;
-    final children = List<Widget>();
+    final List<Widget> children = List.empty();
     // add an empty Container above the x axis
     children.add(
       Flexible(
@@ -175,7 +177,7 @@ class _EntryTableState extends State<EntryTable> {
 
   Widget _buildColumnSeparators() {
     final currentNumberOfSeries = _header.values.length;
-    final children = List<Widget>();
+    final children = <Widget>[];
     children.add(Flexible(
       flex: widget.entryTableConfig.firstColumnFlex,
       child: Container(),
@@ -295,7 +297,7 @@ class _EntryTableState extends State<EntryTable> {
 
   Widget _buildAddValuesButton() {
     final currentNumberOfSeries = _header.values.length;
-    final children = List<Widget>();
+    final children = <Widget>[];
     // add the + button
     children.add(
       Flexible(
@@ -351,7 +353,7 @@ class _EntryTableState extends State<EntryTable> {
   void _addEntryRow() {
     widget.onAddX('');
     final numberOfSeries = _header.values.length;
-    final values = List<String>();
+    final values = <String>[];
     while (values.length < numberOfSeries) {
       values.add('');
     }
@@ -399,9 +401,9 @@ class _EntryTableState extends State<EntryTable> {
   void _saveHeader() {
     if (widget.onRenameSeries != null) {
       _header.values.asMap().forEach((index, name) {
-        widget.onRenameSeries!(index, name);
+        widget.onRenameSeries!(index, name ?? '');
       });
-      _repository?.updateSlideDataOf(widget.slide);
+      _repository.updateSlideDataOf(widget.slide);
     }
   }
 
@@ -418,7 +420,7 @@ class _EntryTableState extends State<EntryTable> {
         );
       });
     });
-    _repository!.updateSlideDataOf(widget.slide);
+    _repository.updateSlideDataOf(widget.slide);
   }
 }
 
@@ -456,9 +458,9 @@ class EntryRow extends StatefulWidget {
 
 class _EntryRowState extends State<EntryRow> {
   final labelController = TextEditingController();
-  final seriesControllers = List<TextEditingController>();
+  final seriesControllers = <TextEditingController>[];
   final labelFN = FocusNode();
-  final seriesFocusNodes = List<FocusNode>();
+  final seriesFocusNodes = <FocusNode>[];
 
   @override
   Widget build(BuildContext context) {
@@ -479,7 +481,7 @@ class _EntryRowState extends State<EntryRow> {
   @override
   void initState() {
     super.initState();
-    labelController.text = widget.row.label!;
+    labelController.text = widget.row.label;
     widget.row.values.asMap().forEach((index, value) {
       final seriesController = TextEditingController()..text = value!;
       if (value != '') {
@@ -503,7 +505,7 @@ class _EntryRowState extends State<EntryRow> {
           }
         });
         focusNode.doOnFocusLost(() {
-          return seriesControllers[index].text = seriesControllers[index]
+          seriesControllers[index].text = seriesControllers[index]
               .text
               .removePercentage()
               .dropDecimals()
@@ -524,7 +526,7 @@ class _EntryRowState extends State<EntryRow> {
   }
 
   List<Widget> _buildChildren() {
-    final listOfWidgets = List<Widget>();
+    final listOfWidgets = <Widget>[];
     listOfWidgets.add(_buildLabel());
     widget.row.values.asMap().forEach((index, value) {
       listOfWidgets.add(_buildValue(index, value));

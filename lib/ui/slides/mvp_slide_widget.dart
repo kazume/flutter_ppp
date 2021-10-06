@@ -82,7 +82,7 @@ class MvpSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: mvpSlide,
       //showContent: false,
-      child: mvpSlide.all?.isNotEmpty == true
+      child: mvpSlide.all.isNotEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: kHorizontalContentPadding,
@@ -94,8 +94,8 @@ class MvpSlideWidget extends StatelessWidget {
   }
 
   Widget _buildChild(BuildContext context) {
-    final mustHaves = mvpSlide.mustHaves ?? List<String>();
-    final niceToHaves = mvpSlide.niceToHaves ?? List<String>();
+    final mustHaves = mvpSlide.mustHaves;
+    final niceToHaves = mvpSlide.niceToHaves;
     final numberOfRows = max(mustHaves.length, niceToHaves.length);
     return Stack(
       children: [
@@ -209,7 +209,7 @@ class MvpSlideEditWidget extends StatefulWidget {
 
 class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   late Repository _repository;
-  final _allItems = List<LabeledBooleanList>();
+  final _allItems = <LabeledBooleanList>[];
 
   @override
   void didChangeDependencies() {
@@ -376,7 +376,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     widget.mvpSlide.all.asMap().forEach(
           (index, mvpItem) => _allItems.add(
             LabeledBooleanList(
-              label: mvpItem.what,
+              label: mvpItem.what ?? '',
               booleans: [mvpItem.isMustHave],
             )..addListener(
                 () {
@@ -422,7 +422,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
   @override
   void initState() {
     super.initState();
-    _textController.text = widget.item.label!;
+    _textController.text = widget.item.label;
     _focusNode.selectAllOnFocus(_textController);
   }
 

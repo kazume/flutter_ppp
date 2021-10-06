@@ -31,7 +31,7 @@ class SummaryWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
                   Text(
-                    title?.toUpperCase() ?? 'title is null',
+                    title.toUpperCase(),
                     textAlign: TextAlign.center,
                     style: GoogleFonts.oswald(
                       fontSize: oswaldStandardFontSize,

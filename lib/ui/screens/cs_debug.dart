@@ -46,7 +46,7 @@ class CsDebugScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final repository = Provider.of<Repository>(context);
 
-    final showMeThePersonaIcons = false;
+    //final showMeThePersonaIcons = false;
 
     return Scaffold(
       appBar: AppBar(
@@ -241,7 +241,7 @@ class CsDebugScreen extends StatelessWidget {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
                         final slide = await repository.addSlideForBriefing(
-                            briefings.first!.id,
+                            briefings.first.id,
                             SlideType.Checklist,
                             'Che(e)cky List',
                             null);
@@ -269,7 +269,7 @@ class CsDebugScreen extends StatelessWidget {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
                         final slide = await repository.addSlideForBriefing(
-                            briefings.first!.id,
+                            briefings.first.id,
                             SlideType.Personas,
                             'who is who',
                             null);
@@ -322,7 +322,7 @@ class CsDebugScreen extends StatelessWidget {
                     onPressed: () async {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
-                        final briefing = briefings.first!;
+                        final briefing = briefings.first;
                         final s = await repository.addSlideForBriefing(
                             briefing.id, SlideType.Timeline, 'A Time Line');
                         if (s is TimelineSlide) {
@@ -348,7 +348,7 @@ class CsDebugScreen extends StatelessWidget {
                     onPressed: () async {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
-                        final briefing = briefings.first!;
+                        final briefing = briefings.first;
                         final s = await repository.addSlideForBriefing(
                             briefing.id,
                             SlideType.MinimumViableProduct,
@@ -372,7 +372,7 @@ class CsDebugScreen extends StatelessWidget {
                     onPressed: () async {
                       final briefings = await repository.allBriefings();
                       if (briefings.isNotEmpty) {
-                        final briefing = briefings.first!;
+                        final briefing = briefings.first;
                         final s = await repository.addSlideForBriefing(
                             briefing.id,
                             SlideType.SwotAnalysis,
@@ -481,11 +481,12 @@ class CsDebugScreen extends StatelessWidget {
 // //    print('dbUpload resulst = $dbUploadResult');
 //   }
 
+  // ignore: unused_element
   Future<File?> _generateFile(Repository repository) async {
     final allBriefings = await repository.allBriefings();
     if (allBriefings.isNotEmpty) {
       final allSlides =
-          await repository.getAllSlidesForBriefing(allBriefings.first!.id);
+          await repository.getAllSlidesForBriefing(allBriefings.first.id);
 
       final json = jsonEncode(allSlides);
 
@@ -494,8 +495,8 @@ class CsDebugScreen extends StatelessWidget {
       print(json);
 //      }
 
-      final briefingId = allBriefings.first!.id;
-      final briefingName = allBriefings.first!.name;
+      final briefingId = allBriefings.first.id;
+      final briefingName = allBriefings.first.name;
 
       final documentsDir = await getApplicationDocumentsDirectory();
       final briefingDir = Directory('${documentsDir.path}/$briefingId');
@@ -955,7 +956,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
         children: <Widget>[
           Text('test to add/import an image from somewhere'),
           Divider(),
-          RaisedButton(
+          ElevatedButton(
             onPressed: () async {
               await getImage();
 //              if (_image != null) {
@@ -1020,7 +1021,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
 //    final repo = Provider.of<Repository>(context);
 //    final Slide slide = await repo.getSlideWithId(widget.slideId);
 
-    final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+    final pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       final documentsDir = await getApplicationDocumentsDirectory();
       final uuid = widget.uuid.v4();

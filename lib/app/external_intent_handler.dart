@@ -47,7 +47,7 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
 
   @override
   void dispose() {
-    _dataFileImportBloc?.dispose();
+    _dataFileImportBloc.dispose();
     super.dispose();
   }
 

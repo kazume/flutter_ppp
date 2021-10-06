@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -124,7 +127,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     onTap: () async {
                       final currentName = await repo
                           .getBriefing(widget.briefingId)
-                          .then((briefing) => briefing!.name!);
+                          .then((briefing) {
+                        return briefing?.name ?? 'ERROR FETCHING NAME';
+                      });
                       final newName = await PppEntryDialog(
                         title: I18n.of(context)!.briefingNewNameTitle,
                         currentValue: currentName,
@@ -156,7 +161,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       onTap: () async {
                         // print('generating file...');
                         final file = await (DataFile.generate(
-                            repository: repo, briefingId: widget.briefingId) as FutureOr<File>);
+                            repository: repo,
+                            briefingId: widget.briefingId) as FutureOr<File>);
                         // final briefing = await repo.getBriefing(widget.briefingId);
                         // print('file complete - let\'s send it');
 
@@ -166,15 +172,13 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                             // subject: 'Look at my thougts on ${briefing.name}',
                           );
                         } catch (e) {
-                          Scaffold.of(ctx).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'something went wrong while sharing: $e', //TODO: i18n
-                              ),
-                              backgroundColor: ColorPalette.accentColor,
-                              behavior: SnackBarBehavior.floating,
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(
+                              'something went wrong while sharing: $e', //TODO: i18n
                             ),
-                          );
+                            backgroundColor: ColorPalette.accentColor,
+                            behavior: SnackBarBehavior.floating,
+                          ));
                         }
                       },
                     ),
@@ -207,7 +211,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                               await pixelRationDialog.show(context);
                           print('pixelRatioString = $pixelRatioString');
                           if (pixelRatioString == null) return;
-                          double? pixelRatio = double.tryParse(pixelRatioString);
+                          double? pixelRatio =
+                              double.tryParse(pixelRatioString);
                           if (pixelRatio == null ||
                               pixelRatio < 1.0 ||
                               pixelRatio > 5.0) {

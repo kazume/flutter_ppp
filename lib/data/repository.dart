@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -14,7 +13,7 @@ class Repository {
   Repository({required this.dataStore});
 
   // Briefings
-  Future<List<Briefing?>> allBriefings() => dataStore.getAllBriefings();
+  Future<List<Briefing>> allBriefings() => dataStore.getAllBriefings();
 
   ValueStream<List<Briefing?>> watchAllBriefings() {
     final stream = dataStore.watchAllBriefings();
@@ -38,10 +37,10 @@ class Repository {
   // TODO: @CS implement COPY BRIEFING
 
   // Slides
-  Stream<List<Slide>> watchAllSlidesForBriefing(int? id) =>
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       dataStore.watchAllSlidesForBriefing(id);
 
-  Future<List<Slide>> getAllSlidesForBriefing(int? id) =>
+  Future<List<Slide>> getAllSlidesForBriefing(int id) =>
       dataStore.getAllSlidesForBriefing(id);
 
   Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);

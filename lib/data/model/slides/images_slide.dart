@@ -9,7 +9,7 @@ import 'package:uuid/uuid.dart';
 
 Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
   final imagePicker = ImagePicker();
-  final pickedFile = await imagePicker.getImage(source: ImageSource.gallery);
+  final pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
   if (pickedFile != null) {
     //var start = Timeline.now;
     final documentsDirectory = await getApplicationDocumentsDirectory();
@@ -116,7 +116,7 @@ class ImagesSlide extends Slide {
   }
 
   _fullFilePath(String? filename) =>
-      p.join(documentsDirectory!.path, briefingId.toString(), filename);
+      p.join(documentsDirectory.path, briefingId.toString(), filename);
 }
 
 class ImageWithDescription {

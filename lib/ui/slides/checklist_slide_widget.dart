@@ -155,7 +155,7 @@ class ChecklistSlideEditWidget extends StatefulWidget {
 }
 
 class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
-  var _items = List<LabeledBooleanList>();
+  var _items = <LabeledBooleanList>[];
   late Repository _repository;
 
   @override
@@ -212,7 +212,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   }
 
   List<Widget> _buildTiles() {
-    final tiles = List<Widget>();
+    final tiles = <Widget>[];
     _items.asMap().forEach((index, lbl) {
       tiles.add(
         Column(
@@ -256,7 +256,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
     widget.checklistSlide.items.asMap().forEach(
           (index, checkListItem) => _items.add(
             LabeledBooleanList(
-              label: checkListItem.name,
+              label: checkListItem.name ?? '',
               booleans: [checkListItem.checked],
             )..addListener(
                 () {
@@ -296,7 +296,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
   @override
   void initState() {
     super.initState();
-    _textController.text = widget.item.label!;
+    _textController.text = widget.item.label;
     _focusNode.selectAllOnFocus(_textController);
   }
 

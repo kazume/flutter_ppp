@@ -61,7 +61,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                             right: 14.0,
                           ),
                           child: Text(
-                            slide.tableRows![index].header!,
+                            slide.tableRows![index].header,
                             style: GoogleFonts.roboto(
                               fontSize: robotoStandardFontSize,
                               fontWeight: FontWeight.w700,

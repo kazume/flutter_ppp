@@ -1,9 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:ppp/data/model/slide.dart';
 
 class FunnelSlide extends Slide {
-  FunnelSlide(
-      {required int id, required int briefingId, required String name})
+  FunnelSlide({required int id, required int briefingId, required String name})
       : super(
           id: id,
           briefingId: briefingId,

@@ -633,9 +633,9 @@ class PdfGenerator {
 
       (slide as PersonasSlide).personas.forEach((persona) {
         final nameHeight =
-            _textHeight(persona.name!, _oswaldMedium13, textWidth);
+            _textHeight(persona.name, _oswaldMedium13, textWidth);
         final storyHeight =
-            _textHeight(persona.story!, _robotoRegular9, textWidth);
+            _textHeight(persona.story, _robotoRegular9, textWidth);
 
         final nameStorySpace = 5.0; // as per spec
         final bottomMargin = 11.0; //7.0; // as per spec
@@ -655,7 +655,7 @@ class PdfGenerator {
         );
 
         cell.graphics!.drawString(
-          String.fromCharCode(persona.avatarCodePoint!),
+          String.fromCharCode(persona.avatarCodePoint),
           _icons36,
           bounds: Rect.fromLTWH(0, 0, __personaAvatarSize, __personaAvatarSize),
           format: PdfStringFormat(
@@ -665,14 +665,14 @@ class PdfGenerator {
         );
 
         cell.graphics!.drawString(
-          persona.name!,
+          persona.name,
           _oswaldMedium13,
           bounds:
               Rect.fromLTWH(__personaTextLeft, 0, textWidth, double.infinity),
         );
 
         cell.graphics!.drawString(
-          persona.story!,
+          persona.story,
           _robotoRegular9,
           bounds: Rect.fromLTWH(__personaTextLeft, nameHeight + nameStorySpace,
               textWidth, double.infinity),
@@ -774,7 +774,7 @@ class PdfGenerator {
   }
 
   generateTestPage() {
-    double? _fromCm(double cm) => (cm == null) ? null : cm * (85.0) / 3.0;
+    double _fromCm(double cm) => cm * (85.0) / 3.0;
 
     document.pageSettings.margins.all = 0;
     final page = document.pages.add();
@@ -793,7 +793,7 @@ class PdfGenerator {
     graphics.drawString(
       'Top Left',
       defaultFont,
-      bounds: Rect.fromLTWH(_fromCm(1)!, _fromCm(1)!, 100, 50),
+      bounds: Rect.fromLTWH(_fromCm(1), _fromCm(1), 100, 50),
     );
     graphics.drawString(
       'Bottom Right',
@@ -805,8 +805,8 @@ class PdfGenerator {
     final linePen = PdfPen(PdfColor(0, 0, 0), width: 1.0);
 
     for (int i = 0; i < 7; i++) {
-      final offsetLineStart = Offset(_fromCm(0.1 * i)!, _fromCm(3.0 * i)!);
-      final offsetLineEnd = Offset(_fromCm(0.1 * i)!, _fromCm(3.0 * (i + 1))!);
+      final offsetLineStart = Offset(_fromCm(0.1 * i), _fromCm(3.0 * i));
+      final offsetLineEnd = Offset(_fromCm(0.1 * i), _fromCm(3.0 * (i + 1)));
 
       graphics.drawLine(linePen, offsetLineStart, offsetLineEnd);
     }

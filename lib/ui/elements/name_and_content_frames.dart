@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -31,7 +30,7 @@ class EditableNameAndContentFrame extends StatefulWidget {
 
 class _EditableNameAndContentFrameState
     extends State<EditableNameAndContentFrame> {
-  late Repository _repository;
+  late final Repository _repository;
   final _nameController = TextEditingController();
   final _nameFocusNode = FocusNode();
   final _contentController = TextEditingController();
@@ -41,9 +40,9 @@ class _EditableNameAndContentFrameState
   void initState() {
     super.initState();
     _repository = Provider.of<Repository>(context, listen: false);
-    _nameController.text = widget.slide?.name?.toUpperCase() ?? '';
+    _nameController.text = widget.slide.name.toUpperCase();
     _nameFocusNode.selectAllOnFocus(_nameController);
-    _contentController.text = widget.slide?.content ?? '';
+    _contentController.text = widget.slide.content ?? '';
   }
 
   @override
@@ -192,7 +191,7 @@ class NameAndContentFrame extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 child: Text(
-                  slide.name?.toUpperCase() ?? 'unexpected',
+                  slide.name.toUpperCase(),
                   style: GoogleFonts.oswald(
                     fontSize: 22.0,
                     fontWeight: FontWeight.w300,

@@ -1,26 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/model/slides/donut_slide.dart';
+import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 
 class ExportSlidesStack extends StatelessWidget {
-  final Repository? repository;
-  final int? briefingId;
+  final Repository repository;
+  final int briefingId;
   final List<GlobalKey?>? keysList;
   final VoidCallback? onDrawFinished;
 
   const ExportSlidesStack({
-    this.repository,
-    this.briefingId,
+    required this.repository,
+    required this.briefingId,
     this.keysList,
     this.onDrawFinished,
   });
 
   @override
   Widget build(BuildContext context) {
-    final chartSlides = repository!.getAllSlidesForBriefing(briefingId);
+    final chartSlides = repository.getAllSlidesForBriefing(briefingId);
 
     return FutureBuilder<List<Slide>>(
       future: chartSlides,
@@ -57,7 +60,7 @@ class ExportSlidesStack extends StatelessWidget {
                 );
               } else {
                 keysList!.add(null);
-                return Text(slide.name!);
+                return Text(slide.name);
               }
             }).toList(),
           );

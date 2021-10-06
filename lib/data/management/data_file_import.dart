@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:path_provider/path_provider.dart';
@@ -48,8 +47,7 @@ class DataFileImportBloc {
   List<Slide>? _slides;
 
   Future<void> processIncoming(String url) async {
-    if ((_importStatus.value?.status ?? DataFileImportStatus.done) ==
-        DataFileImportStatus.done) {
+    if (_importStatus.value.status == DataFileImportStatus.done) {
       _intentReceived.add(true);
     }
     _importStatus.add(DataFileImportEvent.extracting());
@@ -93,7 +91,7 @@ class DataFileImportBloc {
         //   return ExtractOperation.extract;
         // },
       );
-    } on PlatformException catch (e) {
+    } on PlatformException catch (_) {
       _importStatus.add(DataFileImportEvent.infoAvailable(null));
       return;
     }

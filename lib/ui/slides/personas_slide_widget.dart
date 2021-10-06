@@ -110,7 +110,7 @@ class PersonasSlideWidget extends StatelessWidget {
                   ExpansionTile(
                     key: ValueKey(persona.uniqueId),
                     title: Text(
-                      persona.name!,
+                      persona.name,
                       style: GoogleFonts.oswald(
                         fontWeight: FontWeight.w500,
                         fontSize:
@@ -127,7 +127,7 @@ class PersonasSlideWidget extends StatelessWidget {
                       ),
                       child: Icon(
                         PppIconUtilities.getIconDataFor(
-                          persona.avatarCodePoint!,
+                          persona.avatarCodePoint,
                         ),
                         size: 40.0,
                       ),
@@ -136,7 +136,7 @@ class PersonasSlideWidget extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
                         child: Text(
-                          persona.story!,
+                          persona.story,
                           style: GoogleFonts.roboto(
                             fontSize: robotoStandardFontSize,
                           ),
@@ -180,8 +180,8 @@ class PersonasSlideEditWidget extends StatefulWidget {
 
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   late Repository _repository;
-  final _personas = List<PersonaValueHolder>();
-  final _expandedIds = List<int>();
+  final _personas = <PersonaValueHolder>[];
+  final _expandedIds = <int>[];
 
   @override
   Widget build(BuildContext context) {
@@ -302,7 +302,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
       );
       personaVH.addListener(() async {
         _setExpanded(
-          expanded: personaVH.isExpanded!,
+          expanded: personaVH.isExpanded,
           personaValueHolder: personaVH,
         );
         widget.personasSlide
@@ -362,8 +362,8 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
   @override
   void initState() {
     super.initState();
-    _nameController.text = widget.personaValueHolder.name!;
-    _storyController.text = widget.personaValueHolder.story!;
+    _nameController.text = widget.personaValueHolder.name;
+    _storyController.text = widget.personaValueHolder.story;
     _nameFocusNode.selectAllOnFocus(_nameController);
     _storyFocusNode.selectAllOnFocus(_storyController);
   }
@@ -374,12 +374,12 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ExpansionTile(
-        initiallyExpanded: personaVH.isExpanded!,
+        initiallyExpanded: personaVH.isExpanded,
         key: ValueKey(personaVH.id),
         leading: AvatarIconButton(
           iconSize: iconSize,
           buttonSize: avatarSize,
-          iconData: PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint!),
+          iconData: PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint),
           onPressed: () async {
             final result = await _choosePersona(context);
             if (result is IconData) {

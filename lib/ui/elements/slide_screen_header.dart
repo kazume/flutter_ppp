@@ -22,7 +22,7 @@ class SlideScreenHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            briefingName?.toUpperCase() ?? '',
+            briefingName.toUpperCase(),
             style: GoogleFonts.oswald(
               fontWeight: FontWeight.w500,
               fontSize: oswaldStandardFontSize,
@@ -32,16 +32,17 @@ class SlideScreenHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Text(
-                subtitle ?? '',
+                subtitle,
                 style: GoogleFonts.oswald(
                   fontWeight: FontWeight.w200,
                   fontSize: 20.0,
                 ),
               ),
-              Column(crossAxisAlignment: CrossAxisAlignment.end,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
                   Text(
-                    editHint != null && editHint != '' ? 'EDIT' : '',
+                    editHint != '' ? 'EDIT' : '',
                     style: GoogleFonts.oswald(
                       fontSize: 12.0,
                       fontWeight: FontWeight.w700,

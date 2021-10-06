@@ -12,7 +12,7 @@ import 'package:ppp/ui/elements/ppp_snack_bar.dart';
 import 'package:provider/provider.dart';
 
 class ManageSlidesScreen extends StatefulWidget {
-  final int? briefingId;
+  final int briefingId;
 
   ManageSlidesScreen({required this.briefingId});
 
@@ -99,7 +99,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                       ),
                     ),
                     title: Text(
-                      (snapshot.data![index].name ?? '').toUpperCase(),
+                      snapshot.data![index].name.toUpperCase(),
                       style: GoogleFonts.oswald(
                         fontSize: oswaldStandardFontSize,
                         fontWeight: FontWeight.w500,
