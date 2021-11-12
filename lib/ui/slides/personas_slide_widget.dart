@@ -82,7 +82,6 @@ class PersonasSlideWidget extends StatelessWidget {
         highlightColor: Colors.transparent,
         // remove ripple
         splashColor: Colors.transparent,
-        accentColor: ColorPalette.primaryTextColor,
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
       ),
@@ -108,6 +107,8 @@ class PersonasSlideWidget extends StatelessWidget {
               return Column(
                 children: [
                   ExpansionTile(
+                    textColor: ColorPalette.primaryTextColor,
+                    iconColor: ColorPalette.primaryTextColor,
                     key: ValueKey(persona.uniqueId),
                     title: Text(
                       persona.name,
@@ -206,7 +207,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         highlightColor: Colors.transparent,
         // remove ripple
         splashColor: Colors.transparent,
-        accentColor: ColorPalette.primaryTextColor,
+        //accentColor: ColorPalette.primaryTextColor,
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
       ),
@@ -374,6 +375,8 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ExpansionTile(
+        textColor: ColorPalette.primaryTextColor,
+        iconColor: ColorPalette.primaryTextColor,
         initiallyExpanded: personaVH.isExpanded,
         key: ValueKey(personaVH.id),
         leading: AvatarIconButton(
