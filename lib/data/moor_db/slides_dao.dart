@@ -108,9 +108,12 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     return transaction(() async {
       await updateSlidePosition(
           updateValue, briefingId, lowerBound, upperBound);
-      await (update(slides)..where((s) => s.id.equals(slideId)))
-          .write(SlidesCompanion(sortPosition: Value(movePosition)));
-      //TODO: should slide reordering reflect in 'lastEdit'?
+      await (update(slides)..where((s) => s.id.equals(slideId))).write(
+        SlidesCompanion(
+          sortPosition: Value(movePosition),
+          lastEdit: Value(DateTime.now()),
+        ),
+      );
     });
   }
 
