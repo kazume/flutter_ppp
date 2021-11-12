@@ -34,7 +34,7 @@ class EditBriefingScreen extends StatefulWidget {
 
 class _EditBriefingScreenState extends State<EditBriefingScreen> {
   bool _exportAvailable = false;
-  List<GlobalKey> _pdfExportKeys = [];
+  List<GlobalKey?> _pdfExportKeys = [];
 
   @override
   Widget build(BuildContext context) {
