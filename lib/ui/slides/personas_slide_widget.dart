@@ -306,19 +306,22 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           expanded: personaVH.isExpanded,
           personaValueHolder: personaVH,
         );
-        widget.personasSlide
-            .changePersonaIconAt(index, personaVH.avatarCodePoint);
+        widget.personasSlide.changePersonaIconAt(
+          index,
+          personaVH.avatarCodePoint,
+        );
         widget.personasSlide.renamePersonaAt(index, personaVH.name);
         widget.personasSlide.changeStoryAt(index, personaVH.story);
         bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
-        await _repository.updateSlideDataOf(widget.personasSlide);
+        await _repository
+            .updateSlideDataOf(widget.personasSlide)
+            .then((value) => _loadItems());
         if (sss) {
           setState(() {});
         }
       });
       _personas.add(personaVH);
     });
-    // TODO: fix focus lost after avatar change
     if (shouldSetState) {
       setState(() {});
     }
