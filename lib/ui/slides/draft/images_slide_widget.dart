@@ -70,50 +70,41 @@ class ImagesSlideWidget extends StatelessWidget {
             children: [
               OutlineButton(
                 onPressed: () async {
-                  // CONTINUE HERE !!!
                   final repo = Provider.of<Repository>(context, listen: false);
                   final insertPosition = imagesSlide.images.length;
-
-                  final insertFirstPickLater = false;
-
-                  if (insertFirstPickLater) {
-                    imagesSlide.addImage(image: null, description: 'new image');
-                    imagesSlide.moveImage(from: insertPosition, to: 0);
-                    repo.updateSlideDataOf(imagesSlide);
-                  }
 
                   final imageFileName =
                       await getNameOfPickedAndProcessedImageFor(imagesSlide);
 
-                  if (insertFirstPickLater) {
-                    imagesSlide.setImageAt(0, imageFileName);
-                  } else {
+                  if (imageFileName != null) {
                     imagesSlide.addImage(
-                        image: imageFileName, description: 'new image');
+                        image: imageFileName,
+                        description:
+                            'new image\n${DateTime.now().toIso8601String()}');
                     imagesSlide.moveImage(from: insertPosition, to: 0);
                   }
                   await repo.updateSlideDataOf(imagesSlide);
                 },
                 child: Text('add image'),
               ),
-              FlatButton(
-                  onPressed: () {
-                    final repo =
-                        Provider.of<Repository>(context, listen: false);
-                    imagesSlide.removeImageAt(0);
-//                  imagesSlide.moveImage(from: 1, to: 0);
-//                  imagesSlide.addImage(
-//                      image: null, description: 'add new image here');
-//                  imagesSlide.removeImageAt(imagesSlide.images.length - 1);
-                    repo.updateSlideDataOf(imagesSlide);
-                  },
-                  child: Text('delete #0')),
+              TextButton(
+                  onPressed: (imagesSlide.images.isNotEmpty)
+                      ? () {
+                          final repo =
+                              Provider.of<Repository>(context, listen: false);
+                          imagesSlide.removeImageAt(0);
+                          repo.updateSlideDataOf(imagesSlide);
+                        }
+                      : null,
+                  child: Text(
+                    'delete #0',
+                    style: TextStyle(
+                        color: (imagesSlide.images.isNotEmpty)
+                            ? Colors.red
+                            : Colors.grey),
+                  )),
             ],
           ),
-//          Padding(
-//            padding: const EdgeInsets.all(8.0),
-//            child: Text('do something with fixed height here...'),
-//          ),
           Flexible(
             child: ListView(
               itemExtent: 140.0,
@@ -156,10 +147,6 @@ class ImagesSlideWidget extends StatelessWidget {
           ),
         ],
       ),
-//      child: Column(children: <Widget>[
-//        Text(imagesSlide.images.first.description),
-//        Flexible(child: Image.file(imagesSlide.images.first.imageFile)),
-//      ]),
     );
   }
 }

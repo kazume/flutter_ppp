@@ -392,6 +392,24 @@ class CsDebugScreen extends StatelessWidget {
                     child: Text('SWOT'),
                   ),
                   Divider(),
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id, SlideType.Images, 'Images');
+                        if (s is ImagesSlide) {
+                          repository.updateSlideDataOf(s);
+                        }
+                        Navigator.pop(context);
+                      }
+                      print('i can only IMAGinE');
+                    },
+                    child: Text('Image'),
+                  ),
+                  Divider(),
                   Row(
                     children: [
                       MaterialButton(

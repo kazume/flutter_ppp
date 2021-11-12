@@ -5,6 +5,7 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/checklist_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/images_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/mvp_slide_widget.dart';
 import 'package:ppp/ui/slides/personas_slide_widget.dart';
@@ -92,6 +93,7 @@ class SlideWidgetFactory {
       case SlideType.Table:
         return TableSlideWidgetBuilder();
       case SlideType.Images:
+        return ImagesSlideWidgetBuilder();
       case SlideType.Bars:
       case SlideType.SwotAnalysis:
       case SlideType.BusinessIdeaPlan:

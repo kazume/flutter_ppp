@@ -9,7 +9,10 @@ import 'package:uuid/uuid.dart';
 
 Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
   final imagePicker = ImagePicker();
-  final pickedFile = await imagePicker.pickImage(source: ImageSource.gallery);
+  final pickedFile = await imagePicker.pickImage(
+    source: ImageSource.gallery,
+    //maxHeight: 200, // crashes?
+  );
   if (pickedFile != null) {
     //var start = Timeline.now;
     final documentsDirectory = await getApplicationDocumentsDirectory();
@@ -29,14 +32,15 @@ Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
     //print('file read  ${Timeline.now - start} ms');
     //start = Timeline.now;
 
+    final shorterSideResizedLength = 300; // TODO define
     final resizedImage = (image.width > image.height)
         ? img.copyResize(
             image,
-            height: 300,
+            height: shorterSideResizedLength,
           )
         : img.copyResize(
             image,
-            width: 300,
+            width: shorterSideResizedLength,
           );
 
     //print('resized    ${Timeline.now - start} ms');
@@ -80,10 +84,9 @@ class ImagesSlide extends Slide {
   }
 
   ImageWithDescription addImage(
-      {required String? image, required String description}) {
+      {required String image, required String description}) {
     data!.addTableRow(description, image);
-    return ImageWithDescription(
-        (image != null) ? File(_fullFilePath(image)) : null, description);
+    return ImageWithDescription(File(_fullFilePath(image)), description);
   }
 
   void moveImage({required int from, required int to}) {
@@ -94,7 +97,7 @@ class ImagesSlide extends Slide {
     final file = File(_fullFilePath(data!.tableRows![index].content));
     data!.deleteTableRow(index);
     file.delete().then(
-          (value) => print('File $file deleted.'),
+          (value) => print('$file deleted.'),
           onError: (err) => print('couldn\'t delete $file, because $err'),
         );
   }
