@@ -269,14 +269,14 @@ class FunnelSlideEditWidget extends StatelessWidget {
   }
 
   List<String> _createXLabelHints(BuildContext context) {
-    final list = List.empty(growable: true);
+    final list = List<String>.empty(growable: true);
     list.add(I18n.of(context)!.funnelSlideInitialXLabelHint);
     for (int i = 0; i < 20; i++) {
       list.add('${I18n.of(context)!.funnelSlideStepXLabelHint} ${i + 1}');
     }
     // add fall-back
     list.add(I18n.of(context)!.funnelSlideFallbackXLabelHint);
-    return list as List<String>;
+    return list;
   }
 }
 

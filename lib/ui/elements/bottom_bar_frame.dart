@@ -45,7 +45,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
   @override
   Widget build(BuildContext context) {
     return ColoredSafeArea(
-      topColor: ColorPalette.primaryColor,
+      //topColor: ColorPalette.primaryColor,
       bottomColor:
           widget.bottomAppBar?.bottomBarColor ?? ColorPalette.primaryColor,
       child: Theme(
