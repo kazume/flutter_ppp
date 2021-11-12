@@ -31,7 +31,7 @@ class ExportSlidesStack extends StatelessWidget {
         if (snapshot.hasData) {
           keysList!.clear();
           WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
-            onDrawFinished!();
+            onDrawFinished?.call();
           });
           final slides = snapshot.data!;
           return Stack(

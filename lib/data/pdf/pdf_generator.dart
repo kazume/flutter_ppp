@@ -91,7 +91,7 @@ class PdfGenerator {
   Future<void> printBriefing({
     required int id,
     required Repository repository,
-    List<GlobalKey>? renderKeys,
+    List<GlobalKey?>? renderKeys,
     double pixelRatio = 2.0,
   }) async {
     final briefing = await (repository.getBriefing(id));
@@ -124,7 +124,7 @@ class PdfGenerator {
         SlideType.Donut,
         SlideType.Funnel,
       ]).contains(slide.type)) {
-        RenderRepaintBoundary boundary = renderKeys![i]
+        RenderRepaintBoundary boundary = renderKeys![i]!
             .currentContext
             ?.findRenderObject() as RenderRepaintBoundary;
 
