@@ -72,7 +72,8 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
 
     query
       ..addColumns([maxLastEdit, countSlides])
-      ..groupBy([briefings.id]);
+      ..groupBy([briefings.id])
+      ..orderBy([OrderingTerm.desc(maxLastEdit)]);
 
     return query.watch().map((rows) {
       return rows.map((row) {
