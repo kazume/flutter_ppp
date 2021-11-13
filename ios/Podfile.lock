@@ -84,7 +84,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
-  flutter_archive: e7010a2779b4ff1483b00386bfb4e847f5836182
+  flutter_archive: 141014f758a0b31fde29add54952729eb1d61c95
   flutter_keyboard_visibility: 0339d06371254c3eb25eeb90ba8d17dca8f9c069
   image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
   open_file: 02eb5cb6b21264bd3a696876f5afbfb7ca4f4b7d

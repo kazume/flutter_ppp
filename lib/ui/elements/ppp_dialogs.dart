@@ -19,7 +19,7 @@ class PppConfirmationDialog {
     this.content,
   });
 
-  Future<bool?> show(BuildContext context) async {
+  Future<bool> show(BuildContext context) async {
     return await showDialog(
       context: context,
       builder: (context) {
