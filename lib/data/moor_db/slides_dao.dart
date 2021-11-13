@@ -147,7 +147,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       (update(slides)..where((s) => s.id.equals(id)))
           .write(SlidesCompanion(sortPosition: Value(i)));
 
-  Future<bool> updateData(int? id, SlideData? data) async =>
+  Future<bool> updateData(int id, SlideData? data) async =>
       1 ==
       await (update(slides)..where((slide) => slide.id.equals(id)))
           .write(SlidesCompanion(data: Value(data)));

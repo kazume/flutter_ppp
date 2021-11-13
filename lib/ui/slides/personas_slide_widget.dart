@@ -82,7 +82,6 @@ class PersonasSlideWidget extends StatelessWidget {
         highlightColor: Colors.transparent,
         // remove ripple
         splashColor: Colors.transparent,
-        accentColor: ColorPalette.primaryTextColor,
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
       ),
@@ -108,6 +107,8 @@ class PersonasSlideWidget extends StatelessWidget {
               return Column(
                 children: [
                   ExpansionTile(
+                    textColor: ColorPalette.primaryTextColor,
+                    iconColor: ColorPalette.primaryTextColor,
                     key: ValueKey(persona.uniqueId),
                     title: Text(
                       persona.name,
@@ -206,7 +207,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         highlightColor: Colors.transparent,
         // remove ripple
         splashColor: Colors.transparent,
-        accentColor: ColorPalette.primaryTextColor,
+        //accentColor: ColorPalette.primaryTextColor,
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
       ),
@@ -305,19 +306,22 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           expanded: personaVH.isExpanded,
           personaValueHolder: personaVH,
         );
-        widget.personasSlide
-            .changePersonaIconAt(index, personaVH.avatarCodePoint);
+        widget.personasSlide.changePersonaIconAt(
+          index,
+          personaVH.avatarCodePoint,
+        );
         widget.personasSlide.renamePersonaAt(index, personaVH.name);
         widget.personasSlide.changeStoryAt(index, personaVH.story);
         bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
-        await _repository.updateSlideDataOf(widget.personasSlide);
+        await _repository
+            .updateSlideDataOf(widget.personasSlide)
+            .then((value) => _loadItems());
         if (sss) {
           setState(() {});
         }
       });
       _personas.add(personaVH);
     });
-    // TODO: fix focus lost after avatar change
     if (shouldSetState) {
       setState(() {});
     }
@@ -374,6 +378,8 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: ExpansionTile(
+        textColor: ColorPalette.primaryTextColor,
+        iconColor: ColorPalette.primaryTextColor,
         initiallyExpanded: personaVH.isExpanded,
         key: ValueKey(personaVH.id),
         leading: AvatarIconButton(

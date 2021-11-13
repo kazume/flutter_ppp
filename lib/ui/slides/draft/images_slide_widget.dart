@@ -68,7 +68,7 @@ class ImagesSlideWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              OutlineButton(
+              OutlinedButton(
                 onPressed: () async {
                   final repo = Provider.of<Repository>(context, listen: false);
                   final insertPosition = imagesSlide.images.length;
@@ -127,8 +127,13 @@ class ImagesSlideWidget extends StatelessWidget {
                                         width: 120,
                                         height: 120,
                                         child: Placeholder()),
-                                    FlatButton(
-                                      color: Colors.amber,
+                                    TextButton(
+                                      style: ButtonStyle(
+                                        backgroundColor:
+                                            MaterialStateProperty.all(
+                                          Colors.amber,
+                                        ),
+                                      ),
                                       onPressed: () {
                                         print('pressed.');
                                       },

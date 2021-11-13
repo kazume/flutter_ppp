@@ -32,6 +32,7 @@ abstract class LabeledValueList<T> with ChangeNotifier {
   }
 
   void removeValueAt(int index) {
+    print('removing value at $index');
     _values.removeAt(index);
     notifyListeners();
   }
@@ -64,7 +65,7 @@ class LabeledNumberList extends LabeledValueList<num> {
   }
 }
 
-class LabeledStringList extends LabeledValueList<String?> {
+class LabeledStringList extends LabeledValueList<String> {
   LabeledStringList({
     required String label,
     required List<String> strings,
@@ -73,7 +74,7 @@ class LabeledStringList extends LabeledValueList<String?> {
   LabeledNumberList toLabeledNumberList() {
     return LabeledNumberList(
       label: _label,
-      numbers: _values.map((string) => num.tryParse(string!) ?? 0).toList(),
+      numbers: _values.map((string) => num.tryParse(string) ?? 0).toList(),
     );
   }
 }

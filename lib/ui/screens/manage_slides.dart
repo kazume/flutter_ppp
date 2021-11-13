@@ -60,14 +60,14 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
               background: PppDismissibleBackground(),
               onDismissed: (_) async {
                 bool shouldDelete = true;
-                Scaffold.of(context).removeCurrentSnackBar();
-                Scaffold.of(context).showSnackBar(
+                ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                ScaffoldMessenger.of(context).showSnackBar(
                   PppSnackBar(
                     text: 'Slide deleted',
                     buttonText: 'undo',
                     onTap: () {
                       repo.undoLastSlideDelete();
-                      Scaffold.of(context).hideCurrentSnackBar();
+                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
                     },
                   ),
                 );

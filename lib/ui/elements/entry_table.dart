@@ -95,15 +95,21 @@ class _EntryTableState extends State<EntryTable> {
   @override
   void initState() {
     super.initState();
+    print('init state:');
+    print('initial series names = ${widget.initialSeriesNames}');
     _header = LabeledStringList(
       label: widget.topLeftLabel,
-      strings: widget.initialSeriesNames,
+      strings: List.from(widget.initialSeriesNames), // copy!
     );
-    _header.addListener(() => _saveHeader());
+    _header.addListener(_headerListener);
     _rows.addAll(widget.initialValues.map((labeledNumberList) {
       return labeledNumberList.toLabeledStringList()
         ..addListener(() => _saveRows());
     }));
+  }
+
+  void _headerListener() {
+    _saveHeader();
   }
 
   Widget _buildAddSeriesButtons() {
@@ -111,6 +117,8 @@ class _EntryTableState extends State<EntryTable> {
       return VerticalSpacer(40.0);
     }
     final currentNumberOfSeries = _header.values.length;
+
+    print('current number of series = $currentNumberOfSeries');
     final List<Widget> children = [];
     // add an empty Container above the x axis
     children.add(
@@ -154,6 +162,7 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   Widget _buildAddSeriesIcon(int index) {
+    print('building icon for index $index');
     if (index < _header.values.length) {
       return IconButton(
         icon: Icon(
@@ -391,6 +400,7 @@ class _EntryTableState extends State<EntryTable> {
 
   void _clearSeries(int index) {
     widget.onRemoveSeries!(index);
+    //_repository.updateSlideDataOf(widget.slide);
     _header.removeValueAt(index);
     _rows.forEach((rvh) {
       rvh.removeValueAt(index);
@@ -401,7 +411,7 @@ class _EntryTableState extends State<EntryTable> {
   void _saveHeader() {
     if (widget.onRenameSeries != null) {
       _header.values.asMap().forEach((index, name) {
-        widget.onRenameSeries!(index, name ?? '');
+        widget.onRenameSeries!(index, name);
       });
       _repository.updateSlideDataOf(widget.slide);
     }
@@ -412,7 +422,7 @@ class _EntryTableState extends State<EntryTable> {
       widget.onRenameX(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
         // fuck german keyboards and their commas for decimals
-        final correctedDecimalValue = value!.replaceAll(',', '.');
+        final correctedDecimalValue = value.replaceAll(',', '.');
         widget.onSetValue(
           index,
           xIndex,
@@ -483,7 +493,7 @@ class _EntryRowState extends State<EntryRow> {
     super.initState();
     labelController.text = widget.row.label;
     widget.row.values.asMap().forEach((index, value) {
-      final seriesController = TextEditingController()..text = value!;
+      final seriesController = TextEditingController()..text = value;
       if (value != '') {
         if (widget.usePercentageValue && value != '') {
           seriesController.text = value.toPercentage();
