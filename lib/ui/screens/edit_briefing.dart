@@ -216,8 +216,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           if (pixelRatio == null ||
                               pixelRatio < 1.0 ||
                               pixelRatio > 5.0) {
-                            Scaffold.of(ctx).removeCurrentSnackBar();
-                            Scaffold.of(ctx).showSnackBar(
+                            ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
+                            ScaffoldMessenger.of(ctx).showSnackBar(
                               PppSnackBar(
                                 text: 'Invalid pixel ratio - using 2.0',
                                 buttonText: '',
@@ -254,7 +254,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     ),
                     title: Text(I18n.of(context)!.briefingDeleteTitle),
                     onTap: () async {
-                      final shouldBeDeleted = await (PppConfirmationDialog(
+                      final shouldBeDeleted = await PppConfirmationDialog(
                         title: I18n.of(context)!.briefingDeleteDialogTitle,
                         positiveButtonText: I18n.of(context)!
                             .briefingDeleteDialogPositiveButtonText
@@ -264,7 +264,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                             .toUpperCase(),
                         content: Text(
                             I18n.of(context)!.briefingDeleteDialogContentText),
-                      ).show(context) as FutureOr<bool>);
+                      ).show(context);
                       if (shouldBeDeleted) {
                         final isDeleted =
                             await repo.deleteBriefing(widget.briefingId);

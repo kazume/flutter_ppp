@@ -411,7 +411,7 @@ class _EntryTableState extends State<EntryTable> {
   void _saveHeader() {
     if (widget.onRenameSeries != null) {
       _header.values.asMap().forEach((index, name) {
-        widget.onRenameSeries!(index, name ?? '');
+        widget.onRenameSeries!(index, name);
       });
       _repository.updateSlideDataOf(widget.slide);
     }
@@ -422,7 +422,7 @@ class _EntryTableState extends State<EntryTable> {
       widget.onRenameX(xIndex, rvh.label);
       rvh.values.asMap().forEach((index, value) {
         // fuck german keyboards and their commas for decimals
-        final correctedDecimalValue = value!.replaceAll(',', '.');
+        final correctedDecimalValue = value.replaceAll(',', '.');
         widget.onSetValue(
           index,
           xIndex,
@@ -493,7 +493,7 @@ class _EntryRowState extends State<EntryRow> {
     super.initState();
     labelController.text = widget.row.label;
     widget.row.values.asMap().forEach((index, value) {
-      final seriesController = TextEditingController()..text = value!;
+      final seriesController = TextEditingController()..text = value;
       if (value != '') {
         if (widget.usePercentageValue && value != '') {
           seriesController.text = value.toPercentage();

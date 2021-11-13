@@ -38,7 +38,7 @@ class PppConfirmationDialog {
             child: content!,
           ),
           actions: [
-            FlatButton(
+            TextButton(
               child: Text(
                 negativeButtonText,
                 style: GoogleFonts.roboto(
@@ -51,7 +51,7 @@ class PppConfirmationDialog {
               ),
               onPressed: () => Navigator.of(context).pop(false),
             ),
-            FlatButton(
+            TextButton(
               child: Text(
                 positiveButtonText,
                 style: GoogleFonts.roboto(
@@ -125,7 +125,7 @@ class PppEntryDialog {
                 ),
               ),
               actions: [
-                FlatButton(
+                TextButton(
                   child: Text(
                     negativeButtonText,
                     style: GoogleFonts.roboto(
@@ -138,7 +138,7 @@ class PppEntryDialog {
                   ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
-                FlatButton(
+                TextButton(
                   child: Text(
                     positiveButtonText,
                     style: GoogleFonts.roboto(

@@ -44,9 +44,14 @@ class EditSlideScreen extends StatelessWidget {
                         minWidth: 0,
                         //wraps child's width
                         height: 0,
-                        child: FlatButton(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(6.0),
+                        child: TextButton(
+                          style: ButtonStyle(
+                            shape: MaterialStateProperty.all<
+                                RoundedRectangleBorder>(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6.0),
+                              ),
+                            ),
                           ),
                           child: Text('Discard'),
                           onPressed: () async {
@@ -71,14 +76,18 @@ class EditSlideScreen extends StatelessWidget {
                         //wraps child's width
                         height: 0,
                         //wraps child's height
-                        child: FlatButton(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(6.0),
-                            side: BorderSide(
-                              color: ColorPalette.editScreenFabColor,
+                        child: TextButton(
+                          style: ButtonStyle(
+                            shape: MaterialStateProperty.all<
+                                RoundedRectangleBorder>(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6.0),
+                              ),
+                            ),
+                            backgroundColor: MaterialStateProperty.all(
+                              ColorPalette.editScreenFabColor,
                             ),
                           ),
-                          color: ColorPalette.editScreenFabColor,
                           child: Text(
                             'Save',
                             style: TextStyle(color: Colors.white),

@@ -74,7 +74,7 @@ class LabeledStringList extends LabeledValueList<String> {
   LabeledNumberList toLabeledNumberList() {
     return LabeledNumberList(
       label: _label,
-      numbers: _values.map((string) => num.tryParse(string!) ?? 0).toList(),
+      numbers: _values.map((string) => num.tryParse(string) ?? 0).toList(),
     );
   }
 }

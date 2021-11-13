@@ -32,13 +32,16 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
               secondary: ColorPalette.accentColor,
               onPrimary: ColorPalette.primaryTextColor,
             ),
+        textSelectionTheme: Theme.of(context).textSelectionTheme.copyWith(
+              cursorColor: ColorPalette.accentColor,
+            ),
         scaffoldBackgroundColor: ColorPalette.primaryScaffoldBackgroundColor,
         //textSelectionColor: blue[300],
         //textSelectionHandleColor: blue[700],
         cupertinoOverrideTheme: CupertinoThemeData(
           primaryColor: ColorPalette.accentColor,
         ),
-        cursorColor: ColorPalette.accentColor,
+        //cursorColor: ColorPalette.accentColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
       localizationsDelegates: [
