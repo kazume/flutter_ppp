@@ -53,7 +53,12 @@ class EditSlideScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          child: Text('Discard'),
+                          child: Text(
+                            'Discard',
+                            style: TextStyle(
+                              color: ColorPalette.primaryTextColor,
+                            ),
+                          ),
                           onPressed: () async {
                             await repository.discardEditOfSlide(slide);
                             Navigator.of(context).pop();
