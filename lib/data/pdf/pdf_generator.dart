@@ -511,6 +511,13 @@ class PdfGenerator {
     ]).contains(slide.type)) {
       final imageSlide = slide as ImagesSlide;
 
+      final quadraticImageSize = 105.0; // final value
+
+      final height_corr = -15.0;
+      final left_test = 250.0 + 70 - height_corr;
+
+      final fake_text = 'Image description, multiline - yes i know.';
+
       for (final image in imageSlide.images) {
         if (image.description?.isNotEmpty == true) {
           page?.graphics.drawString(
@@ -528,7 +535,7 @@ class PdfGenerator {
         final imgData = image.imageFile?.readAsBytesSync();
         if (imgData != null) {
           final bitmap = PdfBitmap(imgData);
-          final heightOnPdf = 120.0;
+          final heightOnPdf = 120.0 + height_corr;
           final widthOnPdf = heightOnPdf /
               (bitmap.height.toDouble() / bitmap.width.toDouble());
 
@@ -543,7 +550,7 @@ class PdfGenerator {
             // )
             ..addArc(
               Rect.fromLTWH(
-                400,
+                left_test + 400,
                 __top + __topContent + sideLength - 2 * roundingRadius,
                 2 * roundingRadius,
                 2 * roundingRadius,
@@ -558,7 +565,7 @@ class PdfGenerator {
             // )
             ..addArc(
               Rect.fromLTWH(
-                400 + sideLength - 2 * roundingRadius,
+                left_test + 400 + sideLength - 2 * roundingRadius,
                 __top + __topContent + sideLength - 2 * roundingRadius,
                 2 * roundingRadius,
                 2 * roundingRadius,
@@ -573,7 +580,7 @@ class PdfGenerator {
             // )
             ..addArc(
               Rect.fromLTWH(
-                400 + sideLength - 2 * roundingRadius,
+                left_test + 400 + sideLength - 2 * roundingRadius,
                 __top + __topContent,
                 2 * roundingRadius,
                 2 * roundingRadius,
@@ -587,7 +594,7 @@ class PdfGenerator {
             // )
             ..addArc(
               Rect.fromLTWH(
-                400,
+                left_test + 400,
                 __top + __topContent,
                 2 * roundingRadius,
                 2 * roundingRadius,
@@ -610,7 +617,7 @@ class PdfGenerator {
           page?.graphics.drawImage(
             bitmap,
             Rect.fromLTWH(
-              400 - (widthOnPdf - heightOnPdf) / 2,
+              left_test + 400 - (widthOnPdf - heightOnPdf) / 2,
               __top + __topContent,
               widthOnPdf,
               heightOnPdf,
@@ -618,6 +625,58 @@ class PdfGenerator {
           );
 
           page?.graphics.restore(savedGraphicsState);
+
+          final test_format = PdfStringFormat(
+            alignment: PdfTextAlignment.center,
+            lineAlignment: PdfVerticalAlignment.top,
+            lineSpacing: 1.3,
+          );
+
+          final test_text =
+              fake_text + ', but what if its really really really long ???';
+
+          final size_free = _robotoRegular9.measureString(
+            test_text,
+            format: test_format,
+          );
+
+          print(size_free);
+
+          final numberOfLines = 2;
+
+          final size = _robotoRegular9.measureString(
+            test_text,
+            format: test_format,
+            layoutArea: Size(105.0, 24.0 / numberOfLines),
+          );
+
+          print(size);
+
+          final fraction_visible =
+              (size.height / size_free.height * size.width) / size_free.width;
+          print('fraction_visible = $fraction_visible');
+          if (fraction_visible < 1.0) {
+            var endIndex = (test_text.length * fraction_visible).floor();
+            endIndex = test_text
+                .substring(0, endIndex)
+                .lastIndexOf(RegExp(r'\s')); // find the whitespace
+            final visible_text = test_text.substring(0, endIndex);
+            print('visible text = $visible_text');
+          }
+
+          // TODO make a nice ellipsising string drawing extension for the pdf drawing thing
+
+          page?.graphics.drawString(
+            test_text,
+            _robotoRegular9,
+            bounds: Rect.fromLTWH(
+              left_test + 400,
+              __top + __topContent + quadraticImageSize + 11.0,
+              105.0,
+              24.0,
+            ),
+            format: test_format,
+          );
 
           // page?.graphics.drawRectangle(
           //   pen: PdfPens.darkOrange,
