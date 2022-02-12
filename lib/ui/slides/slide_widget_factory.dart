@@ -5,6 +5,8 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/checklist_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/images_slide_widget.dart';
+import 'package:ppp/ui/slides/draft/swot_analysis_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
 import 'package:ppp/ui/slides/mvp_slide_widget.dart';
 import 'package:ppp/ui/slides/personas_slide_widget.dart';
@@ -91,9 +93,11 @@ class SlideWidgetFactory {
         return TimelineSlideWidgetBuilder();
       case SlideType.Table:
         return TableSlideWidgetBuilder();
-      case SlideType.Images:
-      case SlideType.Bars:
       case SlideType.SwotAnalysis:
+        return SwotAnalysisSlideWidgetBuilder();
+      case SlideType.Images:
+        return ImagesSlideWidgetBuilder();
+      case SlideType.Bars:
       case SlideType.BusinessIdeaPlan:
       case SlideType.Journey:
     }

@@ -10,8 +10,11 @@ void main() {
 
   registerGoogleFontsLicenses();
 
-  final dataStore =
-      MoorDataStore.withFile('ppp.db', logSql: false, enableDiscard: true);
+  final dataStore = MoorDataStore.withFile(
+    'ppp.db',
+    logSql: false,
+    enableDiscard: true,
+  );
 
   // futures to wait for during splash
   final minimumSplashDelay = Future.delayed(Duration(milliseconds: 2000));

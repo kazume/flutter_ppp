@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
@@ -59,6 +58,9 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 }
 
+const cardOffset = 10.0;
+const cardPaddingLeft = 40.0;
+
 class ImagesSlideWidget extends StatefulWidget {
   final ImagesSlide imagesSlide;
 
@@ -70,247 +72,166 @@ class ImagesSlideWidget extends StatefulWidget {
 
 class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
     with SingleTickerProviderStateMixin {
-  final _viewPageController = PageController();
-  double _currentPosition = 0.0;
+  bool _isAnimating = false;
+  late final parent = AnimationController(
+    duration: Duration(milliseconds: 500),
+    vsync: this,
+  )..addListener(() => setState(() {}));
+
+  late final _horizontalTween = Tween<double>(
+    begin: 0,
+    end: MediaQuery.of(context).size.width,
+  );
+
+  late final _verticalTween = Tween<double>(
+    begin: cardOffset,
+    end: 0,
+  );
+
+  late final _opacityTween = Tween<double>(
+    begin: 0,
+    end: 1,
+  );
+  late final _opacityAnimation = _opacityTween.animate(
+    CurvedAnimation(
+      parent: parent,
+      curve: Interval(
+        0.1,
+        0.3,
+        curve: Curves.linear,
+      ),
+    ),
+  );
+
+  late final _otherCardAnimation = _verticalTween.animate(
+    CurvedAnimation(
+      parent: parent,
+      curve: Interval(
+        0.3,
+        1.0,
+        curve: Curves.linear,
+      ),
+    ),
+  );
+  late final _topCardAnimation = _horizontalTween.animate(
+    CurvedAnimation(
+      parent: parent,
+      curve: Interval(
+        0.0,
+        0.8,
+        curve: Curves.easeInBack,
+      ),
+    ),
+  );
+
+  late final _cards = [
+    ImageCard(
+      width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
+      image: Image.file(
+        widget.imagesSlide.images[0].imageFile!,
+      ),
+    ),
+    ImageCard(
+      width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
+      image: Image.file(
+        widget.imagesSlide.images[1].imageFile!,
+      ),
+    ),
+    ImageCard(
+      width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
+      image: Image.file(
+        widget.imagesSlide.images[2].imageFile!,
+      ),
+    ),
+  ];
 
   @override
   void initState() {
     super.initState();
-    _viewPageController.addListener(() {
-      final page = _viewPageController.page ?? 0.0;
-      setState(() => _currentPosition = page);
-    });
+    // _viewPageController.addListener(() {
+    //   final page = _viewPageController.page ?? 0.0;
+    //   setState(() => _currentPosition = page);
+    // });
   }
 
   @override
   Widget build(BuildContext context) {
-    final tabSelectorWidth = 26.0;
-    final spacer = 8.0;
-    final rightSpacer = 8.0;
-    final leftPadding = 40.0;
-    final rightPadding = leftPadding - tabSelectorWidth - spacer;
-    final imageWidth = MediaQuery.of(context).size.width -
-        leftPadding -
-        rightPadding -
-        tabSelectorWidth -
-        spacer -
-        rightSpacer;
     return NotificationListener<ScrollNotification>(
       onNotification: (_) => true,
       child: widget.imagesSlide.images.isNotEmpty
           ? NameAndContentFrame(
               slide: widget.imagesSlide,
               isScrollable: false,
-              child: Column(
-                children: [
-                  widget.imagesSlide.images.isNotEmpty
-                      ? Padding(
-                          padding: EdgeInsets.only(
-                            left: leftPadding,
-                            right: rightPadding + rightSpacer,
-                          ),
-                          child: Stack(
-                            children: [
-                              SizedBox(
-                                width: imageWidth,
-                                height: imageWidth,
-                                child: PageView.builder(
-                                  controller: _viewPageController,
-                                  scrollDirection: Axis.vertical,
-                                  itemCount: widget.imagesSlide.images.length,
-                                  itemBuilder: (context, i) {
-                                    return Image.file(
-                                      widget.imagesSlide.images[i].imageFile!,
-                                    );
-                                  },
-                                ),
-                              ),
-                              Positioned(
-                                child: Align(
-                                  alignment: Alignment.centerRight,
-                                  child: widget.imagesSlide.images.length > 1
-                                      ? SizedBox(
-                                          height: imageWidth,
-                                          child: DotsIndicator(
-                                            mainAxisSize: MainAxisSize.max,
-                                            position: _currentPosition,
-                                            axis: Axis.vertical,
-                                            dotsCount: widget
-                                                .imagesSlide.images.length,
-                                            decorator: DotsDecorator(
-                                              color: ColorPalette
-                                                  .dividerColor, // Inactive color
-                                              activeColor:
-                                                  ColorPalette.accentColor,
-                                            ),
-                                          ),
-                                        )
-                                      : Container(
-                                          width: tabSelectorWidth,
-                                        ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      : Container(),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: leftPadding * 1.5,
-                      vertical: 24.0,
-                    ),
-                    child: Container(
-                      //decoration: BoxDecoration(
-                      //  border: Border.all(color: Colors.black),
-                      //),
-                      child: Center(
+              child: GestureDetector(
+                onTap: _isAnimating ? null : _shuffleCards,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.width + 100,
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        left: cardPaddingLeft,
+                        top: cardOffset * 2,
                         child: Opacity(
-                          opacity: _getOpacity(),
-                          child: Text(
-                            _getDescription(),
-                            style: GoogleFonts.roboto(
-                              fontSize: robotoStandardFontSize,
-                              color: ColorPalette.secondaryTextColor,
-                              height: 1.75,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          opacity: _opacityAnimation.value,
+                          child: _cards[2],
                         ),
                       ),
-                    ),
+                      Positioned(
+                        left: cardPaddingLeft,
+                        top: _otherCardAnimation.value + cardOffset,
+                        child: _cards[2],
+                      ),
+                      Positioned(
+                        left: cardPaddingLeft,
+                        top: _otherCardAnimation.value,
+                        child: _cards[1],
+                      ),
+                      Positioned(
+                        left: cardPaddingLeft + _topCardAnimation.value,
+                        top: 0.0,
+                        child: _cards[0],
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             )
           : Center(
               child: Text('no images message'),
             ),
     );
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              OutlinedButton(
-                onPressed: () async {
-                  // CONTINUE HERE !!!
-                  final repo = Provider.of<Repository>(context, listen: false);
-                  final insertPosition = widget.imagesSlide.images.length;
-
-                  final insertFirstPickLater = false;
-
-                  if (insertFirstPickLater) {
-                    widget.imagesSlide
-                        .addImage(image: null, description: 'new image');
-                    widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-                    repo.updateSlideDataOf(widget.imagesSlide);
-                  }
-
-                  final imageFileName =
-                      await getNameOfPickedAndProcessedImageFor(
-                          widget.imagesSlide);
-
-                  if (insertFirstPickLater) {
-                    widget.imagesSlide.setImageAt(0, imageFileName);
-                  } else {
-                    widget.imagesSlide.addImage(
-                        image: imageFileName, description: 'new image');
-                    widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-                  }
-                  await repo.updateSlideDataOf(widget.imagesSlide);
-                },
-                child: Text('add image'),
-              ),
-              TextButton(
-                  onPressed: () {
-                    final repo =
-                        Provider.of<Repository>(context, listen: false);
-                    widget.imagesSlide.removeImageAt(0);
-//                  imagesSlide.moveImage(from: 1, to: 0);
-//                  imagesSlide.addImage(
-//                      image: null, description: 'add new image here');
-//                  imagesSlide.removeImageAt(imagesSlide.images.length - 1);
-                    repo.updateSlideDataOf(widget.imagesSlide);
-                  },
-                  child: Text('delete #0')),
-            ],
-          ),
-//          Padding(
-//            padding: const EdgeInsets.all(8.0),
-//            child: Text('do something with fixed height here...'),
-//          ),
-          Flexible(
-            child: ListView(
-              itemExtent: 140.0,
-              children: widget.imagesSlide.images
-                  .map((e) => Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          (e.imageFile != null)
-                              ? Image.file(
-                                  e.imageFile!,
-                                  height: 120,
-                                  width: 120,
-                                  fit: BoxFit.cover,
-                                )
-                              : Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    Container(
-                                        width: 120,
-                                        height: 120,
-                                        child: Placeholder()),
-                                    TextButton(
-                                      style: ButtonStyle(
-                                        backgroundColor:
-                                            MaterialStateProperty.all(
-                                          Colors.amber,
-                                        ),
-                                      ),
-                                      onPressed: () {
-                                        print('pressed.');
-                                      },
-                                      child: Text('add'),
-                                    ),
-                                  ],
-                                ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(e.description!),
-                          ),
-                        ],
-                      ))
-                  .toList(),
-            ),
-          ),
-        ],
-      ),
-//      child: Column(children: <Widget>[
-//        Text(imagesSlide.images.first.description),
-//        Flexible(child: Image.file(imagesSlide.images.first.imageFile)),
-//      ]),
-    );
   }
 
-  String _getDescription() {
-    int index =
-        widget.imagesSlide.images.length == 1 ? 0 : _currentPosition.round();
-    return widget.imagesSlide.images[index].description ?? '';
+  void _shuffleCards() {
+    _isAnimating = true;
+    parent.forward().then((_) {
+      setState(() {
+        _rearrangeCards();
+      });
+      parent.reset();
+      _isAnimating = false;
+    });
   }
 
-  double _getOpacity() {
-    var fraction = _currentPosition - _currentPosition.floor();
-    fraction = math.min(fraction, 1 - fraction);
-    return 1 - fraction * 2;
+  void _rearrangeCards() {
+    print('cards before rearrange:');
+    for (var card in _cards) {
+      print(card.image);
+    }
+    final topCard = _cards.removeAt(0);
+    _cards.add(topCard);
   }
+
+  //String _getDescription() {
+  //  int index =
+  //      widget.imagesSlide.images.length == 1 ? 0 : _currentPosition.round();
+  //  return widget.imagesSlide.images[index].description ?? '';
+  //}
 
   @override
   void dispose() {
-    _viewPageController.dispose();
+    //_viewPageController.dispose();
     super.dispose();
   }
 }
@@ -453,5 +374,74 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       'All good',
     ];
     return strings[math.Random().nextInt(4)];
+  }
+}
+
+class ImageCard extends StatelessWidget {
+  final double width;
+  final Image image;
+  final double borderRadius;
+  final double? elevation;
+
+  const ImageCard({
+    Key? key,
+    required this.width,
+    required this.image,
+    this.borderRadius = 8.0,
+    this.elevation,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: elevation,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      child: SizedBox(
+        height: width + 80.0,
+        width: width,
+        child: Column(
+          children: [
+            Container(
+              width: width,
+              height: width,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: image.image,
+                ),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(borderRadius),
+                  topRight: Radius.circular(borderRadius),
+                ),
+              ),
+            ),
+            Container(
+              height: 80.0,
+              width: width,
+              decoration: BoxDecoration(
+                color: ColorPalette.evenBackgroundColor,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(borderRadius),
+                  bottomRight: Radius.circular(borderRadius),
+                ),
+              ),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Text(
+                    'A longer description so I can see what it does to the layout.',
+                    style: GoogleFonts.roboto(height: 1.5),
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

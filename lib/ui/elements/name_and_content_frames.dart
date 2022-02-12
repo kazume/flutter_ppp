@@ -166,6 +166,7 @@ class NameAndContentFrame extends StatelessWidget {
   final bool showContent;
   final bool showContentAboveChild;
   final double spaceBetweenNameAndContent;
+  final bool isScrollable;
 
   NameAndContentFrame({
     required this.slide,
@@ -173,37 +174,44 @@ class NameAndContentFrame extends StatelessWidget {
     this.showContent = true,
     this.showContentAboveChild = false,
     this.spaceBetweenNameAndContent = kVerticalSpaceBetweenNameAndContent,
+    this.isScrollable = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    return isScrollable
+        ? SingleChildScrollView(
+            child: _buildNonScrollableChild(context),
+          )
+        : _buildNonScrollableChild(context);
+  }
+
+  Widget _buildNonScrollableChild(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    return SingleChildScrollView(
-      child: Container(
-        constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding,
-              ),
-              child: Container(
-                width: double.infinity,
-                child: Text(
-                  slide.name.toUpperCase(),
-                  style: GoogleFonts.oswald(
-                    fontSize: 22.0,
-                    fontWeight: FontWeight.w300,
-                    color: ColorPalette.primaryTextColor,
-                  ),
+    return Container(
+      constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kHorizontalContentPadding,
+            ),
+            child: Container(
+              width: double.infinity,
+              child: Text(
+                slide.name.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.primaryTextColor,
                 ),
               ),
             ),
-            _buildChildAndContent(context),
-            SizedBox(height: kBottomNavigationBarHeight),
-          ],
-        ),
+          ),
+          _buildChildAndContent(context),
+          SizedBox(height: kBottomNavigationBarHeight),
+        ],
       ),
     );
   }
