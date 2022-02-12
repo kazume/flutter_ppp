@@ -85,9 +85,10 @@ class ChartSlideWidget extends StatelessWidget {
   }
 
   Widget _buildChart(BuildContext context) {
-    print('chartSlide.numberOfSeries: ${chartSlide.numberOfSeries}');
+    //print('chartSlide.numberOfSeries: ${chartSlide.numberOfSeries}');
     return chartSlide.numberOfSeries > 0
         ? SfCartesianChart(
+            key: UniqueKey(),
             plotAreaBorderWidth: 0.0,
             primaryXAxis: CategoryAxis(
               majorTickLines: MajorTickLines(width: 1.0),
