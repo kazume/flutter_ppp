@@ -177,6 +177,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
               if (!snapshot.hasData || snapshot.data!.isEmpty) {
                 return _buildNoSlidesContent();
               }
+              print('new snapshot: ${snapshot.data}');
               return PageView(
                 controller: _pageController,
                 children: snapshot.data!

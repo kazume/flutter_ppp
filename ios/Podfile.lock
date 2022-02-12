@@ -96,6 +96,10 @@ SPEC CHECKSUMS:
   sqlite3_flutter_libs: b26eb56ee9f5d821e55739a0e3917301e5ed4628
   ZIPFoundation: b1f0de4eed33e74a676f76e12559ab6b75990197
 
+<<<<<<< HEAD
 PODFILE CHECKSUM: d475b157fd2aab2ed1d69b1aaa858f035402811d
+=======
+PODFILE CHECKSUM: fe0e1ee7f3d1f7d00b11b474b62dd62134535aea
+>>>>>>> origin/ez/dev
 
 COCOAPODS: 1.11.2
