@@ -509,12 +509,51 @@ class PdfGenerator {
     if ((const [
       SlideType.Images,
     ]).contains(slide.type)) {
+      final belowImageSpace = __imageCaptionSpacing;
+      final textBoxHeight = __imageCaptionHeight;
+
+      final cellHeight = __quadraticImageSize + belowImageSpace + textBoxHeight;
+
+      List<PdfTemplate> cells = _getCellsFrom(
+          slide, __quadraticImageSize, cellHeight, belowImageSpace * 2.0);
+      if (cells.isEmpty) return;
+
+      for (int i = 0; i < cells.length; i++) {
+        final placeMe = cells[i];
+
+        final graphics = page!.graphics;
+
+        final dbgTopOffset = 0;
+
+        final cellHorizSpacing = __quadraticImageSize + 38.0;
+
+        graphics.drawPdfTemplate(
+          placeMe,
+          Offset(__left + i * cellHorizSpacing,
+              dbgTopOffset + __top + __topContent),
+        );
+
+        graphics.drawPdfTemplate(
+          placeMe,
+          Offset(
+            __left + i * cellHorizSpacing,
+            dbgTopOffset +
+                __top +
+                __topContent +
+                cellHeight +
+                __imageCaptionSpacing * 2.4,
+          ),
+        );
+      }
+      return;
+
+      /* BELOW IS MY SCRATCHPAD */
+
       final imageSlide = slide as ImagesSlide;
 
-      final quadraticImageSize = 105.0; // final value
-
       final height_corr = -15.0;
-      final left_test = 250.0 + 70 - height_corr;
+      final left_test = 0;
+      //250.0 + 70 - height_corr;
 
       final fake_text = 'Image description, multiline - yes i know.';
 
@@ -671,7 +710,7 @@ class PdfGenerator {
             _robotoRegular9,
             bounds: Rect.fromLTWH(
               left_test + 400,
-              __top + __topContent + quadraticImageSize + 11.0,
+              __top + __topContent + __quadraticImageSize + 11.0,
               105.0,
               24.0,
             ),
@@ -703,6 +742,10 @@ class PdfGenerator {
       }
     }
   }
+
+  final __quadraticImageSize = 105.0; // final value
+  final __imageCaptionSpacing = 11.0;
+  final __imageCaptionHeight = 24.0;
 
   PdfTemplate? _getHeaderFor(Slide slide, double maxWidth) {
     if (slide.type == SlideType.MinimumViableProduct) {
@@ -957,6 +1000,67 @@ class PdfGenerator {
           alternateRow = !alternateRow;
         }
       });
+    }
+
+    if (slide.type == SlideType.Images) {
+      final rrRadius = 7.0;
+
+      for (final image in (slide as ImagesSlide).images) {
+        final cell = PdfTemplate(maxWidth, minHeight);
+        cells.add(cell);
+
+        final roundRectPath = PdfPath()
+          ..addArc(Rect.fromLTWH(0, 0, 2 * rrRadius, 2 * rrRadius), 270, -90)
+          ..addArc(
+              Rect.fromLTWH(0, __quadraticImageSize - 2 * rrRadius,
+                  2 * rrRadius, 2 * rrRadius),
+              180,
+              -90)
+          ..addArc(
+              Rect.fromLTWH(
+                  __quadraticImageSize - 2 * rrRadius,
+                  __quadraticImageSize - 2 * rrRadius,
+                  2 * rrRadius,
+                  2 * rrRadius),
+              90,
+              -90)
+          ..addArc(
+              Rect.fromLTWH(__quadraticImageSize - 2 * rrRadius, 0,
+                  2 * rrRadius, 2 * rrRadius),
+              0,
+              -90)
+          ..closeFigure();
+
+        final graphicsState = cell.graphics!.save();
+
+        cell.graphics!.setClip(path: roundRectPath);
+        final imgData = image.imageFile!.readAsBytesSync();
+        final bitmap = PdfBitmap(imgData);
+        cell.graphics!.drawImage(bitmap,
+            Rect.fromLTWH(0, 0, __quadraticImageSize, __quadraticImageSize));
+
+        // cell.graphics!
+        //     .drawPath(roundRectPath, brush: PdfBrushes.cornflowerBlue);
+
+        cell.graphics!.restore(graphicsState);
+
+        final mockImageCaption = 'Image description, multiline - yes i know.';
+
+        cell.graphics!.drawString(
+          mockImageCaption,
+          _robotoRegular9,
+          bounds: Rect.fromLTWH(
+            0,
+            __quadraticImageSize + __imageCaptionSpacing,
+            __quadraticImageSize,
+            __imageCaptionHeight,
+          ),
+          format: PdfStringFormat(
+            alignment: PdfTextAlignment.center,
+            lineSpacing: 1.3,
+          ),
+        );
+      }
     }
 
     return cells;
