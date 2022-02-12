@@ -100,7 +100,7 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
       child: widget.imagesSlide.images.isNotEmpty
           ? NameAndContentFrame(
               slide: widget.imagesSlide,
-              isScrollable: false,
+              //isScrollable: false,
               child: Column(
                 children: [
                   widget.imagesSlide.images.isNotEmpty
@@ -187,104 +187,104 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
               child: Text('no images message'),
             ),
     );
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              OutlinedButton(
-                onPressed: () async {
-                  final repo = Provider.of<Repository>(context, listen: false);
-                  final insertPosition = widget.imagesSlide.images.length;
+//     return Padding(
+//       padding: const EdgeInsets.all(16.0),
+//       child: Column(
+//         children: <Widget>[
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.end,
+//             children: [
+//               OutlinedButton(
+//                 onPressed: () async {
+//                   final repo = Provider.of<Repository>(context, listen: false);
+//                   final insertPosition = widget.imagesSlide.images.length;
 
-                  final insertFirstPickLater = false;
+//                   final insertFirstPickLater = false;
 
-                  if (insertFirstPickLater) {
-                    widget.imagesSlide
-                        .addImage(image: null, description: 'new image');
-                    widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-                    repo.updateSlideDataOf(widget.imagesSlide);
-                  }
+//                   if (insertFirstPickLater) {
+//                     widget.imagesSlide
+//                         .addImage(image: null, description: 'new image');
+//                     widget.imagesSlide.moveImage(from: insertPosition, to: 0);
+//                     repo.updateSlideDataOf(widget.imagesSlide);
+//                   }
 
-                  final imageFileName =
-                      await getNameOfPickedAndProcessedImageFor(
-                          widget.imagesSlide);
+//                   final imageFileName =
+//                       await getNameOfPickedAndProcessedImageFor(
+//                           widget.imagesSlide);
 
-                  if (insertFirstPickLater) {
-                    widget.imagesSlide.setImageAt(0, imageFileName);
-                  } else {
-                    widget.imagesSlide.addImage(
-                        image: imageFileName, description: 'new image');
-                    widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-                  }
-                  await repo.updateSlideDataOf(widget.imagesSlide);
-                },
-                child: Text('add image'),
-              ),
-              TextButton(
-                  onPressed: () {
-                    final repo =
-                        Provider.of<Repository>(context, listen: false);
-                    widget.imagesSlide.removeImageAt(0);
-//                  imagesSlide.moveImage(from: 1, to: 0);
-//                  imagesSlide.addImage(
-//                      image: null, description: 'add new image here');
-//                  imagesSlide.removeImageAt(imagesSlide.images.length - 1);
-                    repo.updateSlideDataOf(widget.imagesSlide);
-                  },
-                  child: Text('delete #0')),
-            ],
-          ),
-          Flexible(
-            child: ListView(
-              itemExtent: 140.0,
-              children: widget.imagesSlide.images
-                  .map((e) => Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          (e.imageFile != null)
-                              ? Image.file(
-                                  e.imageFile!,
-                                  height: 120,
-                                  width: 120,
-                                  fit: BoxFit.cover,
-                                )
-                              : Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    Container(
-                                        width: 120,
-                                        height: 120,
-                                        child: Placeholder()),
-                                    TextButton(
-                                      style: ButtonStyle(
-                                        backgroundColor:
-                                            MaterialStateProperty.all(
-                                          Colors.amber,
-                                        ),
-                                      ),
-                                      onPressed: () {
-                                        print('pressed.');
-                                      },
-                                      child: Text('add'),
-                                    ),
-                                  ],
-                                ),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(e.description!),
-                          ),
-                        ],
-                      ))
-                  .toList(),
-            ),
-          ),
-        ],
-      ),
-    );
+//                   if (insertFirstPickLater) {
+//                     widget.imagesSlide.setImageAt(0, imageFileName);
+//                   } else {
+//                     widget.imagesSlide.addImage(
+//                         image: imageFileName, description: 'new image');
+//                     widget.imagesSlide.moveImage(from: insertPosition, to: 0);
+//                   }
+//                   await repo.updateSlideDataOf(widget.imagesSlide);
+//                 },
+//                 child: Text('add image'),
+//               ),
+//               TextButton(
+//                   onPressed: () {
+//                     final repo =
+//                         Provider.of<Repository>(context, listen: false);
+//                     widget.imagesSlide.removeImageAt(0);
+// //                  imagesSlide.moveImage(from: 1, to: 0);
+// //                  imagesSlide.addImage(
+// //                      image: null, description: 'add new image here');
+// //                  imagesSlide.removeImageAt(imagesSlide.images.length - 1);
+//                     repo.updateSlideDataOf(widget.imagesSlide);
+//                   },
+//                   child: Text('delete #0')),
+//             ],
+//           ),
+//           Flexible(
+//             child: ListView(
+//               itemExtent: 140.0,
+//               children: widget.imagesSlide.images
+//                   .map((e) => Row(
+//                         mainAxisAlignment: MainAxisAlignment.start,
+//                         crossAxisAlignment: CrossAxisAlignment.start,
+//                         children: <Widget>[
+//                           (e.imageFile != null)
+//                               ? Image.file(
+//                                   e.imageFile!,
+//                                   height: 120,
+//                                   width: 120,
+//                                   fit: BoxFit.cover,
+//                                 )
+//                               : Stack(
+//                                   alignment: Alignment.center,
+//                                   children: [
+//                                     Container(
+//                                         width: 120,
+//                                         height: 120,
+//                                         child: Placeholder()),
+//                                     TextButton(
+//                                       style: ButtonStyle(
+//                                         backgroundColor:
+//                                             MaterialStateProperty.all(
+//                                           Colors.amber,
+//                                         ),
+//                                       ),
+//                                       onPressed: () {
+//                                         print('pressed.');
+//                                       },
+//                                       child: Text('add'),
+//                                     ),
+//                                   ],
+//                                 ),
+//                           Padding(
+//                             padding: const EdgeInsets.all(8.0),
+//                             child: Text(e.description!),
+//                           ),
+//                         ],
+//                       ))
+//                   .toList(),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
   }
 
   String _getDescription() {
@@ -412,7 +412,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
     final insertFirstPickLater = false;
     if (insertFirstPickLater) {
       widget.imagesSlide.addImage(
-        image: null,
+        image: null ?? 'debug',
         description: _debugGetRandomDescription(),
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
@@ -424,7 +424,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       widget.imagesSlide.setImageAt(0, imageFileName);
     } else {
       widget.imagesSlide.addImage(
-        image: imageFileName,
+        image: imageFileName ?? 'debug',
         description: _debugGetRandomDescription(),
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
