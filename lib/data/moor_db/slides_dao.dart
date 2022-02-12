@@ -96,7 +96,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       .get();
 
   Future<void> move(
-      int? briefingId, int? slideId, int fromPosition, int toPosition) async {
+      int briefingId, int? slideId, int fromPosition, int toPosition) async {
     print('move from $fromPosition to $toPosition');
     final movePosition =
         (fromPosition < toPosition) ? toPosition - 1 : toPosition;

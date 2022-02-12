@@ -116,14 +116,8 @@ class Briefing extends DataClass implements Insertable<Briefing> {
   }
 
   @override
-  int get hashCode => $mrjf($mrjc(
-      id.hashCode,
-      $mrjc(
-          name.hashCode,
-          $mrjc(
-              created.hashCode,
-              $mrjc(lastEdit.hashCode,
-                  $mrjc(sortPosition.hashCode, starred.hashCode))))));
+  int get hashCode =>
+      Object.hash(id, name, created, lastEdit, sortPosition, starred);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -235,40 +229,47 @@ class BriefingsCompanion extends UpdateCompanion<Briefing> {
 
 class $BriefingsTable extends Briefings
     with TableInfo<$BriefingsTable, Briefing> {
-  final GeneratedDatabase _db;
+  @override
+  final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $BriefingsTable(this._db, [this._alias]);
+  $BriefingsTable(this.attachedDatabase, [this._alias]);
   final VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
   late final GeneratedColumn<int?> id = GeneratedColumn<int?>(
       'id', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: false,
       defaultConstraints: 'PRIMARY KEY AUTOINCREMENT');
   final VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
   late final GeneratedColumn<String?> name = GeneratedColumn<String?>(
       'name', aliasedName, false,
-      typeName: 'TEXT', requiredDuringInsert: true);
+      type: const StringType(), requiredDuringInsert: true);
   final VerificationMeta _createdMeta = const VerificationMeta('created');
+  @override
   late final GeneratedColumn<DateTime?> created = GeneratedColumn<DateTime?>(
       'created', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: false,
       clientDefault: () => DateTime.now());
   final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
+  @override
   late final GeneratedColumn<DateTime?> lastEdit = GeneratedColumn<DateTime?>(
       'last_edit', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: false,
       clientDefault: () => DateTime.now());
   final VerificationMeta _sortPositionMeta =
       const VerificationMeta('sortPosition');
+  @override
   late final GeneratedColumn<int?> sortPosition = GeneratedColumn<int?>(
       'sort_position', aliasedName, false,
-      typeName: 'INTEGER', requiredDuringInsert: true);
+      type: const IntType(), requiredDuringInsert: true);
   final VerificationMeta _starredMeta = const VerificationMeta('starred');
+  @override
   late final GeneratedColumn<bool?> starred = GeneratedColumn<bool?>(
       'starred', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const BoolType(),
       requiredDuringInsert: false,
       defaultConstraints: 'CHECK (starred IN (0, 1))',
       defaultValue: const Constant(false));
@@ -320,13 +321,13 @@ class $BriefingsTable extends Briefings
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
   Briefing map(Map<String, dynamic> data, {String? tablePrefix}) {
-    return Briefing.fromData(data, _db,
+    return Briefing.fromData(data, attachedDatabase,
         prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override
   $BriefingsTable createAlias(String alias) {
-    return $BriefingsTable(_db, alias);
+    return $BriefingsTable(attachedDatabase, alias);
   }
 }
 
@@ -482,22 +483,8 @@ class Slide extends DataClass implements Insertable<Slide> {
   }
 
   @override
-  int get hashCode => $mrjf($mrjc(
-      id.hashCode,
-      $mrjc(
-          briefing.hashCode,
-          $mrjc(
-              type.hashCode,
-              $mrjc(
-                  name.hashCode,
-                  $mrjc(
-                      content.hashCode,
-                      $mrjc(
-                          data.hashCode,
-                          $mrjc(
-                              lastEdit.hashCode,
-                              $mrjc(sortPosition.hashCode,
-                                  deleted.hashCode)))))))));
+  int get hashCode => Object.hash(
+      id, briefing, type, name, content, data, lastEdit, sortPosition, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -648,54 +635,64 @@ class SlidesCompanion extends UpdateCompanion<Slide> {
 }
 
 class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
-  final GeneratedDatabase _db;
+  @override
+  final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $SlidesTable(this._db, [this._alias]);
+  $SlidesTable(this.attachedDatabase, [this._alias]);
   final VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
   late final GeneratedColumn<int?> id = GeneratedColumn<int?>(
       'id', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: false,
       defaultConstraints: 'PRIMARY KEY AUTOINCREMENT');
   final VerificationMeta _briefingMeta = const VerificationMeta('briefing');
+  @override
   late final GeneratedColumn<int?> briefing = GeneratedColumn<int?>(
       'briefing', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: true,
       $customConstraints: 'REFERENCES briefings(id) ON DELETE CASCADE');
   final VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
   late final GeneratedColumnWithTypeConverter<SlideType, int?> type =
       GeneratedColumn<int?>('type', aliasedName, false,
-              typeName: 'INTEGER', requiredDuringInsert: true)
+              type: const IntType(), requiredDuringInsert: true)
           .withConverter<SlideType>($SlidesTable.$converter0);
   final VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
   late final GeneratedColumn<String?> name = GeneratedColumn<String?>(
       'name', aliasedName, false,
-      typeName: 'TEXT', requiredDuringInsert: true);
+      type: const StringType(), requiredDuringInsert: true);
   final VerificationMeta _contentMeta = const VerificationMeta('content');
+  @override
   late final GeneratedColumn<String?> content = GeneratedColumn<String?>(
       'content', aliasedName, true,
-      typeName: 'TEXT', requiredDuringInsert: false);
+      type: const StringType(), requiredDuringInsert: false);
   final VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
   late final GeneratedColumnWithTypeConverter<SlideData, String?> data =
       GeneratedColumn<String?>('data', aliasedName, true,
-              typeName: 'TEXT', requiredDuringInsert: false)
+              type: const StringType(), requiredDuringInsert: false)
           .withConverter<SlideData>($SlidesTable.$converter1);
   final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
+  @override
   late final GeneratedColumn<DateTime?> lastEdit = GeneratedColumn<DateTime?>(
       'last_edit', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: false,
       clientDefault: () => DateTime.now());
   final VerificationMeta _sortPositionMeta =
       const VerificationMeta('sortPosition');
+  @override
   late final GeneratedColumn<int?> sortPosition = GeneratedColumn<int?>(
       'sort_position', aliasedName, false,
-      typeName: 'INTEGER', requiredDuringInsert: true);
+      type: const IntType(), requiredDuringInsert: true);
   final VerificationMeta _deletedMeta = const VerificationMeta('deleted');
+  @override
   late final GeneratedColumn<bool?> deleted = GeneratedColumn<bool?>(
       'deleted', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const BoolType(),
       requiredDuringInsert: false,
       defaultConstraints: 'CHECK (deleted IN (0, 1))',
       defaultValue: const Constant(false));
@@ -764,13 +761,13 @@ class $SlidesTable extends Slides with TableInfo<$SlidesTable, Slide> {
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
   Slide map(Map<String, dynamic> data, {String? tablePrefix}) {
-    return Slide.fromData(data, _db,
+    return Slide.fromData(data, attachedDatabase,
         prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override
   $SlidesTable createAlias(String alias) {
-    return $SlidesTable(_db, alias);
+    return $SlidesTable(attachedDatabase, alias);
   }
 
   static TypeConverter<SlideType, int> $converter0 =
@@ -903,14 +900,8 @@ class SlideBackup extends DataClass implements Insertable<SlideBackup> {
   }
 
   @override
-  int get hashCode => $mrjf($mrjc(
-      slideId.hashCode,
-      $mrjc(
-          name.hashCode,
-          $mrjc(
-              content.hashCode,
-              $mrjc(data.hashCode,
-                  $mrjc(lastEdit.hashCode, briefingEdit.hashCode))))));
+  int get hashCode =>
+      Object.hash(slideId, name, content, data, lastEdit, briefingEdit);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1022,37 +1013,44 @@ class SlideBackupsCompanion extends UpdateCompanion<SlideBackup> {
 
 class $SlideBackupsTable extends SlideBackups
     with TableInfo<$SlideBackupsTable, SlideBackup> {
-  final GeneratedDatabase _db;
+  @override
+  final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $SlideBackupsTable(this._db, [this._alias]);
+  $SlideBackupsTable(this.attachedDatabase, [this._alias]);
   final VerificationMeta _slideIdMeta = const VerificationMeta('slideId');
+  @override
   late final GeneratedColumn<int?> slideId = GeneratedColumn<int?>(
       'slide_id', aliasedName, false,
-      typeName: 'INTEGER',
+      type: const IntType(),
       requiredDuringInsert: false,
       $customConstraints: 'REFERENCES slides(id) ON DELETE CASCADE');
   final VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
   late final GeneratedColumn<String?> name = GeneratedColumn<String?>(
       'name', aliasedName, false,
-      typeName: 'TEXT', requiredDuringInsert: true);
+      type: const StringType(), requiredDuringInsert: true);
   final VerificationMeta _contentMeta = const VerificationMeta('content');
+  @override
   late final GeneratedColumn<String?> content = GeneratedColumn<String?>(
       'content', aliasedName, true,
-      typeName: 'TEXT', requiredDuringInsert: false);
+      type: const StringType(), requiredDuringInsert: false);
   final VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
   late final GeneratedColumnWithTypeConverter<SlideData, String?> data =
       GeneratedColumn<String?>('data', aliasedName, true,
-              typeName: 'TEXT', requiredDuringInsert: false)
+              type: const StringType(), requiredDuringInsert: false)
           .withConverter<SlideData>($SlideBackupsTable.$converter0);
   final VerificationMeta _lastEditMeta = const VerificationMeta('lastEdit');
+  @override
   late final GeneratedColumn<DateTime?> lastEdit = GeneratedColumn<DateTime?>(
       'last_edit', aliasedName, true,
-      typeName: 'INTEGER', requiredDuringInsert: false);
+      type: const IntType(), requiredDuringInsert: false);
   final VerificationMeta _briefingEditMeta =
       const VerificationMeta('briefingEdit');
+  @override
   late final GeneratedColumn<DateTime?> briefingEdit =
       GeneratedColumn<DateTime?>('briefing_edit', aliasedName, true,
-          typeName: 'INTEGER', requiredDuringInsert: false);
+          type: const IntType(), requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns =>
       [slideId, name, content, data, lastEdit, briefingEdit];
@@ -1097,13 +1095,13 @@ class $SlideBackupsTable extends SlideBackups
   Set<GeneratedColumn> get $primaryKey => {slideId};
   @override
   SlideBackup map(Map<String, dynamic> data, {String? tablePrefix}) {
-    return SlideBackup.fromData(data, _db,
+    return SlideBackup.fromData(data, attachedDatabase,
         prefix: tablePrefix != null ? '$tablePrefix.' : null);
   }
 
   @override
   $SlideBackupsTable createAlias(String alias) {
-    return $SlideBackupsTable(_db, alias);
+    return $SlideBackupsTable(attachedDatabase, alias);
   }
 
   static TypeConverter<SlideData, String> $converter0 =
@@ -1118,14 +1116,14 @@ abstract class _$Database extends GeneratedDatabase {
   late final BriefingsDao briefingsDao = BriefingsDao(this as Database);
   late final SlidesDao slidesDao = SlidesDao(this as Database);
   Future<int> updateSlidePosition(
-      int updateValue, int? briefing, int? lowerBound, int? upperBound) {
+      int updateValue, int briefing, int lowerBound, int upperBound) {
     return customUpdate(
       'UPDATE slides\n    SET sort_position = sort_position + :updateValue\n    WHERE briefing = :briefing AND sort_position >= :lowerBound AND sort_position <= :upperBound',
       variables: [
         Variable<int>(updateValue),
-        Variable<int?>(briefing),
-        Variable<int?>(lowerBound),
-        Variable<int?>(upperBound)
+        Variable<int>(briefing),
+        Variable<int>(lowerBound),
+        Variable<int>(upperBound)
       ],
       updates: {slides},
       updateKind: UpdateKind.update,
