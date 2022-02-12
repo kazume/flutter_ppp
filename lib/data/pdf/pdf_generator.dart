@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
@@ -254,10 +255,11 @@ class PdfGenerator {
     }
   }
 
-  Future<void> _fillContent(
-      {required Slide slide,
-      PdfPage? page,
-      PdfPage Function()? addPage}) async {
+  Future<void> _fillContent({
+    required Slide slide,
+    PdfPage? page,
+    PdfPage Function()? addPage,
+  }) async {
     PdfPage? currentPage;
 
     if (slide.type == SlideType.Text) {
@@ -500,6 +502,144 @@ class PdfGenerator {
           }
 
           currentColumn = (currentColumn + 1) % numberOfColumns;
+        }
+      }
+    }
+
+    if ((const [
+      SlideType.Images,
+    ]).contains(slide.type)) {
+      final imageSlide = slide as ImagesSlide;
+
+      for (final image in imageSlide.images) {
+        if (image.description?.isNotEmpty == true) {
+          page?.graphics.drawString(
+            image.description!,
+            _oswaldLight11,
+            bounds: Rect.fromLTWH(
+              40.0,
+              __top + __topContent,
+              300,
+              50,
+            ),
+          );
+        }
+
+        final imgData = image.imageFile?.readAsBytesSync();
+        if (imgData != null) {
+          final bitmap = PdfBitmap(imgData);
+          final heightOnPdf = 120.0;
+          final widthOnPdf = heightOnPdf /
+              (bitmap.height.toDouble() / bitmap.width.toDouble());
+
+          final savedGraphicsState = page?.graphics.save();
+
+          final roundingRadius = 6.0;
+          final sideLength = heightOnPdf;
+          final clipPath = PdfPath()
+            // ..addLine(
+            //   Offset(400, __top + __topContent + roundingRadius),
+            //   Offset(400, __top + __topContent + sideLength - roundingRadius),
+            // )
+            ..addArc(
+              Rect.fromLTWH(
+                400,
+                __top + __topContent + sideLength - 2 * roundingRadius,
+                2 * roundingRadius,
+                2 * roundingRadius,
+              ),
+              180,
+              -90,
+            )
+            // ..addLine(
+            //   Offset(400 + roundingRadius, __top + __topContent + sideLength),
+            //   Offset(400 + sideLength - roundingRadius,
+            //       __top + __topContent + sideLength),
+            // )
+            ..addArc(
+              Rect.fromLTWH(
+                400 + sideLength - 2 * roundingRadius,
+                __top + __topContent + sideLength - 2 * roundingRadius,
+                2 * roundingRadius,
+                2 * roundingRadius,
+              ),
+              90,
+              -90,
+            )
+            // ..addLine(
+            //   Offset(400 + sideLength,
+            //       __top + __topContent + sideLength - roundingRadius),
+            //   Offset(400 + sideLength, __top + __topContent + roundingRadius),
+            // )
+            ..addArc(
+              Rect.fromLTWH(
+                400 + sideLength - 2 * roundingRadius,
+                __top + __topContent,
+                2 * roundingRadius,
+                2 * roundingRadius,
+              ),
+              0,
+              -90,
+            )
+            // ..addLine(
+            //   Offset(400 + sideLength - roundingRadius, __top + __topContent),
+            //   Offset(400 + roundingRadius, __top + __topContent),
+            // )
+            ..addArc(
+              Rect.fromLTWH(
+                400,
+                __top + __topContent,
+                2 * roundingRadius,
+                2 * roundingRadius,
+              ),
+              270,
+              -90,
+            )
+            ..closeFigure();
+
+          page?.graphics.setClip(
+            // bounds: Rect.fromLTWH(
+            //   400,
+            //   __top + __topContent,
+            //   heightOnPdf,
+            //   heightOnPdf,
+            // ),
+            path: clipPath,
+          );
+
+          page?.graphics.drawImage(
+            bitmap,
+            Rect.fromLTWH(
+              400 - (widthOnPdf - heightOnPdf) / 2,
+              __top + __topContent,
+              widthOnPdf,
+              heightOnPdf,
+            ),
+          );
+
+          page?.graphics.restore(savedGraphicsState);
+
+          // page?.graphics.drawRectangle(
+          //   pen: PdfPens.darkOrange,
+          //   bounds: Rect.fromLTWH(
+          //     400,
+          //     __top + __topContent,
+          //     heightOnPdf,
+          //     heightOnPdf,
+          //   ),
+          // );
+
+          // page?.graphics.drawArc(
+          //   Rect.fromLTWH(
+          //     400 + sideLength - 2 * roundingRadius,
+          //     __top + __topContent + sideLength - 2 * roundingRadius,
+          //     2 * roundingRadius,
+          //     2 * roundingRadius,
+          //   ),
+          //   90,
+          //   -90,
+          //   pen: PdfPens.blueViolet,
+          // );
         }
       }
     }
