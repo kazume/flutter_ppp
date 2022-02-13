@@ -99,11 +99,14 @@ class _BriefingScreenState extends State<BriefingScreen> {
             final currentIndex = _briefingBloc.currentPageIndex.value;
             final slide = _briefingBloc.slides.value[currentIndex];
             await _repository.startEditOfSlide(slide);
-            Navigator.of(context).push(
-              FadingRoute(
-                widget: EditSlideScreen(slide: slide),
-              ),
-            );
+            Navigator.of(context)
+                .push(
+                  FadingRoute(
+                    widget: EditSlideScreen(slide: slide),
+                  ),
+                )
+                .then((_) => setState(
+                    () {})); // TODO: check if setting state here (needed for images slide) breaks something else
           },
         );
         return Provider.value(

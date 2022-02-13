@@ -60,11 +60,12 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
 const cardOffset = 10.0;
 const cardPaddingLeft = 40.0;
+const cardTextHeight = 100.0;
 
 class ImagesSlideWidget extends StatefulWidget {
   final ImagesSlide imagesSlide;
 
-  ImagesSlideWidget(this.imagesSlide);
+  ImagesSlideWidget(this.imagesSlide) : super(key: UniqueKey());
 
   @override
   State<ImagesSlideWidget> createState() => _ImagesSlideWidgetState();
@@ -124,34 +125,12 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
     ),
   );
 
-  late final _cards = [
-    ImageCard(
-      width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
-      image: Image.file(
-        widget.imagesSlide.images[0].imageFile!,
-      ),
-    ),
-    ImageCard(
-      width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
-      image: Image.file(
-        widget.imagesSlide.images[1].imageFile!,
-      ),
-    ),
-    ImageCard(
-      width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
-      image: Image.file(
-        widget.imagesSlide.images[2].imageFile!,
-      ),
-    ),
-  ];
+  late final _cards = <ImageCard>[];
 
   @override
-  void initState() {
-    super.initState();
-    // _viewPageController.addListener(() {
-    //   final page = _viewPageController.page ?? 0.0;
-    //   setState(() => _currentPosition = page);
-    // });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadCards();
   }
 
   @override
@@ -166,41 +145,72 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
                 onTap: _isAnimating ? null : _shuffleCards,
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.width + 100,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        left: cardPaddingLeft,
-                        top: cardOffset * 2,
-                        child: Opacity(
-                          opacity: _opacityAnimation.value,
-                          child: _cards[2],
-                        ),
-                      ),
-                      Positioned(
-                        left: cardPaddingLeft,
-                        top: _otherCardAnimation.value + cardOffset,
-                        child: _cards[2],
-                      ),
-                      Positioned(
-                        left: cardPaddingLeft,
-                        top: _otherCardAnimation.value,
-                        child: _cards[1],
-                      ),
-                      Positioned(
-                        left: cardPaddingLeft + _topCardAnimation.value,
-                        top: 0.0,
-                        child: _cards[0],
-                      ),
-                    ],
-                  ),
+                  height: MediaQuery.of(context).size.width + cardTextHeight,
+                  child: Stack(children: _buildStackChildren()),
                 ),
               ),
             )
-          : Center(
-              child: Text('no images message'),
-            ),
+          : EmptyStateIconButton(),
     );
+  }
+
+  List<Widget> _buildStackChildren() {
+    if (_cards.length == 1) {
+      return [
+        Positioned(
+          left: cardPaddingLeft,
+          top: 0.0,
+          child: _cards[0],
+        ),
+      ];
+    } else if (_cards.length == 2) {
+      return [
+        Positioned(
+          left: cardPaddingLeft,
+          top: cardOffset,
+          child: Opacity(
+            opacity: _opacityAnimation.value,
+            child: _cards[1],
+          ),
+        ),
+        Positioned(
+          left: cardPaddingLeft,
+          top: _otherCardAnimation.value,
+          child: _cards[1],
+        ),
+        Positioned(
+          left: cardPaddingLeft + _topCardAnimation.value,
+          top: 0.0,
+          child: _cards[0],
+        ),
+      ];
+    } else {
+      return [
+        Positioned(
+          left: cardPaddingLeft,
+          top: cardOffset * 2,
+          child: Opacity(
+            opacity: _opacityAnimation.value,
+            child: _cards[2],
+          ),
+        ),
+        Positioned(
+          left: cardPaddingLeft,
+          top: _otherCardAnimation.value + cardOffset,
+          child: _cards[2],
+        ),
+        Positioned(
+          left: cardPaddingLeft,
+          top: _otherCardAnimation.value,
+          child: _cards[1],
+        ),
+        Positioned(
+          left: cardPaddingLeft + _topCardAnimation.value,
+          top: 0.0,
+          child: _cards[0],
+        ),
+      ];
+    }
   }
 
   void _shuffleCards() {
@@ -214,24 +224,26 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
     });
   }
 
+  void _loadCards() {
+    _cards.clear();
+    widget.imagesSlide.images.asMap().forEach((index, image) {
+      _cards.add(
+        ImageCard(
+          width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
+          imageWithDescription: image,
+        ),
+      );
+    });
+  }
+
   void _rearrangeCards() {
-    print('cards before rearrange:');
-    for (var card in _cards) {
-      print(card.image);
-    }
     final topCard = _cards.removeAt(0);
     _cards.add(topCard);
   }
 
-  //String _getDescription() {
-  //  int index =
-  //      widget.imagesSlide.images.length == 1 ? 0 : _currentPosition.round();
-  //  return widget.imagesSlide.images[index].description ?? '';
-  //}
-
   @override
   void dispose() {
-    //_viewPageController.dispose();
+    //parent.dispose(); // TODO: throws an error, works if not disposing though
     super.dispose();
   }
 }
@@ -274,17 +286,20 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                   horizontal: kHorizontalContentPadding,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: SizedBox(
                     height: 100.0,
                     child: Row(
                       children: [
-                        Expanded(
-                          child: Container(
-                            //decoration: BoxDecoration(
-                            //  border: Border.all(color: Colors.black),
-                            //),
-                            child: Image.file(image.imageFile!),
+                        Container(
+                          height: 100.0,
+                          width: 100.0,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8.0),
+                            image: DecorationImage(
+                              fit: BoxFit.cover,
+                              image: Image.file(image.imageFile!).image,
+                            ),
                           ),
                         ),
                         HorizontalSpacer(12.0),
@@ -315,24 +330,29 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   final avatarSize = 56.0;
 
   Widget _buildAddIcon() {
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: kHorizontalContentPadding,
-        right: kHorizontalContentPadding,
-        bottom: 8.0,
-      ),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: AvatarIconButton(
-          backgroundColor: ColorPalette.accentColor,
-          iconData: PppIcons.ui_row_add,
-          iconSize: iconSize,
-          buttonSize: avatarSize,
-          iconColor: Colors.white,
-          onPressed: _pickImage,
-        ),
-      ),
-    );
+    return widget.imagesSlide.images.length < 10
+        ? Padding(
+            padding: const EdgeInsets.only(
+              left: kHorizontalContentPadding,
+              right: kHorizontalContentPadding,
+              bottom: 8.0,
+            ),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: AvatarIconButton(
+                backgroundColor: ColorPalette.accentColor,
+                iconData: PppIcons.ui_row_add,
+                iconSize: iconSize,
+                buttonSize: avatarSize,
+                iconColor: Colors.white,
+                onPressed: _pickImage,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                ),
+              ),
+            ),
+          )
+        : Container();
   }
 
   void _pickImage() async {
@@ -368,7 +388,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   String _debugGetRandomDescription() {
     final strings = [
       'First Description - intentionally something long to demonstrate what the effect of ellipsising the text is beneath the picture.',
-      'Something else',
+      '. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .',
       'Try me',
       'WTF',
       'All good',
@@ -379,14 +399,16 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
 
 class ImageCard extends StatelessWidget {
   final double width;
-  final Image image;
+  final ImageWithDescription imageWithDescription;
+
+  //final Image image;
   final double borderRadius;
   final double? elevation;
 
   const ImageCard({
     Key? key,
     required this.width,
-    required this.image,
+    required this.imageWithDescription,
     this.borderRadius = 8.0,
     this.elevation,
   }) : super(key: key);
@@ -409,7 +431,7 @@ class ImageCard extends StatelessWidget {
               decoration: BoxDecoration(
                 image: DecorationImage(
                   fit: BoxFit.cover,
-                  image: image.image,
+                  image: Image.file(imageWithDescription.imageFile!).image,
                 ),
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(borderRadius),
@@ -431,10 +453,11 @@ class ImageCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Text(
-                    'A longer description so I can see what it does to the layout.',
+                    imageWithDescription.description ?? '',
                     style: GoogleFonts.roboto(height: 1.5),
                     maxLines: 2,
                     textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),

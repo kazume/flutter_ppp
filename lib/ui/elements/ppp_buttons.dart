@@ -13,6 +13,7 @@ class AvatarIconButton extends StatelessWidget {
   final bool fitIcon;
   final double iconPadding;
   final VoidCallback? onPressed;
+  final ShapeBorder shape;
 
   AvatarIconButton({
     required this.iconData,
@@ -23,6 +24,7 @@ class AvatarIconButton extends StatelessWidget {
     this.fitIcon = false,
     this.iconPadding = 8.0,
     this.onPressed,
+    this.shape = const CircleBorder(),
   });
 
   @override
@@ -42,7 +44,7 @@ class AvatarIconButton extends StatelessWidget {
           size: fitIcon ? buttonSize - iconPadding : iconSize,
         ),
       ),
-      shape: CircleBorder(),
+      shape: shape,
     );
   }
 }
