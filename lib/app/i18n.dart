@@ -155,6 +155,8 @@ class I18n {
 
   String get imagesSlideEditHint => _getText("imagesSlideEditHint");
 
+  String get imageDescriptionHint => _getText("imageDescriptionHint");
+
   String get keyboardDoneButtonText => _getText("keyboardDoneButtonText");
 
   String get manageSlides => _getText("manageSlides");
@@ -271,6 +273,7 @@ class I18n {
     "funnelSlideFallbackXLabelHint": "Text next step",
     "imagesSlideDefaultName": "Images",
     "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
+    "imageDescriptionHint" : "Description",
     "keyboardDoneButtonText": "Done",
     "manageSlides": "Manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",

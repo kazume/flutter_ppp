@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
@@ -14,6 +12,7 @@ import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
+import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
@@ -278,37 +277,15 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         ColumnBuilder(
           itemCount: widget.imagesSlide.images.length,
           itemBuilder: (context, index) {
-            final image = widget.imagesSlide.images[index];
             return Dismissible(
               key: UniqueKey(),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: kHorizontalContentPadding,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: SizedBox(
-                    height: 100.0,
-                    child: Row(
-                      children: [
-                        Container(
-                          height: 100.0,
-                          width: 100.0,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8.0),
-                            image: DecorationImage(
-                              fit: BoxFit.cover,
-                              image: Image.file(image.imageFile!).image,
-                            ),
-                          ),
-                        ),
-                        HorizontalSpacer(12.0),
-                        Expanded(
-                          child: Text(image.description ?? '(no description)'),
-                        ),
-                      ],
-                    ),
-                  ),
+                child: EditableImageTile(
+                  imagesSlide: widget.imagesSlide,
+                  index: index,
                 ),
               ),
               onDismissed: (_) {
@@ -355,27 +332,28 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         : Container();
   }
 
+  // TODO: set description of newly picked image not yet working, inserting/deleting throws error
   void _pickImage() async {
-    // CONTINUE HERE !!!
     final repo = Provider.of<Repository>(context, listen: false);
     final insertPosition = widget.imagesSlide.images.length;
-    final insertFirstPickLater = false;
+    final insertFirstPickLater = true;
     if (insertFirstPickLater) {
       widget.imagesSlide.addImage(
         image: null ?? 'debug',
-        description: _debugGetRandomDescription(),
+        description: '',
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
       repo.updateSlideDataOf(widget.imagesSlide);
     }
-    final imageFileName =
-        await getNameOfPickedAndProcessedImageFor(widget.imagesSlide);
+    final imageFileName = await getNameOfPickedAndProcessedImageFor(
+      widget.imagesSlide,
+    );
     if (insertFirstPickLater) {
       widget.imagesSlide.setImageAt(0, imageFileName);
     } else {
       widget.imagesSlide.addImage(
         image: imageFileName ?? 'debug',
-        description: _debugGetRandomDescription(),
+        description: '',
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
     }
@@ -383,17 +361,92 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         .updateSlideDataOf(widget.imagesSlide)
         .then((_) => setState(() {}));
   }
+}
 
-  @Deprecated('Debug only')
-  String _debugGetRandomDescription() {
-    final strings = [
-      'First Description - intentionally something long to demonstrate what the effect of ellipsising the text is beneath the picture.',
-      '. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .',
-      'Try me',
-      'WTF',
-      'All good',
-    ];
-    return strings[math.Random().nextInt(4)];
+class EditableImageTile extends StatefulWidget {
+  final ImagesSlide imagesSlide;
+  final int index;
+
+  EditableImageTile({required this.imagesSlide, required this.index});
+
+  @override
+  _EditableImageTileState createState() => _EditableImageTileState();
+}
+
+class _EditableImageTileState extends State<EditableImageTile> {
+  late final _controller = TextEditingController()
+    ..text = widget.imagesSlide.images[widget.index].description ?? '';
+  late final _focusNode = FocusNode()..selectAllOnFocus(_controller);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: SizedBox(
+        height: 100.0,
+        child: Row(
+          children: [
+            Container(
+              height: 100.0,
+              width: 100.0,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8.0),
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: Image.file(
+                    widget.imagesSlide.images[widget.index].imageFile!,
+                  ).image,
+                ),
+              ),
+            ),
+            HorizontalSpacer(12.0),
+            Expanded(
+              child: SizedBox(
+                height: 100.0,
+                child: Center(
+                  child: TextField(
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(vertical: 0.0),
+                      border: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      isDense: true,
+                      hintText: I18n.of(context)!.imageDescriptionHint,
+                      hintStyle: GoogleFonts.oswald(
+                        fontSize: oswaldStandardFontSize,
+                        color: ColorPalette.editableHintColor,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    style: GoogleFonts.oswald(
+                      fontSize: oswaldStandardFontSize,
+                      fontWeight: FontWeight.w400,
+                      color: ColorPalette.accentColor,
+                    ),
+                    maxLines: 3,
+                    textCapitalization: TextCapitalization.sentences,
+                    textInputAction: TextInputAction.done,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    textAlign: TextAlign.start,
+                    controller: _controller,
+                    focusNode: _focusNode,
+                    onChanged: (description) {
+                      widget.imagesSlide.setDescriptionAt(
+                        widget.index,
+                        description,
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
