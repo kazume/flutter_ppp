@@ -1,8 +1,8 @@
 import 'package:ppp/data/model/slide.dart';
 
-// TODO: implement BusinessPlanSlide
-class BusinessPlanSlide extends Slide {
-  BusinessPlanSlide({
+// TODO: implement BusinessIdeaSlide
+class BusinessIdeaSlide extends Slide {
+  BusinessIdeaSlide({
     required int id,
     required int briefingId,
     required SlideType type,

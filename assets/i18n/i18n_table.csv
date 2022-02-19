@@ -25,8 +25,8 @@ briefingDialogNegativeButtonText,Cancel
 briefingCreateDialogPositiveButtonText,Create
 briefingShare,Share
 briefingStarted,started
-businessPlanSlideDefaultName,Business plan
-businessPlanSlideEditHint,"tap & type"
+businessIdeaSlideDefaultName,Business idea
+businessIdeaSlideEditHint,"tap & type"
 cardinality0,zero
 cardinality1,one
 cardinality2,two

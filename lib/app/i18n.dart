@@ -65,10 +65,10 @@ class I18n {
 
   String get briefingStarted => _getText("briefingStarted");
 
-  String get businessPlanSlideDefaultName =>
-      _getText("businessPlanSlideDefaultName");
+  String get businessIdeaSlideDefaultName =>
+      _getText("businessIdeaSlideDefaultName");
 
-  String get businessPlanSlideEditHint => _getText("businessPlanSlideEditHint");
+  String get businessIdeaSlideEditHint => _getText("businessIdeaSlideEditHint");
 
   String get cardinality0 => _getText("cardinality0");
 
@@ -236,8 +236,8 @@ class I18n {
     "briefingCreateDialogPositiveButtonText": "Create",
     "briefingShare": "Share",
     "briefingStarted": "started",
-    "businessPlanSlideDefaultName": "Business plan",
-    "businessPlanSlideEditHint": "tap & type",
+    "businessIdeaSlideDefaultName": "Business idea",
+    "businessIdeaSlideEditHint": "tap & type",
     "cardinality0": "zero",
     "cardinality1": "one",
     "cardinality2": "two",
