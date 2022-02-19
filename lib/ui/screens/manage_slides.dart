@@ -26,8 +26,8 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
     final repo = Provider.of<Repository>(context);
     return FullscreenDialogFrame(
       content: _buildSlideList(repo),
-      title: I18n.of(context)!.manageSlides,
-      subtitle: I18n.of(context)!.manageSlidesHint,
+      title: I18n.of(context).manageSlides,
+      subtitle: I18n.of(context).manageSlidesHint,
     );
   }
 
@@ -40,7 +40,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 80.0),
               child: Text(
-                I18n.of(context)!.slideWordNoSlides.toUpperCase(),
+                I18n.of(context).slideWordNoSlides.toUpperCase(),
                 style: GoogleFonts.oswald(
                   fontSize: 20.0,
                 ),

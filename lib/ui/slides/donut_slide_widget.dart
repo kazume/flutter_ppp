@@ -50,12 +50,12 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.donutSlideDefaultName.toUpperCase();
+    return I18n.of(context).donutSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.donutSlideEditHint.toLowerCase();
+    return I18n.of(context).donutSlideEditHint.toLowerCase();
   }
 }
 
@@ -137,8 +137,8 @@ class DonutSlideEditWidget extends StatelessWidget {
           firstColumnFlex: 2,
           alignFirstColumnLeft: true,
         ),
-        topLeftLabel: I18n.of(context)!.donutEntryTableTopLeftLabel,
-        initialSeriesNames: [I18n.of(context)!.donutEntryTableSeriesLabel],
+        topLeftLabel: I18n.of(context).donutEntryTableTopLeftLabel,
+        initialSeriesNames: [I18n.of(context).donutEntryTableSeriesLabel],
         initialValues: slide.slices
             .map((e) => LabeledNumberList(label: e.name, numbers: [e.value]))
             .toList(),
@@ -148,8 +148,8 @@ class DonutSlideEditWidget extends StatelessWidget {
             slide.renameSliceAt(index: index, to: label),
         onRemoveX: (index) => slide.deleteSliceAt(index: index),
         onAddX: (label) => slide.addSlice(name: label, value: 0.0),
-        xLabelHints: [I18n.of(context)!.donutSlideXLabelHint],
-        valueHints: [I18n.of(context)!.donutSlideValueHint],
+        xLabelHints: [I18n.of(context).donutSlideXLabelHint],
+        valueHints: [I18n.of(context).donutSlideValueHint],
       ),
     );
   }

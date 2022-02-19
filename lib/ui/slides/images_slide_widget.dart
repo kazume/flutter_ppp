@@ -16,8 +16,8 @@ import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
-import '../../colors.dart';
-import '../../constants.dart';
+import '../colors.dart';
+import '../constants.dart';
 
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -34,7 +34,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: I18n.of(context)!.imagesSlideDefaultName.toUpperCase(),
+      title: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
       iconData: PppIcons.add_slide_image,
       onTap: createSlide,
     );
@@ -48,12 +48,12 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.imagesSlideDefaultName.toUpperCase();
+    return I18n.of(context).imagesSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.imagesSlideEditHint.toLowerCase();
+    return I18n.of(context).imagesSlideEditHint.toLowerCase();
   }
 }
 
@@ -414,7 +414,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                       errorBorder: InputBorder.none,
                       disabledBorder: InputBorder.none,
                       isDense: true,
-                      hintText: I18n.of(context)!.imageDescriptionHint,
+                      hintText: I18n.of(context).imageDescriptionHint,
                       hintStyle: GoogleFonts.oswald(
                         fontSize: oswaldStandardFontSize,
                         color: ColorPalette.editableHintColor,

@@ -42,12 +42,12 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.textSlideDefaultName.toUpperCase();
+    return I18n.of(context).textSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.textSlideEditHint.toLowerCase();
+    return I18n.of(context).textSlideEditHint.toLowerCase();
   }
 }
 

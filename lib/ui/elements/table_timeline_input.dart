@@ -257,7 +257,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context)!.checklistSlideHintText,
+            hintText: I18n.of(context).checklistSlideHintText,
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
@@ -300,7 +300,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context)!.checklistSlideHintText,
+            hintText: I18n.of(context).checklistSlideHintText,
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:open_file/open_file.dart';
@@ -42,7 +41,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
     final dateFormat = DateFormat.yMMMd().add_Hm();
 
     return FullscreenDialogFrame(
-      title: I18n.of(context)!.briefingOptionsTitle.toUpperCase(),
+      title: I18n.of(context).briefingOptionsTitle.toUpperCase(),
       content: Stack(
         children: [
           ExportSlidesStack(
@@ -90,9 +89,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('${I18n.of(context)!.briefingStarted}:'),
+                            Text('${I18n.of(context).briefingStarted}:'),
                             VerticalSpacer(4.0),
-                            Text('${I18n.of(context)!.briefingLastEdit}:'),
+                            Text('${I18n.of(context).briefingLastEdit}:'),
                           ],
                         ),
                         SizedBox(width: 6.0),
@@ -123,7 +122,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       PppIcons.ui_edit,
                       color: Colors.black,
                     ),
-                    title: Text(I18n.of(context)!.briefingRename),
+                    title: Text(I18n.of(context).briefingRename),
                     onTap: () async {
                       final currentName = await repo
                           .getBriefing(widget.briefingId)
@@ -131,14 +130,14 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         return briefing?.name ?? 'ERROR FETCHING NAME';
                       });
                       final newName = await PppEntryDialog(
-                        title: I18n.of(context)!.briefingNewNameTitle,
+                        title: I18n.of(context).briefingNewNameTitle,
                         currentValue: currentName,
                         hint:
-                            I18n.of(context)!.briefingNewNameHint.toUpperCase(),
-                        negativeButtonText: I18n.of(context)!
+                            I18n.of(context).briefingNewNameHint.toUpperCase(),
+                        negativeButtonText: I18n.of(context)
                             .briefingDialogNegativeButtonText
                             .toUpperCase(),
-                        positiveButtonText: I18n.of(context)!
+                        positiveButtonText: I18n.of(context)
                             .briefingRenameDialogPositiveButtonText
                             .toUpperCase(),
                       ).show(context);
@@ -155,7 +154,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         color: Colors.black, //Theme.of(context).disabledColor,
                       ),
                       title: Text(
-                        I18n.of(context)!.briefingShare,
+                        I18n.of(context).briefingShare,
                         // style: TextStyle(color: Colors.grey),
                       ),
                       onTap: () async {
@@ -252,18 +251,18 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       PppIcons.ui_delete,
                       color: ColorPalette.accentColor,
                     ),
-                    title: Text(I18n.of(context)!.briefingDeleteTitle),
+                    title: Text(I18n.of(context).briefingDeleteTitle),
                     onTap: () async {
                       final shouldBeDeleted = await PppConfirmationDialog(
-                        title: I18n.of(context)!.briefingDeleteDialogTitle,
-                        positiveButtonText: I18n.of(context)!
+                        title: I18n.of(context).briefingDeleteDialogTitle,
+                        positiveButtonText: I18n.of(context)
                             .briefingDeleteDialogPositiveButtonText
                             .toUpperCase(),
-                        negativeButtonText: I18n.of(context)!
+                        negativeButtonText: I18n.of(context)
                             .briefingDialogNegativeButtonText
                             .toUpperCase(),
                         content: Text(
-                            I18n.of(context)!.briefingDeleteDialogContentText),
+                            I18n.of(context).briefingDeleteDialogContentText),
                       ).show(context);
                       if (shouldBeDeleted) {
                         final isDeleted =

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
@@ -60,12 +59,12 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.personasSlideDefaultName.toUpperCase();
+    return I18n.of(context).personasSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.personasSlideEditHint.toLowerCase();
+    return I18n.of(context).personasSlideEditHint.toLowerCase();
   }
 }
 
@@ -402,7 +401,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context)!.personaNameHint,
+            hintText: I18n.of(context).personaNameHint,
             hintStyle: GoogleFonts.oswald(
               fontSize: oswaldStandardFontSize,
               color: ColorPalette.editableHintColor,
@@ -434,7 +433,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
               errorBorder: InputBorder.none,
               disabledBorder: InputBorder.none,
               isDense: true,
-              hintText: I18n.of(context)!.personaStoryHint,
+              hintText: I18n.of(context).personaStoryHint,
               hintStyle:
                   GoogleFonts.roboto(color: ColorPalette.editableHintColor),
             ),

@@ -63,12 +63,12 @@ class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.mvpSlideDefaultName.toUpperCase();
+    return I18n.of(context).mvpSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.mvpSlideEditHint.toLowerCase();
+    return I18n.of(context).mvpSlideEditHint.toLowerCase();
   }
 }
 
@@ -104,8 +104,8 @@ class MvpSlideWidget extends StatelessWidget {
           children: [
             _buildRow(
               context: context,
-              firstString: I18n.of(context)!.mvpSlideMustHaveLabel,
-              secondString: I18n.of(context)!.mvpSlideNiceToHaveLabel,
+              firstString: I18n.of(context).mvpSlideMustHaveLabel,
+              secondString: I18n.of(context).mvpSlideNiceToHaveLabel,
               isHeader: true,
             ),
             VerticalSpacer(22.0),
@@ -255,8 +255,8 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   }
 
   Widget _buildTitleRow() {
-    final mustHaveTitle = I18n.of(context)!.mvpSlideMustHaveLabel;
-    final niceToHaveTitle = I18n.of(context)!.mvpSlideNiceToHaveLabel;
+    final mustHaveTitle = I18n.of(context).mvpSlideMustHaveLabel;
+    final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
     return Row(
       children: [
         HorizontalSpacer(kHorizontalContentPadding + 18.0),

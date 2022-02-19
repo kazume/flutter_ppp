@@ -66,6 +66,10 @@ dev_dependencies:
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
+flappy_translator:
+  input_file_path: "assets/i18n/i18n_table.csv"
+  output_dir: "lib/app"
+
 # The following section is specific to Flutter.
 flutter:
 

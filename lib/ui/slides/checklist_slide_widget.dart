@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -55,12 +54,12 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.checklistSlideDefaultName.toUpperCase();
+    return I18n.of(context).checklistSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.checklistSlideEditHint.toLowerCase();
+    return I18n.of(context).checklistSlideEditHint.toLowerCase();
   }
 }
 
@@ -326,7 +325,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             errorBorder: InputBorder.none,
             disabledBorder: InputBorder.none,
             isDense: true,
-            hintText: I18n.of(context)!.checklistSlideHintText,
+            hintText: I18n.of(context).checklistSlideHintText,
             hintStyle:
                 GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),

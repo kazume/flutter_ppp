@@ -49,12 +49,12 @@ class TableSlideWidgetBuilder extends SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.tableSlideDefaultName;
+    return I18n.of(context).tableSlideDefaultName;
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.tableSlideEditHint;
+    return I18n.of(context).tableSlideEditHint;
   }
 }
 

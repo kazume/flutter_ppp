@@ -196,7 +196,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
   }
 
   Widget _buildHeader() {
-    String subtitle = I18n.of(context)!.slideWordNoSlides.toUpperCase();
+    String subtitle = I18n.of(context).slideWordNoSlides.toUpperCase();
     return StreamBuilder<String?>(
       stream: _briefingBloc.briefing.map((briefing) => briefing!.name),
       builder: (context, briefingSnapshot) {
@@ -210,7 +210,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
                 final slideNumber = (pageIndexSnapshot.data ?? 0) + 1;
                 if (numberOfSlides > 0) {
                   subtitle =
-                      '${I18n.of(context)!.slideWordSingular.toUpperCase()} $slideNumber/$numberOfSlides';
+                      '${I18n.of(context).slideWordSingular.toUpperCase()} $slideNumber/$numberOfSlides';
                 }
                 return SlideScreenHeader(
                   briefingName: briefingSnapshot.data?.toUpperCase() ?? '',
@@ -232,7 +232,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            I18n.of(context)!.addFirstSlideTitle.toUpperCase(),
+            I18n.of(context).addFirstSlideTitle.toUpperCase(),
             style: GoogleFonts.oswald(
               fontSize: 22.0,
               fontWeight: FontWeight.w300,
@@ -240,7 +240,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           ),
           VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
           Text(
-            I18n.of(context)!.addFirstSlideContent,
+            I18n.of(context).addFirstSlideContent,
             style: GoogleFonts.roboto(
               fontSize: robotoStandardFontSize,
             ),

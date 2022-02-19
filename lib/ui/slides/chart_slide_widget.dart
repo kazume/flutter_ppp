@@ -50,12 +50,12 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
 
   @override
   String getDefaultName(BuildContext context) {
-    return I18n.of(context)!.chartSlideDefaultName.toUpperCase();
+    return I18n.of(context).chartSlideDefaultName.toUpperCase();
   }
 
   @override
   String getEditHint(BuildContext context) {
-    return I18n.of(context)!.chartSlideEditHint.toLowerCase();
+    return I18n.of(context).chartSlideEditHint.toLowerCase();
   }
 }
 
@@ -147,7 +147,7 @@ class ChartSlideEditWidget extends StatelessWidget {
           minimumNumberOfDataColumns: 2,
         ),
         slide: chartSlide,
-        topLeftLabel: I18n.of(context)!.chartEntryTableTopLeftLabel,
+        topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
         initialSeriesNames: chartSlide.seriesLabels,
         initialValues: chartSlide.chartValues
             .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
@@ -167,9 +167,9 @@ class ChartSlideEditWidget extends StatelessWidget {
         onAddSeries: (name) => chartSlide.addSeries(name),
         onRenameSeries: (index, name) => chartSlide.renameSeriesAt(index, name),
         onRemoveSeries: (index) => chartSlide.removeSeriesAt(index),
-        seriesLabelHint: I18n.of(context)!.chartSlideSeriesLabelHint,
-        xLabelHints: [I18n.of(context)!.chartSlideXLabelHint],
-        valueHints: [I18n.of(context)!.chartSlideValueHint],
+        seriesLabelHint: I18n.of(context).chartSlideSeriesLabelHint,
+        xLabelHints: [I18n.of(context).chartSlideXLabelHint],
+        valueHints: [I18n.of(context).chartSlideValueHint],
       ),
     );
   }

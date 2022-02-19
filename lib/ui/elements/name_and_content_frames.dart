@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -115,7 +114,7 @@ class _EditableNameAndContentFrameState
                 child: TextField(
                   // TODO: use normal input decoration to support multi-line
                   decoration: InputDecoration.collapsed(
-                    hintText: I18n.of(context)!.defaultSlideContent,
+                    hintText: I18n.of(context).defaultSlideContent,
                     hintStyle: GoogleFonts.roboto(
                       fontSize: robotoStandardFontSize,
                       color: ColorPalette.accentColor,
@@ -241,7 +240,7 @@ class NameAndContentFrame extends StatelessWidget {
                   //  data: slide.content ?? I18n.of(context).defaultSlideContent,
                   //),
                   child: Text(
-                    slide.content ?? I18n.of(context)!.defaultSlideContent,
+                    slide.content ?? I18n.of(context).defaultSlideContent,
                     style: GoogleFonts.roboto(
                       fontSize: robotoStandardFontSize,
                       color: ColorPalette.secondaryTextColor,

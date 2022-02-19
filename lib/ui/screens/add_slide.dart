@@ -43,7 +43,7 @@ class AddSlideScreen extends StatelessWidget {
     return Column(
       children: <Widget>[
         Text(
-          I18n.of(context)!.addSlideTitle.toUpperCase(),
+          I18n.of(context).addSlideTitle.toUpperCase(),
           style: GoogleFonts.oswald(
             fontSize: 26.0,
             fontWeight: FontWeight.w500,
