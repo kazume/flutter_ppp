@@ -134,8 +134,9 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
 
   @override
   Widget build(BuildContext context) {
+    // TODO: limit card height to fit
     return NotificationListener<ScrollNotification>(
-      onNotification: (_) => true,
+      onNotification: (_) => false,
       child: widget.imagesSlide.images.isNotEmpty
           ? NameAndContentFrame(
               slide: widget.imagesSlide,

@@ -22,6 +22,10 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
     _specs.apply();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
