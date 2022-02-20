@@ -210,7 +210,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
     return Row(
       children: [
         Padding(
-          padding: const EdgeInsets.only(right: 14.0, bottom: 32.0),
+          padding: const EdgeInsets.only(right: 18.0, bottom: 12.0),
           child: Icon(PppIcons.ui_reorder, size: 20.0),
         ),
         Expanded(
@@ -219,11 +219,6 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
             children: [
               TextField(
                 decoration: InputDecoration(
-                  contentPadding: EdgeInsets.only(
-                    top: 16.0,
-                    bottom: 16.0,
-                    right: 14.0,
-                  ),
                   border: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   enabledBorder: InputBorder.none,
@@ -254,11 +249,6 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
               VerticalSpacer(8.0),
               TextField(
                 decoration: InputDecoration(
-                  contentPadding: EdgeInsets.only(
-                    top: 16.0,
-                    bottom: 16.0,
-                    right: 14.0,
-                  ),
                   border: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   enabledBorder: InputBorder.none,
@@ -286,20 +276,17 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                   color: ColorPalette.accentColor,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Divider(
-                        color: ColorPalette.dividerColor,
-                      ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Divider(
+                      color: ColorPalette.dividerColor,
                     ),
-                    Expanded(
-                      child: Container(),
-                    )
-                  ],
-                ),
+                  ),
+                  Expanded(
+                    child: Container(),
+                  )
+                ],
               ),
             ],
           ),
