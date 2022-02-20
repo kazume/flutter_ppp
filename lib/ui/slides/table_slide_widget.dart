@@ -68,7 +68,7 @@ class TableSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: slide,
       showContent: false,
-      child: slide.tableRows!.isNotEmpty
+      child: slide.tableRows.isNotEmpty
           ? PppTable(slide: slide)
           : EmptyStateIconButton(),
     );

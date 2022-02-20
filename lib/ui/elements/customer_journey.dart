@@ -1,20 +1,26 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 
+const kMinBubbleHeight = 150.0;
+const kSpaceBetweenBubbles = 3.0;
+
 class CustomerJourney extends StatelessWidget {
   final List<String> titleList;
-  final List<String> contentList;
-  final double bubbleHeight;
+  final List<String?> contentList;
+  final double minBubbleHeight;
   final double spaceBetweenBubbles;
 
   CustomerJourney({
     required this.titleList,
     required this.contentList,
-    this.bubbleHeight = 150,
-    this.spaceBetweenBubbles = 3.0,
+    this.minBubbleHeight = kMinBubbleHeight,
+    this.spaceBetweenBubbles = kSpaceBetweenBubbles,
   }) {
     assert(
       titleList.length == contentList.length,
@@ -24,105 +30,149 @@ class CustomerJourney extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: bubbleHeight * titleList.length -
-          ((bubbleHeight / 3) * (titleList.length - 1)) +
-          spaceBetweenBubbles * (titleList.length),
-      child: CustomMultiChildLayout(
-        children: _getChildren(context),
-        delegate: JourneyDelegate(
-          overlap: bubbleHeight / 3,
-          bubbles: _getChildren(context),
-        ),
-      ),
+    return JourneyLayout(
+      children: _getChildren(),
+      overlap: minBubbleHeight / 3,
     );
   }
 
-  List<Widget> _getChildren(BuildContext context) {
+  List<Widget> _getChildren() {
     final children = <Widget>[];
     titleList.asMap().forEach((index, element) {
       children.add(
-        LayoutId(
-          id: index,
-          child: CustomerJourneyBubble(
-            title: titleList[index],
-            content: contentList[index],
-            odd: index % 2 == 0,
-          ),
+        CustomerJourneyBubble(
+          title: titleList[index],
+          content: contentList[index] ?? '',
+          odd: index % 2 == 0,
+          spaceBetweenBubbles: spaceBetweenBubbles,
+          minHeight: minBubbleHeight,
         ),
       );
     });
     return children;
   }
+}
 
-  Widget _buildStack(BuildContext context) {
-    final stackChildren = <Widget>[];
-    titleList.asMap().forEach((index, element) {
-      stackChildren.add(
-        Positioned.fill(
-          top: (bubbleHeight / 3 * 2 + spaceBetweenBubbles) * index,
-          child: CustomerJourneyBubble(
-            title: titleList[index],
-            content: contentList[index],
-            odd: index % 2 == 0,
-          ),
-        ),
-      );
-    });
-    return Stack(children: stackChildren);
+class JourneyLayout extends MultiChildRenderObjectWidget {
+  final double overlap;
+
+  JourneyLayout({
+    required List<Widget> children,
+    required this.overlap,
+  }) : super(children: children);
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return RenderJourney(overlap);
   }
 }
 
-class JourneyDelegate extends MultiChildLayoutDelegate {
-  final double overlap;
-  final List<Widget> bubbles;
+mixin ContainerParentDataMixin<ChildType extends RenderObject> on ParentData {
+  /// The previous sibling in the parent's child list.
+  ChildType? previousSibling;
 
-  JourneyDelegate({
-    required this.overlap,
-    required this.bubbles,
-  });
+  /// The next sibling in the parent's child list.
+  ChildType? nextSibling;
+}
+
+class RenderJourney extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _JourneyChild>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _JourneyChild> {
+  final double overlap;
+
+  RenderJourney(this.overlap);
 
   @override
-  void performLayout(Size size) {
-    print('size = $size');
-    print('bubbles = ${bubbles.length}');
-    Size totalSize = Size.zero;
-    bubbles.asMap().forEach(
-      (index, element) {
-        final childSize = Size.fromHeight(
-          layoutChild(
-                index,
-                BoxConstraints.loose(size),
-              ).height,
-        );
-        print('child size = $childSize');
-        positionChild(
-          index,
-          Offset(0, totalSize.height * index),
-        );
-      },
+  void setupParentData(covariant RenderObject child) {
+    child.parentData = _JourneyChild();
+  }
+
+  @override
+  void performLayout() {
+    if (childCount == 0) {
+      size = constraints.biggest;
+      assert(size.isFinite);
+      return;
+    }
+
+    double width = constraints.maxWidth;
+    double height = 0;
+    int counter = 0;
+    RenderBox? child = firstChild;
+    while (child != null) {
+      final _JourneyChild childParentData = child.parentData as _JourneyChild;
+
+      child.layout(BoxConstraints.tightFor(width: width), parentUsesSize: true);
+      childParentData.offset = Offset(
+        0,
+        math.max((height - overlap * counter), 0),
+      );
+
+      final Size childSize = child.size;
+      width = math.max(width, childSize.width);
+      height += childSize.height;
+
+      child = childParentData.nextSibling;
+      counter++;
+    }
+
+    size = Size(width, height);
+  }
+
+  double _getIntrinsicHeight(double childSize(RenderBox child)) {
+    double inflexibleSpace = 0.0;
+    RenderBox? child = firstChild;
+    while (child != null) {
+      if (child == lastChild) break;
+      inflexibleSpace += childSize(child);
+      final FlexParentData childParentData = child.parentData as FlexParentData;
+      child = childParentData.nextSibling;
+    }
+    return inflexibleSpace;
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) {
+    return _getIntrinsicHeight(
+      (RenderBox child) => child.getMinIntrinsicHeight(width),
     );
   }
 
   @override
-  bool shouldRelayout(JourneyDelegate oldDelegate) {
-    return true;
+  double computeMaxIntrinsicHeight(double width) {
+    return _getIntrinsicHeight(
+      (RenderBox child) => child.getMaxIntrinsicHeight(width),
+    );
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    defaultPaint(context, offset);
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    return defaultHitTestChildren(result, position: position);
   }
 }
 
+class _JourneyChild extends ContainerBoxParentData<RenderBox>
+    with ContainerParentDataMixin<RenderBox> {}
+
 class CustomerJourneyBubble extends StatelessWidget {
   final bool odd;
-  final double height;
+  final double minHeight;
   final double width;
-  final double space;
+  final double spaceBetweenBubbles;
   final String title;
   final String content;
 
   CustomerJourneyBubble({
-    this.odd = true,
-    this.height = 150.0,
+    required this.odd,
+    required this.minHeight,
     this.width = double.maxFinite,
-    this.space = 3.0,
+    required this.spaceBetweenBubbles,
     this.title = 'Title',
     this.content = 'content',
   });
@@ -132,23 +182,22 @@ class CustomerJourneyBubble extends StatelessWidget {
     return Column(
       children: [
         Container(
-          constraints: BoxConstraints(minHeight: height * 2 / 3),
+          constraints: BoxConstraints(minHeight: minHeight * 2 / 3),
           width: width,
           decoration: BoxDecoration(
-            //border: Border.all(color: Colors.black),
             color: odd
                 ? ColorPalette.evenBackgroundColor
                 : ColorPalette.screenBackgroundColor,
             borderRadius: BorderRadius.only(
-              topRight: Radius.circular(height / 3),
-              topLeft: Radius.circular(height / 3),
-              bottomLeft: Radius.circular(odd ? 0.0 : height / 3),
-              bottomRight: Radius.circular(odd ? height / 3 : 0.0),
+              topRight: Radius.circular(minHeight / 3),
+              topLeft: Radius.circular(minHeight / 3),
+              bottomLeft: Radius.circular(odd ? 0.0 : minHeight / 3),
+              bottomRight: Radius.circular(odd ? minHeight / 3 : 0.0),
             ),
           ),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: height / 3,
+              horizontal: minHeight / 3,
               vertical: 12.0,
             ),
             child: Column(
@@ -181,19 +230,19 @@ class CustomerJourneyBubble extends StatelessWidget {
                     ? ColorPalette.evenBackgroundColor
                     : ColorPalette.screenBackgroundColor,
               ),
-              height: height / 3,
+              height: minHeight / 3,
               width: width,
             ),
             Container(
-              height: height / 3 + space,
+              height: minHeight / 3 + spaceBetweenBubbles,
               width: width,
               decoration: BoxDecoration(
                 //border: Border.all(color: Colors.red),
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(odd ? 0.0 : height / 3),
+                  topRight: Radius.circular(odd ? 0.0 : minHeight / 3),
                   bottomRight: Radius.circular(0.0),
-                  topLeft: Radius.circular(odd ? height / 3 : 0.0),
+                  topLeft: Radius.circular(odd ? minHeight / 3 : 0.0),
                   bottomLeft: Radius.circular(0.0),
                 ),
               ),

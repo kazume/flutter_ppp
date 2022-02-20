@@ -87,7 +87,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
         Expanded(
           child: Container(
             height: 44,
-            child: _AddIconButton(_addEntryRow),
+            child: AddIconButton(_addEntryRow),
           ),
         ),
       ],
@@ -184,7 +184,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   }
 
   void _loadItems() {
-    _rows = List.of(widget.slide!.tableRows!.map(
+    _rows = List.of(widget.slide!.tableRows.map(
       (row) => LabeledStringList(
         label: row.header,
         strings: [row.content ?? 'duh!'],
@@ -323,10 +323,10 @@ class _EditableTableRowState extends State<EditableTableRow> {
   }
 }
 
-class _AddIconButton extends StatelessWidget {
+class AddIconButton extends StatelessWidget {
   final VoidCallback onPressed;
 
-  _AddIconButton(this.onPressed);
+  AddIconButton(this.onPressed);
 
   @override
   Widget build(BuildContext context) {

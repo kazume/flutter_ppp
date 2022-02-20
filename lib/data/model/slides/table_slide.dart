@@ -12,8 +12,8 @@ class TableSlide extends Slide {
           name: name,
         );
 
-  List<HeaderAndContent>? get tableRows =>
-      (data?.tableRows != null) ? data!.tableRows : [];
+  List<HeaderAndContent> get tableRows =>
+      (data?.tableRows != null) ? data!.tableRows! : const [];
 
   void add(String title, String content) => data!.addTableRow(title, content);
 

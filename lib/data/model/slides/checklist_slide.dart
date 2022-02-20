@@ -22,7 +22,7 @@ class ChecklistSlide extends Slide {
       ? data!.tableRows!
           .map((e) => ChecklistItem(e.header, e.marker == 1))
           .toList()
-      : [];
+      : const [];
 
   void add(String item) {
     data!.addTableRow(item, null, 0);

@@ -114,12 +114,6 @@ class I18n {
 
   String get checklistSlideHintText => _getText("checklistSlideHintText");
 
-  String get customerJourneySlideDefaultName =>
-      _getText("customerJourneySlideDefaultName");
-
-  String get customerJourneySlideEditHint =>
-      _getText("customerJourneySlideEditHint");
-
   String get defaultSlideContent => _getText("defaultSlideContent");
 
   String get donutEntryTableTopLeftLabel =>
@@ -171,6 +165,15 @@ class I18n {
 
   String get imagesSlideEditHint => _getText("imagesSlideEditHint");
 
+  String get journeySlideDefaultName => _getText("journeySlideDefaultName");
+
+  String get journeySlideEditHint => _getText("journeySlideEditHint");
+
+  String get journeySlideDefaultQuestion =>
+      _getText("journeySlideDefaultQuestion");
+
+  String get journeySlideDefaultAnswer => _getText("journeySlideDefaultAnswer");
+
   String get keyboardDoneButtonText => _getText("keyboardDoneButtonText");
 
   String get manageSlides => _getText("manageSlides");
@@ -215,10 +218,6 @@ class I18n {
 
   String get timelideSlideEditHint => _getText("timelideSlideEditHint");
 
-  String get journeySlideDefaultName => _getText("journeySlideDefaultName");
-
-  String get journeySlideEditHint => _getText("journeySlideEditHint");
-
   static late Map<String, String> _localizedValues;
 
   static const _enValues = {
@@ -251,7 +250,7 @@ class I18n {
     "briefingStarted": "started",
     "businessIdeaSlideDefaultName": "Business idea",
     "businessIdeaSlideEditHint": "tap & type",
-    "businessIdeaSlideDescriptionHint": "Your answer",
+    "businessIdeaSlideDescriptionHint": "Answer",
     "cardinality0": "zero",
     "cardinality1": "one",
     "cardinality2": "two",
@@ -272,8 +271,6 @@ class I18n {
     "checklistSlideDefaultName": "Checklist",
     "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
     "checklistSlideHintText": "Enter text",
-    "customerJourneySlideDefaultName": "Customer journey",
-    "customerJourneySlideEditHint": "tap & type",
     "defaultSlideContent":
         "This is the content of the slide. Click the edit icon on the bottom to make changes.",
     "donutEntryTableTopLeftLabel": "Label",
@@ -297,6 +294,10 @@ class I18n {
     "imageDescriptionHint": "Description",
     "imagesSlideDefaultName": "Images",
     "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
+    "journeySlideDefaultName": "Customer Journey",
+    "journeySlideEditHint": "arrange, tap & type, swipe to delete",
+    "journeySlideDefaultQuestion": "Question",
+    "journeySlideDefaultAnswer": "Answer",
     "keyboardDoneButtonText": "Done",
     "manageSlides": "Manage slides",
     "manageSlidesHint": "drag to reorder, swipe to delete",
@@ -319,8 +320,6 @@ class I18n {
     "tableSlideEditHint": "arrange, tap & type, swipe to delete",
     "timelineSlideDefaultName": "Timeline",
     "timelideSlideEditHint": "arrange, tap & type, swipe to delete",
-    "journeySlideDefaultName": "Customer Journey",
-    "journeySlideEditHint": "arrange, tap & type, swipe to delete",
   };
 
   static const _allValues = {

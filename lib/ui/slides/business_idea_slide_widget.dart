@@ -204,7 +204,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
             isDense: true,
             hintText: I18n.of(context).businessIdeaSlideDescriptionHint,
             hintStyle:
-                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
           textCapitalization: TextCapitalization.sentences,
           enableSuggestions: false,

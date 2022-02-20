@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'dart:math' as math show max;
 import 'dart:typed_data';
 import 'dart:ui' as dart_ui;
-import 'dart:math' as math show max;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -936,8 +936,8 @@ class PdfGenerator {
       bool alternateRow = false;
 
       final tableRows = (slide.type == SlideType.Timeline)
-          ? (slide as TimelineSlide).tableRows!
-          : (slide as TableSlide).tableRows!;
+          ? (slide as TimelineSlide).tableRows
+          : (slide as TableSlide).tableRows;
 
       tableRows.forEach((tableRow) {
         PdfBrush brush = alternateRow ? __alternateRowBrush : __rowBrush;

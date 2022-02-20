@@ -27,7 +27,7 @@ briefingShare,Share
 briefingStarted,started
 businessIdeaSlideDefaultName,Business idea
 businessIdeaSlideEditHint,"tap & type"
-businessIdeaSlideDescriptionHint,Your answer
+businessIdeaSlideDescriptionHint,Answer
 cardinality0,zero
 cardinality1,one
 cardinality2,two
@@ -48,8 +48,6 @@ chartSlideEditHint,"tap & type, swipe to delete"
 checklistSlideDefaultName,Checklist
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete"
 checklistSlideHintText,Enter text
-customerJourneySlideDefaultName,Customer journey
-customerJourneySlideEditHint,"tap & type"
 defaultSlideContent,This is the content of the slide. Click the edit icon on the bottom to make changes.
 donutEntryTableTopLeftLabel,Label
 donutEntryTableSeriesLabel,Value
@@ -72,6 +70,10 @@ funnelSlideFallbackXLabelHint,Text next step
 imageDescriptionHint,Description
 imagesSlideDefaultName,Images
 imagesSlideEditHint,"arrange, tap to type, swipe to delete"
+journeySlideDefaultName,Customer Journey
+journeySlideEditHint,"arrange, tap & type, swipe to delete"
+journeySlideDefaultQuestion,Question
+journeySlideDefaultAnswer,Answer
 keyboardDoneButtonText,Done
 manageSlides,Manage slides
 manageSlidesHint,"drag to reorder, swipe to delete"
@@ -94,5 +96,3 @@ tableSlideDefaultName,Table
 tableSlideEditHint,"arrange, tap & type, swipe to delete"
 timelineSlideDefaultName,Timeline
 timelideSlideEditHint,"arrange, tap & type, swipe to delete"
-journeySlideDefaultName,Customer Journey
-journeySlideEditHint,"arrange, tap & type, swipe to delete"

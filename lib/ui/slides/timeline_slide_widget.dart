@@ -68,7 +68,7 @@ class TimelineSlideWidget extends StatelessWidget {
     return NameAndContentFrame(
       slide: slide,
       //showContent: false,
-      child: slide.tableRows!.isNotEmpty
+      child: slide.tableRows.isNotEmpty
           ? Timeline(slide: slide)
           : EmptyStateIconButton(),
     );
