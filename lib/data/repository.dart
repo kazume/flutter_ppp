@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/business_idea_slide.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -59,6 +60,7 @@ class Repository {
       );
     }
 
+    // TODO: cleanup
     switch (type) {
       case SlideType.Text:
         return dataStore.createSlide(
@@ -96,17 +98,27 @@ class Repository {
           data: data,
         );
         return donutSlide;
+      case SlideType.SwotAnalysis:
+        final swotSlide = dataStore.createSlide(id, name, type,
+            data: SlideData.table(
+                List.generate(4, (_) => HeaderAndContent('', null))));
+        return swotSlide;
+      case SlideType.BusinessIdeaPlan:
+        final businessIdeaSlide = dataStore.createSlide(id, name, type,
+            data: SlideData.table(
+              // List.generate(x, (_) => HeaderAndContent('', null)),
+              BusinessIdeaSlide.topics
+                  .map((e) => HeaderAndContent(e,
+                      'As long as consumers have problems, they will always search for solutions. Don\'t just start another business, solve a real problem people actually have to increase your chances of success.'))
+                  .toList(growable: false),
+            ));
+        return businessIdeaSlide;
 //      case SlideType.Funnel:
 //        final funnelSlide = dataStore.createSlide(id, name, type);
 //        return funnelSlide;
 //      case SlideType.Checklist:
 //        final checklistSlide = dataStore.createSlide(id, name, type);
 //        return checklistSlide;
-      case SlideType.SwotAnalysis:
-        final swotSlide = dataStore.createSlide(id, name, type,
-            data: SlideData.table(
-                List.generate(4, (_) => HeaderAndContent('', null))));
-        return swotSlide;
       default:
         return dataStore.createSlide(id, name, type);
     }

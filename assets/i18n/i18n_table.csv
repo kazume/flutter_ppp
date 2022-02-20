@@ -93,3 +93,5 @@ tableSlideDefaultName,Table
 tableSlideEditHint,"arrange, tap & type, swipe to delete"
 timelineSlideDefaultName,Timeline
 timelideSlideEditHint,"arrange, tap & type, swipe to delete"
+journeySlideDefaultName,Customer Journey
+journeySlideEditHint,"arrange, tap & type, swipe to delete"

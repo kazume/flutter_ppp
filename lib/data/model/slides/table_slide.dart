@@ -25,7 +25,6 @@ class TableSlide extends Slide {
 
   void deleteAt(int index) => data!.deleteTableRow(index);
 
-  // TODO: reordering down doesn't work
   void move({required int from, required int to}) =>
       data!.moveTableRow(from: from, to: to);
 }
