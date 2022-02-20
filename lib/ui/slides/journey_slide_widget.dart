@@ -229,7 +229,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                   hintStyle:
                       GoogleFonts.oswald(color: ColorPalette.editableHintColor),
                 ),
-                textCapitalization: TextCapitalization.sentences,
+                textCapitalization: TextCapitalization.characters,
                 enableSuggestions: false,
                 autocorrect: false,
                 maxLines: null,
