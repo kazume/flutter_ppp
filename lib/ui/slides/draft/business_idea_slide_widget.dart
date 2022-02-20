@@ -76,7 +76,7 @@ class BusinessIdeaWidget extends StatelessWidget {
             'RETENTION',
           ],
           contentList: [
-            'SEA, Paid Advertising, PR, Print, Social media',
+            'SEA, Paid Advertising, PR, Print, Social media\n1\n2\n3',
             'Social proof, Recommendations, Landing Pages, Blogs',
             'Website, Mobile site, Store, Sales rep',
             'Forum, Social media, customer Service, newsletter',
