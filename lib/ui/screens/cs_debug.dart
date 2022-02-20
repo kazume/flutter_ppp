@@ -14,6 +14,7 @@ import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
+import 'package:ppp/data/moor_db/database.dart';
 import 'package:ppp/data/pdf/pdf_generator.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -408,6 +409,19 @@ class CsDebugScreen extends StatelessWidget {
                       print('i can only IMAGinE');
                     },
                     child: Text('Image'),
+                  ),
+                  MaterialButton(
+                    color: ColorPalette.cheatSheet7,
+                    onPressed: () async {
+                      final briefings = await repository.allBriefings();
+                      if (briefings.isNotEmpty) {
+                        final briefing = briefings.first;
+                        final s = await repository.addSlideForBriefing(
+                            briefing.id, SlideType.Journey, 'Customer Journey');
+                        print('i made a thing!');
+                      }
+                    },
+                    child: Text('Journey'),
                   ),
                   Divider(),
                   Row(

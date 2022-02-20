@@ -206,6 +206,10 @@ class I18n {
 
   String get timelideSlideEditHint => _getText("timelideSlideEditHint");
 
+  String get journeySlideDefaultName => _getText("journeySlideDefaultName");
+
+  String get journeySlideEditHint => _getText("journeySlideEditHint");
+
   static late Map<String, String> _localizedValues;
 
   static const _enValues = {
@@ -303,6 +307,8 @@ class I18n {
     "tableSlideEditHint": "arrange, tap & type, swipe to delete",
     "timelineSlideDefaultName": "Timeline",
     "timelideSlideEditHint": "arrange, tap & type, swipe to delete",
+    "journeySlideDefaultName": "Customer Journey",
+    "journeySlideEditHint": "arrange, tap & type, swipe to delete",
   };
 
   static const _allValues = {

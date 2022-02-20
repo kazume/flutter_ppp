@@ -8,6 +8,7 @@ import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/data/model/slides/funnel_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/journey_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
@@ -98,10 +99,11 @@ Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {
       break;
     case SlideType.BusinessIdeaPlan:
       s = BusinessIdeaSlide(
-          // s = TableSlide(
-          id: slide.id,
-          briefingId: slide.briefing,
-          name: slide.name);
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.Journey:
+      s = JourneySlide(
+          id: slide.id, briefingId: slide.briefing, name: slide.name);
       break;
     default:
       s = Slide(
