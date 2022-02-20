@@ -32,7 +32,6 @@ abstract class LabeledValueList<T> with ChangeNotifier {
   }
 
   void removeValueAt(int index) {
-    print('removing value at $index');
     _values.removeAt(index);
     notifyListeners();
   }

@@ -195,8 +195,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             ReorderableColumn(
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
-                widget.checklistSlide.move(
-                    oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex);
+                widget.checklistSlide.move(oldIndex, newIndex);
                 _repository.updateSlideDataOf(widget.checklistSlide);
                 setState(() {
                   _loadItems();

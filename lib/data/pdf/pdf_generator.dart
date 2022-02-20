@@ -744,6 +744,7 @@ class PdfGenerator {
   }
 
   final __quadraticImageSize = 105.0; // final value
+  final __rrRadius = 7.0;
   final __imageCaptionSpacing = 11.0;
   final __imageCaptionHeight = 24.0;
 
@@ -1003,33 +1004,31 @@ class PdfGenerator {
     }
 
     if (slide.type == SlideType.Images) {
-      final rrRadius = 7.0;
+      final roundRectPath = PdfPath()
+        ..addArc(Rect.fromLTWH(0, 0, 2 * __rrRadius, 2 * __rrRadius), 270, -90)
+        ..addArc(
+            Rect.fromLTWH(0, __quadraticImageSize - 2 * __rrRadius,
+                2 * __rrRadius, 2 * __rrRadius),
+            180,
+            -90)
+        ..addArc(
+            Rect.fromLTWH(
+                __quadraticImageSize - 2 * __rrRadius,
+                __quadraticImageSize - 2 * __rrRadius,
+                2 * __rrRadius,
+                2 * __rrRadius),
+            90,
+            -90)
+        ..addArc(
+            Rect.fromLTWH(__quadraticImageSize - 2 * __rrRadius, 0,
+                2 * __rrRadius, 2 * __rrRadius),
+            0,
+            -90)
+        ..closeFigure();
 
       for (final image in (slide as ImagesSlide).images) {
         final cell = PdfTemplate(maxWidth, minHeight);
         cells.add(cell);
-
-        final roundRectPath = PdfPath()
-          ..addArc(Rect.fromLTWH(0, 0, 2 * rrRadius, 2 * rrRadius), 270, -90)
-          ..addArc(
-              Rect.fromLTWH(0, __quadraticImageSize - 2 * rrRadius,
-                  2 * rrRadius, 2 * rrRadius),
-              180,
-              -90)
-          ..addArc(
-              Rect.fromLTWH(
-                  __quadraticImageSize - 2 * rrRadius,
-                  __quadraticImageSize - 2 * rrRadius,
-                  2 * rrRadius,
-                  2 * rrRadius),
-              90,
-              -90)
-          ..addArc(
-              Rect.fromLTWH(__quadraticImageSize - 2 * rrRadius, 0,
-                  2 * rrRadius, 2 * rrRadius),
-              0,
-              -90)
-          ..closeFigure();
 
         final graphicsState = cell.graphics!.save();
 
@@ -1044,10 +1043,12 @@ class PdfGenerator {
 
         cell.graphics!.restore(graphicsState);
 
-        final mockImageCaption = 'Image description, multiline - yes i know.';
+        final mockImageCaption = 'Image description, multiline - yes i know.'
+            ' But if that\'s not enough, I have no idea';
+        final imageCaption = image.description ?? '';
 
         cell.graphics!.drawString(
-          mockImageCaption,
+          imageCaption,
           _robotoRegular9,
           bounds: Rect.fromLTWH(
             0,

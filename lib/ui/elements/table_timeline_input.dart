@@ -64,9 +64,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
             _buildColumnSeparator(),
             ReorderableColumn(
               scrollController: ScrollController(),
-              // TODO: reordering "down" doesn't work - derp
               onReorder: (oldIndex, newIndex) {
-                print('old index = $oldIndex, new index = $newIndex');
                 widget.slide!.move(from: oldIndex, to: newIndex);
                 _repository
                     .updateSlideDataOf(widget.slide!)

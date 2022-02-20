@@ -27,6 +27,7 @@ briefingShare,Share
 briefingStarted,started
 businessIdeaSlideDefaultName,Business idea
 businessIdeaSlideEditHint,"tap & type"
+businessIdeaSlideDescriptionHint,Your answer
 cardinality0,zero
 cardinality1,one
 cardinality2,two
@@ -93,3 +94,5 @@ tableSlideDefaultName,Table
 tableSlideEditHint,"arrange, tap & type, swipe to delete"
 timelineSlideDefaultName,Timeline
 timelideSlideEditHint,"arrange, tap & type, swipe to delete"
+journeySlideDefaultName,Customer Journey
+journeySlideEditHint,"arrange, tap & type, swipe to delete"
