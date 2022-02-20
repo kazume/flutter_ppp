@@ -70,6 +70,9 @@ class I18n {
 
   String get businessIdeaSlideEditHint => _getText("businessIdeaSlideEditHint");
 
+  String get businessIdeaSlideDescriptionHint =>
+      _getText("businessIdeaSlideDescriptionHint");
+
   String get cardinality0 => _getText("cardinality0");
 
   String get cardinality1 => _getText("cardinality1");
@@ -248,6 +251,7 @@ class I18n {
     "briefingStarted": "started",
     "businessIdeaSlideDefaultName": "Business idea",
     "businessIdeaSlideEditHint": "tap & type",
+    "businessIdeaSlideDescriptionHint": "Your answer",
     "cardinality0": "zero",
     "cardinality1": "one",
     "cardinality2": "two",
