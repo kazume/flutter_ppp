@@ -215,8 +215,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
           controller: _answerController,
           focusNode: _answerFocusNode,
           onChanged: (text) {
-            // TODO: CS
-            widget.slide.answers[widget.index] = text;
+            widget.slide.changeAnswerAt(widget.index, text);
             _repository.updateSlideDataOf(widget.slide);
           },
           style: GoogleFonts.roboto(
