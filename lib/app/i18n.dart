@@ -111,6 +111,12 @@ class I18n {
 
   String get checklistSlideHintText => _getText("checklistSlideHintText");
 
+  String get customerJourneySlideDefaultName =>
+      _getText("customerJourneySlideDefaultName");
+
+  String get customerJourneySlideEditHint =>
+      _getText("customerJourneySlideEditHint");
+
   String get defaultSlideContent => _getText("defaultSlideContent");
 
   String get donutEntryTableTopLeftLabel =>
@@ -258,6 +264,8 @@ class I18n {
     "checklistSlideDefaultName": "Checklist",
     "checklistSlideEditHint": "arrange, tap to rename, swipe to delete",
     "checklistSlideHintText": "Enter text",
+    "customerJourneySlideDefaultName": "Customer journey",
+    "customerJourneySlideEditHint": "tap & type",
     "defaultSlideContent":
         "This is the content of the slide. Click the edit icon on the bottom to make changes.",
     "donutEntryTableTopLeftLabel": "Label",

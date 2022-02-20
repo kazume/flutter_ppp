@@ -47,6 +47,8 @@ chartSlideEditHint,"tap & type, swipe to delete"
 checklistSlideDefaultName,Checklist
 checklistSlideEditHint,"arrange, tap to rename, swipe to delete"
 checklistSlideHintText,Enter text
+customerJourneySlideDefaultName,Customer journey
+customerJourneySlideEditHint,"tap & type"
 defaultSlideContent,This is the content of the slide. Click the edit icon on the bottom to make changes.
 donutEntryTableTopLeftLabel,Label
 donutEntryTableSeriesLabel,Value
