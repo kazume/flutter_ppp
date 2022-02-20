@@ -87,11 +87,7 @@ class SlideData {
 
   void moveTableRow({required int from, required int to}) {
     final element = tableRows!.removeAt(from);
-    if (to > from) {
-      tableRows!.insert(to - 1, element);
-    } else {
-      tableRows!.insert(to, element);
-    }
+    tableRows!.insert(to, element);
   }
 
   void deleteTableRow(int index) {
