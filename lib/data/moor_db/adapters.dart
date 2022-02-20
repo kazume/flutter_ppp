@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/business_idea_slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
@@ -94,6 +95,13 @@ Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {
     case SlideType.SwotAnalysis:
       s = SwotAnalysisSlide(
           id: slide.id, briefingId: slide.briefing, name: slide.name);
+      break;
+    case SlideType.BusinessIdeaPlan:
+      s = BusinessIdeaSlide(
+          // s = TableSlide(
+          id: slide.id,
+          briefingId: slide.briefing,
+          name: slide.name);
       break;
     default:
       s = Slide(
