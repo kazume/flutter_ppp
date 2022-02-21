@@ -7,16 +7,12 @@ import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:uuid/uuid.dart';
 
-bool _useSourceImageDirectly = false;
-// TODO: cleanup@CS
 Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
   final imagePicker = ImagePicker();
   final pickedFile = await imagePicker.pickImage(
     source: ImageSource.gallery,
-    //maxHeight: 200, // crashes?
   );
   if (pickedFile != null) {
-    //var start = Timeline.now;
     final documentsDirectory = await getApplicationDocumentsDirectory();
     final uuid = Uuid().v4();
 
@@ -26,44 +22,18 @@ Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
     if (!await briefingDirectory.exists()) {
       await briefingDirectory.create(recursive: true);
     }
-    //print('dir set up ${Timeline.now - start} ms');
-    //start = Timeline.now;
 
     final picked = File(pickedFile.path);
     final processedImagePath = p.join(briefingDirectoryName, '$uuid.png');
 
-    if (_useSourceImageDirectly) {
-      await picked.copy(processedImagePath);
-    } else {
-      final image = img.decodeImage(await picked.readAsBytes())!;
-      //print('file read  ${Timeline.now - start} ms');
-      //start = Timeline.now;
+    final image = img.decodeImage(await picked.readAsBytes())!;
+    final shorterSideResizedLength = 1000;
+    final resizedImage =
+        img.copyResizeCropSquare(image, shorterSideResizedLength);
 
+    final processedImage = File(processedImagePath);
+    await processedImage.writeAsBytes(img.encodePng(resizedImage));
 
-      final shorterSideResizedLength = 1000; // TODO define
-//       final resizedImage = (image.width > image.height)
-//           ? img.copyResize(
-//               image,
-//               height: shorterSideResizedLength,
-// //              interpolation: img.Interpolation.nearest,
-//             )
-//           : img.copyResize(
-//               image,
-//               width: shorterSideResizedLength,
-// //              interpolation: img.Interpolation.average,
-//             );
-      final resizedImage = img.copyResizeCropSquare(image, 1000);
-      print('${resizedImage.width}x${resizedImage.width}');
-
-      //print('resized    ${Timeline.now - start} ms');
-      //start = Timeline.now;
-
-      final processedImage = File(processedImagePath);
-      await processedImage.writeAsBytes(img.encodePng(resizedImage));
-
-      //print('written    ${Timeline.now - start} ms');
-      //start = Timeline.now;
-    }
     picked.delete();
 
     return p.basename(processedImagePath);
