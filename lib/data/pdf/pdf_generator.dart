@@ -837,8 +837,8 @@ class PdfGenerator {
       bool haveNice = nices.moveNext();
       while (haveMust || haveNice) {
         PdfBrush brush = alternateRow ? __alternateRowBrush : __rowBrush;
-        final must = musts.current;
-        final nice = nices.current;
+        final must = haveMust ? musts.current : null;
+        final nice = haveNice ? nices.current : null;
 
         final mustHeight = (must != null)
             ? _textHeight(must, _robotoRegular10!, __mvpColumnWidth)
