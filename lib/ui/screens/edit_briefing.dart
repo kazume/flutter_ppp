@@ -159,15 +159,18 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       ),
                       onTap: () async {
                         // print('generating file...');
-                        final file = await (DataFile.generate(
-                            repository: repo,
-                            briefingId: widget.briefingId) as FutureOr<File>);
+                        final file = await DataFile.generate(
+                            repository: repo, briefingId: widget.briefingId);
                         // final briefing = await repo.getBriefing(widget.briefingId);
                         // print('file complete - let\'s send it');
+                        if (file == null) {
+                          print(
+                              'ERROR: could not generate briefing backup file.');
+                        }
 
                         try {
                           await Share.shareFiles(
-                            [file.path],
+                            [file!.path],
                             // subject: 'Look at my thougts on ${briefing.name}',
                           );
                         } catch (e) {
