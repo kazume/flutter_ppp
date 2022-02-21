@@ -38,6 +38,8 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
             ),
         textSelectionTheme: Theme.of(context).textSelectionTheme.copyWith(
               cursorColor: ColorPalette.accentColor,
+              selectionColor: ColorPalette.accentColor.withOpacity(0.1),
+              selectionHandleColor: ColorPalette.accentColor,
             ),
         scaffoldBackgroundColor: ColorPalette.primaryScaffoldBackgroundColor,
         //textSelectionColor: blue[300],
