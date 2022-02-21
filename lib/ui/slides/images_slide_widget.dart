@@ -141,16 +141,16 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
         slide: widget.imagesSlide,
         child: widget.imagesSlide.images.isNotEmpty
             ? GestureDetector(
-              onTap: _isAnimating ? null : _shuffleCards,
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.width + cardTextHeight,
-                child: Stack(
-                  //alignment: Alignment.center,
-                  children: _buildStackChildren(),
+                onTap: _isAnimating ? null : _shuffleCards,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.width + cardTextHeight,
+                  child: Stack(
+                    //alignment: Alignment.center,
+                    children: _buildStackChildren(),
+                  ),
                 ),
-              ),
-            )
+              )
             : SizedBox(
                 height: MediaQuery.of(context).size.height / 2,
                 child: EmptyStateIconButton(),
@@ -342,7 +342,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   void _pickImage() async {
     final repo = Provider.of<Repository>(context, listen: false);
     final insertPosition = widget.imagesSlide.images.length;
-    final insertFirstPickLater = true;
+    final insertFirstPickLater = false;
     if (insertFirstPickLater) {
       widget.imagesSlide.addImage(
         image: null ?? 'debug',
@@ -383,6 +383,14 @@ class _EditableImageTileState extends State<EditableImageTile> {
   late final _controller = TextEditingController()
     ..text = widget.imagesSlide.images[widget.index].description ?? '';
   late final _focusNode = FocusNode()..selectAllOnFocus(_controller);
+
+  late final Repository _repository;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _repository = Provider.of<Repository>(context, listen: false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -439,11 +447,12 @@ class _EditableImageTileState extends State<EditableImageTile> {
                     textAlign: TextAlign.start,
                     controller: _controller,
                     focusNode: _focusNode,
-                    onChanged: (description) {
+                    onChanged: (description) async {
                       widget.imagesSlide.setDescriptionAt(
                         widget.index,
                         description,
                       );
+                      await _repository.updateSlideDataOf(widget.imagesSlide);
                     },
                   ),
                 ),
