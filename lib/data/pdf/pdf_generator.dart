@@ -556,6 +556,8 @@ class PdfGenerator {
       final textBoxHeight = __imageCaptionHeight;
 
       final cellHeight = __quadraticImageSize + belowImageSpace + textBoxHeight;
+      final cellHorizSpacing = __quadraticImageSize + 38.0;
+      final cellVertSpacing = cellHeight + 36.0;
 
       List<PdfTemplate> cells = _getCellsFrom(
           slide, __quadraticImageSize, cellHeight, belowImageSpace * 2.0);
@@ -563,226 +565,20 @@ class PdfGenerator {
 
       for (int i = 0; i < cells.length; i++) {
         final placeMe = cells[i];
+        final row = i ~/ 5;
+        final col = i % 5;
 
         final graphics = page!.graphics;
-
-        final dbgTopOffset = 0;
-
-        final cellHorizSpacing = __quadraticImageSize + 38.0;
-
-        graphics.drawPdfTemplate(
-          placeMe,
-          Offset(__left + i * cellHorizSpacing,
-              dbgTopOffset + __top + __topContent),
-        );
 
         graphics.drawPdfTemplate(
           placeMe,
           Offset(
-            __left + i * cellHorizSpacing,
-            dbgTopOffset +
-                __top +
-                __topContent +
-                cellHeight +
-                __imageCaptionSpacing * 2.4,
+            __left + col * cellHorizSpacing,
+            __top + __topContent + row * cellVertSpacing,
           ),
         );
       }
       return;
-
-      /* BELOW IS MY SCRATCHPAD */
-
-      final imageSlide = slide as ImagesSlide;
-
-      final height_corr = -15.0;
-      final left_test = 0;
-      //250.0 + 70 - height_corr;
-
-      final fake_text = 'Image description, multiline - yes i know.';
-
-      for (final image in imageSlide.images) {
-        if (image.description?.isNotEmpty == true) {
-          page?.graphics.drawString(
-            image.description!,
-            _oswaldLight11,
-            bounds: Rect.fromLTWH(
-              40.0,
-              __top + __topContent,
-              300,
-              50,
-            ),
-          );
-        }
-
-        final imgData = image.imageFile?.readAsBytesSync();
-        if (imgData != null) {
-          final bitmap = PdfBitmap(imgData);
-          final heightOnPdf = 120.0 + height_corr;
-          final widthOnPdf = heightOnPdf /
-              (bitmap.height.toDouble() / bitmap.width.toDouble());
-
-          final savedGraphicsState = page?.graphics.save();
-
-          final roundingRadius = 6.0;
-          final sideLength = heightOnPdf;
-          final clipPath = PdfPath()
-            // ..addLine(
-            //   Offset(400, __top + __topContent + roundingRadius),
-            //   Offset(400, __top + __topContent + sideLength - roundingRadius),
-            // )
-            ..addArc(
-              Rect.fromLTWH(
-                left_test + 400,
-                __top + __topContent + sideLength - 2 * roundingRadius,
-                2 * roundingRadius,
-                2 * roundingRadius,
-              ),
-              180,
-              -90,
-            )
-            // ..addLine(
-            //   Offset(400 + roundingRadius, __top + __topContent + sideLength),
-            //   Offset(400 + sideLength - roundingRadius,
-            //       __top + __topContent + sideLength),
-            // )
-            ..addArc(
-              Rect.fromLTWH(
-                left_test + 400 + sideLength - 2 * roundingRadius,
-                __top + __topContent + sideLength - 2 * roundingRadius,
-                2 * roundingRadius,
-                2 * roundingRadius,
-              ),
-              90,
-              -90,
-            )
-            // ..addLine(
-            //   Offset(400 + sideLength,
-            //       __top + __topContent + sideLength - roundingRadius),
-            //   Offset(400 + sideLength, __top + __topContent + roundingRadius),
-            // )
-            ..addArc(
-              Rect.fromLTWH(
-                left_test + 400 + sideLength - 2 * roundingRadius,
-                __top + __topContent,
-                2 * roundingRadius,
-                2 * roundingRadius,
-              ),
-              0,
-              -90,
-            )
-            // ..addLine(
-            //   Offset(400 + sideLength - roundingRadius, __top + __topContent),
-            //   Offset(400 + roundingRadius, __top + __topContent),
-            // )
-            ..addArc(
-              Rect.fromLTWH(
-                left_test + 400,
-                __top + __topContent,
-                2 * roundingRadius,
-                2 * roundingRadius,
-              ),
-              270,
-              -90,
-            )
-            ..closeFigure();
-
-          page?.graphics.setClip(
-            // bounds: Rect.fromLTWH(
-            //   400,
-            //   __top + __topContent,
-            //   heightOnPdf,
-            //   heightOnPdf,
-            // ),
-            path: clipPath,
-          );
-
-          page?.graphics.drawImage(
-            bitmap,
-            Rect.fromLTWH(
-              left_test + 400 - (widthOnPdf - heightOnPdf) / 2,
-              __top + __topContent,
-              widthOnPdf,
-              heightOnPdf,
-            ),
-          );
-
-          page?.graphics.restore(savedGraphicsState);
-
-          final test_format = PdfStringFormat(
-            alignment: PdfTextAlignment.center,
-            lineAlignment: PdfVerticalAlignment.top,
-            lineSpacing: 1.3,
-          );
-
-          final test_text =
-              fake_text + ', but what if its really really really long ???';
-
-          final size_free = _robotoRegular9.measureString(
-            test_text,
-            format: test_format,
-          );
-
-          print(size_free);
-
-          final numberOfLines = 2;
-
-          final size = _robotoRegular9.measureString(
-            test_text,
-            format: test_format,
-            layoutArea: Size(105.0, 24.0 / numberOfLines),
-          );
-
-          print(size);
-
-          final fraction_visible =
-              (size.height / size_free.height * size.width) / size_free.width;
-          print('fraction_visible = $fraction_visible');
-          if (fraction_visible < 1.0) {
-            var endIndex = (test_text.length * fraction_visible).floor();
-            endIndex = test_text
-                .substring(0, endIndex)
-                .lastIndexOf(RegExp(r'\s')); // find the whitespace
-            final visible_text = test_text.substring(0, endIndex);
-            print('visible text = $visible_text');
-          }
-
-          // TODO make a nice ellipsising string drawing extension for the pdf drawing thing
-
-          page?.graphics.drawString(
-            test_text,
-            _robotoRegular9,
-            bounds: Rect.fromLTWH(
-              left_test + 400,
-              __top + __topContent + __quadraticImageSize + 11.0,
-              105.0,
-              24.0,
-            ),
-            format: test_format,
-          );
-
-          // page?.graphics.drawRectangle(
-          //   pen: PdfPens.darkOrange,
-          //   bounds: Rect.fromLTWH(
-          //     400,
-          //     __top + __topContent,
-          //     heightOnPdf,
-          //     heightOnPdf,
-          //   ),
-          // );
-
-          // page?.graphics.drawArc(
-          //   Rect.fromLTWH(
-          //     400 + sideLength - 2 * roundingRadius,
-          //     __top + __topContent + sideLength - 2 * roundingRadius,
-          //     2 * roundingRadius,
-          //     2 * roundingRadius,
-          //   ),
-          //   90,
-          //   -90,
-          //   pen: PdfPens.blueViolet,
-          // );
-        }
-      }
     }
   }
 
@@ -1072,18 +868,13 @@ class PdfGenerator {
                   format: answerPdfStringFormat,
                 ) +
                 2.0);
-        // final _bottomLineSpace = 12.0;
+
         final cellHeight = qHeight + _headerSpacing + aHeight + _bottomSpace;
 
         final cell = PdfTemplate(maxWidth, cellHeight);
         cells.add(cell);
 
         final graphics = cell.graphics!;
-
-        // graphics.drawRectangle(
-        //   pen: PdfPens.green,
-        //   bounds: Rect.fromLTWH(0, 0, maxWidth, cellHeight),
-        // );
 
         graphics.drawString(
           q,
@@ -1103,12 +894,6 @@ class PdfGenerator {
           Offset(0, cellHeight - (__verticalLinePen.width / 2)),
           Offset(maxWidth, cellHeight - (__verticalLinePen.width / 2)),
         );
-
-        // graphics.drawLine(
-        //   PdfPens.gray,
-        //   Offset(0, cellHeight - _bottomSpace + _bottomLineSpace),
-        //   Offset(maxWidth, cellHeight - _bottomSpace + _bottomLineSpace),
-        // );
       }
     }
 
@@ -1187,41 +972,90 @@ class PdfGenerator {
             -90)
         ..closeFigure();
 
-      for (final image in (slide as ImagesSlide).images) {
-        final cell = PdfTemplate(maxWidth, minHeight);
+      final imageCaptionFormat = PdfStringFormat(
+        alignment: PdfTextAlignment.center,
+        lineSpacing: 1.3,
+      );
+      for (final image in (slide as ImagesSlide).images.take(10)) {
+        var imageCaption = image.description ?? '';
+        if (imageCaption.isEmpty) {
+          imageCaption = ' ';
+        }
+        final lineHeight = _textHeight(
+          imageCaption.substring(0, (imageCaption.length > 3) ? 3 : 1),
+          _robotoRegular9,
+          __quadraticImageSize,
+          format: imageCaptionFormat,
+        );
+        final captionHeight = 3.0 * lineHeight + 2.0;
+
+        final cell = PdfTemplate(
+            maxWidth,
+            math.max(minHeight,
+                __quadraticImageSize + __imageCaptionSpacing + captionHeight));
+
         cells.add(cell);
+        final graphics = cell.graphics!;
 
-        final graphicsState = cell.graphics!.save();
+        final graphicsState = graphics.save();
 
-        cell.graphics!.setClip(path: roundRectPath);
+        graphics.setClip(path: roundRectPath);
         final imgData = image.imageFile!.readAsBytesSync();
         final bitmap = PdfBitmap(imgData);
-        cell.graphics!.drawImage(bitmap,
+        graphics.drawImage(bitmap,
             Rect.fromLTWH(0, 0, __quadraticImageSize, __quadraticImageSize));
 
-        // cell.graphics!
-        //     .drawPath(roundRectPath, brush: PdfBrushes.cornflowerBlue);
+        graphics.restore(graphicsState);
 
-        cell.graphics!.restore(graphicsState);
+        String printedCaption = '';
+        String evalCaption = '';
+        int line = 1;
 
-        final mockImageCaption = 'Image description, multiline - yes i know.'
-            ' But if that\'s not enough, I have no idea';
-        final imageCaption = image.description ?? '';
+        for (String word in imageCaption.split(' ')) {
+          if (evalCaption.isEmpty) {
+            evalCaption = word;
+          } else {
+            evalCaption = evalCaption + ' ' + word;
+          }
+          final width = _robotoRegular9.measureString(evalCaption).width;
 
-        cell.graphics!.drawString(
-          imageCaption,
-          _robotoRegular9,
-          bounds: Rect.fromLTWH(
-            0,
-            __quadraticImageSize + __imageCaptionSpacing,
-            __quadraticImageSize,
-            __imageCaptionHeight,
-          ),
-          format: PdfStringFormat(
-            alignment: PdfTextAlignment.center,
-            lineSpacing: 1.3,
-          ),
-        );
+          if (width < __quadraticImageSize) {
+            //printedCaption += ' ' + word;
+          } else {
+            line += 1;
+
+            if (line == 4 || (word.length == evalCaption.length)) {
+              // ellipsize now!!!
+
+              while (_robotoRegular9.measureString(evalCaption + '…').width >
+                  __quadraticImageSize) {
+                evalCaption = evalCaption.substring(0, evalCaption.length - 1);
+              }
+              evalCaption += '…';
+              break;
+            } else {
+              printedCaption += ' ' +
+                  evalCaption.substring(
+                      0, evalCaption.length - word.length - 1);
+              evalCaption = word;
+            }
+          }
+        }
+        printedCaption += ' ' + evalCaption;
+
+        if (printedCaption.isNotEmpty) {
+          graphics.drawString(
+            printedCaption.substring(1),
+            _robotoRegular9,
+            bounds: Rect.fromLTWH(
+              0,
+              __quadraticImageSize + __imageCaptionSpacing,
+              __quadraticImageSize,
+              captionHeight, //__imageCaptionHeight,
+            ),
+            format: imageCaptionFormat,
+          );
+        }
       }
     }
 
