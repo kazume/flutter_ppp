@@ -199,6 +199,8 @@ class PdfGenerator {
   late String _pageHeaderBriefingName;
   late String _pageHeaderSlideName;
   late String _pageHeaderLastEdit;
+  void Function(PdfBrush)? _addDashOne;
+  PdfFont get _slideNameFont => _oswaldLight20;
 
   PdfPage _newSlide(String briefingName, String slideName, String lastEdit) {
     _pageHeaderBriefingName = briefingName;
@@ -208,6 +210,17 @@ class PdfGenerator {
 
     final page = document.pages.add();
 
+    _addDashOne = (PdfBrush brush) {
+      final dx = _slideNameFont.measureString(_pageHeaderSlideName).width;
+      page.graphics.drawString(' /1', _slideNameFont,
+          bounds: Rect.fromLTWH(
+            __left + dx,
+            __top + __topSlideName,
+            double.infinity,
+            double.infinity,
+          ),
+          brush: brush);
+    };
     _printHeader(page);
     return page;
   }
@@ -230,10 +243,13 @@ class PdfGenerator {
     final slideName = (_pageHeaderSlidePageCounter == 1)
         ? _pageHeaderSlideName
         : '$_pageHeaderSlideName /$_pageHeaderSlidePageCounter';
-    page.graphics.drawString(slideName, _oswaldLight20,
+    page.graphics.drawString(slideName, _slideNameFont,
         brush: headerBrush,
         bounds: Rect.fromLTWH(
             __left, __top + __topSlideName, double.infinity, double.infinity));
+    if (_pageHeaderSlidePageCounter == 2) {
+      _addDashOne?.call(headerBrush);
+    }
 
     final lastEditWidth =
         _oswaldLight11.measureString(_pageHeaderLastEdit).width;
