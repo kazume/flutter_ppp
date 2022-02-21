@@ -75,7 +75,7 @@ class FunnelSlideWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NameAndContentFrame(
-      //showContent: false,
+      showContent: slide.steps.isNotEmpty,
       slide: slide,
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -217,7 +217,10 @@ class FunnelSlideWidget extends StatelessWidget {
                   )
                 ],
               )
-            : EmptyStateIconButton(),
+            : SizedBox(
+                height: MediaQuery.of(context).size.height / 2,
+                child: EmptyStateIconButton(),
+              ),
       ],
     );
   }

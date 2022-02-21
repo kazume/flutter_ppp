@@ -128,7 +128,10 @@ class ChartSlideWidget extends StatelessWidget {
               enable: true,
             ),
           )
-        : EmptyStateIconButton();
+        : SizedBox(
+            height: MediaQuery.of(context).size.height / 2,
+            child: EmptyStateIconButton(),
+          );
   }
 }
 

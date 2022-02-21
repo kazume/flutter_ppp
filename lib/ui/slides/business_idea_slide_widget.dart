@@ -11,6 +11,7 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
+import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -69,22 +70,37 @@ class BusinessIdeaWidget extends StatelessWidget {
     return NameAndContentFrame(
       showContent: false,
       slide: slide,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: kHorizontalContentPadding,
-        ),
-        child: ColumnBuilder(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          itemBuilder: (context, index) {
-            return BusinessIdeaEntry(
-              question: slide.questions[index],
-              answer: slide.answers[index],
-            );
-          },
-          itemCount: slide.questions.length,
-        ),
-      ),
+      child: !_areAllAnswersEmpty()
+          ? Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: ColumnBuilder(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                itemBuilder: (context, index) {
+                  return BusinessIdeaEntry(
+                    question: slide.questions[index],
+                    answer: slide.answers[index],
+                  );
+                },
+                itemCount: slide.questions.length,
+              ),
+            )
+          : SizedBox(
+              height: MediaQuery.of(context).size.height / 2,
+              child: EmptyStateIconButton(),
+            ),
     );
+  }
+
+  bool _areAllAnswersEmpty() {
+    bool empty = true;
+    for (var answer in slide.answers) {
+      if (answer != null && answer.isNotEmpty) {
+        empty = false;
+      }
+    }
+    return empty;
   }
 }
 
@@ -204,7 +220,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
             isDense: true,
             hintText: I18n.of(context).businessIdeaSlideDescriptionHint,
             hintStyle:
-            GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
           ),
           textCapitalization: TextCapitalization.sentences,
           enableSuggestions: false,

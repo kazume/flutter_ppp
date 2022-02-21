@@ -137,20 +137,23 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
     // TODO: limit card height to fit
     return NotificationListener<ScrollNotification>(
       onNotification: (_) => false,
-      child: widget.imagesSlide.images.isNotEmpty
-          ? NameAndContentFrame(
-              slide: widget.imagesSlide,
-              isScrollable: false,
-              child: GestureDetector(
+      child: NameAndContentFrame(
+        slide: widget.imagesSlide,
+        isScrollable: false,
+        child: widget.imagesSlide.images.isNotEmpty
+            ? GestureDetector(
                 onTap: _isAnimating ? null : _shuffleCards,
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width,
                   height: MediaQuery.of(context).size.width + cardTextHeight,
                   child: Stack(children: _buildStackChildren()),
                 ),
+              )
+            : SizedBox(
+                height: MediaQuery.of(context).size.height / 2,
+                child: EmptyStateIconButton(),
               ),
-            )
-          : EmptyStateIconButton(),
+      ),
     );
   }
 

@@ -74,6 +74,7 @@ class ChecklistSlideWidget extends StatelessWidget {
 
     return NameAndContentFrame(
       slide: slide,
+      showContent: slide.items.isNotEmpty,
       child: slide.items.isNotEmpty
           ? ColumnBuilder(
               itemCount: slide.items.length,
@@ -138,7 +139,10 @@ class ChecklistSlideWidget extends StatelessWidget {
                 );
               },
             )
-          : EmptyStateIconButton(),
+          : SizedBox(
+              height: MediaQuery.of(context).size.height / 2,
+              child: EmptyStateIconButton(),
+            ),
     );
   }
 }

@@ -91,13 +91,13 @@ class PersonasSlideWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: kHorizontalContentPadding,
           ),
-          child: _buildChild(),
+          child: _buildChild(context),
         ),
       ),
     );
   }
 
-  Widget _buildChild() {
+  Widget _buildChild(BuildContext context) {
     return personasSlide.personas.isNotEmpty
         ? ColumnBuilder(
             itemCount: personasSlide.personas.length,
@@ -154,7 +154,10 @@ class PersonasSlideWidget extends StatelessWidget {
               );
             },
           )
-        : EmptyStateIconButton();
+        : SizedBox(
+            height: MediaQuery.of(context).size.height / 2,
+            child: EmptyStateIconButton(),
+          );
   }
 }
 

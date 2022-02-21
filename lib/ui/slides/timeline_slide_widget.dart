@@ -67,10 +67,13 @@ class TimelineSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      //showContent: false,
+      showContent: slide.tableRows.isNotEmpty,
       child: slide.tableRows.isNotEmpty
           ? Timeline(slide: slide)
-          : EmptyStateIconButton(),
+          : SizedBox(
+              height: MediaQuery.of(context).size.height / 2,
+              child: EmptyStateIconButton(),
+            ),
     );
   }
 }

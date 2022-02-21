@@ -70,7 +70,10 @@ class TableSlideWidget extends StatelessWidget {
       showContent: false,
       child: slide.tableRows.isNotEmpty
           ? PppTable(slide: slide)
-          : EmptyStateIconButton(),
+          : SizedBox(
+              height: MediaQuery.of(context).size.height / 2,
+              child: EmptyStateIconButton(),
+            ),
     );
   }
 }
