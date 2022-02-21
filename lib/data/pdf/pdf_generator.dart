@@ -8,8 +8,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/business_idea_slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/journey_slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
@@ -349,6 +351,8 @@ class PdfGenerator {
       SlideType.Checklist,
       SlideType.MinimumViableProduct,
       SlideType.Personas,
+      SlideType.BusinessIdeaPlan,
+      SlideType.Journey,
     ]).contains(slide.type)) {
       //
       int numberOfColumns = 2;
@@ -364,6 +368,7 @@ class PdfGenerator {
       double cellVerticalPadding = __cellTopBottomPad;
       double minHeight = __cellMinHeight;
       bool hasAHeader = false;
+      bool drawOverflowIndicator = true;
       //
       switch (slide.type) {
         case SlideType.Table:
@@ -393,6 +398,18 @@ class PdfGenerator {
           drawVerticalLine = false;
           columnMarginVertical = 27.0;
           verticalLineIndent = __left + __personaTextLeft;
+          break;
+        case SlideType.BusinessIdeaPlan:
+          drawVerticalLine = false;
+          drawHorizontalSeparator = false;
+          columnMarginVertical = 24.0;
+          columnHeight += 28.0;
+          drawOverflowIndicator = false;
+          break;
+        case SlideType.Journey:
+          drawVerticalLine = false;
+          drawHorizontalSeparator = false;
+          drawOverflowIndicator = false;
           break;
         default:
           break;
@@ -462,6 +479,19 @@ class PdfGenerator {
 
           PdfTemplate curTemplate = cells.removeAt(0);
 
+          bool alternateColor = false;
+          if (slide.type == SlideType.Journey) {
+            _drawJourneyBubble(
+              graphics: currentPage!.graphics,
+              left: __left + currentColumn * (columnWidth + columnSpacer),
+              top: offset,
+              width: columnWidth,
+              height: curTemplate.size.height + columnMarginVertical,
+              alternate: alternateColor,
+            );
+            alternateColor = !alternateColor;
+          }
+
           currentPage!.graphics.drawPdfTemplate(
               curTemplate,
               Offset(__left + currentColumn * (columnWidth + columnSpacer),
@@ -487,6 +517,19 @@ class PdfGenerator {
             if (justifyColumns && !lastColumn) {
               offset += justifyMarginPlus;
             }
+
+            if (slide.type == SlideType.Journey) {
+              _drawJourneyBubble(
+                graphics: currentPage.graphics,
+                left: __left + currentColumn * (columnWidth + columnSpacer),
+                top: offset,
+                width: columnWidth,
+                height: curTemplate.size.height + columnMarginVertical,
+                alternate: alternateColor,
+              );
+              alternateColor = !alternateColor;
+            }
+
             currentPage.graphics.drawPdfTemplate(
                 curTemplate,
                 Offset(__left + currentColumn * (columnWidth + columnSpacer),
@@ -494,7 +537,7 @@ class PdfGenerator {
             offset += curTemplate.size.height;
           }
 
-          if (cells.isNotEmpty && _overflow != null) {
+          if (drawOverflowIndicator && cells.isNotEmpty && _overflow != null) {
             currentPage.graphics.drawPdfTemplate(
               _overflow!,
               Offset(curVertLineIndent, offset),
@@ -1003,6 +1046,124 @@ class PdfGenerator {
       });
     }
 
+    if (slide.type == SlideType.BusinessIdeaPlan) {
+      final questions = (slide as BusinessIdeaSlide).questions;
+      final answers = slide.answers;
+
+      final answerPdfStringFormat = PdfStringFormat(lineSpacing: 0.5);
+      final _headerSpacing = 12.0;
+      final _bottomSpace = 10.0;
+      final _minAnswerHeight = 35.140625;
+
+      for (int i = 0; i < questions.length; i++) {
+        final a = answers[i];
+        if (a?.isNotEmpty != true) {
+          continue;
+        }
+        final q = questions[i].toUpperCase();
+
+        final qHeight = _textHeight(q, _oswaldMedium13, maxWidth);
+        final aHeight = math.max(
+            _minAnswerHeight,
+            _textHeight(
+                  a!,
+                  _robotoRegular9,
+                  maxWidth,
+                  format: answerPdfStringFormat,
+                ) +
+                2.0);
+        // final _bottomLineSpace = 12.0;
+        final cellHeight = qHeight + _headerSpacing + aHeight + _bottomSpace;
+
+        final cell = PdfTemplate(maxWidth, cellHeight);
+        cells.add(cell);
+
+        final graphics = cell.graphics!;
+
+        // graphics.drawRectangle(
+        //   pen: PdfPens.green,
+        //   bounds: Rect.fromLTWH(0, 0, maxWidth, cellHeight),
+        // );
+
+        graphics.drawString(
+          q,
+          _oswaldMedium13,
+          bounds: Rect.fromLTWH(0, 0, maxWidth, qHeight),
+        );
+
+        graphics.drawString(
+          a,
+          _robotoRegular9,
+          bounds: Rect.fromLTWH(0, qHeight + _headerSpacing, maxWidth, aHeight),
+          format: answerPdfStringFormat,
+        );
+
+        cell.graphics!.drawLine(
+          __verticalLinePen,
+          Offset(0, cellHeight - (__verticalLinePen.width / 2)),
+          Offset(maxWidth, cellHeight - (__verticalLinePen.width / 2)),
+        );
+
+        // graphics.drawLine(
+        //   PdfPens.gray,
+        //   Offset(0, cellHeight - _bottomSpace + _bottomLineSpace),
+        //   Offset(maxWidth, cellHeight - _bottomSpace + _bottomLineSpace),
+        // );
+      }
+    }
+
+    if (slide.type == SlideType.Journey) {
+      final tableRows = (slide as JourneySlide).tableRows;
+      final insetLeft = 50.0;
+      final horizontalInset = 79.0;
+      final journeyTextFormat = PdfStringFormat(lineSpacing: 0.5);
+      final headerPad = 16.0;
+      final contentMinHeight = 35.140625;
+
+      for (final row in tableRows) {
+        final headerHeight = _textHeight(
+          row.header,
+          _oswaldMedium13,
+          maxWidth - horizontalInset,
+        );
+        final contentHeight = math.max(
+            contentMinHeight,
+            _textHeight(
+                  row.content!,
+                  _robotoRegular9,
+                  maxWidth - horizontalInset,
+                  format: journeyTextFormat,
+                ) +
+                2.0);
+        final cellHeight = headerPad + headerHeight + contentHeight;
+
+        final cell = PdfTemplate(maxWidth, cellHeight);
+        cells.add(cell);
+
+        final graphics = cell.graphics!;
+
+        graphics.drawString(row.header, _oswaldMedium13,
+            bounds: Rect.fromLTWH(
+              insetLeft,
+              headerPad / 2,
+              maxWidth - horizontalInset,
+              headerHeight,
+            ));
+
+        graphics.drawString(
+          row.content!,
+          _robotoRegular9,
+          bounds: Rect.fromLTWH(
+            insetLeft,
+            headerPad + headerHeight,
+            maxWidth - horizontalInset,
+            contentHeight,
+          ),
+          format: journeyTextFormat,
+        );
+      }
+    }
+
     if (slide.type == SlideType.Images) {
       final roundRectPath = PdfPath()
         ..addArc(Rect.fromLTWH(0, 0, 2 * __rrRadius, 2 * __rrRadius), 270, -90)
@@ -1172,10 +1333,108 @@ class PdfGenerator {
     _icons16 = await _getFont('PppIcons', __symbolsSize, directory: 'icons');
   }
 
-  double _textHeight(String s, PdfFont font, double maxWidth) {
-    final measure =
-        font.measureString(s, layoutArea: Size(maxWidth, double.infinity));
+  double _textHeight(
+    String s,
+    PdfFont font,
+    double maxWidth, {
+    PdfStringFormat? format,
+  }) {
+    final measure = font.measureString(
+      s,
+      layoutArea: Size(maxWidth, double.infinity),
+      format: format,
+    );
     return measure.height;
+  }
+
+  void _drawJourneyBubble({
+    required PdfGraphics graphics,
+    required double left,
+    required double top,
+    required double width,
+    required double height,
+    required bool alternate,
+  }) {
+    PdfBrush brush = PdfSolidBrush(
+        // alternate ? PdfColor(238, 234, 228) : PdfColor(241, 240, 238));
+        !alternate ? PdfColor(237, 234, 229) : PdfColor(210, 197, 183));
+
+    final radius = 40.0;
+    final padding = 2.0;
+    // print('height = $height');
+
+    final path = PdfPath()
+      ..addArc(
+        Rect.fromLTWH(
+          left + padding / 2,
+          top + padding / 2,
+          2 * radius,
+          2 * radius,
+        ),
+        -90,
+        -90,
+      )
+      ..addArc(
+        alternate
+            ? Rect.fromLTWH(
+                left + padding / 2,
+                top + height - 2 * radius - padding / 2,
+                2 * radius,
+                2 * radius,
+              )
+            : Rect.fromLTWH(
+                left + padding / 2,
+                top + height - padding / 2,
+                2 * radius,
+                2 * radius,
+              ),
+        180,
+        alternate ? -90 : 90,
+      )
+      ..addArc(
+        alternate
+            ? Rect.fromLTWH(
+                left + width - 2 * radius - padding / 2,
+                top + height - padding / 2,
+                2 * radius,
+                2 * radius,
+              )
+            : Rect.fromLTWH(
+                left + width - 2 * radius - padding / 2,
+                top + height - 2 * radius - padding / 2,
+                2 * radius,
+                2 * radius,
+              ),
+        alternate ? -90 : 90,
+        alternate ? 90 : -90,
+      )
+      ..addArc(
+        Rect.fromLTWH(
+          left + width - 2 * radius - padding / 2,
+          top + padding / 2,
+          2 * radius,
+          2 * radius,
+        ),
+        0,
+        -90,
+      )
+      ..closeFigure();
+
+    // graphics.drawRectangle(
+    //   bounds: Rect.fromLTWH(
+    //     left,
+    //     top,
+    //     width,
+    //     height,
+    //   ),
+    //   brush: brush,
+    // );
+
+    graphics.drawPath(
+      path,
+      // pen: alternate ? PdfPens.blue : PdfPens.green,
+      brush: brush,
+    );
   }
 }
 

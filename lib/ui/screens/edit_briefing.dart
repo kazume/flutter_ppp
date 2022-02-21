@@ -198,34 +198,38 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           ),
                         ),
                         onTap: () async {
-                          final pixelRationDialog = PppEntryDialog(
-                            title:
-                                'Enter pixel ratio value between 1.0 and 5.0',
-                            positiveButtonText: 'OK',
-                            negativeButtonText: 'CANCEL',
-                            currentValue: '2.0',
-                            hint: 'value btn 1.0 and 5.0',
-                          );
-                          final pixelRatioString =
-                              await pixelRationDialog.show(context);
-                          print('pixelRatioString = $pixelRatioString');
-                          if (pixelRatioString == null) return;
-                          double? pixelRatio =
-                              double.tryParse(pixelRatioString);
-                          if (pixelRatio == null ||
-                              pixelRatio < 1.0 ||
-                              pixelRatio > 5.0) {
-                            ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
-                            ScaffoldMessenger.of(ctx).showSnackBar(
-                              PppSnackBar(
-                                text: 'Invalid pixel ratio - using 2.0',
-                                buttonText: '',
-                              ),
+                          double? pixelRatio;
+                          if (false) {
+                            final pixelRationDialog = PppEntryDialog(
+                              title:
+                                  'Enter pixel ratio value between 1.0 and 5.0',
+                              positiveButtonText: 'OK',
+                              negativeButtonText: 'CANCEL',
+                              currentValue: '2.0',
+                              hint: 'value btn 1.0 and 5.0',
                             );
-                            pixelRatio = 2.0;
-                            // let the user read the Snackbar :P
-                            await Future.delayed(Duration(milliseconds: 1000));
+                            final pixelRatioString =
+                                await pixelRationDialog.show(context);
+                            print('pixelRatioString = $pixelRatioString');
+                            if (pixelRatioString == null) return;
+                            pixelRatio = double.tryParse(pixelRatioString);
+                            if (pixelRatio == null ||
+                                pixelRatio < 1.0 ||
+                                pixelRatio > 5.0) {
+                              ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
+                              ScaffoldMessenger.of(ctx).showSnackBar(
+                                PppSnackBar(
+                                  text: 'Invalid pixel ratio - using 2.0',
+                                  buttonText: '',
+                                ),
+                              );
+                              pixelRatio = 2.0;
+                              // let the user read the Snackbar :P
+                              await Future.delayed(
+                                  Duration(milliseconds: 1000));
+                            }
                           }
+                          pixelRatio ??= 2.0;
                           PdfGenerator pdf = PdfGenerator();
                           await pdf.printBriefing(
                               repository: repo,
