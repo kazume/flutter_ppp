@@ -91,8 +91,7 @@ class RenderJourney extends RenderBox
   @override
   void performLayout() {
     if (childCount == 0) {
-      size = constraints.biggest;
-      assert(size.isFinite);
+      size = Size.zero;
       return;
     }
 

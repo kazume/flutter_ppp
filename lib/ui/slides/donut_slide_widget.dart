@@ -72,22 +72,23 @@ class DonutSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
+      showContent: slide.slices.isNotEmpty,
       spaceBetweenNameAndContent: 0.0,
       child: Padding(
         padding: const EdgeInsets.only(
           right: kHorizontalContentPadding,
         ),
         child: (repaintBoundaryKey == null)
-            ? _buildChild()
+            ? _buildChild(context)
             : RepaintBoundary(
                 key: repaintBoundaryKey,
-                child: _buildChild(),
+                child: _buildChild(context),
               ),
       ),
     );
   }
 
-  Widget _buildChild() {
+  Widget _buildChild(BuildContext context) {
     return slide.slices.isNotEmpty
         ? AspectRatio(
             aspectRatio: 1,
@@ -118,7 +119,10 @@ class DonutSlideWidget extends StatelessWidget {
               ),
             ),
           )
-        : EmptyStateIconButton();
+        : SizedBox(
+            height: MediaQuery.of(context).size.height / 2,
+            child: EmptyStateIconButton(),
+          );
   }
 }
 

@@ -81,7 +81,7 @@ class MvpSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: mvpSlide,
-      //showContent: false,
+      showContent: mvpSlide.all.isNotEmpty,
       child: mvpSlide.all.isNotEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(
@@ -89,7 +89,10 @@ class MvpSlideWidget extends StatelessWidget {
               ),
               child: _buildChild(context),
             )
-          : EmptyStateIconButton(),
+          : SizedBox(
+              height: MediaQuery.of(context).size.height / 2,
+              child: EmptyStateIconButton(),
+            ),
     );
   }
 
