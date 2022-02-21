@@ -292,7 +292,7 @@ class I18n {
     "funnelSlideStepValueHint": "value in %",
     "funnelSlideFallbackXLabelHint": "Text next step",
     "imageDescriptionHint": "Description",
-    "imagesSlideDefaultName": "Images",
+    "imagesSlideDefaultName": "Moodboard",
     "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
     "journeySlideDefaultName": "Customer Journey",
     "journeySlideEditHint": "arrange, tap & type, swipe to delete",
