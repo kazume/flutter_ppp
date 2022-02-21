@@ -39,7 +39,8 @@ class DataFileImportBloc {
   final _intentReceived = BehaviorSubject.seeded(false);
   ValueStream<bool> get intentReceived => _intentReceived.stream;
 
-  final _importStatus = BehaviorSubject<DataFileImportEvent>();
+  final _importStatus =
+      BehaviorSubject<DataFileImportEvent>.seeded(DataFileImportEvent.done());
   ValueStream<DataFileImportEvent> get importStatus => _importStatus.stream;
 
   Directory? _temporaryDirectory;
