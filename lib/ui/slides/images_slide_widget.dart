@@ -59,7 +59,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
 
 const cardOffset = 10.0;
 const cardPaddingLeft = 40.0;
-const cardTextHeight = 100.0;
+const cardTextHeight = 80.0;
 
 class ImagesSlideWidget extends StatefulWidget {
   final ImagesSlide imagesSlide;
@@ -139,16 +139,18 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
       onNotification: (_) => false,
       child: NameAndContentFrame(
         slide: widget.imagesSlide,
-        isScrollable: false,
         child: widget.imagesSlide.images.isNotEmpty
             ? GestureDetector(
-                onTap: _isAnimating ? null : _shuffleCards,
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.width + cardTextHeight,
-                  child: Stack(children: _buildStackChildren()),
+              onTap: _isAnimating ? null : _shuffleCards,
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.width + cardTextHeight,
+                child: Stack(
+                  //alignment: Alignment.center,
+                  children: _buildStackChildren(),
                 ),
-              )
+              ),
+            )
             : SizedBox(
                 height: MediaQuery.of(context).size.height / 2,
                 child: EmptyStateIconButton(),
@@ -457,8 +459,6 @@ class _EditableImageTileState extends State<EditableImageTile> {
 class ImageCard extends StatelessWidget {
   final double width;
   final ImageWithDescription imageWithDescription;
-
-  //final Image image;
   final double borderRadius;
   final double? elevation;
 
@@ -473,12 +473,13 @@ class ImageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      margin: const EdgeInsets.all(0.0),
       elevation: elevation,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: SizedBox(
-        height: width + 80.0,
+        height: width + cardTextHeight,
         width: width,
         child: Column(
           children: [
@@ -498,7 +499,7 @@ class ImageCard extends StatelessWidget {
               //child: Image.file(imageWithDescription.imageFile!),
             ),
             Container(
-              height: 80.0,
+              height: cardTextHeight,
               width: width,
               decoration: BoxDecoration(
                 color: ColorPalette.evenBackgroundColor,
