@@ -444,6 +444,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                         widget.index,
                         description,
                       );
+
                     },
                   ),
                 ),
