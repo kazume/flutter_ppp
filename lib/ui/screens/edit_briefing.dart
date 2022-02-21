@@ -62,184 +62,184 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
             color: Theme.of(context).dialogBackgroundColor, //.withAlpha(240),
           ),
           SingleChildScrollView(
-            child: Opacity(
-              opacity: _isBusy ? 0.3 : 1.0,
-              child: Padding(
-                padding:
-                    EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    StreamBuilder<String?>(
-                        stream: repo
-                            .watchBriefing(widget.briefingId)
-                            .map((briefing) => briefing!.name),
-                        builder: (context, snapshot) {
-                          return Text(
-                            snapshot.data ?? '',
-                            style: GoogleFonts.oswald(
-                              fontWeight: FontWeight.w300,
-                              fontSize: 30.0,
-                            ),
-                          );
-                        }),
-                    VerticalSpacer(24.0),
-                    DefaultTextStyle(
-                      style:
-                          GoogleFonts.roboto(fontSize: 12.0, color: Colors.black),
-                      child: Row(
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('${I18n.of(context).briefingStarted}:'),
-                              VerticalSpacer(4.0),
-                              Text('${I18n.of(context).briefingLastEdit}:'),
-                            ],
+            child: Padding(
+              padding:
+                  EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  StreamBuilder<String?>(
+                      stream: repo
+                          .watchBriefing(widget.briefingId)
+                          .map((briefing) => briefing!.name),
+                      builder: (context, snapshot) {
+                        return Text(
+                          snapshot.data ?? '',
+                          style: GoogleFonts.oswald(
+                            fontWeight: FontWeight.w300,
+                            fontSize: 30.0,
                           ),
-                          SizedBox(width: 6.0),
-                          StreamBuilder<Briefing?>(
-                              stream: repo.watchBriefing(widget.briefingId),
-                              builder: (context, briefingSnapshot) {
-                                final briefing = briefingSnapshot.data;
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(briefing != null
-                                        ? dateFormat.format(briefing.createdAt!)
-                                        : '-'),
-                                    VerticalSpacer(4.0),
-                                    Text(briefing != null
-                                        ? dateFormat.format(briefing.lastEdit!)
-                                        : '-'),
-                                  ],
-                                );
-                              })
-                        ],
-                      ),
+                        );
+                      }),
+                  VerticalSpacer(24.0),
+                  DefaultTextStyle(
+                    style:
+                        GoogleFonts.roboto(fontSize: 12.0, color: Colors.black),
+                    child: Row(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('${I18n.of(context).briefingStarted}:'),
+                            VerticalSpacer(4.0),
+                            Text('${I18n.of(context).briefingLastEdit}:'),
+                          ],
+                        ),
+                        SizedBox(width: 6.0),
+                        StreamBuilder<Briefing?>(
+                            stream: repo.watchBriefing(widget.briefingId),
+                            builder: (context, briefingSnapshot) {
+                              final briefing = briefingSnapshot.data;
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(briefing != null
+                                      ? dateFormat.format(briefing.createdAt!)
+                                      : '-'),
+                                  VerticalSpacer(4.0),
+                                  Text(briefing != null
+                                      ? dateFormat.format(briefing.lastEdit!)
+                                      : '-'),
+                                ],
+                              );
+                            })
+                      ],
                     ),
-                    VerticalSpacer(30.0),
-                    ListTile(
+                  ),
+                  VerticalSpacer(30.0),
+                  ListTile(
+                    contentPadding: EdgeInsets.all(0.0),
+                    leading: Icon(
+                      PppIcons.ui_edit,
+                      color: Colors.black,
+                    ),
+                    title: Text(I18n.of(context).briefingRename),
+                    onTap: () async {
+                      final currentName = await repo
+                          .getBriefing(widget.briefingId)
+                          .then((briefing) {
+                        return briefing?.name ?? 'ERROR FETCHING NAME';
+                      });
+                      final newName = await PppEntryDialog(
+                        title: I18n.of(context).briefingNewNameTitle,
+                        currentValue: currentName,
+                        hint:
+                            I18n.of(context).briefingNewNameHint.toUpperCase(),
+                        negativeButtonText: I18n.of(context)
+                            .briefingDialogNegativeButtonText
+                            .toUpperCase(),
+                        positiveButtonText: I18n.of(context)
+                            .briefingRenameDialogPositiveButtonText
+                            .toUpperCase(),
+                      ).show(context);
+                      if (newName != null && newName != '') {
+                        repo.renameBriefing(widget.briefingId, newName);
+                      }
+                    },
+                  ),
+                  Builder(
+                    builder: (ctx) => ListTile(
                       contentPadding: EdgeInsets.all(0.0),
                       leading: Icon(
-                        PppIcons.ui_edit,
-                        color: Colors.black,
+                        PppIcons.ui_share,
+                        color: Colors.black, //Theme.of(context).disabledColor,
                       ),
-                      title: Text(I18n.of(context).briefingRename),
-                      onTap: _isBusy ? null : () async {
-                        final currentName = await repo
-                            .getBriefing(widget.briefingId)
-                            .then((briefing) {
-                          return briefing?.name ?? 'ERROR FETCHING NAME';
-                        });
-                        final newName = await PppEntryDialog(
-                          title: I18n.of(context).briefingNewNameTitle,
-                          currentValue: currentName,
-                          hint:
-                              I18n.of(context).briefingNewNameHint.toUpperCase(),
-                          negativeButtonText: I18n.of(context)
-                              .briefingDialogNegativeButtonText
-                              .toUpperCase(),
-                          positiveButtonText: I18n.of(context)
-                              .briefingRenameDialogPositiveButtonText
-                              .toUpperCase(),
-                        ).show(context);
-                        if (newName != null && newName != '') {
-                          repo.renameBriefing(widget.briefingId, newName);
+                      title: Text(
+                        I18n.of(context).briefingShare,
+                        // style: TextStyle(color: Colors.grey),
+                      ),
+                      onTap: () async {
+                        // print('generating file...');
+                        final file = await DataFile.generate(
+                            repository: repo, briefingId: widget.briefingId);
+                        // final briefing = await repo.getBriefing(widget.briefingId);
+                        // print('file complete - let\'s send it');
+                        if (file == null) {
+                          print(
+                              'ERROR: could not generate briefing backup file.');
+                        }
+
+                        try {
+                          await Share.shareFiles(
+                            [file!.path],
+                            // subject: 'Look at my thougts on ${briefing.name}',
+                          );
+                        } catch (e) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(
+                              'something went wrong while sharing: $e', //TODO: i18n
+                            ),
+                            backgroundColor: ColorPalette.accentColor,
+                            behavior: SnackBarBehavior.floating,
+                          ));
                         }
                       },
                     ),
-                    Builder(
-                      builder: (ctx) => ListTile(
+                  ),
+                  Builder(
+                    builder: (BuildContext ctx) {
+                      return ListTile(
                         contentPadding: EdgeInsets.all(0.0),
                         leading: Icon(
-                          PppIcons.ui_share,
-                          color: Colors.black, //Theme.of(context).disabledColor,
+                          Icons.picture_as_pdf,
+                          color: _exportAvailable ? Colors.black : Colors.grey,
                         ),
                         title: Text(
-                          I18n.of(context).briefingShare,
-                          // style: TextStyle(color: Colors.grey),
+                          'Generate PDF',
+                          style: TextStyle(
+                            color:
+                                _exportAvailable ? Colors.black : Colors.grey,
+                          ),
                         ),
-                        onTap: _isBusy ? null : () async {
-                          // print('generating file...');
-                          final file = await (DataFile.generate(
-                              repository: repo,
-                              briefingId: widget.briefingId) as FutureOr<File>);
-                          // final briefing = await repo.getBriefing(widget.briefingId);
-                          // print('file complete - let\'s send it');
-
-                          try {
-                            await Share.shareFiles(
-                              [file.path],
-                              // subject: 'Look at my thougts on ${briefing.name}',
+                        onTap: () async {
+                          double? pixelRatio;
+                          if (false) {
+                            final pixelRationDialog = PppEntryDialog(
+                              title:
+                                  'Enter pixel ratio value between 1.0 and 5.0',
+                              positiveButtonText: 'OK',
+                              negativeButtonText: 'CANCEL',
+                              currentValue: '2.0',
+                              hint: 'value btn 1.0 and 5.0',
                             );
-                          } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: Text(
-                                'something went wrong while sharing: $e', //TODO: i18n
-                              ),
-                              backgroundColor: ColorPalette.accentColor,
-                              behavior: SnackBarBehavior.floating,
-                            ));
-                          }
-                        },
-                      ),
-                    ),
-                    Builder(
-                      builder: (BuildContext ctx) {
-                        return ListTile(
-                          contentPadding: EdgeInsets.all(0.0),
-                          leading: Icon(
-                            Icons.picture_as_pdf,
-                            color: _exportAvailable ? Colors.black : Colors.grey,
-                          ),
-                          title: Text(
-                            'Generate PDF',
-                            style: TextStyle(
-                              color:
-                                  _exportAvailable ? Colors.black : Colors.grey,
-                            ),
-                          ),
-                          onTap: _isBusy ? null : () async {
-                            double? pixelRatio;
-                            setState(() => _isBusy = true);
-                            if (false) {
-                              final pixelRationDialog = PppEntryDialog(
-                                title:
-                                    'Enter pixel ratio value between 1.0 and 5.0',
-                                positiveButtonText: 'OK',
-                                negativeButtonText: 'CANCEL',
-                                currentValue: '2.0',
-                                hint: 'value btn 1.0 and 5.0',
+                            final pixelRatioString =
+                                await pixelRationDialog.show(context);
+                            print('pixelRatioString = $pixelRatioString');
+                            if (pixelRatioString == null) return;
+                            pixelRatio = double.tryParse(pixelRatioString);
+                            if (pixelRatio == null ||
+                                pixelRatio < 1.0 ||
+                                pixelRatio > 5.0) {
+                              ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
+                              ScaffoldMessenger.of(ctx).showSnackBar(
+                                PppSnackBar(
+                                  text: 'Invalid pixel ratio - using 2.0',
+                                  buttonText: '',
+                                ),
                               );
-                              final pixelRatioString =
-                                  await pixelRationDialog.show(context);
-                              print('pixelRatioString = $pixelRatioString');
-                              if (pixelRatioString == null) return;
-                              pixelRatio = double.tryParse(pixelRatioString);
-                              if (pixelRatio == null ||
-                                  pixelRatio < 1.0 ||
-                                  pixelRatio > 5.0) {
-                                ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
-                                ScaffoldMessenger.of(ctx).showSnackBar(
-                                  PppSnackBar(
-                                    text: 'Invalid pixel ratio - using 2.0',
-                                    buttonText: '',
-                                  ),
-                                );
-                                pixelRatio = 2.0;
-                                // let the user read the Snackbar :P
-                                await Future.delayed(
-                                    Duration(milliseconds: 1000));
-                              }
+                              pixelRatio = 2.0;
+                              // let the user read the Snackbar :P
+                              await Future.delayed(
+                                  Duration(milliseconds: 1000));
                             }
-                            pixelRatio ??= 2.0;
-                            PdfGenerator pdf = PdfGenerator();
-                            await pdf.printBriefing(
-                                repository: repo,
-                                id: widget.briefingId,
-                                pixelRatio: pixelRatio,
-                                renderKeys: _pdfExportKeys);
+                          }
+                          pixelRatio ??= 2.0;
+                          PdfGenerator pdf = PdfGenerator();
+                          await pdf.printBriefing(
+                              repository: repo,
+                              id: widget.briefingId,
+                              pixelRatio: pixelRatio,
+                              renderKeys: _pdfExportKeys);
 
                             final briefingName =
                                 (await repo.getBriefing(widget.briefingId))!.name;
