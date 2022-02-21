@@ -583,6 +583,7 @@ class PdfGenerator {
   }
 
   final __quadraticImageSize = 105.0; // final value
+  final __numTextRowsInImageCaption = 2;
   final __rrRadius = 7.0;
   final __imageCaptionSpacing = 11.0;
   final __imageCaptionHeight = 24.0;
@@ -987,7 +988,7 @@ class PdfGenerator {
           __quadraticImageSize,
           format: imageCaptionFormat,
         );
-        final captionHeight = 3.0 * lineHeight + 2.0;
+        final captionHeight = __numTextRowsInImageCaption * lineHeight + 2.0;
 
         final cell = PdfTemplate(
             maxWidth,
@@ -1024,7 +1025,8 @@ class PdfGenerator {
           } else {
             line += 1;
 
-            if (line == 4 || (word.length == evalCaption.length)) {
+            if (line == (__numTextRowsInImageCaption + 1) ||
+                (word.length == evalCaption.length)) {
               // ellipsize now!!!
 
               while (_robotoRegular9.measureString(evalCaption + '…').width >
