@@ -33,6 +33,6 @@ class SummaryWidget extends StatelessWidget implements Comparable<SummaryWidget>
 
   @override
   int compareTo(SummaryWidget other) {
-    return other.sortOrder - sortOrder;
+    return sortOrder - other.sortOrder;
   }
 }
