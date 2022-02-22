@@ -192,6 +192,7 @@ class NameAndContentFrame extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          VerticalSpacer(20),
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: kHorizontalContentPadding,

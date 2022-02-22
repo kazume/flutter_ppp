@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 
 class SlideScreenHeader extends StatelessWidget {
@@ -20,7 +21,7 @@ class SlideScreenHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 32.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
+        children: [
           Text(
             briefingName.toUpperCase(),
             style: GoogleFonts.oswald(
@@ -56,11 +57,10 @@ class SlideScreenHeader extends StatelessWidget {
               )
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 0.0, bottom: 0.0),
-            child: Divider(
-              color: ColorPalette.secondaryTextColor,
-            ),
+          VerticalSpacer(10.0),
+          Divider(
+            height: 3,
+            color: ColorPalette.secondaryTextColor,
           ),
         ],
       ),
