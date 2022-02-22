@@ -21,7 +21,7 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
       semanticsLabel: 'SWOT',
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/swot.svg',
       onTap: createSlide,
     );
   }

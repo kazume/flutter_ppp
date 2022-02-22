@@ -29,7 +29,7 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 1,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/text.svg',
       onTap: createSlide,
     );
   }

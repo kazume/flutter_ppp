@@ -34,7 +34,7 @@ class TableSlideWidgetBuilder extends SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 7,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/table.svg',
       onTap: createSlide,
     );
   }

@@ -49,7 +49,7 @@ class MvpSlideWidgetBuilder extends SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 9,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/mvp.svg',
       onTap: createSlide,
     );
   }

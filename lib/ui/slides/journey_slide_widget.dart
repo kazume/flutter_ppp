@@ -39,7 +39,7 @@ class JourneySlideWidgetBuilder extends SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 11,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/customer_journey.svg',
       onTap: createSlide,
     );
   }

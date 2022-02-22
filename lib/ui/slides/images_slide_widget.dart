@@ -36,7 +36,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 5,
       semanticsLabel: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/moodboard.svg',
       onTap: createSlide,
     );
   }

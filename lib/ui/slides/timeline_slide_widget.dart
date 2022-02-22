@@ -34,7 +34,7 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 6,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/timeline.svg',
       onTap: createSlide,
     );
   }

@@ -42,7 +42,7 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 8,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/conversion.svg',
       onTap: createSlide,
     );
   }

@@ -37,7 +37,7 @@ class ChartSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 4,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/chart.svg',
       onTap: createSlide,
     );
   }

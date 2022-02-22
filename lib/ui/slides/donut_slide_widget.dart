@@ -37,7 +37,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 3,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/donut.svg',
       onTap: createSlide,
     );
   }

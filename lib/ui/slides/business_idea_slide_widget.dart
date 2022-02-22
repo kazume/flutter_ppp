@@ -36,7 +36,7 @@ class BusinessIdeaSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 2,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/business_plan.svg',
       onTap: createSlide,
     );
   }

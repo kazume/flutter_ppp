@@ -45,7 +45,7 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 10,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/personas.svg',
       onTap: createSlide,
     );
   }

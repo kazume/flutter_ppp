@@ -42,7 +42,7 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
     return SummaryWidget(
       sortOrder: 12,
       semanticsLabel: getDefaultName(context),
-      assetPath: 'assets/svg/BusinessPlan.svg',
+      assetPath: 'assets/svg/checklist.svg',
       onTap: createSlide,
     );
   }
