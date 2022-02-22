@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/data/management/data_file_import.dart';
+import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -11,11 +12,15 @@ class PppConfirmationDialog {
   final Widget? content;
   final String negativeButtonText;
   final String positiveButtonText;
+  final VoidCallback? onNegativeButtonPressed;
+  final VoidCallback? onPositiveButtonPressed;
 
   PppConfirmationDialog({
     required this.title,
     required this.negativeButtonText,
     required this.positiveButtonText,
+    this.onNegativeButtonPressed,
+    this.onPositiveButtonPressed,
     this.content,
   });
 
@@ -35,7 +40,7 @@ class PppConfirmationDialog {
           ),
           content: Theme(
             data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-            child: content!,
+            child: content ?? Container(height: 0.0),
           ),
           actions: [
             TextButton(
@@ -49,7 +54,8 @@ class PppConfirmationDialog {
                   ),
                 ),
               ),
-              onPressed: () => Navigator.of(context).pop(false),
+              onPressed: onNegativeButtonPressed ??
+                  () => Navigator.of(context).pop(false),
             ),
             TextButton(
               child: Text(
@@ -62,7 +68,8 @@ class PppConfirmationDialog {
                   ),
                 ),
               ),
-              onPressed: () => Navigator.of(context).pop(true),
+              onPressed: onPositiveButtonPressed ??
+                  () => Navigator.of(context).pop(true),
             ),
           ],
         );
@@ -178,68 +185,74 @@ class PppImportDialog {
   Future<void> show(BuildContext context) async {
     return await showDialog(
       context: context,
-      barrierDismissible: false,
       builder: (context) {
-        return SimpleDialog(
-          children: [
-            Text('import...', style: TextStyle(fontSize: 24.0)),
-            Divider(),
-            StreamBuilder<DataFileImportEvent>(
-                stream: importEvents,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData &&
-                      snapshot.data!.status ==
-                          DataFileImportStatus.infoAvailable) {
-                    final briefing = snapshot.data!.briefing;
-                    if (briefing != null) {
-                      return Text(
-                          "Import briefing on ${briefing.name}, containing ${briefing.numberOfSlides} slides?");
-                    } else {
-                      return Text('ERROR', style: TextStyle(color: Colors.red));
-                    }
-                  }
-
-                  return Center(child: CircularProgressIndicator());
-                }),
-            // Divider(),
-            // Text(theUrl),
-            Divider(),
-            StreamBuilder<DataFileImportEvent>(
-                stream: importEvents,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData &&
-                      snapshot.data!.status ==
-                          DataFileImportStatus.infoAvailable) {
-                    final briefing = snapshot.data!.briefing;
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        MaterialButton(
-                            child: Text('Cancel'),
-                            onPressed: () async {
-                              await onCancel();
-                              Navigator.pop(context);
-                            }),
-                        MaterialButton(
-                            child: Text('Import',
-                                style: (briefing == null)
-                                    ? TextStyle(color: Colors.grey)
-                                    : TextStyle()),
-                            onPressed: (briefing == null)
-                                ? null
-                                : () async {
-                                    await onImport();
-                                    Navigator.pop(context);
-                                  }),
-                      ],
-                    );
-                  }
-
-                  return MaterialButton(
-                      child: Text('OK'),
-                      onPressed: () => Navigator.pop(context));
-                }),
-          ],
+        return StreamBuilder<DataFileImportEvent>(
+          stream: importEvents,
+          builder: (context, snapshot) {
+            // TODO: handle error case more consistently
+            Briefing? briefing;
+            if (snapshot.hasData) {
+              briefing = snapshot.data!.briefing;
+              if (snapshot.data!.status == DataFileImportStatus.infoAvailable) {
+                briefing = snapshot.data!.briefing;
+              } else {}
+            }
+            return AlertDialog(
+              title: Text(
+                'Import',
+                style: GoogleFonts.roboto(
+                  textStyle: TextStyle(
+                    fontSize: 20.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              content: Theme(
+                data: Theme.of(context).copyWith(primaryColor: Colors.black26),
+                child: briefing != null
+                    ? Text(
+                        'Import briefing \'${briefing.name}\' containing ${briefing.numberOfSlides} slides?',
+                      )
+                    : Text('Corrupt briefing file - no import possible'),
+              ),
+              actions: [
+                TextButton(
+                  child: Text(
+                    'CANCEL',
+                    style: GoogleFonts.roboto(
+                      textStyle: TextStyle(
+                        color: ColorPalette.secondaryTextColor,
+                        fontSize: robotoStandardFontSize,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  onPressed: () async {
+                    await onCancel();
+                    Navigator.pop(context);
+                  },
+                ),
+                TextButton(
+                  child: Text(
+                    'IMPORT',
+                    style: GoogleFonts.roboto(
+                      textStyle: TextStyle(
+                        color: ColorPalette.accentColor,
+                        fontSize: robotoStandardFontSize,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  onPressed: (briefing == null)
+                      ? null
+                      : () async {
+                          await onImport();
+                          Navigator.pop(context);
+                        },
+                ),
+              ],
+            );
+          },
         );
       },
     );
