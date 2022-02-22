@@ -5,6 +5,8 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
@@ -108,23 +110,23 @@ class EditSlideScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                Center(
-                  child: Column(
-                    children: [
-                      Text(
-                        'Edit slide',
-                        style: GoogleFonts.roboto(fontWeight: FontWeight.w500),
-                      ),
-                      Text(
-                        SlideWidgetFactory.getEditHintFor(
-                          context: context,
-                          type: slide.type,
-                        ),
-                        style: GoogleFonts.roboto(fontSize: 11.0),
-                      ),
-                    ],
-                  ),
-                ),
+                // Center(
+                //   child: Column(
+                //     children: [
+                //       Text(
+                //         'Edit slide',
+                //         style: GoogleFonts.roboto(fontWeight: FontWeight.w500),
+                //       ),
+                //       Text(
+                //         SlideWidgetFactory.getEditHintFor(
+                //           context: context,
+                //           type: slide.type,
+                //         ),
+                //         style: GoogleFonts.roboto(fontSize: 11.0),
+                //       ),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
             VerticalSpacer(12.0),
@@ -146,19 +148,18 @@ class EditSlideScreen extends StatelessWidget {
         //  Navigator.of(context).pop();
         //},
         //fabBackgroundColor: ColorPalette.editScreenFabColor,
-        //bottomAppBar: PppBottomAppBar.colored(
-        //  rightIconButton: IconButton(
-        //    icon: Icon(Icons.help),
-        //    onPressed: () => Navigator.of(context).push(
-        //      FadingRoute(
-        //        widget: SlideWidgetFactory.getInfoWidgetFor(
-        //          context: context,
-        //          type: slide.type,
-        //        ),
-        //      ),
-        //    ),
-        //  ),
-        //),
+        bottomNavigationBar: PppBottomAppBar.colored(
+          leftIconButton: IconButton(
+            icon: Icon(Icons.info_outline), onPressed: () {},
+          ),
+          content: Text(
+            SlideWidgetFactory.getEditHintFor(
+              context: context,
+              type: slide.type,
+            ),
+            style: GoogleFonts.roboto(fontSize: robotoStandardFontSize),
+          ),
+        ),
       ),
     );
   }

@@ -62,17 +62,20 @@ class PppBottomAppBar extends StatelessWidget {
   final Color bottomBarColor;
   final IconButton? leftIconButton;
   final IconButton? rightIconButton;
+  final Widget? content;
 
   PppBottomAppBar.colored({
     this.leftIconButton,
     this.rightIconButton,
     Color? color,
+    this.content,
   }) : this.bottomBarColor =
             color != null ? color : ColorPalette.secondaryBottomBarColor;
 
   PppBottomAppBar.white({
     this.leftIconButton,
     this.rightIconButton,
+    this.content,
   }) : this.bottomBarColor = ColorPalette.primaryBottomBarColor;
 
   @override
@@ -87,6 +90,9 @@ class PppBottomAppBar extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 2.0),
             child: leftIconButton,
+          ),
+          Expanded(
+            child: content ?? Container(height: 0.0),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 2.0),
