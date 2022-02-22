@@ -42,6 +42,7 @@ class _EditableNameAndContentFrameState
     _nameController.text = widget.slide.name.toUpperCase();
     _nameFocusNode.selectAllOnFocus(_nameController);
     _contentController.text = widget.slide.content ?? '';
+    _contentFocusNode.selectAllOnFocus(_contentController);
   }
 
   @override
