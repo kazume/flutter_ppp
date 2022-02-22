@@ -294,7 +294,7 @@ class I18n {
     "imageDescriptionHint": "Description",
     "imagesSlideDefaultName": "Moodboard",
     "imagesSlideEditHint": "arrange, tap to type, swipe to delete",
-    "journeySlideDefaultName": "Customer Journey",
+    "journeySlideDefaultName": "Journey",
     "journeySlideEditHint": "arrange, tap & type, swipe to delete",
     "journeySlideDefaultQuestion": "Question",
     "journeySlideDefaultAnswer": "Answer",

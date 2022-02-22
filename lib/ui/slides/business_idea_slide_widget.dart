@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
-import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/business_idea_slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -35,8 +34,8 @@ class BusinessIdeaSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: getDefaultName(context),
-      iconData: PppIcons.add_slide_businessplan,
+      semanticsLabel: getDefaultName(context),
+      assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,
     );
   }

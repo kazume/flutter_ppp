@@ -38,7 +38,7 @@ class AddSlideScreen extends StatelessWidget {
         .toList()
         .cast();
     summaryWidgets.sort((summaryWidgetA, summaryWidgetB) =>
-        summaryWidgetA.title.compareTo(summaryWidgetB.title.toUpperCase()));
+        summaryWidgetA.semanticsLabel.compareTo(summaryWidgetB.semanticsLabel.toUpperCase()));
 
     return Column(
       children: <Widget>[

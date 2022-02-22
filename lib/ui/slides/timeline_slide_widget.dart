@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
-import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -33,8 +32,8 @@ class TimelineSlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: getDefaultName(context),
-      iconData: PppIcons.add_slide_timeline,
+      semanticsLabel: getDefaultName(context),
+      assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,
     );
   }

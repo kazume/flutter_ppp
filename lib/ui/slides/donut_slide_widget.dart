@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
-import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/donut_slide.dart';
 import 'package:ppp/ui/colors.dart';
@@ -36,8 +35,8 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: getDefaultName(context),
-      iconData: PppIcons.add_slide_donut,
+      semanticsLabel: getDefaultName(context),
+      assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,
     );
   }

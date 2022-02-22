@@ -20,6 +20,7 @@ dependencies:
   flutter_archive: ^4.0.1
   flutter_keyboard_visibility: ^5.0.3
   flutter_markdown: ^0.6.6
+  flutter_svg: ^1.0.3
   #flutter_mailer: ^0.5.1
   google_fonts: ^2.1.0
   intl: ^0.17.0
@@ -83,6 +84,7 @@ flutter:
     - assets/icons/checked.png
     - assets/icons/unchecked.png
     - assets/standard_content/s.json
+    - assets/svg/
 
   fonts:
     - family: PppIcons

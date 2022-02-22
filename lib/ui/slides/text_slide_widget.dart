@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
-import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -28,8 +27,8 @@ class TextSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: getDefaultName(context),
-      iconData: PppIcons.add_slide_text,
+      semanticsLabel: getDefaultName(context),
+      assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,
     );
   }

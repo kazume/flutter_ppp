@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
-import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -21,8 +20,8 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: 'SWOT',
-      iconData: PppIcons.add_slide_swot,
+      semanticsLabel: 'SWOT',
+      assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,
     );
   }

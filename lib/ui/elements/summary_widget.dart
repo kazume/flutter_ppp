@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/common/spacers.dart';
-import 'package:ppp/ui/constants.dart';
 
 class SummaryWidget extends StatelessWidget {
-  final String title;
-  final IconData iconData;
+  final String semanticsLabel;
+  final String assetPath;
   final VoidCallback onTap;
 
   SummaryWidget({
-    required this.title,
-    required this.iconData,
+    required this.semanticsLabel,
+    required this.assetPath,
     required this.onTap,
   });
 
@@ -21,36 +19,9 @@ class SummaryWidget extends StatelessWidget {
       onTap: onTap,
       child: Card(
         color: ColorPalette.evenBackgroundColor,
-        child: Padding(
-          // TODO: check margins
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 26.0),
-          child: Align(
-            alignment: Alignment.center,
-            child: FittedBox(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Text(
-                    title.toUpperCase(),
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.oswald(
-                      fontSize: oswaldStandardFontSize,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  VerticalSpacer(30.0),
-                  Align(
-                    alignment: Alignment.center,
-                    child: Icon(
-                      iconData,
-                      color: ColorPalette.accentColor,
-                      size: 54.0,
-                    ),
-                  )
-                ],
-              ),
-            ),
-          ),
+        child: SvgPicture.asset(
+          assetPath,
+          semanticsLabel: semanticsLabel,
         ),
       ),
     );

@@ -37,8 +37,8 @@ class JourneySlideWidgetBuilder extends SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
-      title: getDefaultName(context),
-      iconData: PppIcons.add_slide_journey,
+      semanticsLabel: getDefaultName(context),
+      assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,
     );
   }

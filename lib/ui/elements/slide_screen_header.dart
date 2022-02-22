@@ -57,7 +57,7 @@ class SlideScreenHeader extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 0.0, bottom: 12.0),
+            padding: const EdgeInsets.only(top: 0.0, bottom: 0.0),
             child: Divider(
               color: ColorPalette.secondaryTextColor,
             ),
