@@ -70,7 +70,7 @@ funnelSlideFallbackXLabelHint,Text next step
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"arrange, tap to type, swipe to delete"
-journeySlideDefaultName,Journey
+journeySlideDefaultName,Customer Journey
 journeySlideEditHint,"arrange, tap & type, swipe to delete"
 journeySlideDefaultQuestion,Touchpoint or trigger...
 journeySlideDefaultAnswer,Remarks...
