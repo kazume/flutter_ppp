@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
-import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
@@ -15,6 +15,7 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
+import 'package:reorderables/reorderables.dart';
 
 import '../colors.dart';
 import '../constants.dart';
@@ -135,23 +136,22 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
 
   @override
   Widget build(BuildContext context) {
-    // TODO: limit card height to fit
     return NotificationListener<ScrollNotification>(
       onNotification: (_) => false,
       child: NameAndContentFrame(
         slide: widget.imagesSlide,
         child: widget.imagesSlide.images.isNotEmpty
             ? GestureDetector(
-              onTap: _isAnimating ? null : _shuffleCards,
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.width + cardTextHeight,
-                child: Stack(
-                  //alignment: Alignment.center,
-                  children: _buildStackChildren(),
+                onTap: _isAnimating ? null : _shuffleCards,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.width + cardTextHeight,
+                  child: Stack(
+                    //alignment: Alignment.center,
+                    children: _buildStackChildren(),
+                  ),
                 ),
-              ),
-            )
+              )
             : SizedBox(
                 height: MediaQuery.of(context).size.height / 2,
                 child: EmptyStateIconButton(),
@@ -281,33 +281,49 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       children: [
         _buildAddIcon(),
         VerticalSpacer(8.0),
-        ColumnBuilder(
-          itemCount: widget.imagesSlide.images.length,
-          itemBuilder: (context, index) {
-            return Dismissible(
-              key: UniqueKey(),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kHorizontalContentPadding,
-                ),
-                child: EditableImageTile(
-                  imagesSlide: widget.imagesSlide,
-                  index: index,
-                ),
-              ),
-              onDismissed: (_) {
-                widget.imagesSlide.removeImageAt(index);
-                _repository
-                    .updateSlideDataOf(widget.imagesSlide)
-                    .then((_) => setState(() {}));
-              },
-              direction: DismissDirection.endToStart,
-              background: PppDismissibleBackground(),
+        ReorderableColumn(
+          scrollController: ScrollController(),
+          onReorder: (oldIndex, newIndex) {
+            widget.imagesSlide.moveImage(
+              from: oldIndex,
+              to: newIndex,
             );
+            _repository
+                .updateSlideDataOf(widget.imagesSlide)
+                .then((_) => setState(() {}));
           },
+          children: _buildChildren(),
         ),
       ],
     );
+  }
+
+  List<Widget> _buildChildren() {
+    final children = <Widget>[];
+
+    widget.imagesSlide.images.asMap().forEach((index, image) {
+      children.add(Dismissible(
+        key: UniqueKey(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kHorizontalContentPadding,
+          ),
+          child: EditableImageTile(
+            imagesSlide: widget.imagesSlide,
+            index: index,
+          ),
+        ),
+        onDismissed: (_) {
+          widget.imagesSlide.removeImageAt(index);
+          _repository
+              .updateSlideDataOf(widget.imagesSlide)
+              .then((_) => setState(() {}));
+        },
+        direction: DismissDirection.endToStart,
+        background: PppDismissibleBackground(),
+      ));
+    });
+    return children;
   }
 
   final iconSize = 36.0;
@@ -317,7 +333,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
     return widget.imagesSlide.images.length < 10
         ? Padding(
             padding: const EdgeInsets.only(
-              left: kHorizontalContentPadding,
+              left: kHorizontalContentPadding + 34,
               right: kHorizontalContentPadding,
               bottom: 8.0,
             ),
@@ -339,7 +355,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         : Container();
   }
 
-  // TODO: set description of newly picked image not yet working, inserting/deleting throws error
   void _pickImage() async {
     final repo = Provider.of<Repository>(context, listen: false);
     final insertPosition = widget.imagesSlide.images.length;
@@ -401,6 +416,11 @@ class _EditableImageTileState extends State<EditableImageTile> {
         height: 100.0,
         child: Row(
           children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 14.0),
+              child: Icon(PppIcons.ui_reorder, size: 20.0),
+            ),
+            // TODO: change image on click
             Container(
               height: 100.0,
               width: 100.0,
@@ -421,7 +441,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                 child: Center(
                   child: TextField(
                     decoration: InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(vertical: 0.0),
+                      contentPadding: EdgeInsets.zero,
                       border: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabledBorder: InputBorder.none,
@@ -440,7 +460,9 @@ class _EditableImageTileState extends State<EditableImageTile> {
                       fontWeight: FontWeight.w400,
                       color: ColorPalette.accentColor,
                     ),
+                    textAlignVertical: TextAlignVertical.center,
                     maxLines: 3,
+                    keyboardType: TextInputType.multiline,
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: TextInputAction.done,
                     enableSuggestions: false,
