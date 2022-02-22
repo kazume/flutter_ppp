@@ -72,12 +72,12 @@ imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"arrange, tap to type, swipe to delete"
 journeySlideDefaultName,Journey
 journeySlideEditHint,"arrange, tap & type, swipe to delete"
-journeySlideDefaultQuestion,Question
-journeySlideDefaultAnswer,Answer
+journeySlideDefaultQuestion,Touchpoint or trigger...
+journeySlideDefaultAnswer,Remarks...
 keyboardDoneButtonText,Done
 manageSlides,Manage slides
 manageSlidesHint,"drag to reorder, swipe to delete"
-mvpSlideDefaultName,MVP
+mvpSlideDefaultName,Minimum Viable Product
 mvpSlideEditHint,missing
 mvpSlideMustHaveLabel,must-have
 mvpSlideNiceToHaveLabel,nice-to-have
