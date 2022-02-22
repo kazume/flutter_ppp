@@ -40,6 +40,7 @@ class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
+      sortOrder: 12,
       semanticsLabel: getDefaultName(context),
       assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,

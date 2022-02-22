@@ -35,6 +35,7 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
+      sortOrder: 3,
       semanticsLabel: getDefaultName(context),
       assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,

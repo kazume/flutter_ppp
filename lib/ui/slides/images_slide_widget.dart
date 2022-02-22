@@ -34,6 +34,7 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
+      sortOrder: 5,
       semanticsLabel: I18n.of(context).imagesSlideDefaultName.toUpperCase(),
       assetPath: 'assets/svg/BusinessPlan.svg',
       onTap: createSlide,

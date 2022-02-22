@@ -1,16 +1,20 @@
+import 'dart:core';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ppp/ui/colors.dart';
 
-class SummaryWidget extends StatelessWidget {
+class SummaryWidget extends StatelessWidget implements Comparable<SummaryWidget> {
   final String semanticsLabel;
   final String assetPath;
+  final int sortOrder;
   final VoidCallback onTap;
 
   SummaryWidget({
     required this.semanticsLabel,
     required this.assetPath,
     required this.onTap,
+    this.sortOrder = 0,
   });
 
   @override
@@ -25,5 +29,10 @@ class SummaryWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  @override
+  int compareTo(SummaryWidget other) {
+    return other.sortOrder - sortOrder;
   }
 }
