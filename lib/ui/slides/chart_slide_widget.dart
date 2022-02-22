@@ -85,7 +85,6 @@ class ChartSlideWidget extends StatelessWidget {
   }
 
   Widget _buildChart(BuildContext context) {
-    //print('chartSlide.numberOfSeries: ${chartSlide.numberOfSeries}');
     return chartSlide.numberOfSeries > 0
         ? SfCartesianChart(
             key: UniqueKey(),
