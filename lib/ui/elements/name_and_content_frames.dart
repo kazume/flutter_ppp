@@ -52,6 +52,7 @@ class _EditableNameAndContentFrameState
         constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
         child: Column(
           children: [
+            VerticalSpacer(20),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: kHorizontalContentPadding,

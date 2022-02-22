@@ -4,6 +4,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
@@ -126,11 +127,14 @@ class EditSlideScreen extends StatelessWidget {
                 ),
               ],
             ),
-            Divider(height: 36.0),
+            VerticalSpacer(12.0),
+            Divider(height: 5.0),
             Expanded(
               child: ColoredSafeArea(
                 bottomColor: Colors.white,
-                child: SlideWidgetFactory.getEditWidgetFor(slide: slide),
+                child: SlideWidgetFactory.getEditWidgetFor(
+                  slide: slide,
+                ),
               ),
             ),
           ],
