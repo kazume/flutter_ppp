@@ -196,7 +196,7 @@ class CustomerJourneyBubble extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: minHeight / 3,
+              horizontal: minHeight / 4,
               vertical: 12.0,
             ),
             child: Column(
