@@ -542,7 +542,12 @@ class ImageCard extends StatelessWidget {
               ),
               child: Center(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  padding: const EdgeInsets.fromLTRB(
+                    16.0,
+                    0.0,
+                    16.0,
+                    4.0,
+                  ),
                   child: Text(
                     imageWithDescription.description ?? '',
                     style: GoogleFonts.roboto(height: 1.5),
