@@ -26,8 +26,8 @@ briefingCreateDialogPositiveButtonText,Create
 briefingShare,Share
 briefingStarted,started
 businessIdeaSlideDefaultName,Business idea
-businessIdeaSlideEditHint,"tap & type"
-businessIdeaSlideDescriptionHint,Answer
+businessIdeaSlideEditHint,"tap & type, empty fields will be hidden"
+businessIdeaSlideDescriptionHint,Explanation
 cardinality0,zero
 cardinality1,one
 cardinality2,two
@@ -44,9 +44,9 @@ chartSlideDefaultName,Chart
 chartSlideSeriesLabelHint,Series label
 chartSlideXLabelHint,x label
 chartSlideValueHint,value
-chartSlideEditHint,"tap & type, swipe to delete"
+chartSlideEditHint,"tap & type, swipe to delete, add with +"
 checklistSlideDefaultName,Checklist
-checklistSlideEditHint,"arrange, tap to rename, swipe to delete"
+checklistSlideEditHint,"tap & type, swipe to delete, arrange with ="
 checklistSlideHintText,Enter text
 defaultSlideContent,This is the content of the slide. Click the edit icon on the bottom to make changes.
 donutEntryTableTopLeftLabel,Label
@@ -54,14 +54,14 @@ donutEntryTableSeriesLabel,Value
 donutSlideXLabelHint,Label
 donutSlideValueHint,Value
 donutSlideDefaultName,Donut
-donutSlideEditHint,"tap & type, swipe to delete"
+donutSlideEditHint,"tap & type, swipe to delete, add with +"
 entryTableSeriesLabelHint,Series label
 entryTableValueHint,value
 entryTableXLabelHint,X label
 funnelEntryTableTopLeftLabel,Step
 funnelEntryTableSeriesLabel,value
 funnelSlideDefaultName,Funnel
-funnelSlideEditHint,"tap & type, swipe to delete"
+funnelSlideEditHint,"tap & type, swipe to delete, add with +"
 funnelSlideInitialXLabelHint,Initial text
 funnelSlideInitialValueHint,Initial value
 funnelSlideStepXLabelHint,Text step
@@ -69,16 +69,16 @@ funnelSlideStepValueHint,value in %
 funnelSlideFallbackXLabelHint,Text next step
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
-imagesSlideEditHint,"arrange, tap to type, swipe to delete"
+imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 journeySlideDefaultName,Customer Journey
-journeySlideEditHint,"arrange, tap & type, swipe to delete"
+journeySlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 journeySlideDefaultQuestion,Touchpoint or trigger...
 journeySlideDefaultAnswer,Remarks...
 keyboardDoneButtonText,Done
 manageSlides,Manage slides
-manageSlidesHint,"drag to reorder, swipe to delete"
+manageSlidesHint,"drag = to reorder, swipe to delete"
 mvpSlideDefaultName,Minimum Viable Product
-mvpSlideEditHint,missing
+mvpSlideEditHint,"tap & type, swipe to delete, add with +, arrange with =, switch with < >"
 mvpSlideMustHaveLabel,must-have
 mvpSlideNiceToHaveLabel,nice-to-have
 personasSlideDefaultName,Personas
@@ -93,6 +93,6 @@ swotSlideEditHint,"tap & type, swipe to delete"
 textSlideDefaultName,Text
 textSlideEditHint,tap & type
 tableSlideDefaultName,Table
-tableSlideEditHint,"arrange, tap & type, swipe to delete"
+tableSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 timelineSlideDefaultName,Timeline
-timelideSlideEditHint,"arrange, tap & type, swipe to delete"
+timelideSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
