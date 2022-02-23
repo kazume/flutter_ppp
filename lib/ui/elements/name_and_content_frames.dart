@@ -70,10 +70,13 @@ class _EditableNameAndContentFrameState
                   fontWeight: FontWeight.w300,
                   color: ColorPalette.accentColor,
                 ),
-                onChanged: (newText) => _repository.renameSlide(
-                  widget.slide,
-                  newText,
-                ),
+                onChanged: (newText) {
+                  widget.slide.name = newText;
+                  _repository.renameSlide(
+                    widget.slide,
+                    newText,
+                  );
+                },
               ),
             ),
             _buildChildAndContent(),
@@ -136,10 +139,12 @@ class _EditableNameAndContentFrameState
                     color: ColorPalette.accentColor,
                     height: 1.75,
                   ),
-                  onChanged: (newText) => _repository.updateSlideContentOf(
-                    widget.slide,
-                    newText,
-                  ),
+                  onChanged: (newText) {
+                    _repository.updateSlideContentOf(
+                      widget.slide,
+                      newText,
+                    );
+                  },
                 ),
               ),
             ],

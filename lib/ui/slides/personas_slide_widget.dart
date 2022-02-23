@@ -316,7 +316,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         widget.personasSlide.renamePersonaAt(index, personaVH.name);
         widget.personasSlide.changeStoryAt(index, personaVH.story);
         bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
-        await _repository
+        _repository
             .updateSlideDataOf(widget.personasSlide)
             .then((value) => _loadItems());
         if (sss) {
@@ -438,8 +438,9 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
               disabledBorder: InputBorder.none,
               isDense: true,
               hintText: I18n.of(context).personaStoryHint,
-              hintStyle:
-                  GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+              hintStyle: GoogleFonts.roboto(
+                color: ColorPalette.editableHintColor,
+              ),
             ),
             style: GoogleFonts.roboto(
               fontSize: robotoStandardFontSize,
