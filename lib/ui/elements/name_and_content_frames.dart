@@ -71,7 +71,6 @@ class _EditableNameAndContentFrameState
                   color: ColorPalette.accentColor,
                 ),
                 onChanged: (newText) {
-                  widget.slide.name = newText;
                   _repository.renameSlide(
                     widget.slide,
                     newText,
