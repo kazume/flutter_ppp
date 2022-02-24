@@ -298,8 +298,8 @@ class I18n {
     "journeySlideDefaultName": "Customer Journey",
     "journeySlideEditHint":
         "tap & type, swipe to delete, add with +, arrange with =",
-    "journeySlideDefaultQuestion": "Touchpoint or trigger...",
-    "journeySlideDefaultAnswer": "Remarks...",
+    "journeySlideDefaultQuestion": "Touchpoint or trigger",
+    "journeySlideDefaultAnswer": "Remarks",
     "keyboardDoneButtonText": "Done",
     "manageSlides": "Manage slides",
     "manageSlidesHint": "drag = to reorder, swipe to delete",
