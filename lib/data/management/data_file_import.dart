@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as p;
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -129,11 +131,34 @@ class DataFileImportBloc {
       creationDate: briefing!.createdAt,
     );
 
+    final documentsDirectory = await getApplicationDocumentsDirectory();
+    await Directory(p.join(documentsDirectory.path, newBriefing!.id.toString()))
+        .create();
+
     for (final slide in _slides!) {
       Slide newSlide = await repository.addSlideForBriefing(
-          newBriefing!.id, slide.type, slide.name, slide.content);
+          newBriefing.id, slide.type, slide.name, slide.content);
       newSlide.data = slide.data;
       newSlide.lastEdit = slide.lastEdit;
+
+      if (newSlide.type == SlideType.Images) {
+        final imagesSlide = newSlide as ImagesSlide;
+        for (final image in imagesSlide.images) {
+          //print('should import image "${image.description}"');
+          final path = image.imageFile?.path;
+          if (path != null) {
+            final basename = p.basename(path);
+            final file = File(p.join(_temporaryDirectory!.path, basename));
+            await file.copy(p.join(
+              documentsDirectory.path,
+              newBriefing.id.toString(),
+              basename,
+            ));
+          }
+          //print('${p.basename(image.imageFile?.path ?? '')}');
+        }
+      }
+
       await repository.updateSlideDataOf(newSlide);
     }
 
