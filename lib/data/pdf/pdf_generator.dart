@@ -128,8 +128,8 @@ class PdfGenerator {
         SlideType.Funnel,
       ]).contains(slide.type)) {
         RenderRepaintBoundary boundary = renderKeys![i]!
-            .currentContext
-            ?.findRenderObject() as RenderRepaintBoundary;
+            .currentContext!
+            .findRenderObject() as RenderRepaintBoundary;
 
         dart_ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
         final imageBytes =
@@ -1134,7 +1134,13 @@ class PdfGenerator {
   // static double _toCm(double px) => (px == null) ? null : px * (3.0) / 85.0;
 
   Future<void> save(String filename) async {
-    await File(filename).writeAsBytes(document.save());
+    final docStream = document.save();
+
+    final _ = await File(filename).writeAsBytes(docStream, flush: true);
+    // final stat = await file.stat();
+    // final fileSize = stat.size;
+    // print('fileSize = $fileSize');
+    await Future.delayed(const Duration(milliseconds: 300));
   }
 
   Map<String, Uint8List> _fontByteCache = {};
