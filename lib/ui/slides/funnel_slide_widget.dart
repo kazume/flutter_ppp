@@ -254,6 +254,7 @@ class FunnelSlideEditWidget extends StatelessWidget {
             .toList(),
         onSetValue: (_, index, estimate) {
           //print('estimate = $estimate, estimate >= 1 is ${estimate >= 1}');
+          // TODO: make sure between 0 and 100
           final roundedEstimate = estimate >= 1
               ? estimate.roundToDouble()
               : ((estimate * 100).roundToDouble()) / 100;
