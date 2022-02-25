@@ -131,7 +131,6 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.slide.move(from: oldIndex, to: newIndex);
-                //_repository.updateSlideDataOf(widget.slide);
                 setState(() {
                   //_loadItems();
                 });
@@ -151,7 +150,6 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
         Dismissible(
           onDismissed: (_) {
             widget.slide.tableRows.removeAt(index);
-            //_repository.updateSlideDataOf(widget.slide);
             setState(() {});
           },
           direction: DismissDirection.endToStart,
@@ -175,9 +173,6 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
 
   void _addItem() {
     widget.slide.add('', '');
-    //_repository
-    //    .updateSlideDataOf(widget.slide)
-    //    .then((value) => setState(() {}));
     setState(() {});
   }
 }
@@ -198,7 +193,6 @@ class EditableJourneyEntry extends StatefulWidget {
 }
 
 class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
-  late final _repository = Provider.of<Repository>(context, listen: false);
   late final _questionController = TextEditingController()
     ..text = widget.slide.tableRows.map((e) {
       return e.header;
@@ -233,9 +227,10 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                   errorBorder: InputBorder.none,
                   disabledBorder: InputBorder.none,
                   isDense: true,
-                  hintText: I18n.of(context).journeySlideDefaultQuestion,
-                  hintStyle:
-                      GoogleFonts.oswald(color: ColorPalette.editableHintColor),
+                  hintText: I18n.of(context).journeySlideDefaultQuestion.toUpperCase(),
+                  hintStyle: GoogleFonts.oswald(
+                    color: ColorPalette.editableHintColor,
+                  ),
                 ),
                 textCapitalization: TextCapitalization.characters,
                 enableSuggestions: false,
@@ -247,7 +242,6 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 focusNode: _questionFocusNode,
                 onChanged: (text) {
                   widget.slide.changeTitleAt(widget.index, text);
-                  //_repository.updateSlideDataOf(widget.slide);
                 },
                 style: GoogleFonts.oswald(
                   fontSize: oswaldStandardFontSize,
@@ -277,7 +271,6 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 focusNode: _answerFocusNode,
                 onChanged: (text) {
                   widget.slide.changeContentAt(widget.index, text);
-                  //_repository.updateSlideDataOf(widget.slide);
                 },
                 style: GoogleFonts.roboto(
                   fontSize: robotoStandardFontSize,
