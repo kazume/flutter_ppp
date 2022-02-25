@@ -18,6 +18,7 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/styles.dart';
 import 'package:reorderables/reorderables.dart';
 
 const arrowSize = 18.0;
@@ -213,7 +214,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: widget.mvpSlide,
-      //showContent: false,
       child: _buildChild(),
     );
   }
@@ -231,7 +231,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
               children: _buildItemRows(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.mvpSlide.move(from: oldIndex, to: newIndex);
-                //_repository.updateSlideDataOf(widget.mvpSlide);
                 setState(() {
                   _loadItems();
                 });
@@ -473,7 +472,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           disabledBorder: InputBorder.none,
           isDense: true,
           hintText: 'hintText',
-          hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+          hintStyle: editableRobotoStyle,
         ),
         enableSuggestions: false,
         autocorrect: false,
@@ -481,10 +480,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         controller: _textController,
         focusNode: _focusNode,
         onChanged: (text) => widget.item.label = text,
-        style: GoogleFonts.roboto(
-          fontSize: robotoStandardFontSize,
-          color: ColorPalette.accentColor,
-        ),
+        style: editableRobotoStyle,
         maxLines: null,
         textInputAction: TextInputAction.done,
       ),

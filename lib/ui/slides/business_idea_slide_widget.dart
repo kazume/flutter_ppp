@@ -13,6 +13,7 @@ import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/styles.dart';
 
 class BusinessIdeaSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -142,9 +143,7 @@ class BusinessIdeaEntry extends StatelessWidget {
               VerticalSpacer(8.0),
               Text(
                 answer!,
-                style: GoogleFonts.roboto(
-                  fontSize: robotoStandardFontSize,
-                ),
+                style: nonEditableRobotoStyle,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -210,8 +209,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
             disabledBorder: InputBorder.none,
             isDense: true,
             hintText: I18n.of(context).businessIdeaSlideDescriptionHint,
-            hintStyle:
-                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            hintStyle: editableRobotoStyle,
           ),
           textCapitalization: TextCapitalization.sentences,
           enableSuggestions: false,
@@ -224,10 +222,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
           onChanged: (text) {
             widget.slide.changeAnswerAt(widget.index, text);
           },
-          style: GoogleFonts.roboto(
-            fontSize: robotoStandardFontSize,
-            color: ColorPalette.accentColor,
-          ),
+          style: editableRobotoStyle,
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 16.0),

@@ -6,6 +6,7 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
+import 'package:ppp/ui/styles.dart';
 
 class EditableNameAndContentFrame extends StatefulWidget {
   final Slide slide;
@@ -110,11 +111,7 @@ class _EditableNameAndContentFrameState
                   // TODO: use normal input decoration to support multi-line
                   decoration: InputDecoration.collapsed(
                     hintText: I18n.of(context).defaultSlideContent,
-                    hintStyle: GoogleFonts.roboto(
-                      fontSize: robotoStandardFontSize,
-                      color: ColorPalette.accentColor,
-                      height: 1.75,
-                    ),
+                    hintStyle: editableRobotoStyle,
                   ),
                   controller: _contentController,
                   focusNode: _contentFocusNode,
@@ -124,11 +121,7 @@ class _EditableNameAndContentFrameState
                   textInputAction: TextInputAction.newline,
                   autocorrect: false,
                   enableSuggestions: false,
-                  style: GoogleFonts.roboto(
-                    fontSize: robotoStandardFontSize,
-                    color: ColorPalette.accentColor,
-                    height: 1.75,
-                  ),
+                  style: editableRobotoStyle,
                   onChanged: (newText) => widget.slide.content = newText,
                 ),
               ),
@@ -229,16 +222,10 @@ class NameAndContentFrame extends StatelessWidget {
                 ),
                 child: Container(
                   width: double.infinity,
-                  //child: MarkdownBody(
-                  //  data: slide.content ?? I18n.of(context).defaultSlideContent,
-                  //),
                   child: Text(
                     slide.content ?? I18n.of(context).defaultSlideContent,
-                    style: GoogleFonts.roboto(
-                      fontSize: robotoStandardFontSize,
-                      color: ColorPalette.secondaryTextColor,
-                      height: 1.75,
-                    ),
+                    style:
+                        nonEditableRobotoStyle, // TODO: ColorPalette.secondaryTextColor?
                   ),
                 ),
               ),

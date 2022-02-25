@@ -15,6 +15,7 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/styles.dart';
 import 'package:reorderables/reorderables.dart';
 
 class JourneySlideWidgetBuilder extends SlideWidgetBuilder {
@@ -93,7 +94,6 @@ class JourneySlideEditWidget extends StatefulWidget {
 }
 
 class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
-
   @override
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
@@ -218,9 +218,12 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                   errorBorder: InputBorder.none,
                   disabledBorder: InputBorder.none,
                   isDense: true,
-                  hintText: I18n.of(context).journeySlideDefaultQuestion.toUpperCase(),
+                  hintText: I18n.of(context)
+                      .journeySlideDefaultQuestion
+                      .toUpperCase(),
                   hintStyle: GoogleFonts.oswald(
                     color: ColorPalette.editableHintColor,
+                    height: 1.75,
                   ),
                 ),
                 textCapitalization: TextCapitalization.characters,
@@ -237,6 +240,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 style: GoogleFonts.oswald(
                   fontSize: oswaldStandardFontSize,
                   color: ColorPalette.accentColor,
+                  height: 1.75,
                 ),
               ),
               VerticalSpacer(8.0),
@@ -249,8 +253,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                   disabledBorder: InputBorder.none,
                   isDense: true,
                   hintText: I18n.of(context).journeySlideDefaultAnswer,
-                  hintStyle:
-                      GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+                  hintStyle: editableRobotoStyle,
                 ),
                 textCapitalization: TextCapitalization.sentences,
                 enableSuggestions: false,
@@ -263,10 +266,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 onChanged: (text) {
                   widget.slide.changeContentAt(widget.index, text);
                 },
-                style: GoogleFonts.roboto(
-                  fontSize: robotoStandardFontSize,
-                  color: ColorPalette.accentColor,
-                ),
+                style: editableRobotoStyle,
               ),
               Row(
                 children: [

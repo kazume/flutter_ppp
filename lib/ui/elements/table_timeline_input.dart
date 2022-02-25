@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
@@ -12,7 +10,7 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/dot.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
-import 'package:provider/provider.dart';
+import 'package:ppp/ui/styles.dart';
 import 'package:reorderables/reorderables.dart';
 
 enum TableInputStyle { table, timeline }
@@ -45,13 +43,11 @@ abstract class TableOrTimelineInput extends StatefulWidget {
 }
 
 class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
-  late Repository _repository;
   var _rows = <LabeledStringList>[];
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _repository = Provider.of<Repository>(context);
     _loadItems();
   }
 
@@ -66,9 +62,6 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
               scrollController: ScrollController(),
               onReorder: (oldIndex, newIndex) {
                 widget.slide!.move(from: oldIndex, to: newIndex);
-                //_repository
-                //    .updateSlideDataOf(widget.slide!)
-                //    .then((value) => _loadItems());
                 _loadItems();
               },
               children: _buildTiles(),
@@ -134,9 +127,6 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
             Dismissible(
               onDismissed: (_) {
                 widget.slide!.deleteAt(index);
-                //_repository
-                //    .updateSlideDataOf(widget.slide!)
-                //    .then((value) => _loadItems());
                 _loadItems();
               },
               direction: DismissDirection.endToStart,
@@ -174,7 +164,6 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
 
   void _addEntryRow() {
     widget.slide!.add('', '');
-    //_repository.updateSlideDataOf(widget.slide!).then((value) => _loadItems());
     _loadItems();
   }
 
@@ -183,7 +172,6 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
       widget.slide!.changeTitleAt(index, labeledStringList.label);
       widget.slide!.changeContentAt(index, labeledStringList.values[0]);
     });
-    //_repository.updateSlideDataOf(widget.slide!);
   }
 
   void _loadItems() {
@@ -229,7 +217,6 @@ class _EditableTableRowState extends State<EditableTableRow> {
   @override
   void initState() {
     super.initState();
-    // print(widget.labeledStringList);
     _titleController.text = widget.labeledStringList.label;
     _contentController.text = widget.labeledStringList.values[0];
     _titleFocusNode.selectAllOnFocus(_titleController);
@@ -259,8 +246,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             disabledBorder: InputBorder.none,
             isDense: true,
             hintText: I18n.of(context).checklistSlideHintText,
-            hintStyle:
-                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            hintStyle: editableRobotoStyle,
           ),
           textCapitalization: TextCapitalization.sentences,
           enableSuggestions: false,
@@ -273,11 +259,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           onChanged: (text) {
             widget.labeledStringList.label = text;
           },
-          style: GoogleFonts.roboto(
-            fontSize: robotoStandardFontSize,
-            fontWeight: FontWeight.w700,
-            color: ColorPalette.accentColor,
-          ),
+          style: editableRobotoStyle.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
       widget.showDot
@@ -302,8 +284,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
             disabledBorder: InputBorder.none,
             isDense: true,
             hintText: I18n.of(context).checklistSlideHintText,
-            hintStyle:
-                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            hintStyle: editableRobotoStyle,
           ),
           enableSuggestions: false,
           textCapitalization: TextCapitalization.sentences,
@@ -316,10 +297,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           onChanged: (text) {
             widget.labeledStringList.setValueAt(0, text);
           },
-          style: GoogleFonts.roboto(
-            fontSize: robotoStandardFontSize,
-            color: ColorPalette.accentColor,
-          ),
+          style: editableRobotoStyle,
         ),
       ),
     ]);

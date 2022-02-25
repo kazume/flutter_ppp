@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
@@ -10,7 +8,7 @@ import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
-import 'package:provider/provider.dart';
+import 'package:ppp/ui/styles.dart';
 
 class EntryTable extends StatefulWidget {
   final Slide slide;
@@ -59,7 +57,6 @@ class EntryTable extends StatefulWidget {
 }
 
 class _EntryTableState extends State<EntryTable> {
-  late final Repository _repository;
   late final LabeledStringList _header;
   final _rows = <LabeledStringList>[];
 
@@ -86,17 +83,8 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // TODO: check if needs to be in changeDependencies
-    _repository = Provider.of<Repository>(context);
-  }
-
-  @override
   void initState() {
     super.initState();
-    print('init state:');
-    print('initial series names = ${widget.initialSeriesNames}');
     _header = LabeledStringList(
       label: widget.topLeftLabel,
       strings: List.from(widget.initialSeriesNames), // copy!
@@ -118,7 +106,6 @@ class _EntryTableState extends State<EntryTable> {
     }
     final currentNumberOfSeries = _header.values.length;
 
-    print('current number of series = $currentNumberOfSeries');
     final List<Widget> children = [];
     // add an empty Container above the x axis
     children.add(
@@ -162,7 +149,6 @@ class _EntryTableState extends State<EntryTable> {
   }
 
   Widget _buildAddSeriesIcon(int index) {
-    print('building icon for index $index');
     if (index < _header.values.length) {
       return IconButton(
         icon: Icon(
@@ -374,7 +360,6 @@ class _EntryTableState extends State<EntryTable> {
         )..addListener(() => _saveRows()),
       );
     });
-    // force it in the DB right away
     _saveRows();
   }
 
@@ -575,9 +560,7 @@ class _EntryRowState extends State<EntryRow> {
           disabledBorder: InputBorder.none,
           isDense: true,
           hintText: widget.xLabelHint,
-          hintStyle: TextStyle(
-            color: ColorPalette.editableHintColor,
-          ),
+          hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: false,
         autocorrect: false,
@@ -587,12 +570,12 @@ class _EntryRowState extends State<EntryRow> {
         controller: labelController,
         focusNode: labelFN,
         onChanged: (text) => widget.row.label = text,
-        style: GoogleFonts.roboto(
-          fontSize: robotoStandardFontSize,
+        style: editableRobotoStyle.copyWith(
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isHeader
               ? ColorPalette.primaryTextColor
               : ColorPalette.accentColor,
+          height: 1.0,
         ),
       ),
     );
@@ -618,7 +601,7 @@ class _EntryRowState extends State<EntryRow> {
           isDense: true,
           hintText:
               widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
-          hintStyle: GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+          hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: false,
         autocorrect: false,
@@ -633,12 +616,12 @@ class _EntryRowState extends State<EntryRow> {
           }
           widget.row.setValueAt(index, text);
         },
-        style: GoogleFonts.roboto(
-          fontSize: robotoStandardFontSize,
+        style: editableRobotoStyle.copyWith(
           fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
           color: widget.isSeriesLabelEditable
               ? ColorPalette.accentColor
               : ColorPalette.primaryTextColor,
+          height: 1.0,
         ),
       ),
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/styles.dart';
 
 class PppSnackBar extends SnackBar {
   final String? text;
@@ -17,17 +17,13 @@ class PppSnackBar extends SnackBar {
             children: [
               Text(
                 text ?? '',
-                style: GoogleFonts.roboto(
-                  color: ColorPalette.snackBarContentTextColor,
-                ),
+                style: snackBarTextStyle,
               ),
               GestureDetector(
                 onTap: onTap,
                 child: Text(
                   buttonText?.toUpperCase() ?? 'missing',
-                  style: GoogleFonts.roboto(
-                    color: ColorPalette.snackBarButtonTextColor,
-                  ),
+                  style: snackBarTextStyle,
                 ),
               ),
             ],

@@ -84,8 +84,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         }),
                     VerticalSpacer(24.0),
                     DefaultTextStyle(
-                      style:
-                          GoogleFonts.roboto(fontSize: 12.0, color: Colors.black),
+                      style: GoogleFonts.roboto(
+                        fontSize: 12.0,
+                        color: Colors.black,
+                      ),
                       child: Row(
                         children: [
                           Column(
@@ -98,22 +100,23 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           ),
                           SizedBox(width: 6.0),
                           StreamBuilder<Briefing?>(
-                              stream: repo.watchBriefing(widget.briefingId),
-                              builder: (context, briefingSnapshot) {
-                                final briefing = briefingSnapshot.data;
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(briefing != null
-                                        ? dateFormat.format(briefing.createdAt!)
-                                        : '-'),
-                                    VerticalSpacer(4.0),
-                                    Text(briefing != null
-                                        ? dateFormat.format(briefing.lastEdit!)
-                                        : '-'),
-                                  ],
-                                );
-                              })
+                            stream: repo.watchBriefing(widget.briefingId),
+                            builder: (context, briefingSnapshot) {
+                              final briefing = briefingSnapshot.data;
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(briefing != null
+                                      ? dateFormat.format(briefing.createdAt!)
+                                      : '-'),
+                                  VerticalSpacer(4.0),
+                                  Text(briefing != null
+                                      ? dateFormat.format(briefing.lastEdit!)
+                                      : '-'),
+                                ],
+                              );
+                            },
+                          )
                         ],
                       ),
                     ),
@@ -125,66 +128,74 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         color: Colors.black,
                       ),
                       title: Text(I18n.of(context).briefingRename),
-                      onTap: _isBusy ? null : () async {
-                        final currentName = await repo
-                            .getBriefing(widget.briefingId)
-                            .then((briefing) {
-                          return briefing?.name ?? 'ERROR FETCHING NAME';
-                        });
-                        final newName = await PppEntryDialog(
-                          title: I18n.of(context).briefingNewNameTitle,
-                          currentValue: currentName,
-                          hint:
-                              I18n.of(context).briefingNewNameHint.toUpperCase(),
-                          negativeButtonText: I18n.of(context)
-                              .briefingDialogNegativeButtonText
-                              .toUpperCase(),
-                          positiveButtonText: I18n.of(context)
-                              .briefingRenameDialogPositiveButtonText
-                              .toUpperCase(),
-                        ).show(context);
-                        if (newName != null && newName != '') {
-                          repo.renameBriefing(widget.briefingId, newName);
-                        }
-                      },
+                      onTap: _isBusy
+                          ? null
+                          : () async {
+                              final currentName = await repo
+                                  .getBriefing(widget.briefingId)
+                                  .then((briefing) {
+                                return briefing?.name ?? 'ERROR FETCHING NAME';
+                              });
+                              final newName = await PppEntryDialog(
+                                title: I18n.of(context).briefingNewNameTitle,
+                                currentValue: currentName,
+                                hint: I18n.of(context)
+                                    .briefingNewNameHint
+                                    .toUpperCase(),
+                                negativeButtonText: I18n.of(context)
+                                    .briefingDialogNegativeButtonText
+                                    .toUpperCase(),
+                                positiveButtonText: I18n.of(context)
+                                    .briefingRenameDialogPositiveButtonText
+                                    .toUpperCase(),
+                              ).show(context);
+                              if (newName != null && newName != '') {
+                                repo.renameBriefing(widget.briefingId, newName);
+                              }
+                            },
                     ),
                     Builder(
                       builder: (ctx) => ListTile(
                         contentPadding: EdgeInsets.all(0.0),
                         leading: Icon(
                           PppIcons.ui_share,
-                          color: Colors.black, //Theme.of(context).disabledColor,
+                          color:
+                              Colors.black, //Theme.of(context).disabledColor,
                         ),
                         title: Text(
                           I18n.of(context).briefingShare,
-                          // style: TextStyle(color: Colors.grey),
                         ),
-                        onTap: _isBusy ? null : () async {
-                          // print('generating file...');
-                          final file = await DataFile.generate(
-                              repository: repo, briefingId: widget.briefingId);
-                          // final briefing = await repo.getBriefing(widget.briefingId);
-                          // print('file complete - let\'s send it');
-                          if (file == null) {
-                            print(
-                                'ERROR: could not generate briefing backup file.');
-                          }
+                        onTap: _isBusy
+                            ? null
+                            : () async {
+                                // print('generating file...');
+                                final file = await DataFile.generate(
+                                    repository: repo,
+                                    briefingId: widget.briefingId);
+                                // final briefing = await repo.getBriefing(widget.briefingId);
+                                // print('file complete - let\'s send it');
+                                if (file == null) {
+                                  print(
+                                    'ERROR: could not generate briefing backup file.', //TODO: i18n
+                                  );
+                                }
 
-                          try {
-                            await Share.shareFiles(
-                              [file!.path],
-                              // subject: 'Look at my thougts on ${briefing.name}',
-                            );
-                          } catch (e) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: Text(
-                                'something went wrong while sharing: $e', //TODO: i18n
-                              ),
-                              backgroundColor: ColorPalette.accentColor,
-                              behavior: SnackBarBehavior.floating,
-                            ));
-                          }
-                        },
+                                try {
+                                  await Share.shareFiles(
+                                    [file!.path],
+                                    // subject: 'Look at my thougts on ${briefing.name}',
+                                  );
+                                } catch (e) {
+                                  ScaffoldMessenger.of(context)
+                                      .showSnackBar(SnackBar(
+                                    content: Text(
+                                      'something went wrong while sharing: $e', //TODO: i18n
+                                    ),
+                                    backgroundColor: ColorPalette.accentColor,
+                                    behavior: SnackBarBehavior.floating,
+                                  ));
+                                }
+                              },
                       ),
                     ),
                     Builder(
@@ -193,66 +204,76 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           contentPadding: EdgeInsets.all(0.0),
                           leading: Icon(
                             Icons.picture_as_pdf,
-                            color: _exportAvailable ? Colors.black : Colors.grey,
+                            color:
+                                _exportAvailable ? Colors.black : Colors.grey,
                           ),
                           title: Text(
-                            'Generate PDF',
+                            'Generate PDF',//TODO: i18n
                             style: TextStyle(
                               color:
                                   _exportAvailable ? Colors.black : Colors.grey,
                             ),
                           ),
-                          onTap: _isBusy ? null : () async {
-                            double? pixelRatio;
-                            setState(() => _isBusy = true);
-                            if (false) {
-                              final pixelRationDialog = PppEntryDialog(
-                                title:
-                                    'Enter pixel ratio value between 1.0 and 5.0',
-                                positiveButtonText: 'OK',
-                                negativeButtonText: 'CANCEL',
-                                currentValue: '2.0',
-                                hint: 'value btn 1.0 and 5.0',
-                              );
-                              final pixelRatioString =
-                                  await pixelRationDialog.show(context);
-                              print('pixelRatioString = $pixelRatioString');
-                              if (pixelRatioString == null) return;
-                              pixelRatio = double.tryParse(pixelRatioString);
-                              if (pixelRatio == null ||
-                                  pixelRatio < 1.0 ||
-                                  pixelRatio > 5.0) {
-                                ScaffoldMessenger.of(ctx).removeCurrentSnackBar();
-                                ScaffoldMessenger.of(ctx).showSnackBar(
-                                  PppSnackBar(
-                                    text: 'Invalid pixel ratio - using 2.0',
-                                    buttonText: '',
-                                  ),
-                                );
-                                pixelRatio = 2.0;
-                                // let the user read the Snackbar :P
-                                await Future.delayed(
-                                    Duration(milliseconds: 1000));
-                              }
-                            }
-                            pixelRatio ??= 2.0;
-                            PdfGenerator pdf = PdfGenerator();
-                            await pdf.printBriefing(
-                                repository: repo,
-                                id: widget.briefingId,
-                                pixelRatio: pixelRatio,
-                                renderKeys: _pdfExportKeys);
+                          onTap: _isBusy
+                              ? null
+                              : () async {
+                                  double? pixelRatio;
+                                  setState(() => _isBusy = true);
+                                  if (false) {
+                                    final pixelRationDialog = PppEntryDialog(
+                                      title:
+                                          'Enter pixel ratio value between 1.0 and 5.0',
+                                      positiveButtonText: 'OK',
+                                      negativeButtonText: 'CANCEL',
+                                      currentValue: '2.0',
+                                      hint: 'value btn 1.0 and 5.0',
+                                    );
+                                    final pixelRatioString =
+                                        await pixelRationDialog.show(context);
+                                    print(
+                                        'pixelRatioString = $pixelRatioString');
+                                    if (pixelRatioString == null) return;
+                                    pixelRatio =
+                                        double.tryParse(pixelRatioString);
+                                    if (pixelRatio == null ||
+                                        pixelRatio < 1.0 ||
+                                        pixelRatio > 5.0) {
+                                      ScaffoldMessenger.of(ctx)
+                                          .removeCurrentSnackBar();
+                                      ScaffoldMessenger.of(ctx).showSnackBar(
+                                        PppSnackBar(
+                                          text:
+                                              'Invalid pixel ratio - using 2.0',
+                                          buttonText: '',
+                                        ),
+                                      );
+                                      pixelRatio = 2.0;
+                                      // let the user read the Snackbar :P
+                                      await Future.delayed(
+                                          Duration(milliseconds: 1000));
+                                    }
+                                  }
+                                  pixelRatio ??= 2.0;
+                                  PdfGenerator pdf = PdfGenerator();
+                                  await pdf.printBriefing(
+                                      repository: repo,
+                                      id: widget.briefingId,
+                                      pixelRatio: pixelRatio,
+                                      renderKeys: _pdfExportKeys);
 
-                            final briefingName =
-                                (await repo.getBriefing(widget.briefingId))!.name;
-                            final dir = await getApplicationDocumentsDirectory();
-                            final docFileName = '${dir.path}/$briefingName.pdf';
-                            pdf.save(docFileName);
-                            print('doc written\n$docFileName');
-                            setState(() => _isBusy = false);
-                            await OpenFile.open(docFileName);
-                            Navigator.pop(context);
-                          },
+                                  final briefingName = (await repo
+                                          .getBriefing(widget.briefingId))!
+                                      .name;
+                                  final dir =
+                                      await getApplicationDocumentsDirectory();
+                                  final docFileName =
+                                      '${dir.path}/$briefingName.pdf';
+                                  pdf.save(docFileName);
+                                  print('doc written\n$docFileName');
+                                  setState(() => _isBusy = false);
+                                  await OpenFile.open(docFileName);
+                                  Navigator.pop(context);
+                                },
                         );
                       },
                     ),
@@ -266,8 +287,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       onTap: _isBusy
                           ? null
                           : () async {
-                              final shouldBeDeleted = await PppConfirmationDialog(
-                                title: I18n.of(context).briefingDeleteDialogTitle,
+                              final shouldBeDeleted =
+                                  await PppConfirmationDialog(
+                                title:
+                                    I18n.of(context).briefingDeleteDialogTitle,
                                 positiveButtonText: I18n.of(context)
                                     .briefingDeleteDialogPositiveButtonText
                                     .toUpperCase(),
@@ -278,8 +301,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                     .briefingDeleteDialogContentText),
                               ).show(context);
                               if (shouldBeDeleted) {
-                                final isDeleted =
-                                    await repo.deleteBriefing(widget.briefingId);
+                                final isDeleted = await repo
+                                    .deleteBriefing(widget.briefingId);
                                 if (isDeleted) {
                                   Navigator.of(context)
                                       .popUntil((route) => route.isFirst);

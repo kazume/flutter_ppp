@@ -19,6 +19,7 @@ import 'package:ppp/ui/screens/edit_briefing.dart';
 import 'package:ppp/ui/screens/edit_slide.dart';
 import 'package:ppp/ui/screens/manage_slides.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/styles.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -241,9 +242,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
           Text(
             I18n.of(context).addFirstSlideContent,
-            style: GoogleFonts.roboto(
-              fontSize: robotoStandardFontSize,
-            ),
+            style: nonEditableRobotoStyle,
           )
         ],
       ),

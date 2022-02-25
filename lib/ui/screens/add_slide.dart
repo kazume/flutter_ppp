@@ -19,7 +19,6 @@ class AddSlideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredSafeArea(
-      //topColor: ColorPalette.primaryColor,
       bottomColor: ColorPalette.primaryColor,
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
@@ -38,8 +37,6 @@ class AddSlideScreen extends StatelessWidget {
         .toList()
         .cast();
     summaryWidgets.sort();
-    // summaryWidgets.sort((summaryWidgetA, summaryWidgetB) =>
-    //     summaryWidgetA.semanticsLabel.compareTo(summaryWidgetB.semanticsLabel.toUpperCase()));
 
     return Column(
       children: <Widget>[

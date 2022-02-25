@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/styles.dart';
 
 class SlideScreenHeader extends StatelessWidget {
   final String briefingName;
@@ -51,7 +52,7 @@ class SlideScreenHeader extends StatelessWidget {
                   ),
                   Text(
                     editHint,
-                    style: GoogleFonts.roboto(fontSize: 11.0),
+                    style: editHintTextStyle,
                   ),
                 ],
               )

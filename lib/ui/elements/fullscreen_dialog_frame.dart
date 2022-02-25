@@ -41,12 +41,15 @@ class FullscreenDialogFrame extends StatelessWidget {
                 child: Text(
                   title.toUpperCase(),
                   style: GoogleFonts.oswald(
-                      fontWeight: FontWeight.w500, fontSize: 26.0),
+                    fontWeight: FontWeight.w500,
+                    fontSize: 26.0,
+                  ),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: kHorizontalContentPadding),
+                  horizontal: kHorizontalContentPadding,
+                ),
                 child: Text(
                   subtitle.toLowerCase(),
                   style: GoogleFonts.roboto(fontSize: 12.0),

@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/styles.dart';
 
 const kMinBubbleHeight = 150.0;
 const kSpaceBetweenBubbles = 3.0;
@@ -212,9 +213,7 @@ class CustomerJourneyBubble extends StatelessWidget {
                 VerticalSpacer(4.0),
                 Text(
                   content,
-                  style: GoogleFonts.roboto(fontSize: robotoStandardFontSize),
-                  //maxLines: 3,
-                  //overflow: TextOverflow.ellipsis,
+                  style: nonEditableRobotoStyle,
                 ),
                 VerticalSpacer(4.0),
               ],
@@ -224,12 +223,9 @@ class CustomerJourneyBubble extends StatelessWidget {
         Stack(
           children: [
             Container(
-              decoration: BoxDecoration(
-                //border: Border.all(color: Colors.green),
-                color: odd
-                    ? ColorPalette.evenBackgroundColor
-                    : ColorPalette.screenBackgroundColor,
-              ),
+              color: odd
+                  ? ColorPalette.evenBackgroundColor
+                  : ColorPalette.screenBackgroundColor,
               height: minHeight / 3,
               width: width,
             ),
@@ -237,7 +233,6 @@ class CustomerJourneyBubble extends StatelessWidget {
               height: minHeight / 3 + spaceBetweenBubbles,
               width: width,
               decoration: BoxDecoration(
-                //border: Border.all(color: Colors.red),
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
                   topRight: Radius.circular(odd ? 0.0 : minHeight / 3),

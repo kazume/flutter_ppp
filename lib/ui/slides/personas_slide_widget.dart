@@ -18,6 +18,7 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/screens/add_persona.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/styles.dart';
 
 class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -102,8 +103,7 @@ class PersonasSlideWidget extends StatelessWidget {
                       persona.name,
                       style: GoogleFonts.oswald(
                         fontWeight: FontWeight.w500,
-                        fontSize:
-                            oswaldStandardFontSize, // TODO: oswald standard fontSize
+                        fontSize: oswaldStandardFontSize,
                       ),
                     ),
                     tilePadding: EdgeInsets.all(0.0),
@@ -126,9 +126,7 @@ class PersonasSlideWidget extends StatelessWidget {
                         padding: EdgeInsets.only(bottom: 16.0, top: 8.0),
                         child: Text(
                           persona.story,
-                          style: GoogleFonts.roboto(
-                            fontSize: robotoStandardFontSize,
-                          ),
+                          style: nonEditableRobotoStyle,
                         ),
                       ),
                     ],
@@ -421,14 +419,9 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
               disabledBorder: InputBorder.none,
               isDense: true,
               hintText: I18n.of(context).personaStoryHint,
-              hintStyle: GoogleFonts.roboto(
-                color: ColorPalette.editableHintColor,
-              ),
+              hintStyle: editableRobotoStyle,
             ),
-            style: GoogleFonts.roboto(
-              fontSize: robotoStandardFontSize,
-              color: ColorPalette.accentColor,
-            ),
+            style: editableRobotoStyle,
             maxLines: null,
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.done,

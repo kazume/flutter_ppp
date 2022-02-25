@@ -337,24 +337,26 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
     final children = <Widget>[];
 
     widget.imagesSlide.images.asMap().forEach((index, image) {
-      children.add(Dismissible(
-        key: Key('$index'),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: kHorizontalContentPadding,
+      children.add(
+        Dismissible(
+          key: Key('$index'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kHorizontalContentPadding,
+            ),
+            child: EditableImageTile(
+              imagesSlide: widget.imagesSlide,
+              index: index,
+            ),
           ),
-          child: EditableImageTile(
-            imagesSlide: widget.imagesSlide,
-            index: index,
-          ),
+          onDismissed: (_) {
+            widget.imagesSlide.removeImageAt(index);
+            setState(() {});
+          },
+          direction: DismissDirection.endToStart,
+          background: PppDismissibleBackground(),
         ),
-        onDismissed: (_) {
-          widget.imagesSlide.removeImageAt(index);
-          setState(() {});
-        },
-        direction: DismissDirection.endToStart,
-        background: PppDismissibleBackground(),
-      ));
+      );
     });
     return children;
   }

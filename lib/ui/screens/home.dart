@@ -15,6 +15,7 @@ import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/screens/briefing.dart';
+import 'package:ppp/ui/styles.dart';
 import 'package:provider/provider.dart';
 
 const alwaysScrollableExtend = 40.0;
@@ -117,6 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // TODO implement proper about screen
   void _showAbout() async {
     final packageInfo = await PackageInfo.fromPlatform();
     PppConfirmationDialog(
@@ -201,12 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: <Widget>[
                             Text(
                               '${I18n.of(context).briefingLastEdit} ${DateFormat('dd.MM.yyyy').format(briefing.lastEdit ?? DateTime.fromMillisecondsSinceEpoch(0))}',
-                              style: GoogleFonts.roboto(
-                                textStyle: TextStyle(
-                                  fontSize: robotoStandardFontSize,
-                                  //fontWeight: FontWeight.w300,
-                                ),
-                              ),
+                              style: nonEditableRobotoStyle,
                             ),
                           ],
                         ),

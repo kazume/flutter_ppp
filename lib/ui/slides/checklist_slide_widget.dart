@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -15,6 +14,7 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:ppp/ui/styles.dart';
 import 'package:reorderables/reorderables.dart';
 
 class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -68,8 +68,7 @@ class ChecklistSlideWidget extends StatelessWidget {
               itemCount: slide.items.length,
               itemBuilder: (context, index) {
                 final item = slide.items[index];
-                final style = GoogleFonts.roboto(
-                  fontSize: robotoStandardFontSize,
+                final style = nonEditableRobotoStyle.copyWith(
                   decoration: item.checked ? TextDecoration.lineThrough : null,
                   color: item.checked
                       ? ColorPalette.oddBackgroundColor
@@ -144,11 +143,6 @@ class ChecklistSlideEditWidget extends StatefulWidget {
 
 class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   var _items = <LabeledBooleanList>[];
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   void didChangeDependencies() {
@@ -281,54 +275,53 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: [
-      Padding(
-        padding: const EdgeInsets.only(
-          left: kHorizontalContentPadding,
-          right: 8.0,
-        ),
-        child: Icon(
-          PppIcons.ui_reorder,
-          size: 18.0,
-        ),
-      ),
-      Expanded(
-        child: TextField(
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(
-              vertical: 16.0,
-              horizontal: 8.0,
-            ),
-            border: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            errorBorder: InputBorder.none,
-            disabledBorder: InputBorder.none,
-            isDense: true,
-            hintText: I18n.of(context).checklistSlideHintText,
-            hintStyle: GoogleFonts.roboto(
-              color: ColorPalette.editableHintColor,
-            ),
+    return Row(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(
+            left: kHorizontalContentPadding,
+            right: 8.0,
           ),
-          textInputAction: TextInputAction.done,
-          enableSuggestions: false,
-          autocorrect: false,
-          maxLines: null,
-          //textAlign: TextAlign.start,
-          controller: _textController,
-          focusNode: _focusNode,
-          onChanged: (text) => widget.item.label = text,
-          style: GoogleFonts.roboto(
-            fontSize: robotoStandardFontSize,
-            color: widget.item.values[0] == true
-                ? ColorPalette.oddBackgroundColor
-                : ColorPalette.accentColor,
-            decoration: widget.item.values[0] == true
-                ? TextDecoration.lineThrough
-                : null,
+          child: Icon(
+            PppIcons.ui_reorder,
+            size: 18.0,
           ),
         ),
-      ),
-    ]);
+        Expanded(
+          child: TextField(
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(
+                vertical: 16.0,
+                horizontal: 8.0,
+              ),
+              border: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+              isDense: true,
+              hintText: I18n.of(context).checklistSlideHintText,
+              hintStyle: editableRobotoStyle,
+            ),
+            textInputAction: TextInputAction.done,
+            enableSuggestions: false,
+            autocorrect: false,
+            maxLines: null,
+            //textAlign: TextAlign.start,
+            controller: _textController,
+            focusNode: _focusNode,
+            onChanged: (text) => widget.item.label = text,
+            style: editableRobotoStyle.copyWith(
+              color: widget.item.values[0] == true
+                  ? ColorPalette.oddBackgroundColor
+                  : ColorPalette.accentColor,
+              decoration: widget.item.values[0] == true
+                  ? TextDecoration.lineThrough
+                  : null,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
