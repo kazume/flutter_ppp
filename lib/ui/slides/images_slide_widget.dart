@@ -5,7 +5,6 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
@@ -14,7 +13,6 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 import '../colors.dart';
@@ -264,8 +262,6 @@ class ImageSlideEditWidget extends StatefulWidget {
 }
 
 class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
-  late final _repository = Provider.of<Repository>(context, listen: false);
-
   @override
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
@@ -288,9 +284,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
               from: oldIndex,
               to: newIndex,
             );
-            //_repository
-            //    .updateSlideDataOf(widget.imagesSlide)
-            //    .then((_) => setState(() {}));
             setState(() {});
           },
           children: _buildChildren(),
@@ -316,9 +309,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         ),
         onDismissed: (_) {
           widget.imagesSlide.removeImageAt(index);
-          // _repository
-          //     .updateSlideDataOf(widget.imagesSlide)
-          //     .then((_) => setState(() {}));
           setState(() {});
         },
         direction: DismissDirection.endToStart,
@@ -358,7 +348,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   }
 
   void _pickImage() async {
-    final repo = Provider.of<Repository>(context, listen: false);
     final insertPosition = widget.imagesSlide.images.length;
     final insertFirstPickLater = false;
     if (insertFirstPickLater) {
@@ -367,7 +356,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         description: '',
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-      //repo.updateSlideDataOf(widget.imagesSlide);
     }
     final imageFileName = await getNameOfPickedAndProcessedImageFor(
       widget.imagesSlide,
@@ -381,9 +369,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
     }
-    //await repo
-    //    .updateSlideDataOf(widget.imagesSlide)
-    //    .then((_) => setState(() {}));
     setState(() {});
   }
 }
@@ -402,14 +387,6 @@ class _EditableImageTileState extends State<EditableImageTile> {
   late final _controller = TextEditingController()
     ..text = widget.imagesSlide.images[widget.index].description ?? '';
   late final _focusNode = FocusNode()..selectAllOnFocus(_controller);
-
-  late final Repository _repository;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _repository = Provider.of<Repository>(context, listen: false);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -473,12 +450,11 @@ class _EditableImageTileState extends State<EditableImageTile> {
                     textAlign: TextAlign.start,
                     controller: _controller,
                     focusNode: _focusNode,
-                    onChanged: (description) async {
+                    onChanged: (description) {
                       widget.imagesSlide.setDescriptionAt(
                         widget.index,
                         description,
                       );
-                      //await _repository.updateSlideDataOf(widget.imagesSlide);
                     },
                   ),
                 ),
