@@ -116,16 +116,16 @@ class PersonaValueHolder with ChangeNotifier {
 
   set name(String name) {
     _name = name;
-    notifyListeners();
+    //notifyListeners();
   }
 
   set story(String story) {
     _story = story;
-    notifyListeners();
+    //notifyListeners();
   }
 
   set isExpanded(bool isExpanded) {
     _isExpanded = isExpanded;
-    notifyListeners();
+    //notifyListeners();
   }
 }
