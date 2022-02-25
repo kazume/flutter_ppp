@@ -72,6 +72,7 @@ funnelSlideFallbackXLabelHint,Text next step
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
+imagesSlideTapToCycleHint,tap to cycle through images
 journeySlideDefaultName,Customer Journey
 journeySlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 journeySlideDefaultQuestion,Touchpoint or trigger

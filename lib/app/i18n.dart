@@ -170,6 +170,8 @@ class I18n {
 
   String get imagesSlideEditHint => _getText("imagesSlideEditHint");
 
+  String get imagesSlideTapToCycleHint => _getText("imagesSlideTapToCycleHint");
+
   String get journeySlideDefaultName => _getText("journeySlideDefaultName");
 
   String get journeySlideEditHint => _getText("journeySlideEditHint");
@@ -302,6 +304,7 @@ class I18n {
     "imagesSlideDefaultName": "Moodboard",
     "imagesSlideEditHint":
         "tap & type, swipe to delete, add with +, arrange with =",
+    "imagesSlideTapToCycleHint": "tap to cycle through images",
     "journeySlideDefaultName": "Customer Journey",
     "journeySlideEditHint":
         "tap & type, swipe to delete, add with +, arrange with =",

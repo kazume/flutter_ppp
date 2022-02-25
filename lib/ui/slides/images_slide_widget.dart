@@ -67,10 +67,11 @@ class ImagesSlideWidget extends StatefulWidget {
 class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
     with SingleTickerProviderStateMixin {
   bool _isAnimating = false;
+  bool _isHintShowing = true;
   late final parent = AnimationController(
     duration: Duration(milliseconds: 500),
     vsync: this,
-  );
+  )..addListener(() => _isHintShowing = false);
 
   late final _horizontalTween = Tween<double>(
     begin: 0,
@@ -124,6 +125,7 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _loadCards();
+    _isHintShowing = _cards.length > 1;
   }
 
   @override
@@ -133,16 +135,37 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
       child: NameAndContentFrame(
         slide: widget.imagesSlide,
         child: widget.imagesSlide.images.isNotEmpty
-            ? GestureDetector(
-                onTap: _isAnimating ? null : _shuffleCards,
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: MediaQuery.of(context).size.width + cardTextHeight,
-                  child: Stack(
-                    //alignment: Alignment.center,
-                    children: _buildStackChildren(),
+            ? Column(
+                children: [
+                  GestureDetector(
+                    onTap: _isAnimating ? null : _shuffleCards,
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      height: MediaQuery.of(context).size.width +
+                          cardTextHeight -
+                          (cardPaddingLeft * 2) +
+                          cardOffset * 2,
+                      child: Stack(
+                        //alignment: Alignment.center,
+                        children: _buildStackChildren(),
+                      ),
+                    ),
                   ),
-                ),
+                  AnimatedOpacity(
+                    duration: Duration(milliseconds: 200),
+                    opacity: _isHintShowing ? 1.0 : 0.0,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 16.0),
+                      child: Text(
+                        I18n.of(context).imagesSlideTapToCycleHint,
+                        style: GoogleFonts.roboto(
+                          fontSize: 11,
+                          color: ColorPalette.alternateRowTextColor,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               )
             : SizedBox(
                 height: MediaQuery.of(context).size.height / 2,
