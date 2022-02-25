@@ -109,7 +109,7 @@ class ChartSlideWidget extends StatelessWidget {
             ),
             legend: Legend(
               isVisible: true,
-              itemPadding: 30.0,
+              itemPadding: 7.0,
               position: LegendPosition.bottom,
               overflowMode: LegendItemOverflowMode.wrap,
             ),
