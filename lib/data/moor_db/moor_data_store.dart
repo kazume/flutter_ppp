@@ -123,6 +123,9 @@ class MoorDataStore {
   Future<bool> updateSlideData(int id, SlideData? data) =>
       _db.slidesDao.updateData(id, data);
 
+  Future<bool> updateSlide(Slide slide) =>
+      _db.slidesDao.updateSlide(slideToDatabase(slide));
+
   // simple commit/discard
   Stream<List<Briefing?>> watchAllBriefings() {
     final dbBriefings = _db.briefingsDao.watchAllWithStats();

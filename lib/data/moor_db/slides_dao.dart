@@ -152,6 +152,13 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       await (update(slides)..where((slide) => slide.id.equals(id)))
           .write(SlidesCompanion(data: Value(data)));
 
+  Future<bool> updateSlide(SlidesCompanion slide) async {
+    slide.copyWith(lastEdit: Value(DateTime.now()));
+    return 1 ==
+        await (update(slides)..where((s) => s.id.equals(slide.id.value)))
+            .write(slide);
+  }
+
   Stream<List<Slide>> watchAllForBriefing(int? id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
         ..where((slide) => slide.deleted.equals(false))

@@ -16,6 +16,7 @@ import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
+import 'package:moor/moor.dart' as db show Value;
 
 Briefing? fromDatabase(dynamic briefing) {
   if (briefing != null) {
@@ -47,6 +48,18 @@ Briefing fromDatabaseBriefingWithStats(db.BriefingWithStats briefingWithStats) {
 
   return briefing;
 }
+
+db.SlidesCompanion slideToDatabase(Slide slide) => db.SlidesCompanion(
+      id: db.Value(slide.id),
+      briefing: db.Value(slide.briefingId),
+      type: db.Value(slide.type),
+      name: db.Value(slide.name),
+      content: db.Value(slide.content),
+      data: db.Value(slide.data),
+      sortPosition: slide.sortPosition != null
+          ? db.Value(slide.sortPosition!)
+          : db.Value.absent(),
+    );
 
 Slide slideFromDatabase(db.Slide slide, Directory documentsDirectory) {
   Slide s;
