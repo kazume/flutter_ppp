@@ -55,6 +55,8 @@ donutSlideXLabelHint,Label
 donutSlideValueHint,Value
 donutSlideDefaultName,Donut
 donutSlideEditHint,"tap & type, swipe to delete, add with +"
+editScreenDiscardButtonText,Discard
+editScreenSaveButtonText, Save
 entryTableSeriesLabelHint,Series label
 entryTableValueHint,value
 entryTableXLabelHint,X label

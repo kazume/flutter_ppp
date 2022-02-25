@@ -130,6 +130,11 @@ class I18n {
 
   String get donutSlideEditHint => _getText("donutSlideEditHint");
 
+  String get editScreenDiscardButtonText =>
+      _getText("editScreenDiscardButtonText");
+
+  String get editScreenSaveButtonText => _getText("editScreenSaveButtonText");
+
   String get entryTableSeriesLabelHint => _getText("entryTableSeriesLabelHint");
 
   String get entryTableValueHint => _getText("entryTableValueHint");
@@ -279,6 +284,8 @@ class I18n {
     "donutSlideValueHint": "Value",
     "donutSlideDefaultName": "Donut",
     "donutSlideEditHint": "tap & type, swipe to delete, add with +",
+    "editScreenDiscardButtonText": "Discard",
+    "editScreenSaveButtonText": " Save",
     "entryTableSeriesLabelHint": "Series label",
     "entryTableValueHint": "value",
     "entryTableXLabelHint": "X label",
