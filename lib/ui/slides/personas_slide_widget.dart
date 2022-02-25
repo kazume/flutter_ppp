@@ -299,7 +299,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   // builds the list of PersonaValueHolders - shouldSetState will trigger a
   // rebuild of the screen which is necessary after a new persona has been added
   void _loadItems({bool shouldSetState = false}) {
-    print('loading items with shouldSetState = $shouldSetState');
     _personas.clear();
     widget.personasSlide.personas.asMap().forEach((index, persona) {
       final personaVH = PersonaValueHolder(
