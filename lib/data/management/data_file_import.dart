@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as p;
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -13,26 +15,37 @@ enum DataFileImportStatus {
   extractingInfo,
   infoAvailable,
   importingAndCleanup,
-  done,
+  idle,
+  error,
 }
 
 class DataFileImportEvent {
   final DataFileImportStatus status;
   final Briefing? briefing;
+  final String? errorMessage;
 
-  DataFileImportEvent(this.status, [this.briefing]);
+  DataFileImportEvent(this.status, [this.briefing, this.errorMessage]);
 
   const DataFileImportEvent.extracting()
       : status = DataFileImportStatus.extractingInfo,
-        briefing = null;
-  const DataFileImportEvent.infoAvailable(this.briefing)
-      : status = DataFileImportStatus.infoAvailable;
+        briefing = null,
+        errorMessage = null;
+  const DataFileImportEvent.infoAvailable(Briefing b)
+      : status = DataFileImportStatus.infoAvailable,
+        briefing = b,
+        errorMessage = null;
   const DataFileImportEvent.importing()
       : status = DataFileImportStatus.importingAndCleanup,
-        briefing = null;
-  const DataFileImportEvent.done()
-      : status = DataFileImportStatus.done,
-        briefing = null;
+        briefing = null,
+        errorMessage = null;
+  const DataFileImportEvent.idle()
+      : status = DataFileImportStatus.idle,
+        briefing = null,
+        errorMessage = null;
+  const DataFileImportEvent.error(String message)
+      : status = DataFileImportStatus.error,
+        briefing = null,
+        errorMessage = message;
 }
 
 class DataFileImportBloc {
@@ -40,7 +53,7 @@ class DataFileImportBloc {
   ValueStream<bool> get intentReceived => _intentReceived.stream;
 
   final _importStatus =
-      BehaviorSubject<DataFileImportEvent>.seeded(DataFileImportEvent.done());
+      BehaviorSubject<DataFileImportEvent>.seeded(DataFileImportEvent.idle());
   ValueStream<DataFileImportEvent> get importStatus => _importStatus.stream;
 
   Directory? _temporaryDirectory;
@@ -48,7 +61,7 @@ class DataFileImportBloc {
   List<Slide>? _slides;
 
   Future<void> processIncoming(String url) async {
-    if (_importStatus.value.status == DataFileImportStatus.done) {
+    if (_importStatus.value.status == DataFileImportStatus.idle) {
       _intentReceived.add(true);
     }
     _importStatus.add(DataFileImportEvent.extracting());
@@ -60,9 +73,9 @@ class DataFileImportBloc {
     try {
       zipFileUri = Uri.parse(url);
     } on FormatException catch (e) {
-      print(e.message);
+      //print(e.message);
       //message = 'could not access file ${e.message}';
-      _importStatus.add(DataFileImportEvent.infoAvailable(null));
+      _importStatus.add(DataFileImportEvent.error(e.message));
       return;
     }
     //await Future.delayed(Duration(milliseconds: 1200));
@@ -92,8 +105,8 @@ class DataFileImportBloc {
         //   return ExtractOperation.extract;
         // },
       );
-    } on PlatformException catch (_) {
-      _importStatus.add(DataFileImportEvent.infoAvailable(null));
+    } on PlatformException catch (e) {
+      _importStatus.add(DataFileImportEvent.error(e.message ?? e.toString()));
       return;
     }
 
@@ -107,8 +120,11 @@ class DataFileImportBloc {
       _slides = slidesIterable.map((e) => Slide.fromJson(e)).toList();
     }
 
-    _importStatus.add(DataFileImportEvent.infoAvailable(briefing));
-    //print('extraction should be completed...');
+    if (briefing != null) {
+      _importStatus.add(DataFileImportEvent.infoAvailable(briefing!));
+    } else {
+      _importStatus.add(DataFileImportEvent.error('Unable to parse briefing'));
+    }
   }
 
   Future<void> cancel() async => _cleanup();
@@ -118,7 +134,7 @@ class DataFileImportBloc {
     await _temporaryDirectory?.delete(recursive: true);
     briefing = null;
     _slides = null;
-    _importStatus.add(DataFileImportEvent.done());
+    _importStatus.add(DataFileImportEvent.idle());
   }
 
   Future<void> import({required Repository repository}) async {
@@ -129,11 +145,36 @@ class DataFileImportBloc {
       creationDate: briefing!.createdAt,
     );
 
+    final documentsDirectory = await getApplicationDocumentsDirectory();
+    await Directory(p.join(documentsDirectory.path, newBriefing!.id.toString()))
+        .create();
+
     for (final slide in _slides!) {
       Slide newSlide = await repository.addSlideForBriefing(
-          newBriefing!.id, slide.type, slide.name, slide.content);
+          newBriefing.id, slide.type, slide.name, slide.content);
       newSlide.data = slide.data;
       newSlide.lastEdit = slide.lastEdit;
+
+      if (newSlide.type == SlideType.Images) {
+        final imagesSlide = newSlide as ImagesSlide;
+        for (final image in imagesSlide.images) {
+          //print('should import image "${image.description}"');
+          final path = image.imageFile?.path;
+          if (path != null) {
+            final basename = p.basename(path);
+
+            // TODO: change the randomly generated image ID at import ???
+            final file = File(p.join(_temporaryDirectory!.path, basename));
+            await file.copy(p.join(
+              documentsDirectory.path,
+              newBriefing.id.toString(),
+              basename,
+            ));
+          }
+          //print('${p.basename(image.imageFile?.path ?? '')}');
+        }
+      }
+
       await repository.updateSlideDataOf(newSlide);
     }
 
