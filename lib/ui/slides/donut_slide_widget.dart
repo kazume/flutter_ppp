@@ -8,7 +8,6 @@ import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -21,15 +20,6 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
       return DonutSlideEditWidget(slide);
     }
     return ErrorContainer('Slide is not of type DonutSlide');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return Scaffold(
-      appBar: PppAppBar(),
-      body: ErrorContainer('InfoWidget for DonutSlide not yet implemented'),
-    );
   }
 
   @override

@@ -29,12 +29,6 @@ class JourneySlideWidgetBuilder extends SlideWidgetBuilder {
   }
 
   @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    throw UnimplementedError();
-  }
-
-  @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
       sortOrder: 11,

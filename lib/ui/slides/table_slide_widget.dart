@@ -4,7 +4,6 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/elements/table_timeline.dart';
@@ -18,15 +17,6 @@ class TableSlideWidgetBuilder extends SlideWidgetBuilder {
       return TableSlideEditWidget(slide);
     }
     return ErrorContainer('Slide is not of type TableSlide');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return Scaffold(
-      appBar: PppAppBar(),
-      body: ErrorContainer('InfoWidget for TableSlide not yet implemented'),
-    );
   }
 
   @override

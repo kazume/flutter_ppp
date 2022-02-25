@@ -13,7 +13,6 @@ import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -26,15 +25,6 @@ class FunnelSlideWidgetBuilder implements SlideWidgetBuilder {
       return FunnelSlideEditWidget(slide);
     }
     return ErrorContainer('Slide is not of type Funnel');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return Scaffold(
-      appBar: PppAppBar(),
-      body: ErrorContainer('InfoWidget for type Funnel not yet implemented'),
-    );
   }
 
   @override

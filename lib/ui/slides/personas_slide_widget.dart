@@ -13,7 +13,6 @@ import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -29,15 +28,6 @@ class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
       return PersonasSlideEditWidget(slide);
     }
     return ErrorContainer('slide is not of type \"Personas\"');
-  }
-
-  @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return Scaffold(
-      appBar: PppAppBar(),
-      body: ErrorContainer('InfoWidget for PersonasSlide not yet implemented'),
-    );
   }
 
   @override

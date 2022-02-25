@@ -13,11 +13,6 @@ class SwotAnalysisSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildInfoWidget(BuildContext context) {
-    return ErrorContainer();
-  }
-
-  @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
       semanticsLabel: 'SWOT',

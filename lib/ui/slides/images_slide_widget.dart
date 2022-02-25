@@ -25,12 +25,6 @@ class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   }
 
   @override
-  Widget buildInfoWidget(BuildContext context) {
-    // TODO: implement buildInfoWidget
-    return ErrorContainer('InfoWidget for ImagesSlide not yet implemented');
-  }
-
-  @override
   Widget buildSummaryWidget(BuildContext context, VoidCallback createSlide) {
     return SummaryWidget(
       sortOrder: 5,
