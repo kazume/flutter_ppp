@@ -185,18 +185,37 @@ class PppImportDialog {
   Future<void> show(BuildContext context) async {
     return await showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (context) {
         return StreamBuilder<DataFileImportEvent>(
           stream: importEvents,
           builder: (context, snapshot) {
-            // TODO: handle error case more consistently
-            Briefing? briefing;
-            if (snapshot.hasData) {
-              briefing = snapshot.data!.briefing;
-              if (snapshot.data!.status == DataFileImportStatus.infoAvailable) {
-                briefing = snapshot.data!.briefing;
-              } else {}
+            Widget child;
+
+            switch (snapshot.data?.status) {
+              case DataFileImportStatus.infoAvailable:
+                final briefing = snapshot.data!.briefing!;
+                child = Text(
+                  'Import briefing \'${briefing.name}\' containing ${briefing.numberOfSlides} slides?',
+                );
+                break;
+              case DataFileImportStatus.error:
+                final error = snapshot.data!.errorMessage!;
+                child = Text('Error: $error');
+                break;
+              default:
+                child = SizedBox(
+                  height: 42,
+                  width: 42,
+                  child: Center(
+                    child: CircularProgressIndicator(
+                        color: ColorPalette.accentColor),
+                  ),
+                );
+                print('should show circularProressIndicator');
+                break;
             }
+
             return AlertDialog(
               title: Text(
                 'Import',
@@ -209,11 +228,7 @@ class PppImportDialog {
               ),
               content: Theme(
                 data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-                child: briefing != null
-                    ? Text(
-                        'Import briefing \'${briefing.name}\' containing ${briefing.numberOfSlides} slides?',
-                      )
-                    : Text('Corrupt briefing file - no import possible'),
+                child: child,
               ),
               actions: [
                 TextButton(
@@ -243,7 +258,8 @@ class PppImportDialog {
                       ),
                     ),
                   ),
-                  onPressed: (briefing == null)
+                  onPressed: (snapshot.data?.status !=
+                          DataFileImportStatus.infoAvailable)
                       ? null
                       : () async {
                           await onImport();
