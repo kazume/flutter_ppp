@@ -243,7 +243,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                       child: EditablePersonaTile(_personas[index]),
                     ),
                     onDismissed: (_) {
-                      _setExpanded(
+                      _saveExpanded(
                         expanded: false,
                         personaValueHolder: personaVH,
                       );
@@ -251,7 +251,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                       // _repository
                       //     .updateSlideDataOf(widget.personasSlide)
                       //     .then((value) => _loadItems(true));
-                      _loadItems(true);
+                      _loadItems(shouldSetState: true);
                     },
                     direction: DismissDirection.endToStart,
                     background: PppDismissibleBackground(),
@@ -284,14 +284,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
             final result = await _choosePersona(context);
             if (result is IconData) {
               final newPersona = Persona.withNewId(result.codePoint, '', '');
-              _setExpanded(expanded: true, persona: newPersona);
+              _saveExpanded(expanded: true, persona: newPersona);
               widget.personasSlide.addPersona(newPersona);
               final lastIndex = widget.personasSlide.personas.length - 1;
               widget.personasSlide.movePersona(from: lastIndex, to: 0);
-              //_repository
-              //    .updateSlideDataOf(widget.personasSlide)
-              //    .then((value) => _loadItems(true));
-              _loadItems(true);
+              _loadItems(shouldSetState: true);
             }
           },
         ),
@@ -299,7 +296,10 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
     );
   }
 
-  void _loadItems([bool shouldSetState = false]) {
+  // builds the list of PersonaValueHolders - shouldSetState will trigger a
+  // rebuild of the screen which is necessary after a new persona has been added
+  void _loadItems({bool shouldSetState = false}) {
+    print('loading items with shouldSetState = $shouldSetState');
     _personas.clear();
     widget.personasSlide.personas.asMap().forEach((index, persona) {
       final personaVH = PersonaValueHolder(
@@ -307,7 +307,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         isExpanded: _expandedIds.contains(persona.uniqueId),
       );
       personaVH.addListener(() async {
-        _setExpanded(
+        _saveExpanded(
           expanded: personaVH.isExpanded,
           personaValueHolder: personaVH,
         );
@@ -317,13 +317,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         );
         widget.personasSlide.renamePersonaAt(index, personaVH.name);
         widget.personasSlide.changeStoryAt(index, personaVH.story);
-        bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
-        //_repository
-        //    .updateSlideDataOf(widget.personasSlide)
-        //    .then((value) => _loadItems());
-        _loadItems();
-        if (sss) {
-          setState(() {});
+        // if the persona avatar has been changed, trigger a rebuild of the widget
+        bool isRebuildRequired =
+            persona.avatarCodePoint != personaVH.avatarCodePoint;
+        if (isRebuildRequired) {
+          setState(() => _loadItems());
         }
       });
       _personas.add(personaVH);
@@ -333,7 +331,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
     }
   }
 
-  void _setExpanded({
+  void _saveExpanded({
     PersonaValueHolder? personaValueHolder,
     Persona? persona,
     required bool expanded,
@@ -343,7 +341,7 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           (persona != null || personaValueHolder != null),
       'Provide either a Persona or a PersonaValueHolder (but not both)',
     );
-    final id = persona != null ? persona.uniqueId : personaValueHolder!.id;
+    final id = persona?.uniqueId ?? personaValueHolder!.id;
     if (expanded) {
       if (!_expandedIds.contains(id)) {
         _expandedIds.add(id);
