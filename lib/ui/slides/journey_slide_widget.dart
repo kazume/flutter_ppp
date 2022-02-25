@@ -131,7 +131,7 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.slide.move(from: oldIndex, to: newIndex);
-                _repository.updateSlideDataOf(widget.slide);
+                //_repository.updateSlideDataOf(widget.slide);
                 setState(() {
                   //_loadItems();
                 });
@@ -151,7 +151,7 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
         Dismissible(
           onDismissed: (_) {
             widget.slide.tableRows.removeAt(index);
-            _repository.updateSlideDataOf(widget.slide);
+            //_repository.updateSlideDataOf(widget.slide);
             setState(() {});
           },
           direction: DismissDirection.endToStart,
@@ -175,9 +175,10 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
 
   void _addItem() {
     widget.slide.add('', '');
-    _repository
-        .updateSlideDataOf(widget.slide)
-        .then((value) => setState(() {}));
+    //_repository
+    //    .updateSlideDataOf(widget.slide)
+    //    .then((value) => setState(() {}));
+    setState(() {});
   }
 }
 
@@ -246,7 +247,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 focusNode: _questionFocusNode,
                 onChanged: (text) {
                   widget.slide.changeTitleAt(widget.index, text);
-                  _repository.updateSlideDataOf(widget.slide);
+                  //_repository.updateSlideDataOf(widget.slide);
                 },
                 style: GoogleFonts.oswald(
                   fontSize: oswaldStandardFontSize,
@@ -276,7 +277,7 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 focusNode: _answerFocusNode,
                 onChanged: (text) {
                   widget.slide.changeContentAt(widget.index, text);
-                  _repository.updateSlideDataOf(widget.slide);
+                  //_repository.updateSlideDataOf(widget.slide);
                 },
                 style: GoogleFonts.roboto(
                   fontSize: robotoStandardFontSize,

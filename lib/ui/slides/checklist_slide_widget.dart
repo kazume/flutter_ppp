@@ -122,7 +122,7 @@ class ChecklistSlideWidget extends StatelessWidget {
                       ),
                       onTap: () {
                         slide.toggleCheckedAt(index);
-                        repo.updateSlideDataOf(slide);
+                        //repo.updateSlideDataOf(slide);
                       },
                     ),
                     index < slide.items.length - 1
@@ -201,7 +201,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.checklistSlide.move(oldIndex, newIndex);
-                _repository.updateSlideDataOf(widget.checklistSlide);
+                //_repository.updateSlideDataOf(widget.checklistSlide);
                 setState(() {
                   _loadItems();
                 });
@@ -224,7 +224,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             Dismissible(
               onDismissed: (_) {
                 widget.checklistSlide.removeAt(index);
-                _repository.updateSlideDataOf(widget.checklistSlide);
+                //_repository.updateSlideDataOf(widget.checklistSlide);
                 _loadItems();
                 setState(() {});
               },
@@ -264,7 +264,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             )..addListener(
                 () {
                   widget.checklistSlide.renameAt(index, _items[index].label);
-                  _repository.updateSlideDataOf(widget.checklistSlide);
+                  //_repository.updateSlideDataOf(widget.checklistSlide);
                 },
               ),
           ),
@@ -277,7 +277,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
       // we want the new one at the top :)
       int lastIndex = widget.checklistSlide.items.length - 1;
       widget.checklistSlide.move(lastIndex, 0);
-      _repository.updateSlideDataOf(widget.checklistSlide);
+      //_repository.updateSlideDataOf(widget.checklistSlide);
       _loadItems();
     });
   }

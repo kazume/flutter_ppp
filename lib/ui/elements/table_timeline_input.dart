@@ -66,9 +66,10 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
               scrollController: ScrollController(),
               onReorder: (oldIndex, newIndex) {
                 widget.slide!.move(from: oldIndex, to: newIndex);
-                _repository
-                    .updateSlideDataOf(widget.slide!)
-                    .then((value) => _loadItems());
+                //_repository
+                //    .updateSlideDataOf(widget.slide!)
+                //    .then((value) => _loadItems());
+                _loadItems();
               },
               children: _buildTiles(),
             ),
@@ -133,9 +134,10 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
             Dismissible(
               onDismissed: (_) {
                 widget.slide!.deleteAt(index);
-                _repository
-                    .updateSlideDataOf(widget.slide!)
-                    .then((value) => _loadItems());
+                //_repository
+                //    .updateSlideDataOf(widget.slide!)
+                //    .then((value) => _loadItems());
+                _loadItems();
               },
               direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
@@ -172,7 +174,8 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
 
   void _addEntryRow() {
     widget.slide!.add('', '');
-    _repository.updateSlideDataOf(widget.slide!).then((value) => _loadItems());
+    //_repository.updateSlideDataOf(widget.slide!).then((value) => _loadItems());
+    _loadItems();
   }
 
   void _saveRows() {
@@ -180,7 +183,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
       widget.slide!.changeTitleAt(index, labeledStringList.label);
       widget.slide!.changeContentAt(index, labeledStringList.values[0]);
     });
-    _repository.updateSlideDataOf(widget.slide!);
+    //_repository.updateSlideDataOf(widget.slide!);
   }
 
   void _loadItems() {

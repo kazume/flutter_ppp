@@ -232,7 +232,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
           focusNode: _answerFocusNode,
           onChanged: (text) {
             widget.slide.changeAnswerAt(widget.index, text);
-            _repository.updateSlideDataOf(widget.slide);
+            //_repository.updateSlideDataOf(widget.slide);
           },
           style: GoogleFonts.roboto(
             fontSize: robotoStandardFontSize,

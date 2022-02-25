@@ -413,7 +413,7 @@ class _EntryTableState extends State<EntryTable> {
       _header.values.asMap().forEach((index, name) {
         widget.onRenameSeries!(index, name);
       });
-      _repository.updateSlideDataOf(widget.slide);
+      //_repository.updateSlideDataOf(widget.slide);
     }
   }
 
@@ -430,7 +430,7 @@ class _EntryTableState extends State<EntryTable> {
         );
       });
     });
-    _repository.updateSlideDataOf(widget.slide);
+    //_repository.updateSlideDataOf(widget.slide);
   }
 }
 

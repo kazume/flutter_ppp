@@ -288,9 +288,10 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
               from: oldIndex,
               to: newIndex,
             );
-            _repository
-                .updateSlideDataOf(widget.imagesSlide)
-                .then((_) => setState(() {}));
+            //_repository
+            //    .updateSlideDataOf(widget.imagesSlide)
+            //    .then((_) => setState(() {}));
+            setState(() {});
           },
           children: _buildChildren(),
         ),
@@ -315,9 +316,10 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         ),
         onDismissed: (_) {
           widget.imagesSlide.removeImageAt(index);
-          _repository
-              .updateSlideDataOf(widget.imagesSlide)
-              .then((_) => setState(() {}));
+          // _repository
+          //     .updateSlideDataOf(widget.imagesSlide)
+          //     .then((_) => setState(() {}));
+          setState(() {});
         },
         direction: DismissDirection.endToStart,
         background: PppDismissibleBackground(),
@@ -365,7 +367,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         description: '',
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-      repo.updateSlideDataOf(widget.imagesSlide);
+      //repo.updateSlideDataOf(widget.imagesSlide);
     }
     final imageFileName = await getNameOfPickedAndProcessedImageFor(
       widget.imagesSlide,
@@ -379,9 +381,10 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       );
       widget.imagesSlide.moveImage(from: insertPosition, to: 0);
     }
-    await repo
-        .updateSlideDataOf(widget.imagesSlide)
-        .then((_) => setState(() {}));
+    //await repo
+    //    .updateSlideDataOf(widget.imagesSlide)
+    //    .then((_) => setState(() {}));
+    setState(() {});
   }
 }
 
@@ -475,7 +478,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                         widget.index,
                         description,
                       );
-                      await _repository.updateSlideDataOf(widget.imagesSlide);
+                      //await _repository.updateSlideDataOf(widget.imagesSlide);
                     },
                   ),
                 ),

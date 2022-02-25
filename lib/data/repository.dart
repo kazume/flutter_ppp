@@ -124,23 +124,23 @@ class Repository {
     }
   }
 
-  Future<bool> renameSlideWithId(int id, String to) =>
-      dataStore.renameSlide(id, to);
-
-  Future<bool> renameSlide(Slide slide, String to) =>
-      dataStore.renameSlide(slide.id, to);
-
-  Future<bool> updateSlideContent(int id, String to) =>
-      dataStore.changeSlideContent(id, to);
-
-  Future<bool> updateSlideContentOf(Slide slide, String to) =>
-      dataStore.changeSlideContent(slide.id, to);
-
-  Future<bool> updateSlideData(int id, SlideData data) =>
-      dataStore.updateSlideData(id, data);
-
-  Future<bool> updateSlideDataOf(Slide slide) =>
-      dataStore.updateSlideData(slide.id, slide.data);
+  // Future<bool> renameSlideWithId(int id, String to) =>
+  //     dataStore.renameSlide(id, to);
+  //
+  // Future<bool> renameSlide(Slide slide, String to) =>
+  //     dataStore.renameSlide(slide.id, to);
+  //
+  // Future<bool> updateSlideContent(int id, String to) =>
+  //     dataStore.changeSlideContent(id, to);
+  //
+  // Future<bool> updateSlideContentOf(Slide slide, String to) =>
+  //     dataStore.changeSlideContent(slide.id, to);
+  //
+  // Future<bool> updateSlideData(int id, SlideData data) =>
+  //     dataStore.updateSlideData(id, data);
+  //
+  // Future<bool> updateSlideDataOf(Slide slide) =>
+  //     dataStore.updateSlideData(slide.id, slide.data);
 
   Future<bool> updateSlide(Slide slide) => dataStore.updateSlide(slide);
 

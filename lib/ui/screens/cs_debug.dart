@@ -14,7 +14,6 @@ import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/swot_analysis_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
-import 'package:ppp/data/moor_db/database.dart';
 import 'package:ppp/data/pdf/pdf_generator.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -254,7 +253,7 @@ class CsDebugScreen extends StatelessWidget {
                           slide.add('Change mind - again');
                           slide.add('Think some more');
                           slide.add('Come to a conclusion');
-                          repository.updateSlideDataOf(slide);
+                          repository.updateSlide(slide);
                         }
                       }
                       Navigator.pop(context);
@@ -287,7 +286,7 @@ class CsDebugScreen extends StatelessWidget {
                           slide.addPersona(
                             Persona.withNewId(6, 'Simon the Silent', '🤐'),
                           );
-                          repository.updateSlideDataOf(slide);
+                          repository.updateSlide(slide);
                         }
                       }
                       Navigator.pop(context);
@@ -331,12 +330,12 @@ class CsDebugScreen extends StatelessWidget {
                           s.add('AUG 2020',
                               'EZ and CS are sweating while coding, while OO is on vacation...');
 
-                          repository.updateSlideDataOf(s);
+                          repository.updateSlide(s);
 
                           s.add('MAR 2020', 'WTF did just happen??????????');
                           s.move(from: 2, to: 1);
 
-                          repository.updateSlideDataOf(s);
+                          repository.updateSlide(s);
                         }
                         Navigator.pop(context);
                       }
@@ -360,7 +359,7 @@ class CsDebugScreen extends StatelessWidget {
                           s.add('Screen Keep alive', false);
                           s.add('Mail Backup', true);
 
-                          repository.updateSlideDataOf(s);
+                          repository.updateSlide(s);
                         }
                         Navigator.pop(context);
                       }
@@ -384,7 +383,7 @@ class CsDebugScreen extends StatelessWidget {
                           s.opportunities = 'same as weaknesses';
                           s.threats = 'this is a potential time-burner';
 
-                          repository.updateSlideDataOf(s);
+                          repository.updateSlide(s);
                         }
                         Navigator.pop(context);
                       }
@@ -402,7 +401,7 @@ class CsDebugScreen extends StatelessWidget {
                         final s = await repository.addSlideForBriefing(
                             briefing.id, SlideType.Images, 'Images');
                         if (s is ImagesSlide) {
-                          repository.updateSlideDataOf(s);
+                          repository.updateSlide(s);
                         }
                         Navigator.pop(context);
                       }
@@ -972,7 +971,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
                   while (count-- > 0) {
                     slide.removeImageAt(0);
                   }
-                  repo.updateSlideDataOf(slide);
+                  repo.updateSlide(slide);
                 }
 
                 final documentsDir = await getApplicationDocumentsDirectory();
@@ -1107,7 +1106,7 @@ class _CsDebugScreen2State extends State<CsDebugScreen2> {
             fileName.substring(fileName.length - 8, fileName.length - 4);
         slide.addImage(
             image: filename, description: 'This is just an Image $random');
-        repo.updateSlideDataOf(slide);
+        repo.updateSlide(slide);
         print(slide);
       }
     }

@@ -244,7 +244,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
               children: _buildItemRows(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.mvpSlide.move(from: oldIndex, to: newIndex);
-                _repository.updateSlideDataOf(widget.mvpSlide);
+                //_repository.updateSlideDataOf(widget.mvpSlide);
                 setState(() {
                   _loadItems();
                 });
@@ -329,17 +329,19 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             behavior: HitTestBehavior.translucent,
             onTap: () {
               lbl.setValueAt(0, !lbl.values[0]);
-              _repository
-                  .updateSlideDataOf(widget.mvpSlide)
-                  .then((value) => _loadItems(shouldSetState: true));
+              //_repository
+              //    .updateSlideDataOf(widget.mvpSlide)
+              //    .then((value) => _loadItems(shouldSetState: true));
+              _loadItems(shouldSetState: true);
             },
             child: EditableMvpTile(lbl),
           ),
           onDismissed: (_) {
             widget.mvpSlide.deleteAt(index);
-            _repository
-                .updateSlideDataOf(widget.mvpSlide)
-                .then((value) => _loadItems(shouldSetState: true));
+            //_repository
+            //    .updateSlideDataOf(widget.mvpSlide)
+            //    .then((value) => _loadItems(shouldSetState: true));
+            _loadItems(shouldSetState: true);
           },
         ),
         index < _allItems.length - 1
@@ -386,7 +388,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
                   _allItems[index].values[0] == true
                       ? widget.mvpSlide.makeMustHaveAt(index)
                       : widget.mvpSlide.makeOptionalAt(index);
-                  _repository.updateSlideDataOf(widget.mvpSlide);
+                  //_repository.updateSlideDataOf(widget.mvpSlide);
                 },
               ),
           ),
@@ -402,7 +404,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       // we want the new one at the top :)
       int lastIndex = widget.mvpSlide.all.length - 1;
       widget.mvpSlide.move(from: lastIndex, to: 0);
-      _repository.updateSlideDataOf(widget.mvpSlide);
+      //_repository.updateSlideDataOf(widget.mvpSlide);
       _loadItems();
     });
   }

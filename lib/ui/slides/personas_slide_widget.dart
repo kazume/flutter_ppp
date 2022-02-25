@@ -248,9 +248,10 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                         personaValueHolder: personaVH,
                       );
                       widget.personasSlide.removePersonaAt(index);
-                      _repository
-                          .updateSlideDataOf(widget.personasSlide)
-                          .then((value) => _loadItems(true));
+                      // _repository
+                      //     .updateSlideDataOf(widget.personasSlide)
+                      //     .then((value) => _loadItems(true));
+                      _loadItems(true);
                     },
                     direction: DismissDirection.endToStart,
                     background: PppDismissibleBackground(),
@@ -287,9 +288,10 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               widget.personasSlide.addPersona(newPersona);
               final lastIndex = widget.personasSlide.personas.length - 1;
               widget.personasSlide.movePersona(from: lastIndex, to: 0);
-              _repository
-                  .updateSlideDataOf(widget.personasSlide)
-                  .then((value) => _loadItems(true));
+              //_repository
+              //    .updateSlideDataOf(widget.personasSlide)
+              //    .then((value) => _loadItems(true));
+              _loadItems(true);
             }
           },
         ),
@@ -316,9 +318,10 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         widget.personasSlide.renamePersonaAt(index, personaVH.name);
         widget.personasSlide.changeStoryAt(index, personaVH.story);
         bool sss = persona.avatarCodePoint != personaVH.avatarCodePoint;
-        _repository
-            .updateSlideDataOf(widget.personasSlide)
-            .then((value) => _loadItems());
+        //_repository
+        //    .updateSlideDataOf(widget.personasSlide)
+        //    .then((value) => _loadItems());
+        _loadItems();
         if (sss) {
           setState(() {});
         }
