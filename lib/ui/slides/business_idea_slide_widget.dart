@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/business_idea_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -14,7 +13,6 @@ import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 
 class BusinessIdeaSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -185,7 +183,6 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
     ..text = widget.slide.answers.elementAt(widget.index) ?? '';
   late final _answerFocusNode = FocusNode()
     ..selectAllOnFocus(_answerController);
-  late final _repository = Provider.of<Repository>(context, listen: false);
 
   @override
   Widget build(BuildContext context) {
@@ -226,7 +223,6 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
           focusNode: _answerFocusNode,
           onChanged: (text) {
             widget.slide.changeAnswerAt(widget.index, text);
-            //_repository.updateSlideDataOf(widget.slide);
           },
           style: GoogleFonts.roboto(
             fontSize: robotoStandardFontSize,

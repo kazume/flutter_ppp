@@ -4,7 +4,6 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -16,7 +15,6 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -62,8 +60,6 @@ class ChecklistSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repo = Provider.of<Repository>(context);
-
     return NameAndContentFrame(
       slide: slide,
       showContent: slide.items.isNotEmpty,
@@ -111,10 +107,7 @@ class ChecklistSlideWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-                      onTap: () {
-                        slide.toggleCheckedAt(index);
-                        //repo.updateSlideDataOf(slide);
-                      },
+                      onTap: () => slide.toggleCheckedAt(index),
                     ),
                     index < slide.items.length - 1
                         ? Padding(
@@ -151,7 +144,6 @@ class ChecklistSlideEditWidget extends StatefulWidget {
 
 class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   var _items = <LabeledBooleanList>[];
-  late Repository _repository;
 
   @override
   void initState() {
@@ -161,7 +153,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _repository = Provider.of<Repository>(context);
     _loadItems();
   }
 
@@ -192,7 +183,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.checklistSlide.move(oldIndex, newIndex);
-                //_repository.updateSlideDataOf(widget.checklistSlide);
                 setState(() {
                   _loadItems();
                 });
@@ -215,7 +205,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             Dismissible(
               onDismissed: (_) {
                 widget.checklistSlide.removeAt(index);
-                //_repository.updateSlideDataOf(widget.checklistSlide);
                 _loadItems();
                 setState(() {});
               },
@@ -252,12 +241,9 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             LabeledBooleanList(
               label: checkListItem.name ?? '',
               booleans: [checkListItem.checked],
-            )..addListener(
-                () {
-                  widget.checklistSlide.renameAt(index, _items[index].label);
-                  //_repository.updateSlideDataOf(widget.checklistSlide);
-                },
-              ),
+            )..addListener(() {
+                widget.checklistSlide.renameAt(index, _items[index].label);
+              }),
           ),
         );
   }
@@ -268,8 +254,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
       // we want the new one at the top :)
       int lastIndex = widget.checklistSlide.items.length - 1;
       widget.checklistSlide.move(lastIndex, 0);
-      //_repository.updateSlideDataOf(widget.checklistSlide);
-      _loadItems();
+      //_loadItems();
     });
   }
 }
@@ -321,8 +306,9 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             disabledBorder: InputBorder.none,
             isDense: true,
             hintText: I18n.of(context).checklistSlideHintText,
-            hintStyle:
-                GoogleFonts.roboto(color: ColorPalette.editableHintColor),
+            hintStyle: GoogleFonts.roboto(
+              color: ColorPalette.editableHintColor,
+            ),
           ),
           textInputAction: TextInputAction.done,
           enableSuggestions: false,
@@ -331,9 +317,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
           //textAlign: TextAlign.start,
           controller: _textController,
           focusNode: _focusNode,
-          onChanged: (text) {
-            widget.item.label = text;
-          },
+          onChanged: (text) => widget.item.label = text,
           style: GoogleFonts.roboto(
             fontSize: robotoStandardFontSize,
             color: widget.item.values[0] == true

@@ -146,7 +146,6 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
                           (cardPaddingLeft * 2) +
                           cardOffset * 2,
                       child: Stack(
-                        //alignment: Alignment.center,
                         children: _buildStackChildren(),
                       ),
                     ),
@@ -339,7 +338,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
 
     widget.imagesSlide.images.asMap().forEach((index, image) {
       children.add(Dismissible(
-        key: UniqueKey(),
+        key: Key('$index'),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: kHorizontalContentPadding,

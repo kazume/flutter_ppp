@@ -6,7 +6,6 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -19,7 +18,6 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 const arrowSize = 18.0;
@@ -203,13 +201,11 @@ class MvpSlideEditWidget extends StatefulWidget {
 }
 
 class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
-  late Repository _repository;
   final _allItems = <LabeledBooleanList>[];
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _repository = Provider.of<Repository>(context);
     _loadItems();
   }
 
@@ -320,18 +316,12 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             behavior: HitTestBehavior.translucent,
             onTap: () {
               lbl.setValueAt(0, !lbl.values[0]);
-              //_repository
-              //    .updateSlideDataOf(widget.mvpSlide)
-              //    .then((value) => _loadItems(shouldSetState: true));
               _loadItems(shouldSetState: true);
             },
             child: EditableMvpTile(lbl),
           ),
           onDismissed: (_) {
             widget.mvpSlide.deleteAt(index);
-            //_repository
-            //    .updateSlideDataOf(widget.mvpSlide)
-            //    .then((value) => _loadItems(shouldSetState: true));
             _loadItems(shouldSetState: true);
           },
         ),
@@ -379,7 +369,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
                   _allItems[index].values[0] == true
                       ? widget.mvpSlide.makeMustHaveAt(index)
                       : widget.mvpSlide.makeOptionalAt(index);
-                  //_repository.updateSlideDataOf(widget.mvpSlide);
                 },
               ),
           ),
@@ -395,7 +384,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       // we want the new one at the top :)
       int lastIndex = widget.mvpSlide.all.length - 1;
       widget.mvpSlide.move(from: lastIndex, to: 0);
-      //_repository.updateSlideDataOf(widget.mvpSlide);
       _loadItems();
     });
   }

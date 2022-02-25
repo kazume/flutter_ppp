@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -195,7 +195,7 @@ class FunnelSlideWidget extends StatelessWidget {
                 children: [
                   VerticalSpacer(8.0),
                   Transform.rotate(
-                    angle: pi / 2,
+                    angle: math.pi / 2,
                     child: Icon(PppIcons.ui_arrow),
                   ),
                   VerticalSpacer(2.0),
@@ -226,7 +226,6 @@ class FunnelSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
-      //showContent: false,
       child: EntryTable(
         entryTableConfig: EntryTableConfig(
           alignFirstColumnLeft: true,
@@ -243,12 +242,15 @@ class FunnelSlideEditWidget extends StatelessWidget {
                 ))
             .toList(),
         onSetValue: (_, index, estimate) {
-          //print('estimate = $estimate, estimate >= 1 is ${estimate >= 1}');
           // TODO: make sure between 0 and 100
-          final roundedEstimate = estimate >= 1
-              ? estimate.roundToDouble()
-              : ((estimate * 100).roundToDouble()) / 100;
-          //print('rounded estimate = $roundedEstimate');
+          // for now it's limited to be positive
+          var confinedEstimate = math.max(0, estimate);
+          //if (index > 0) {
+          //  confinedEstimate = math.min(confinedEstimate, 1);
+          //}
+          final roundedEstimate = index == 0
+              ? confinedEstimate.roundToDouble()
+              : ((confinedEstimate * 100).roundToDouble() / 100);
           slide.setEstimateAt(index, roundedEstimate);
         },
         onRenameX: (index, name) => slide.setNameAt(index, name),
@@ -284,7 +286,7 @@ class _FunnelClipper extends CustomClipper<Path> {
 
   _FunnelClipper({
     this.bottomWidth = 70.0,
-    this.angle = pi / 8,
+    this.angle = math.pi / 8,
     this.topWidth,
     this.bottomCornerRadius = 5.0,
   });
@@ -293,49 +295,49 @@ class _FunnelClipper extends CustomClipper<Path> {
   Path getClip(Size size) {
     final path = Path();
     double actualTopWidth = size.width;
-    double actualBottomWidth = min(bottomWidth, size.width / 5);
+    double actualBottomWidth = math.min(bottomWidth, size.width / 5);
     double actualAngle = angle;
 
     if (topWidth != null) {
-      actualTopWidth = min(topWidth!, size.width);
+      actualTopWidth = math.min(topWidth!, size.width);
     } else {
       actualTopWidth =
-          min(size.width, bottomWidth + 2 * size.height * tan(angle));
+          math.min(size.width, bottomWidth + 2 * size.height * math.tan(angle));
     }
     // recalculate angle to match with the actual top width
     actualAngle =
-        atan((actualTopWidth - actualBottomWidth) / (2 * size.height));
+        math.atan((actualTopWidth - actualBottomWidth) / (2 * size.height));
 
     double topMargin = (size.width - actualTopWidth) / 2;
     double bottomMargin = (size.width - actualBottomWidth) / 2;
 
     // coordinates
-    final topLeft = Point(topMargin, 0.0);
-    final controlPointLeftBottomArc = Point(
+    final topLeft = math.Point(topMargin, 0.0);
+    final controlPointLeftBottomArc = math.Point(
       (size.width - actualBottomWidth) / 2.0,
       size.height,
     );
-    final startOfLeftBottomArc = Point(
-      controlPointLeftBottomArc.x - sin(actualAngle) * bottomCornerRadius,
-      controlPointLeftBottomArc.y - cos(actualAngle) * bottomCornerRadius,
+    final startOfLeftBottomArc = math.Point(
+      controlPointLeftBottomArc.x - math.sin(actualAngle) * bottomCornerRadius,
+      controlPointLeftBottomArc.y - math.cos(actualAngle) * bottomCornerRadius,
     );
-    final endOfLeftBottomArc = Point(
+    final endOfLeftBottomArc = math.Point(
       controlPointLeftBottomArc.x + bottomCornerRadius,
       controlPointLeftBottomArc.y,
     );
-    final controlPointRightBottomArc = Point(
+    final controlPointRightBottomArc = math.Point(
       size.width - bottomMargin,
       size.height,
     );
-    final startOfRightBottomArc = Point(
+    final startOfRightBottomArc = math.Point(
       controlPointRightBottomArc.x - bottomCornerRadius,
       controlPointRightBottomArc.y,
     );
-    final endOfRightBottomArc = Point(
-      controlPointRightBottomArc.x + sin(actualAngle) * bottomCornerRadius,
-      controlPointRightBottomArc.y - cos(actualAngle) * bottomCornerRadius,
+    final endOfRightBottomArc = math.Point(
+      controlPointRightBottomArc.x + math.sin(actualAngle) * bottomCornerRadius,
+      controlPointRightBottomArc.y - math.cos(actualAngle) * bottomCornerRadius,
     );
-    final topRight = Point(size.width - topMargin, 0.0);
+    final topRight = math.Point(size.width - topMargin, 0.0);
 
     path.moveTo(topLeft.x, topLeft.y);
     path.lineTo(startOfLeftBottomArc.x, startOfLeftBottomArc.y);

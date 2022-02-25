@@ -4,7 +4,6 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/journey_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
@@ -16,7 +15,6 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 class JourneySlideWidgetBuilder extends SlideWidgetBuilder {
@@ -95,7 +93,6 @@ class JourneySlideEditWidget extends StatefulWidget {
 }
 
 class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
-  late final _repository = Provider.of<Repository>(context, listen: false);
 
   @override
   Widget build(BuildContext context) {

@@ -4,7 +4,6 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/personas_slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -19,7 +18,6 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/screens/add_persona.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:provider/provider.dart';
 
 class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -173,7 +171,6 @@ class PersonasSlideEditWidget extends StatefulWidget {
 }
 
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
-  late Repository _repository;
   final _personas = <PersonaValueHolder>[];
   final _expandedIds = <int>[];
 
@@ -189,7 +186,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _repository = Provider.of<Repository>(context);
     _loadItems();
   }
 
@@ -238,9 +234,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                         personaValueHolder: personaVH,
                       );
                       widget.personasSlide.removePersonaAt(index);
-                      // _repository
-                      //     .updateSlideDataOf(widget.personasSlide)
-                      //     .then((value) => _loadItems(true));
                       _loadItems(shouldSetState: true);
                     },
                     direction: DismissDirection.endToStart,

@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
-import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
-import 'package:provider/provider.dart';
 
 class EditableNameAndContentFrame extends StatefulWidget {
   final Slide slide;
@@ -29,7 +27,6 @@ class EditableNameAndContentFrame extends StatefulWidget {
 
 class _EditableNameAndContentFrameState
     extends State<EditableNameAndContentFrame> {
-  late final Repository _repository;
   final _nameController = TextEditingController();
   final _nameFocusNode = FocusNode();
   final _contentController = TextEditingController();
@@ -38,7 +35,6 @@ class _EditableNameAndContentFrameState
   @override
   void initState() {
     super.initState();
-    _repository = Provider.of<Repository>(context, listen: false);
     _nameController.text = widget.slide.name.toUpperCase();
     _nameFocusNode.selectAllOnFocus(_nameController);
     _contentController.text = widget.slide.content ?? '';
@@ -70,14 +66,7 @@ class _EditableNameAndContentFrameState
                   fontWeight: FontWeight.w300,
                   color: ColorPalette.accentColor,
                 ),
-                onChanged: (newText) {
-                  widget.slide.name = newText;
-                  // TODO: save slide on save button pressed
-                  //_repository.renameSlide(
-                  //  widget.slide,
-                  //  newText,
-                  //);
-                },
+                onChanged: (newText) => widget.slide.name = newText,
               ),
             ),
             _buildChildAndContent(),
@@ -140,13 +129,7 @@ class _EditableNameAndContentFrameState
                     color: ColorPalette.accentColor,
                     height: 1.75,
                   ),
-                  onChanged: (newText) {
-                    widget.slide.content = newText;
-                    //_repository.updateSlideContentOf(
-                    //  widget.slide,
-                    //  newText,
-                    //);
-                  },
+                  onChanged: (newText) => widget.slide.content = newText,
                 ),
               ),
             ],
