@@ -71,10 +71,12 @@ class _EditableNameAndContentFrameState
                   color: ColorPalette.accentColor,
                 ),
                 onChanged: (newText) {
-                  _repository.renameSlide(
-                    widget.slide,
-                    newText,
-                  );
+                  widget.slide.name = newText;
+                  // TODO: save slide on save button pressed
+                  //_repository.renameSlide(
+                  //  widget.slide,
+                  //  newText,
+                  //);
                 },
               ),
             ),
@@ -139,10 +141,11 @@ class _EditableNameAndContentFrameState
                     height: 1.75,
                   ),
                   onChanged: (newText) {
-                    _repository.updateSlideContentOf(
-                      widget.slide,
-                      newText,
-                    );
+                    widget.slide.content = newText;
+                    //_repository.updateSlideContentOf(
+                    //  widget.slide,
+                    //  newText,
+                    //);
                   },
                 ),
               ),
