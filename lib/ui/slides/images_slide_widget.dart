@@ -76,7 +76,7 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
   late final parent = AnimationController(
     duration: Duration(milliseconds: 500),
     vsync: this,
-  )..addListener(() => setState(() {}));
+  );
 
   late final _horizontalTween = Tween<double>(
     begin: 0,
@@ -172,20 +172,30 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
         Positioned(
           left: cardPaddingLeft,
           top: cardOffset,
-          child: Opacity(
-            opacity: _opacityAnimation.value,
+          child: FadeTransition(
+            opacity: _opacityAnimation,
             child: _cards[1],
           ),
         ),
-        Positioned(
-          left: cardPaddingLeft,
-          top: _otherCardAnimation.value,
-          child: _cards[1],
+        AnimatedBuilder(
+          animation: _otherCardAnimation,
+          builder: (BuildContext context, Widget? child) {
+            return Positioned(
+              left: cardPaddingLeft,
+              top: _otherCardAnimation.value,
+              child: _cards[1],
+            );
+          },
         ),
-        Positioned(
-          left: cardPaddingLeft + _topCardAnimation.value,
-          top: 0.0,
-          child: _cards[0],
+        AnimatedBuilder(
+          animation: _topCardAnimation,
+          builder: (BuildContext context, Widget? child) {
+            return Positioned(
+              left: cardPaddingLeft + _topCardAnimation.value,
+              top: 0.0,
+              child: _cards[0],
+            );
+          },
         ),
       ];
     } else {
@@ -193,25 +203,40 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
         Positioned(
           left: cardPaddingLeft,
           top: cardOffset * 2,
-          child: Opacity(
-            opacity: _opacityAnimation.value,
+          child: FadeTransition(
+            opacity: _opacityAnimation,
             child: _cards[2],
           ),
         ),
-        Positioned(
-          left: cardPaddingLeft,
-          top: _otherCardAnimation.value + cardOffset,
-          child: _cards[2],
+        AnimatedBuilder(
+          animation: _otherCardAnimation,
+          builder: (BuildContext context, Widget? child) {
+            return Positioned(
+              left: cardPaddingLeft,
+              top: _otherCardAnimation.value + cardOffset,
+              child: _cards[2],
+            );
+          },
         ),
-        Positioned(
-          left: cardPaddingLeft,
-          top: _otherCardAnimation.value,
-          child: _cards[1],
+        AnimatedBuilder(
+          animation: _otherCardAnimation,
+          builder: (BuildContext context, Widget? child) {
+            return Positioned(
+              left: cardPaddingLeft,
+              top: _otherCardAnimation.value,
+              child: _cards[1],
+            );
+          },
         ),
-        Positioned(
-          left: cardPaddingLeft + _topCardAnimation.value,
-          top: 0.0,
-          child: _cards[0],
+        AnimatedBuilder(
+          animation: _topCardAnimation,
+          builder: (BuildContext context, Widget? child) {
+            return Positioned(
+              left: cardPaddingLeft + _topCardAnimation.value,
+              top: 0.0,
+              child: _cards[0],
+            );
+          },
         ),
       ];
     }
