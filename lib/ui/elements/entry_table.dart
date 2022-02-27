@@ -6,6 +6,7 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/entry_table_config.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/styles.dart';
@@ -275,8 +276,6 @@ class _EntryTableState extends State<EntryTable> {
                 ),
                 child: EntryRow(
                   entryTableConfig: widget.entryTableConfig,
-                  usePercentageValue:
-                      widget.entryTableConfig.isFunnel && index != 0,
                   row: _rows[index],
                   xLabelHint: xLabelHint,
                   valueLabelHint: valueLabelHint,
@@ -626,20 +625,4 @@ class _EntryRowState extends State<EntryRow> {
       ),
     );
   }
-}
-
-class EntryTableConfig {
-  final int minimumNumberOfDataColumns;
-  final int maximumNumberOfDataColumns;
-  final int firstColumnFlex;
-  final bool alignFirstColumnLeft;
-  final bool isFunnel;
-
-  const EntryTableConfig({
-    this.minimumNumberOfDataColumns = 1,
-    this.maximumNumberOfDataColumns = 1,
-    this.firstColumnFlex = 1,
-    this.alignFirstColumnLeft = false,
-    this.isFunnel = false,
-  });
 }

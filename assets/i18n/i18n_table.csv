@@ -60,15 +60,17 @@ editScreenSaveButtonText, Save
 entryTableSeriesLabelHint,Series label
 entryTableValueHint,value
 entryTableXLabelHint,X label
-funnelEntryTableTopLeftLabel,Step
-funnelEntryTableSeriesLabel,value
+funnelEntryTableStartingPointTitleLabel,Starting point
+funnelEntryTableStartingPointValueLabel,SP value
+funnelEntryTableStepsTitleLabel,Steps
+funnelEntryTableStepsValueLabel,Step value
 funnelSlideDefaultName,Funnel
 funnelSlideEditHint,"tap & type, swipe to delete, add with +"
-funnelSlideInitialXLabelHint,Initial text
-funnelSlideInitialValueHint,Initial value
-funnelSlideStepXLabelHint,Text step
-funnelSlideStepValueHint,value in %
-funnelSlideFallbackXLabelHint,Text next step
+funnelSlideStartingPointTitleHint,Initial text
+funnelSlideStartingPointValueHint,Initial value
+funnelSlideStepsTitleHint,Text step
+funnelSlideStepsValueHint,value in %
+funnelSlideStepMoreThan20TitleHint,Text next step
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="

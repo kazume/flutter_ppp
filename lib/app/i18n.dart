@@ -141,28 +141,34 @@ class I18n {
 
   String get entryTableXLabelHint => _getText("entryTableXLabelHint");
 
-  String get funnelEntryTableTopLeftLabel =>
-      _getText("funnelEntryTableTopLeftLabel");
+  String get funnelEntryTableStartingPointTitleLabel =>
+      _getText("funnelEntryTableStartingPointTitleLabel");
 
-  String get funnelEntryTableSeriesLabel =>
-      _getText("funnelEntryTableSeriesLabel");
+  String get funnelEntryTableStartingPointValueLabel =>
+      _getText("funnelEntryTableStartingPointValueLabel");
+
+  String get funnelEntryTableStepsTitleLabel =>
+      _getText("funnelEntryTableStepsTitleLabel");
+
+  String get funnelEntryTableStepsValueLabel =>
+      _getText("funnelEntryTableStepsValueLabel");
 
   String get funnelSlideDefaultName => _getText("funnelSlideDefaultName");
 
   String get funnelSlideEditHint => _getText("funnelSlideEditHint");
 
-  String get funnelSlideInitialXLabelHint =>
-      _getText("funnelSlideInitialXLabelHint");
+  String get funnelSlideStartingPointTitleHint =>
+      _getText("funnelSlideStartingPointTitleHint");
 
-  String get funnelSlideInitialValueHint =>
-      _getText("funnelSlideInitialValueHint");
+  String get funnelSlideStartingPointValueHint =>
+      _getText("funnelSlideStartingPointValueHint");
 
-  String get funnelSlideStepXLabelHint => _getText("funnelSlideStepXLabelHint");
+  String get funnelSlideStepsTitleHint => _getText("funnelSlideStepsTitleHint");
 
-  String get funnelSlideStepValueHint => _getText("funnelSlideStepValueHint");
+  String get funnelSlideStepsValueHint => _getText("funnelSlideStepsValueHint");
 
-  String get funnelSlideFallbackXLabelHint =>
-      _getText("funnelSlideFallbackXLabelHint");
+  String get funnelSlideStepMoreThan20TitleHint =>
+      _getText("funnelSlideStepMoreThan20TitleHint");
 
   String get imageDescriptionHint => _getText("imageDescriptionHint");
 
@@ -291,15 +297,17 @@ class I18n {
     "entryTableSeriesLabelHint": "Series label",
     "entryTableValueHint": "value",
     "entryTableXLabelHint": "X label",
-    "funnelEntryTableTopLeftLabel": "Step",
-    "funnelEntryTableSeriesLabel": "value",
+    "funnelEntryTableStartingPointTitleLabel": "Starting point",
+    "funnelEntryTableStartingPointValueLabel": "SP value",
+    "funnelEntryTableStepsTitleLabel": "Steps",
+    "funnelEntryTableStepsValueLabel": "Step value",
     "funnelSlideDefaultName": "Funnel",
     "funnelSlideEditHint": "tap & type, swipe to delete, add with +",
-    "funnelSlideInitialXLabelHint": "Initial text",
-    "funnelSlideInitialValueHint": "Initial value",
-    "funnelSlideStepXLabelHint": "Text step",
-    "funnelSlideStepValueHint": "value in %",
-    "funnelSlideFallbackXLabelHint": "Text next step",
+    "funnelSlideStartingPointTitleHint": "Initial text",
+    "funnelSlideStartingPointValueHint": "Initial value",
+    "funnelSlideStepsTitleHint": "Text step",
+    "funnelSlideStepsValueHint": "value in %",
+    "funnelSlideStepMoreThan20TitleHint": "Text next step",
     "imageDescriptionHint": "Description",
     "imagesSlideDefaultName": "Moodboard",
     "imagesSlideEditHint":
