@@ -65,15 +65,15 @@ entryTableSeriesLabelHint,Series label
 entryTableValueHint,value
 entryTableXLabelHint,X label
 funnelEntryTableStartingPointTitleLabel,Starting point
-funnelEntryTableStartingPointValueLabel,SP value
-funnelEntryTableStepsTitleLabel,Steps
-funnelEntryTableStepsValueLabel,Step value
-funnelSlideDefaultName,Funnel
+funnelEntryTableStartingPointValueLabel,Value
+funnelEntryTableStepsTitleLabel,Action
+funnelEntryTableStepsValueLabel,Conversion
+funnelSlideDefaultName,Conversion Funnel
 funnelSlideEditHint,"tap & type, swipe to delete, add with +"
-funnelSlideStartingPointTitleHint,Initial text
-funnelSlideStartingPointValueHint,Initial value
-funnelSlideStepsTitleHint,Text step
-funnelSlideStepsValueHint,value in %
+funnelSlideStartingPointTitleHint,"Starting point / springboard"
+funnelSlideStartingPointValueHint,"Value"
+funnelSlideStepsTitleHint,"Action name / type"
+funnelSlideStepsValueHint,"% conversion"
 funnelSlideStepMoreThan20TitleHint,Text next step
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
