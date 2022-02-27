@@ -7,6 +7,7 @@ import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/slides/chart_slide_widget.dart';
 import 'package:ppp/ui/slides/donut_slide_widget.dart';
 import 'package:ppp/ui/slides/funnel_slide_widget.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ExportSlidesStack extends StatelessWidget {
   final Repository repository;
@@ -24,6 +25,8 @@ class ExportSlidesStack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chartSlides = repository.getAllSlidesForBriefing(briefingId);
+
+    print('exportStack.build()');
 
     return FutureBuilder<List<Slide>>(
       future: chartSlides,
@@ -45,11 +48,12 @@ class ExportSlidesStack extends StatelessWidget {
                   repaintBoundaryKey: key,
                 );
               } else if (slide.type == SlideType.Donut) {
-                final key = GlobalKey();
+                final key = GlobalKey /* <SfCartesianChartState> */ ();
                 keysList!.add(key);
                 return DonutSlideWidget(
                   slide as DonutSlide,
                   repaintBoundaryKey: key,
+                  // exportKey: key,
                 );
               } else if (slide.type == SlideType.Funnel) {
                 final key = GlobalKey();
