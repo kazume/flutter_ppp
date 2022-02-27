@@ -53,7 +53,7 @@ class Repository {
 
       return dataStore.createSlide(
         id,
-        standardSlide.name,
+        name,
         type,
         content: standardSlide.content,
         data: standardSlide.data,
