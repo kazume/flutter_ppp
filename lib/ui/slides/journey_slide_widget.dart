@@ -164,6 +164,8 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
 
   void _addItem() {
     widget.slide.add('', '');
+    int lastIndex = widget.slide.tableRows.length - 1;
+    widget.slide.move(from: lastIndex, to: 0);
     setState(() {});
   }
 }
