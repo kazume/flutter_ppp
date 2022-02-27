@@ -248,7 +248,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
       // we want the new one at the top :)
       int lastIndex = widget.checklistSlide.items.length - 1;
       widget.checklistSlide.move(lastIndex, 0);
-      //_loadItems();
+      _loadItems();
     });
   }
 }
