@@ -131,6 +131,8 @@ class PdfGenerator {
             .currentContext!
             .findRenderObject() as RenderRepaintBoundary;
 
+        await Future.delayed(const Duration(milliseconds: 100));
+
         dart_ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
         final imageBytes =
             (await image.toByteData(format: dart_ui.ImageByteFormat.png))!

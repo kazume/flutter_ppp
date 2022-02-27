@@ -86,6 +86,36 @@ class DonutSlideWidget extends StatelessWidget {
               series: [
                 DoughnutSeries(
                   animationDuration: (repaintBoundaryKey != null) ? 0 : null,
+                  dataLabelSettings: (repaintBoundaryKey != null /* || true */)
+                      ? DataLabelSettings(
+                          isVisible: true,
+                          labelPosition: ChartDataLabelPosition.outside,
+                          // builder: (dynamic data, dynamic point, dynamic series,
+                          //     int pointIndex, int seriesIndex) {
+                          //   final slice = data as DonutSlice;
+                          //   final name = slice.name;
+                          //   final value = slice.value;
+                          //   final chartPoint = point as ChartPoint;
+                          //   print(chartPoint.dataLabelPosition.name);
+                          //   print(chartPoint.center);
+                          //   print(chartPoint.renderPosition);
+                          //   return Text(
+                          //     '$name\n$value',
+                          //     style:
+                          //         TextStyle(fontSize: 11, color: Colors.white),
+                          //   );
+                          // },
+                          // alignment: ChartAlignment.center,
+                          // angle: 0,
+                          connectorLineSettings: ConnectorLineSettings(
+                            type: ConnectorType.curve,
+                            width: 2.0,
+                            length: '7',
+                          ),
+                          textStyle: TextStyle(
+                              fontSize: 10), // preventing overflow ...
+                        )
+                      : null,
                   dataSource: slide.slices,
                   xValueMapper: (data, _) => (data.name.length > 11)
                       ? '${data.name.substring(0, 10)}…'
