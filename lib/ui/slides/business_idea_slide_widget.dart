@@ -212,7 +212,7 @@ class _EditableBusinessIdeaEntryState extends State<EditableBusinessIdeaEntry> {
             hintStyle: editableRobotoStyle,
           ),
           textCapitalization: TextCapitalization.sentences,
-          enableSuggestions: false,
+          enableSuggestions: true,
           autocorrect: false,
           maxLines: null,
           textInputAction: TextInputAction.done,

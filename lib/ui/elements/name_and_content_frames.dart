@@ -61,7 +61,7 @@ class _EditableNameAndContentFrameState
                 controller: _nameController,
                 focusNode: _nameFocusNode,
                 autocorrect: false,
-                enableSuggestions: false,
+                enableSuggestions: true,
                 style: GoogleFonts.oswald(
                   fontSize: 22.0,
                   fontWeight: FontWeight.w300,
@@ -122,7 +122,7 @@ class _EditableNameAndContentFrameState
                   textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.newline,
                   autocorrect: false,
-                  enableSuggestions: false,
+                  enableSuggestions: true,
                   style: editableRobotoStyle,
                   onChanged: (newText) => widget.slide.content = newText,
                 ),

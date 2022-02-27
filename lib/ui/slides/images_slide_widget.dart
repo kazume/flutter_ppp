@@ -488,7 +488,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                     keyboardType: TextInputType.multiline,
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: TextInputAction.done,
-                    enableSuggestions: false,
+                    enableSuggestions: true,
                     autocorrect: false,
                     textAlign: TextAlign.start,
                     controller: _controller,

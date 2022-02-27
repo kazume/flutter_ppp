@@ -485,7 +485,7 @@ class _EntryRowState extends State<EntryRow> {
           hintText: widget.xLabelHint,
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
-        enableSuggestions: false,
+        enableSuggestions: true,
         autocorrect: false,
         textCapitalization: TextCapitalization.sentences,
         textAlign: widget.entryTableConfig.alignFirstColumnLeft
@@ -527,7 +527,7 @@ class _EntryRowState extends State<EntryRow> {
           widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
-        enableSuggestions: false,
+        enableSuggestions: true,
         autocorrect: false,
         textCapitalization: TextCapitalization.sentences,
         textAlign: TextAlign.center,
