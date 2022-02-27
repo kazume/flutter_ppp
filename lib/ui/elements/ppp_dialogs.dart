@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/management/data_file_import.dart';
-import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -123,9 +123,7 @@ class PppEntryDialog {
                   ),
                   textCapitalization: TextCapitalization.characters,
                   style: GoogleFonts.oswald(
-                    textStyle: TextStyle(
-                      fontSize: oswaldStandardFontSize,
-                    ),
+                    textStyle: TextStyle(fontSize: oswaldStandardFontSize),
                   ),
                   controller: controller,
                   autofocus: true,
@@ -195,13 +193,16 @@ class PppImportDialog {
             switch (snapshot.data?.status) {
               case DataFileImportStatus.infoAvailable:
                 final briefing = snapshot.data!.briefing!;
+                final part1 = I18n.of(context).importBriefingMessagePart1;
+                final part2 = I18n.of(context).importBriefingMessagePart2;
+                final part3 = I18n.of(context).importBriefingMessagePart3;
                 child = Text(
-                  'Import briefing \'${briefing.name}\' containing ${briefing.numberOfSlides} slides?',
+                  '$part1 \'${briefing.name}\' $part2 ${briefing.numberOfSlides} $part3',
                 );
                 break;
               case DataFileImportStatus.error:
                 final error = snapshot.data!.errorMessage!;
-                child = Text('Error: $error');
+                child = Text('${I18n.of(context).importBriefingError} $error');
                 break;
               default:
                 child = SizedBox(
@@ -209,16 +210,16 @@ class PppImportDialog {
                   width: 42,
                   child: Center(
                     child: CircularProgressIndicator(
-                        color: ColorPalette.accentColor),
+                      color: ColorPalette.accentColor,
+                    ),
                   ),
                 );
-                print('should show circularProressIndicator');
                 break;
             }
 
             return AlertDialog(
               title: Text(
-                'Import',
+                I18n.of(context).importBriefingDialogTitle,
                 style: GoogleFonts.roboto(
                   textStyle: TextStyle(
                     fontSize: 20.0,
@@ -233,7 +234,7 @@ class PppImportDialog {
               actions: [
                 TextButton(
                   child: Text(
-                    'CANCEL',
+                    I18n.of(context).buttonTextCancel,
                     style: GoogleFonts.roboto(
                       textStyle: TextStyle(
                         color: ColorPalette.secondaryTextColor,
@@ -249,7 +250,7 @@ class PppImportDialog {
                 ),
                 TextButton(
                   child: Text(
-                    'IMPORT',
+                    I18n.of(context).buttonTextImport,
                     style: GoogleFonts.roboto(
                       textStyle: TextStyle(
                         color: ColorPalette.accentColor,

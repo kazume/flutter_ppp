@@ -61,8 +61,6 @@ class I18n {
   String get briefingCreateDialogPositiveButtonText =>
       _getText("briefingCreateDialogPositiveButtonText");
 
-  String get briefingShare => _getText("briefingShare");
-
   String get briefingStarted => _getText("briefingStarted");
 
   String get businessIdeaSlideDefaultName =>
@@ -72,6 +70,16 @@ class I18n {
 
   String get businessIdeaSlideDescriptionHint =>
       _getText("businessIdeaSlideDescriptionHint");
+
+  String get buttonTextCancel => _getText("buttonTextCancel");
+
+  String get buttonTextEdit => _getText("buttonTextEdit");
+
+  String get buttonTextImport => _getText("buttonTextImport");
+
+  String get buttonTextOk => _getText("buttonTextOk");
+
+  String get buttonTextUndo => _getText("buttonTextUndo");
 
   String get cardinality0 => _getText("cardinality0");
 
@@ -178,6 +186,19 @@ class I18n {
 
   String get imagesSlideTapToCycleHint => _getText("imagesSlideTapToCycleHint");
 
+  String get importBriefingDialogTitle => _getText("importBriefingDialogTitle");
+
+  String get importBriefingMessagePart1 =>
+      _getText("importBriefingMessagePart1");
+
+  String get importBriefingMessagePart2 =>
+      _getText("importBriefingMessagePart2");
+
+  String get importBriefingMessagePart3 =>
+      _getText("importBriefingMessagePart3");
+
+  String get importBriefingError => _getText("importBriefingError");
+
   String get journeySlideDefaultName => _getText("journeySlideDefaultName");
 
   String get journeySlideEditHint => _getText("journeySlideEditHint");
@@ -201,6 +222,8 @@ class I18n {
 
   String get mvpSlideNiceToHaveLabel => _getText("mvpSlideNiceToHaveLabel");
 
+  String get mvpSlideHintText => _getText("mvpSlideHintText");
+
   String get personasSlideDefaultName => _getText("personasSlideDefaultName");
 
   String get personasSlideEditHint => _getText("personasSlideEditHint");
@@ -209,11 +232,21 @@ class I18n {
 
   String get personaStoryHint => _getText("personaStoryHint");
 
+  String get settingsShareBriefingTitle =>
+      _getText("settingsShareBriefingTitle");
+
+  String get settingsShareBriefingErrorMessage =>
+      _getText("settingsShareBriefingErrorMessage");
+
+  String get settingsGeneratePdfTitle => _getText("settingsGeneratePdfTitle");
+
   String get slideWordSingular => _getText("slideWordSingular");
 
   String get slideWordPlural => _getText("slideWordPlural");
 
   String get slideWordNoSlides => _getText("slideWordNoSlides");
+
+  String get slideDeletedMessage => _getText("slideDeletedMessage");
 
   String get swotSlideDefaultName => _getText("swotSlideDefaultName");
 
@@ -259,11 +292,15 @@ class I18n {
     "briefingRenameDialogPositiveButtonText": "Rename",
     "briefingDialogNegativeButtonText": "Cancel",
     "briefingCreateDialogPositiveButtonText": "Create",
-    "briefingShare": "Share",
     "briefingStarted": "started",
     "businessIdeaSlideDefaultName": "Business idea",
     "businessIdeaSlideEditHint": "tap & type, empty fields will be hidden",
     "businessIdeaSlideDescriptionHint": "Explanation",
+    "buttonTextCancel": "CANCEL",
+    "buttonTextEdit": "EDIT",
+    "buttonTextImport": "IMPORT",
+    "buttonTextOk": "OK",
+    "buttonTextUndo": "UNDO",
     "cardinality0": "zero",
     "cardinality1": "one",
     "cardinality2": "two",
@@ -313,6 +350,11 @@ class I18n {
     "imagesSlideEditHint":
         "tap & type, swipe to delete, add with +, arrange with =",
     "imagesSlideTapToCycleHint": "tap to cycle through images",
+    "importBriefingDialogTitle": "Import",
+    "importBriefingMessagePart1": "Import briefing",
+    "importBriefingMessagePart2": "containing",
+    "importBriefingMessagePart3": "slides?",
+    "importBriefingError": "Error:",
     "journeySlideDefaultName": "Customer Journey",
     "journeySlideEditHint":
         "tap & type, swipe to delete, add with +, arrange with =",
@@ -326,13 +368,18 @@ class I18n {
         "tap & type, swipe to delete, add with +, arrange with =, switch with < >",
     "mvpSlideMustHaveLabel": "must-have",
     "mvpSlideNiceToHaveLabel": "nice-to-have",
+    "mvpSlideHintText": "item",
     "personasSlideDefaultName": "Personas",
     "personasSlideEditHint": "tap & type, swipe to delete",
     "personaNameHint": "Name",
     "personaStoryHint": "Story",
+    "settingsShareBriefingTitle": "Share",
+    "settingsShareBriefingErrorMessage": "Something went wrong while sharing:",
+    "settingsGeneratePdfTitle": "Generate PDF",
     "slideWordSingular": "slide",
     "slideWordPlural": "slides",
     "slideWordNoSlides": "No slides",
+    "slideDeletedMessage": "Slide deleted",
     "swotSlideDefaultName": "Swot",
     "swotSlideEditHint": "tap & type, swipe to delete",
     "textSlideDefaultName": "Text",

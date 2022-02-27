@@ -81,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               );
             }
-            return Container(child: Text('no data - for debug'));
+            return Container(/*child: Text('no data - for debug')*/);
           },
         ),
       ),
@@ -123,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final packageInfo = await PackageInfo.fromPlatform();
     PppConfirmationDialog(
       title: 'App info',
-      positiveButtonText: 'OK',
+      positiveButtonText: I18n.of(context).buttonTextOk,
       negativeButtonText: '',
       content: Column(
         mainAxisSize: MainAxisSize.min,

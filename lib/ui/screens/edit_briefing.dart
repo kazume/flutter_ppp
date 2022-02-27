@@ -159,11 +159,10 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         contentPadding: EdgeInsets.all(0.0),
                         leading: Icon(
                           PppIcons.ui_share,
-                          color:
-                              Colors.black, //Theme.of(context).disabledColor,
+                          color: Colors.black,
                         ),
                         title: Text(
-                          I18n.of(context).briefingShare,
+                          I18n.of(context).settingsShareBriefingTitle,
                         ),
                         onTap: _isBusy
                             ? null
@@ -176,7 +175,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 // print('file complete - let\'s send it');
                                 if (file == null) {
                                   print(
-                                    'ERROR: could not generate briefing backup file.', //TODO: i18n
+                                    'ERROR: could not generate briefing backup file.',
                                   );
                                 }
 
@@ -189,7 +188,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                   ScaffoldMessenger.of(context)
                                       .showSnackBar(SnackBar(
                                     content: Text(
-                                      'something went wrong while sharing: $e', //TODO: i18n
+                                      '${I18n.of(context).settingsShareBriefingErrorMessage} $e',
                                     ),
                                     backgroundColor: ColorPalette.accentColor,
                                     behavior: SnackBarBehavior.floating,
@@ -208,7 +207,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 _exportAvailable ? Colors.black : Colors.grey,
                           ),
                           title: Text(
-                            'Generate PDF',//TODO: i18n
+                            I18n.of(context)
+                                .settingsGeneratePdfTitle, //TODO: i18n
                             style: TextStyle(
                               color:
                                   _exportAvailable ? Colors.black : Colors.grey,
@@ -269,7 +269,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                   final docFileName =
                                       '${dir.path}/$briefingName.pdf';
                                   pdf.save(docFileName);
-                                  print('doc written\n$docFileName');
+                                  debugPrint('doc written\n$docFileName');
                                   setState(() => _isBusy = false);
                                   await OpenFile.open(docFileName);
                                   Navigator.pop(context);

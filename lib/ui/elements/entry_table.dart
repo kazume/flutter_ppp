@@ -377,14 +377,12 @@ class _EntryTableState extends State<EntryTable> {
       rvh.addValue('');
     });
     setState(() {});
-    // force it in the DB right away
     _saveHeader();
     _saveRows();
   }
 
   void _clearSeries(int index) {
     widget.onRemoveSeries!(index);
-    //_repository.updateSlideDataOf(widget.slide);
     _header.removeValueAt(index);
     _rows.forEach((rvh) {
       rvh.removeValueAt(index);
@@ -397,7 +395,6 @@ class _EntryTableState extends State<EntryTable> {
       _header.values.asMap().forEach((index, name) {
         widget.onRenameSeries!(index, name);
       });
-      //_repository.updateSlideDataOf(widget.slide);
     }
   }
 
@@ -414,7 +411,6 @@ class _EntryTableState extends State<EntryTable> {
         );
       });
     });
-    //_repository.updateSlideDataOf(widget.slide);
   }
 }
 

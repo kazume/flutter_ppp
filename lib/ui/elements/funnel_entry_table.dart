@@ -18,7 +18,6 @@ class FunnelEntryTable extends StatefulWidget {
   final String stepsTitleLabel;
   final String stepsValueLabel;
   final List<LabeledNumberList> initialValues;
-  // final List<String> initialSeriesNames;
   final List<String> xLabelHints;
   final List<String> valueHints;
   final void Function(int series, int xIndex, double value) onSetValue;
@@ -33,7 +32,6 @@ class FunnelEntryTable extends StatefulWidget {
     required this.startingPointValueLabel,
     required this.stepsTitleLabel,
     required this.stepsValueLabel,
-    //required this.initialSeriesNames,
     required this.initialValues,
     required this.onSetValue,
     required this.onRenameX,
@@ -215,7 +213,7 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
         ColumnBuilder(
           itemCount: _rows.length - 1,
           itemBuilder: (BuildContext context, int index) {
-            index = index + 1; // skip the first entry
+            index = index + 1; // skip the first entry (that's the starting point)
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
                 : widget.xLabelHints.last;

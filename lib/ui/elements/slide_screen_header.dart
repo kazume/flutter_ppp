@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
@@ -42,9 +43,9 @@ class SlideScreenHeader extends StatelessWidget {
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
+                children: [
                   Text(
-                    editHint != '' ? 'EDIT' : '',
+                    editHint != '' ? I18n.of(context).buttonTextEdit : '',
                     style: GoogleFonts.oswald(
                       fontSize: 12.0,
                       fontWeight: FontWeight.w700,

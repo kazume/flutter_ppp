@@ -63,8 +63,8 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
                 ScaffoldMessenger.of(context).removeCurrentSnackBar();
                 ScaffoldMessenger.of(context).showSnackBar(
                   PppSnackBar(
-                    text: 'Slide deleted', //TODO: i18n
-                    buttonText: 'undo', //TODO: i18n
+                    text: I18n.of(context).slideDeletedMessage,
+                    buttonText: I18n.of(context).buttonTextUndo,
                     onTap: () {
                       repo.undoLastSlideDelete();
                       ScaffoldMessenger.of(context).hideCurrentSnackBar();

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:rxdart/rxdart.dart';
 
-// TODO: use this? SRP ftw
-
 const alwaysScrollingExtend = 40.0;
 
 class FabHidingScaffold extends StatefulWidget {

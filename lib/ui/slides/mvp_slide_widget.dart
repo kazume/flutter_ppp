@@ -471,7 +471,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           errorBorder: InputBorder.none,
           disabledBorder: InputBorder.none,
           isDense: true,
-          hintText: 'hintText',
+          hintText: I18n.of(context).mvpSlideHintText,
           hintStyle: editableRobotoStyle,
         ),
         enableSuggestions: false,

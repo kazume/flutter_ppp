@@ -23,11 +23,15 @@ briefingRename,Rename
 briefingRenameDialogPositiveButtonText,Rename
 briefingDialogNegativeButtonText,Cancel
 briefingCreateDialogPositiveButtonText,Create
-briefingShare,Share
 briefingStarted,started
 businessIdeaSlideDefaultName,Business idea
 businessIdeaSlideEditHint,"tap & type, empty fields will be hidden"
 businessIdeaSlideDescriptionHint,Explanation
+buttonTextCancel,CANCEL
+buttonTextEdit,EDIT
+buttonTextImport,IMPORT
+buttonTextOk,OK
+buttonTextUndo,UNDO
 cardinality0,zero
 cardinality1,one
 cardinality2,two
@@ -75,6 +79,11 @@ imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 imagesSlideTapToCycleHint,tap to cycle through images
+importBriefingDialogTitle,Import
+importBriefingMessagePart1,Import briefing
+importBriefingMessagePart2,containing
+importBriefingMessagePart3,"slides?"
+importBriefingError,"Error:"
 journeySlideDefaultName,Customer Journey
 journeySlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 journeySlideDefaultQuestion,Touchpoint or trigger
@@ -86,13 +95,18 @@ mvpSlideDefaultName,Minimum Viable Product
 mvpSlideEditHint,"tap & type, swipe to delete, add with +, arrange with =, switch with < >"
 mvpSlideMustHaveLabel,must-have
 mvpSlideNiceToHaveLabel,nice-to-have
+mvpSlideHintText,item
 personasSlideDefaultName,Personas
 personasSlideEditHint,"tap & type, swipe to delete"
 personaNameHint,Name
 personaStoryHint,Story
+settingsShareBriefingTitle,Share
+settingsShareBriefingErrorMessage,"Something went wrong while sharing:"
+settingsGeneratePdfTitle,Generate PDF
 slideWordSingular,slide
 slideWordPlural,slides
 slideWordNoSlides,No slides
+slideDeletedMessage,Slide deleted
 swotSlideDefaultName,Swot
 swotSlideEditHint,"tap & type, swipe to delete"
 textSlideDefaultName,Text

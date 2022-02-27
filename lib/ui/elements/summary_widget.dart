@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ppp/ui/colors.dart';
 
-class SummaryWidget extends StatelessWidget implements Comparable<SummaryWidget> {
+class SummaryWidget extends StatelessWidget
+    implements Comparable<SummaryWidget> {
   final String semanticsLabel;
   final String assetPath;
   final int sortOrder;

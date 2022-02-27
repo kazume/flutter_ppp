@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:provider/provider.dart';
-
-import 'bottom_bar_frame.dart';
 
 class AvatarIconButton extends StatelessWidget {
   final IconData iconData;
@@ -66,4 +65,3 @@ class EmptyStateIconButton extends StatelessWidget {
     );
   }
 }
-

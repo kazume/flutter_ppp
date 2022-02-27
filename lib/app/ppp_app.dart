@@ -6,6 +6,7 @@ import 'package:ppp/app/external_intent_handler.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/system_ui_overlay_specifications.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/home.dart';
 
 class PppApp extends StatefulWidget {
@@ -29,7 +30,7 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
     _specs.apply();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'PPP',
+      title: appName,
       theme: ThemeData.light().copyWith(
         colorScheme: Theme.of(context).colorScheme.copyWith(
               primary: ColorPalette.primaryColor,
@@ -42,12 +43,9 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
               selectionHandleColor: ColorPalette.accentColor,
             ),
         scaffoldBackgroundColor: ColorPalette.primaryScaffoldBackgroundColor,
-        //textSelectionColor: blue[300],
-        //textSelectionHandleColor: blue[700],
         cupertinoOverrideTheme: CupertinoThemeData(
           primaryColor: ColorPalette.accentColor,
         ),
-        //cursorColor: ColorPalette.accentColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
       localizationsDelegates: [

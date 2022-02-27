@@ -21,7 +21,6 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      //systemOverlayStyle: SystemUiOverlayStyle.light,
       leading: showLeading
           ? Padding(
               padding: const EdgeInsets.only(left: 8.0),
@@ -39,7 +38,6 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   List<Widget> _buildActions(BuildContext context) {
-    // TODO: remove debug button for release
     return [
       ...?actions,
       if (kDebugMode) _buildDebugButton(context),
