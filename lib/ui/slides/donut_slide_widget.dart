@@ -53,10 +53,12 @@ class DonutSlideWidgetBuilder implements SlideWidgetBuilder {
 class DonutSlideWidget extends StatelessWidget {
   final DonutSlide slide;
   final GlobalKey? repaintBoundaryKey;
+  final GlobalKey? exportKey;
 
   DonutSlideWidget(
     this.slide, {
     this.repaintBoundaryKey,
+    this.exportKey,
   });
 
   @override
@@ -84,9 +86,13 @@ class DonutSlideWidget extends StatelessWidget {
         ? AspectRatio(
             aspectRatio: 1,
             child: SfCircularChart(
+              key: exportKey,
               series: [
                 DoughnutSeries(
-                  animationDuration: (repaintBoundaryKey != null) ? 0 : null,
+                  animationDuration:
+                      (repaintBoundaryKey != null || exportKey != null)
+                          ? 0
+                          : null,
                   dataLabelSettings: (repaintBoundaryKey != null /* || true */)
                       ? DataLabelSettings(
                           isVisible: true,

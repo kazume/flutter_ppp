@@ -17,6 +17,7 @@ import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
 class PdfGenerator {
@@ -127,13 +128,21 @@ class PdfGenerator {
         SlideType.Donut,
         SlideType.Funnel,
       ]).contains(slide.type)) {
-        RenderRepaintBoundary boundary = renderKeys![i]!
-            .currentContext!
-            .findRenderObject() as RenderRepaintBoundary;
+        dart_ui.Image image;
 
-        await Future.delayed(const Duration(milliseconds: 100));
+        if (slide.type == SlideType.Donut && false) {
+          final gk = renderKeys![i]! as GlobalKey<SfCartesianChartState>;
+          image = await gk.currentState!.toImage();
+        } else {
+          RenderRepaintBoundary boundary = renderKeys![i]!
+              .currentContext!
+              .findRenderObject() as RenderRepaintBoundary;
 
-        dart_ui.Image image = await boundary.toImage(pixelRatio: pixelRatio);
+          // await Future.delayed(const Duration(milliseconds: 100));
+
+          /* dart_ui.Image  */ image =
+              await boundary.toImage(pixelRatio: pixelRatio);
+        }
         final imageBytes =
             (await image.toByteData(format: dart_ui.ImageByteFormat.png))!
                 .buffer

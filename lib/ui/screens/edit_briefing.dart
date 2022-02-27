@@ -208,7 +208,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 _exportAvailable ? Colors.black : Colors.grey,
                           ),
                           title: Text(
-                            'Generate PDF',//TODO: i18n
+                            'Generate PDF', //TODO: i18n
                             style: TextStyle(
                               color:
                                   _exportAvailable ? Colors.black : Colors.grey,
@@ -218,7 +218,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                               ? null
                               : () async {
                                   double? pixelRatio;
-                                  setState(() => _isBusy = true);
+                                  // setState(() => _isBusy = true);
                                   if (false) {
                                     final pixelRationDialog = PppEntryDialog(
                                       title:
@@ -270,7 +270,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                       '${dir.path}/$briefingName.pdf';
                                   pdf.save(docFileName);
                                   print('doc written\n$docFileName');
-                                  setState(() => _isBusy = false);
+                                  // setState(() => _isBusy = false);
                                   await OpenFile.open(docFileName);
                                   Navigator.pop(context);
                                 },
