@@ -475,6 +475,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
           hintStyle: editableRobotoStyle,
         ),
         enableSuggestions: false,
+        textCapitalization: TextCapitalization.sentences,
         autocorrect: false,
         textAlign: TextAlign.start,
         controller: _textController,

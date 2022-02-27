@@ -559,6 +559,7 @@ class _EntryRowState extends State<EntryRow> {
         ),
         enableSuggestions: false,
         autocorrect: false,
+        textCapitalization: TextCapitalization.sentences,
         textAlign: widget.entryTableConfig.alignFirstColumnLeft
             ? TextAlign.start
             : TextAlign.center,
@@ -600,6 +601,7 @@ class _EntryRowState extends State<EntryRow> {
         ),
         enableSuggestions: false,
         autocorrect: false,
+        textCapitalization: TextCapitalization.sentences,
         textAlign: TextAlign.center,
         controller: seriesControllers[index],
         focusNode: seriesFocusNodes[index],
