@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
       content: SingleChildScrollView(
         physics: AlwaysScrollableScrollPhysics(),
         child: StreamBuilder<List<Briefing?>>(
-          stream: _repository.watchAllBriefings(), //_overviewBloc.briefings,
+          stream: _repository.watchAllBriefings(),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               return Container(
@@ -69,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   children: [
                     ColumnBuilder(
-                      itemBuilder: (BuildContext context, int index) {
+                      itemBuilder: (context, index) {
                         return _buildBriefingTile(
                             snapshot.data![index]!, index);
                       },
@@ -102,7 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
               I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
         ).show(context);
         if (name != null) {
-          _repository.createBriefing(name);
+          _repository.createBriefing(name.toUpperCase());
         }
       },
       bottomAppBar: PppBottomAppBar.white(
@@ -157,8 +157,9 @@ class _HomeScreenState extends State<HomeScreen> {
         : I18n.of(context).slideWordPlural;
     return GestureDetector(
       onTap: () {
-        Navigator.of(context)
-            .push(FadingRoute(widget: BriefingScreen(briefingId: briefing.id)));
+        Navigator.of(context).push(
+          FadingRoute(widget: BriefingScreen(briefingId: briefing.id)),
+        );
       },
       child: Container(
         height: 210,

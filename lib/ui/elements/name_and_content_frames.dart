@@ -67,7 +67,9 @@ class _EditableNameAndContentFrameState
                   fontWeight: FontWeight.w300,
                   color: ColorPalette.accentColor,
                 ),
-                onChanged: (newText) => widget.slide.name = newText,
+                onChanged: (newText) {
+                  widget.slide.name = newText.toUpperCase();
+                },
               ),
             ),
             _buildChildAndContent(),
@@ -202,7 +204,6 @@ class NameAndContentFrame extends StatelessWidget {
   }
 
   Widget _buildChildAndContent(BuildContext context) {
-    //print(slide.content);
     final spacerAndChild = child != null
         ? Column(
             children: [

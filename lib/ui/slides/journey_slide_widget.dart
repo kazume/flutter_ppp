@@ -233,11 +233,10 @@ class _EditableJourneyEntryState extends State<EditableJourneyEntry> {
                 autocorrect: false,
                 maxLines: null,
                 textInputAction: TextInputAction.done,
-                //textAlign: TextAlign.start,
                 controller: _questionController,
                 focusNode: _questionFocusNode,
                 onChanged: (text) {
-                  widget.slide.changeTitleAt(widget.index, text);
+                  widget.slide.changeTitleAt(widget.index, text.toUpperCase());
                 },
                 style: GoogleFonts.oswald(
                   fontSize: oswaldStandardFontSize,
