@@ -11,7 +11,8 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
-import 'package:ppp/ui/elements/entry_table.dart';
+import 'package:ppp/ui/elements/entry_table_config.dart';
+import 'package:ppp/ui/elements/funnel_entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
@@ -226,15 +227,14 @@ class FunnelSlideEditWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return EditableNameAndContentFrame(
       slide: slide,
-      child: EntryTable(
+      child: FunnelEntryTable(
         entryTableConfig: EntryTableConfig(
           alignFirstColumnLeft: true,
           firstColumnFlex: 2,
-          isFunnel: true,
         ),
-        topLeftLabel: I18n.of(context).funnelEntryTableTopLeftLabel,
+        startingPointTitleLabel:
+            I18n.of(context).funnelEntryTableStartingPointTitleLabel,
         slide: slide,
-        initialSeriesNames: [I18n.of(context).funnelEntryTableSeriesLabel],
         initialValues: slide.steps
             .map((funnelValue) => LabeledNumberList(
                   label: funnelValue.name,
@@ -242,12 +242,8 @@ class FunnelSlideEditWidget extends StatelessWidget {
                 ))
             .toList(),
         onSetValue: (_, index, estimate) {
-          // TODO: make sure between 0 and 100
-          // for now it's limited to be positive
+          // make sure positive
           var confinedEstimate = math.max(0, estimate);
-          //if (index > 0) {
-          //  confinedEstimate = math.min(confinedEstimate, 1);
-          //}
           final roundedEstimate = index == 0
               ? confinedEstimate.roundToDouble()
               : ((confinedEstimate * 100).roundToDouble() / 100);
@@ -258,21 +254,25 @@ class FunnelSlideEditWidget extends StatelessWidget {
         onAddX: (name) => slide.addStep(name, 0.0),
         xLabelHints: _createXLabelHints(context),
         valueHints: [
-          I18n.of(context).funnelSlideInitialValueHint,
-          I18n.of(context).funnelSlideStepValueHint,
+          I18n.of(context).funnelSlideStepsTitleHint,
+          I18n.of(context).funnelSlideStepsValueHint,
         ],
+        stepsTitleLabel: I18n.of(context).funnelEntryTableStepsTitleLabel,
+        stepsValueLabel: I18n.of(context).funnelEntryTableStepsValueLabel,
+        startingPointValueLabel:
+            I18n.of(context).funnelEntryTableStartingPointValueLabel,
       ),
     );
   }
 
   List<String> _createXLabelHints(BuildContext context) {
     final list = List<String>.empty(growable: true);
-    list.add(I18n.of(context).funnelSlideInitialXLabelHint);
+    list.add(I18n.of(context).funnelSlideStartingPointTitleHint);
     for (int i = 0; i < 20; i++) {
-      list.add('${I18n.of(context).funnelSlideStepXLabelHint} ${i + 1}');
+      list.add('${I18n.of(context).funnelSlideStepsTitleHint} ${i + 1}');
     }
     // add fall-back
-    list.add(I18n.of(context).funnelSlideFallbackXLabelHint);
+    list.add(I18n.of(context).funnelSlideStepMoreThan20TitleHint);
     return list;
   }
 }

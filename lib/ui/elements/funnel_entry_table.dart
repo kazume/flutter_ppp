@@ -1,0 +1,554 @@
+import 'package:flutter/material.dart';
+import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/column_builder.dart';
+import 'package:ppp/ui/common/value_holders.dart';
+import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/entry_table_config.dart';
+import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
+import 'package:ppp/ui/extensions.dart';
+import 'package:ppp/ui/styles.dart';
+
+class FunnelEntryTable extends StatefulWidget {
+  final Slide slide;
+  final String startingPointTitleLabel;
+  final String startingPointValueLabel;
+  final String stepsTitleLabel;
+  final String stepsValueLabel;
+  final List<LabeledNumberList> initialValues;
+  // final List<String> initialSeriesNames;
+  final List<String> xLabelHints;
+  final List<String> valueHints;
+  final void Function(int series, int xIndex, double value) onSetValue;
+  final void Function(int xIndex, String label) onRenameX;
+  final void Function(int index) onRemoveX;
+  final void Function(String label) onAddX;
+  final EntryTableConfig entryTableConfig;
+
+  FunnelEntryTable({
+    required this.slide,
+    required this.startingPointTitleLabel,
+    required this.startingPointValueLabel,
+    required this.stepsTitleLabel,
+    required this.stepsValueLabel,
+    //required this.initialSeriesNames,
+    required this.initialValues,
+    required this.onSetValue,
+    required this.onRenameX,
+    required this.onRemoveX,
+    required this.onAddX,
+    required this.xLabelHints,
+    required this.valueHints,
+    required this.entryTableConfig,
+  });
+
+  @override
+  _FunnelEntryTableState createState() => _FunnelEntryTableState();
+}
+
+class _FunnelEntryTableState extends State<FunnelEntryTable> {
+  late final LabeledStringList _stepsHeader = LabeledStringList(
+      label: widget.stepsTitleLabel,
+      strings: [widget.stepsValueLabel]
+  );
+  late final LabeledStringList _startingPointHeader = LabeledStringList(
+    label: widget.startingPointTitleLabel,
+    strings: [widget.startingPointValueLabel],
+  );
+  final _rows = <LabeledStringList>[];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Stack(
+          children: [
+            _buildColumnSeparators(),
+            Column(
+              children: [
+                _buildInitialValueHeader(),
+                _buildInitialValueRow(),
+                _buildTableHeader(),
+                _buildTableRows(),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _rows.addAll(widget.initialValues.map((labeledNumberList) {
+      return labeledNumberList.toLabeledStringList()
+        ..addListener(() => _saveRows());
+    }));
+  }
+
+  Widget _buildColumnSeparators() {
+    final currentNumberOfSeries = _stepsHeader.values.length;
+    final children = <Widget>[];
+    children.add(Flexible(
+      flex: widget.entryTableConfig.firstColumnFlex,
+      child: Container(),
+    ));
+    for (int i = 0;
+    i <= currentNumberOfSeries &&
+        i < widget.entryTableConfig.maximumNumberOfDataColumns;
+    i++) {
+      children.add(
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: ColorPalette.accentColor,
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (
+    children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
+      children.add(
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: ColorPalette.accentColor,
+                  width: 0.8,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return Positioned.fill(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding,
+        ),
+        child: Row(
+          children: children,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInitialValueHeader() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Column(
+        children: [
+          EntryRow(
+            entryTableConfig: widget.entryTableConfig,
+            key: UniqueKey(),
+            row: _startingPointHeader,
+            isHeader: true,
+            isSeriesLabelEditable: false,
+          ),
+          Divider(
+            height: 1.0,
+            thickness: 0.8,
+            color: ColorPalette.accentColor,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInitialValueRow() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: EntryRow(
+        entryTableConfig: widget.entryTableConfig,
+        usePercentageValue: false,
+        row: _rows[0],
+        xLabelHint: I18n.of(context).funnelSlideStartingPointTitleHint,
+        valueLabelHint: I18n.of(context).funnelSlideStartingPointValueHint,
+      ),
+    );
+  }
+
+  Widget _buildTableHeader() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Column(
+        children: [
+          EntryRow(
+            entryTableConfig: widget.entryTableConfig,
+            key: UniqueKey(),
+            row: _stepsHeader,
+            isHeader: true,
+            isSeriesLabelEditable: false,
+          ),
+          Divider(
+            height: 1.0,
+            thickness: 0.8,
+            color: ColorPalette.accentColor,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTableRows() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ColumnBuilder(
+          itemCount: _rows.length - 1,
+          itemBuilder: (BuildContext context, int index) {
+            index = index + 1; // skip the first entry
+            final xLabelHint = index < widget.xLabelHints.length
+                ? widget.xLabelHints[index]
+                : widget.xLabelHints.last;
+            final valueLabelHint = index < widget.valueHints.length
+                ? widget.valueHints[index]
+                : widget.valueHints.last;
+            return Dismissible(
+              onDismissed: (_) => _deleteEntryRow(index),
+              direction: DismissDirection.endToStart,
+              background: PppDismissibleBackground(),
+              key: UniqueKey(),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: EntryRow(
+                  entryTableConfig: widget.entryTableConfig,
+                  usePercentageValue: index != 0,
+                  row: _rows[index],
+                  xLabelHint: xLabelHint,
+                  valueLabelHint: valueLabelHint,
+                ),
+              ),
+            );
+          },
+        ),
+        _buildAddValuesButton(),
+      ],
+    );
+  }
+
+  Widget _buildAddValuesButton() {
+    final currentNumberOfSeries = _stepsHeader.values.length;
+    final children = <Widget>[];
+    // add the + button
+    children.add(
+      Flexible(
+        fit: FlexFit.tight,
+        flex: widget.entryTableConfig.firstColumnFlex,
+        child: Align(
+          alignment: widget.entryTableConfig.alignFirstColumnLeft
+              ? Alignment.centerLeft
+              : Alignment.center,
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: _addEntryRow,
+          ),
+        ),
+      ),
+    );
+    // add placeholders for each series to achieve the correct spacing
+    for (int i = 0;
+    i <= currentNumberOfSeries &&
+        i < widget.entryTableConfig.maximumNumberOfDataColumns;
+    i++) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    // make sure there are minimumNumberOfSeries placeholders
+    while (
+    children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
+      children.add(
+        Flexible(
+          fit: FlexFit.tight,
+          child: Container(),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding - 16.0,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        children: children,
+      ),
+    );
+  }
+
+  void _addEntryRow() {
+    widget.onAddX('');
+    final numberOfSeries = _stepsHeader.values.length;
+    final values = <String>[];
+    while (values.length < numberOfSeries) {
+      values.add('');
+    }
+    setState(() {
+      _rows.add(
+        LabeledStringList(
+          label: '',
+          strings: values,
+        )..addListener(() => _saveRows()),
+      );
+    });
+    _saveRows();
+  }
+
+  void _deleteEntryRow(int index) {
+    widget.onRemoveX(index);
+    _rows.removeAt(index);
+    // set state to ensure remaining indexes are correct after deleting
+    setState(() {});
+    _saveRows();
+  }
+
+  void _saveRows() {
+    _rows.asMap().forEach((xIndex, rvh) {
+      widget.onRenameX(xIndex, rvh.label);
+      rvh.values.asMap().forEach((index, value) {
+        // fuck german keyboards and their commas for decimals
+        final correctedDecimalValue = value.replaceAll(',', '.');
+        widget.onSetValue(
+          index,
+          xIndex,
+          double.tryParse(correctedDecimalValue) ?? 0.0,
+        );
+      });
+    });
+  }
+}
+
+class EntryRow extends StatefulWidget {
+  final LabeledStringList row;
+  final String seriesLabelHint;
+  final String? xLabelHint;
+  final String? valueLabelHint;
+  final EntryTableConfig entryTableConfig;
+  final bool isHeader;
+  final bool isSeriesLabelEditable;
+  final bool usePercentageValue;
+  final Key? key;
+
+  EntryRow({
+    required this.entryTableConfig,
+    required this.row,
+    this.seriesLabelHint = '',
+    this.xLabelHint,
+    this.valueLabelHint,
+    this.isSeriesLabelEditable = true,
+    this.key,
+    this.isHeader = false,
+    this.usePercentageValue = false,
+  }) : super(key: key) {
+    if (!this.isHeader) {
+      assert(xLabelHint != null);
+      assert(valueLabelHint != null);
+    }
+  }
+
+  @override
+  _EntryRowState createState() => _EntryRowState();
+}
+
+class _EntryRowState extends State<EntryRow> {
+  final labelController = TextEditingController();
+  final seriesControllers = <TextEditingController>[];
+  final labelFN = FocusNode();
+  final seriesFocusNodes = <FocusNode>[];
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: _buildChildren(),
+    );
+  }
+
+  @override
+  void dispose() {
+    labelController.dispose();
+    labelFN.dispose();
+    seriesControllers.forEach((controller) => controller.dispose());
+    seriesFocusNodes.forEach((focusNode) => focusNode.dispose());
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    labelController.text = widget.row.label;
+    widget.row.values.asMap().forEach((index, value) {
+      final seriesController = TextEditingController()..text = value;
+      if (value != '') {
+        if (widget.usePercentageValue && value != '') {
+          seriesController.text = value.toPercentage();
+        } else if (!widget.isHeader) {
+          seriesController.text = value.dropDecimals();
+        }
+      }
+      seriesControllers.add(seriesController);
+      final focusNode = FocusNode();
+      if (widget.usePercentageValue) {
+        focusNode.doOnFocus(() {
+          seriesControllers[index].text =
+              seriesControllers[index].text.removePercentage();
+          if (focusNode.hasFocus) {
+            seriesController.selection = TextSelection(
+              baseOffset: 0,
+              extentOffset: seriesController.text.length,
+            );
+          }
+        });
+        focusNode.doOnFocusLost(() {
+          seriesControllers[index].text = seriesControllers[index]
+              .text
+              .removePercentage()
+              .dropDecimals()
+              .addPercentage();
+        });
+      } else {
+        focusNode.selectAllOnFocus(seriesController);
+        if (!widget.isHeader) {
+          focusNode.doOnFocusLost(
+                () => seriesControllers[index].text =
+                seriesControllers[index].text.dropDecimals(),
+          );
+        }
+      }
+      seriesFocusNodes.add(focusNode);
+    });
+    labelFN.selectAllOnFocus(labelController);
+  }
+
+  List<Widget> _buildChildren() {
+    final listOfWidgets = <Widget>[];
+    listOfWidgets.add(_buildLabel());
+    widget.row.values.asMap().forEach((index, value) {
+      listOfWidgets.add(_buildValue(index, value));
+    });
+
+    if (listOfWidgets.length <=
+        widget.entryTableConfig.minimumNumberOfDataColumns) {
+      // if the list of widgets is less than minimumNumberOfDataColumns, let's
+      // fill up until we have minimumNumberOfDataColumns so we have always at
+      // least minimumNumberOfDataColumns columns
+      while (listOfWidgets.length <=
+          widget.entryTableConfig.minimumNumberOfDataColumns) {
+        listOfWidgets.add(Expanded(child: Container()));
+      }
+    } else if (listOfWidgets.length <=
+        widget.entryTableConfig.maximumNumberOfDataColumns) {
+      // in other cases where we still have not reached the max number of series,
+      // we add 1 column so we can let the user enter more series
+      listOfWidgets.add(Expanded(child: Container()));
+    }
+
+    return listOfWidgets;
+  }
+
+  Widget _buildLabel() {
+    return Flexible(
+      flex: widget.entryTableConfig.firstColumnFlex,
+      child: TextField(
+        enabled: !widget.isHeader,
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          isDense: true,
+          hintText: widget.xLabelHint,
+          hintStyle: editableRobotoStyle.copyWith(height: 1.0),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: widget.entryTableConfig.alignFirstColumnLeft
+            ? TextAlign.start
+            : TextAlign.center,
+        controller: labelController,
+        focusNode: labelFN,
+        onChanged: (text) => widget.row.label = text,
+        style: editableRobotoStyle.copyWith(
+          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+          color: widget.isHeader
+              ? ColorPalette.primaryTextColor
+              : ColorPalette.accentColor,
+          height: 1.0,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildValue(int index, String? value) {
+    return Expanded(
+      child: TextField(
+        enabled: widget.isSeriesLabelEditable,
+        keyboardType: widget.isHeader
+            ? TextInputType.text
+            : TextInputType.numberWithOptions(
+          decimal: false,
+          signed: true,
+        ),
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          isDense: true,
+          hintText:
+          widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
+          hintStyle: editableRobotoStyle.copyWith(height: 1.0),
+        ),
+        enableSuggestions: false,
+        autocorrect: false,
+        textAlign: TextAlign.center,
+        controller: seriesControllers[index],
+        focusNode: seriesFocusNodes[index],
+        onChanged: (text) {
+          if (!widget.isHeader) {
+            text = widget.usePercentageValue
+                ? text.fromPercentage()
+                : text.dropDecimals();
+          }
+          widget.row.setValueAt(index, text);
+        },
+        style: editableRobotoStyle.copyWith(
+          fontWeight: widget.isHeader ? FontWeight.bold : FontWeight.normal,
+          color: widget.isSeriesLabelEditable
+              ? ColorPalette.accentColor
+              : ColorPalette.primaryTextColor,
+          height: 1.0,
+        ),
+      ),
+    );
+  }
+}
