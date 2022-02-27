@@ -242,12 +242,8 @@ class FunnelSlideEditWidget extends StatelessWidget {
                 ))
             .toList(),
         onSetValue: (_, index, estimate) {
-          // TODO: make sure between 0 and 100
-          // for now it's limited to be positive
+          // make sure positive
           var confinedEstimate = math.max(0, estimate);
-          //if (index > 0) {
-          //  confinedEstimate = math.min(confinedEstimate, 1);
-          //}
           final roundedEstimate = index == 0
               ? confinedEstimate.roundToDouble()
               : ((confinedEstimate * 100).roundToDouble() / 100);
