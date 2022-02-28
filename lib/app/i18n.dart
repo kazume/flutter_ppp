@@ -124,6 +124,8 @@ class I18n {
 
   String get defaultSlideContent => _getText("defaultSlideContent");
 
+  String get defaultSlideContentHint => _getText("defaultSlideContentHint");
+
   String get donutEntryTableTopLeftLabel =>
       _getText("donutEntryTableTopLeftLabel");
 
@@ -323,6 +325,7 @@ class I18n {
     "checklistSlideHintText": "Enter text",
     "defaultSlideContent":
         "This is the content of the slide. Click the edit icon on the bottom to make changes.",
+    "defaultSlideContentHint": "Optional text",
     "donutEntryTableTopLeftLabel": "Label",
     "donutEntryTableSeriesLabel": "Value",
     "donutSlideXLabelHint": "Label",
@@ -335,15 +338,15 @@ class I18n {
     "entryTableValueHint": "value",
     "entryTableXLabelHint": "X label",
     "funnelEntryTableStartingPointTitleLabel": "Starting point",
-    "funnelEntryTableStartingPointValueLabel": "SP value",
-    "funnelEntryTableStepsTitleLabel": "Steps",
-    "funnelEntryTableStepsValueLabel": "Step value",
-    "funnelSlideDefaultName": "Funnel",
+    "funnelEntryTableStartingPointValueLabel": "Value",
+    "funnelEntryTableStepsTitleLabel": "Action",
+    "funnelEntryTableStepsValueLabel": "Conversion",
+    "funnelSlideDefaultName": "Conversion Funnel",
     "funnelSlideEditHint": "tap & type, swipe to delete, add with +",
-    "funnelSlideStartingPointTitleHint": "Initial text",
-    "funnelSlideStartingPointValueHint": "Initial value",
-    "funnelSlideStepsTitleHint": "Text step",
-    "funnelSlideStepsValueHint": "value in %",
+    "funnelSlideStartingPointTitleHint": "Starting point / springboard",
+    "funnelSlideStartingPointValueHint": "Value",
+    "funnelSlideStepsTitleHint": "Action name / type",
+    "funnelSlideStepsValueHint": "% conversion",
     "funnelSlideStepMoreThan20TitleHint": "Text next step",
     "imageDescriptionHint": "Description",
     "imagesSlideDefaultName": "Moodboard",
