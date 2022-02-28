@@ -53,7 +53,7 @@ checklistSlideDefaultName,Checklist
 checklistSlideEditHint,"tap & type, swipe to delete, arrange with ="
 checklistSlideHintText,Enter text
 defaultSlideContent,This is the content of the slide. Click the edit icon on the bottom to make changes.
-defaultSlideContentHint,Optional text
+defaultSlideContentHint,Optional text to comment on the data shown.
 donutEntryTableTopLeftLabel,Label
 donutEntryTableSeriesLabel,Value
 donutSlideXLabelHint,Label
