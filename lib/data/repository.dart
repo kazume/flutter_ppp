@@ -152,15 +152,15 @@ class Repository {
   Future<void> moveSlide(Slide slide, int from, int to) =>
       dataStore.moveSlide(slide.briefingId, slide.id, from, to);
 
-  // possible discard (undo 'light')
-  Future<void> startEditOfSlide(Slide slide) =>
-      dataStore.startEditOfSlide(slide.id);
+  // // possible discard (undo 'light')
+  // Future<void> startEditOfSlide(Slide slide) =>
+  //     dataStore.startEditOfSlide(slide.id);
 
-  Future<void>? discardEditOfSlide(Slide slide) =>
-      dataStore.discardEditOfSlide(slide.id);
+  // Future<void>? discardEditOfSlide(Slide slide) =>
+  //     dataStore.discardEditOfSlide(slide.id);
 
-  Future<void>? commitEditOfSlide(Slide slide) =>
-      dataStore.commitEditOfSlide(slide.id);
+  // Future<void>? commitEditOfSlide(Slide slide) =>
+  //     dataStore.commitEditOfSlide(slide.id);
 
   // housekeeping
   Future<void> doDatabaseHousekeeping() async {

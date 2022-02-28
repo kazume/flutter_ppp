@@ -3,6 +3,7 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
@@ -15,6 +16,7 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:ppp/ui/styles.dart';
+import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 class ChecklistSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -106,7 +108,11 @@ class ChecklistSlideWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-                      onTap: () => slide.toggleCheckedAt(index),
+                      onTap: () {
+                        slide.toggleCheckedAt(index);
+                        Provider.of<Repository>(context, listen: false)
+                            .updateSlide(slide);
+                      },
                     ),
                     index < slide.items.length - 1
                         ? Padding(
@@ -305,7 +311,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             ),
             textInputAction: TextInputAction.done,
             enableSuggestions: true,
-            
+
             textCapitalization: TextCapitalization.sentences,
             maxLines: null,
             //textAlign: TextAlign.start,

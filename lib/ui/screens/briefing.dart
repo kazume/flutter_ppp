@@ -99,11 +99,11 @@ class _BriefingScreenState extends State<BriefingScreen> {
           fabAction: () async {
             final currentIndex = _briefingBloc.currentPageIndex.value;
             final slide = _briefingBloc.slides.value[currentIndex];
-            await _repository.startEditOfSlide(slide);
+            // await _repository.startEditOfSlide(slide);
             Navigator.of(context)
                 .push(
                   FadingRoute(
-                    widget: EditSlideScreen(slide: slide),
+                    widget: EditSlideScreen(slide),
                   ),
                 )
                 .then((_) => setState(

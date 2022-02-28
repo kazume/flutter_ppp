@@ -21,7 +21,10 @@ import '../constants.dart';
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
   Widget buildEditWidget(Slide slide) {
-    return ImageSlideEditWidget(slide as ImagesSlide);
+    if (slide is ImagesSlide) {
+      return ImageSlideEditWidget(slide);
+    }
+    return ErrorContainer('Slide is not of typeImageSlide');
   }
 
   @override
@@ -489,7 +492,6 @@ class _EditableImageTileState extends State<EditableImageTile> {
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: TextInputAction.done,
                     enableSuggestions: true,
-                    
                     textAlign: TextAlign.start,
                     controller: _controller,
                     focusNode: _focusNode,

@@ -1,4 +1,16 @@
 import 'package:json_annotation/json_annotation.dart' as j;
+import 'package:ppp/data/model/slides/business_idea_slide.dart';
+import 'package:ppp/data/model/slides/chart_slide.dart';
+import 'package:ppp/data/model/slides/checklist_slide.dart';
+import 'package:ppp/data/model/slides/donut_slide.dart';
+import 'package:ppp/data/model/slides/funnel_slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/model/slides/journey_slide.dart';
+import 'package:ppp/data/model/slides/minimum_viable_product_slide.dart';
+import 'package:ppp/data/model/slides/personas_slide.dart';
+import 'package:ppp/data/model/slides/table_slide.dart';
+import 'package:ppp/data/model/slides/text_slide.dart';
+import 'package:ppp/data/model/slides/timeline_slide.dart';
 
 part 'slide.g.dart';
 
@@ -23,6 +35,67 @@ class Slide {
 
   factory Slide.fromJson(Map<String, dynamic> json) => _$SlideFromJson(json);
   Map<String, dynamic> toJson() => _$SlideToJson(this);
+
+  Slide copy() {
+    Slide c;
+    switch (type) {
+      case SlideType.Text:
+        c = TextSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.BusinessIdeaPlan:
+        c = BusinessIdeaSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Donut:
+        c = DonutSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Chart:
+        c = ChartSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Images:
+        // TODO keep image files for undo!
+        // TODO slide delete remove images from directory?
+        c = ImagesSlide(
+            id: id,
+            briefingId: briefingId,
+            name: name,
+            documentsDirectory: (this as ImagesSlide).documentsDirectory);
+        break;
+      case SlideType.Timeline:
+        c = TimelineSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Table:
+        c = TableSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Funnel:
+        c = FunnelSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.MinimumViableProduct:
+        c = MinimumViableProductSlide(
+            id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Personas:
+        c = PersonasSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Journey:
+        c = JourneySlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Checklist:
+        c = ChecklistSlide(id: id, briefingId: briefingId, name: name);
+        break;
+      case SlideType.Bars:
+      case SlideType.SwotAnalysis:
+        c = Slide(id: id, briefingId: briefingId, type: type, name: name);
+        break;
+    }
+
+    c
+      ..content = content
+      ..data = data?.copy()
+      ..lastEdit = lastEdit
+      ..sortPosition = sortPosition;
+
+    return c;
+  }
 }
 
 enum SlideType {
@@ -54,6 +127,20 @@ class SlideData {
   List<HeaderAndContent>? tableRows;
 
   SlideData(this.xAxisLabels, this.ySeriesNames, this.ySeries, this.tableRows);
+
+  SlideData copy() {
+    var c = SlideData(
+      xAxisLabels?.map((e) => e).toList(),
+      ySeriesNames?.map((e) => e).toList(),
+      ySeries?.map((e) => List<double>.from(e)).toList(),
+      tableRows
+          ?.map(
+            (e) => HeaderAndContent(e.header, e.content, e.marker, e.timestamp),
+          )
+          .toList(),
+    );
+    return c;
+  }
 
   SlideData.empty();
 

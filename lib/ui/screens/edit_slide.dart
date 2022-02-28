@@ -14,7 +14,7 @@ import 'package:provider/provider.dart';
 class EditSlideScreen extends StatelessWidget {
   final Slide slide;
 
-  EditSlideScreen({required this.slide});
+  EditSlideScreen(Slide s) : slide = s.copy();
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class EditSlideScreen extends StatelessWidget {
                         ),
                       ),
                       onPressed: () async {
-                        repository.discardEditOfSlide(slide);
+                        // repository.discardEditOfSlide(slide);
                         Navigator.of(context).pop();
                       },
                     ),
