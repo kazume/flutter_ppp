@@ -325,7 +325,7 @@ class I18n {
     "checklistSlideHintText": "Enter text",
     "defaultSlideContent":
         "This is the content of the slide. Click the edit icon on the bottom to make changes.",
-    "defaultSlideContentHint": "Optional text",
+    "defaultSlideContentHint": "Optional text (e.g. to comment on shown data)",
     "donutEntryTableTopLeftLabel": "Label",
     "donutEntryTableSeriesLabel": "Value",
     "donutSlideXLabelHint": "Label",
