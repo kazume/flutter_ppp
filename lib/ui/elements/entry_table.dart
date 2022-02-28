@@ -558,7 +558,7 @@ class _EntryRowState extends State<EntryRow> {
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: true,
-        autocorrect: false,
+        
         textCapitalization: TextCapitalization.sentences,
         textAlign: widget.entryTableConfig.alignFirstColumnLeft
             ? TextAlign.start
@@ -600,7 +600,7 @@ class _EntryRowState extends State<EntryRow> {
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: true,
-        autocorrect: false,
+        
         textCapitalization: TextCapitalization.sentences,
         textAlign: TextAlign.center,
         controller: seriesControllers[index],

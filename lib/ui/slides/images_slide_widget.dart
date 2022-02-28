@@ -489,7 +489,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: TextInputAction.done,
                     enableSuggestions: true,
-                    autocorrect: false,
+                    
                     textAlign: TextAlign.start,
                     controller: _controller,
                     focusNode: _focusNode,

@@ -305,7 +305,7 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
             ),
             textInputAction: TextInputAction.done,
             enableSuggestions: true,
-            autocorrect: false,
+            
             textCapitalization: TextCapitalization.sentences,
             maxLines: null,
             //textAlign: TextAlign.start,

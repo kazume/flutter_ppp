@@ -402,7 +402,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
           textCapitalization: TextCapitalization.sentences,
           textInputAction: TextInputAction.done,
           enableSuggestions: true,
-          autocorrect: false,
+          
           textAlign: TextAlign.start,
           controller: _nameController,
           focusNode: _nameFocusNode,
@@ -426,7 +426,7 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.done,
             enableSuggestions: true,
-            autocorrect: false,
+            
             textAlign: TextAlign.start,
             controller: _storyController,
             focusNode: _storyFocusNode,

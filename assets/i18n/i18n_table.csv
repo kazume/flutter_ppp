@@ -46,7 +46,7 @@ cardinality10,ten
 chartEntryTableTopLeftLabel,X axis
 chartSlideDefaultName,Chart
 chartSlideSeriesLabelHint,Series label
-chartSlideXLabelHint,x label
+chartSlideXLabelHint,X label
 chartSlideValueHint,value
 chartSlideEditHint,"tap & type, swipe to delete, add with +"
 checklistSlideDefaultName,Checklist
@@ -74,8 +74,8 @@ funnelSlideEditHint,"tap & type, swipe to delete, add with +"
 funnelSlideStartingPointTitleHint,"Starting point / springboard"
 funnelSlideStartingPointValueHint,"Value"
 funnelSlideStepsTitleHint,"Action name / type"
-funnelSlideStepsValueHint,"% conversion"
-funnelSlideStepMoreThan20TitleHint,Text next step
+funnelSlideStepsValueHint,"in %"
+funnelSlideStepMoreThan20TitleHint,Next
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="

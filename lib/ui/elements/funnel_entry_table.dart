@@ -48,9 +48,7 @@ class FunnelEntryTable extends StatefulWidget {
 
 class _FunnelEntryTableState extends State<FunnelEntryTable> {
   late final LabeledStringList _stepsHeader = LabeledStringList(
-      label: widget.stepsTitleLabel,
-      strings: [widget.stepsValueLabel]
-  );
+      label: widget.stepsTitleLabel, strings: [widget.stepsValueLabel]);
   late final LabeledStringList _startingPointHeader = LabeledStringList(
     label: widget.startingPointTitleLabel,
     strings: [widget.startingPointValueLabel],
@@ -95,9 +93,9 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
       child: Container(),
     ));
     for (int i = 0;
-    i <= currentNumberOfSeries &&
-        i < widget.entryTableConfig.maximumNumberOfDataColumns;
-    i++) {
+        i <= currentNumberOfSeries &&
+            i < widget.entryTableConfig.maximumNumberOfDataColumns;
+        i++) {
       children.add(
         Expanded(
           child: Container(
@@ -115,7 +113,7 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
     }
     // make sure there are minimumNumberOfSeries placeholders
     while (
-    children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
+        children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
       children.add(
         Expanded(
           child: Container(
@@ -213,7 +211,8 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
         ColumnBuilder(
           itemCount: _rows.length - 1,
           itemBuilder: (BuildContext context, int index) {
-            index = index + 1; // skip the first entry (that's the starting point)
+            index =
+                index + 1; // skip the first entry (that's the starting point)
             final xLabelHint = index < widget.xLabelHints.length
                 ? widget.xLabelHints[index]
                 : widget.xLabelHints.last;
@@ -246,6 +245,10 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
   }
 
   Widget _buildAddValuesButton() {
+    final numberOfSteps = _rows.length - 1;
+    if (numberOfSteps >= widget.entryTableConfig.maximumNumberOfDataRows) {
+      return Container();
+    }
     final currentNumberOfSeries = _stepsHeader.values.length;
     final children = <Widget>[];
     // add the + button
@@ -269,9 +272,9 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
     );
     // add placeholders for each series to achieve the correct spacing
     for (int i = 0;
-    i <= currentNumberOfSeries &&
-        i < widget.entryTableConfig.maximumNumberOfDataColumns;
-    i++) {
+        i <= currentNumberOfSeries &&
+            i < widget.entryTableConfig.maximumNumberOfDataColumns;
+        i++) {
       children.add(
         Flexible(
           fit: FlexFit.tight,
@@ -281,7 +284,7 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
     }
     // make sure there are minimumNumberOfSeries placeholders
     while (
-    children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
+        children.length <= widget.entryTableConfig.minimumNumberOfDataColumns) {
       children.add(
         Flexible(
           fit: FlexFit.tight,
@@ -433,7 +436,7 @@ class _EntryRowState extends State<EntryRow> {
         focusNode.selectAllOnFocus(seriesController);
         if (!widget.isHeader) {
           focusNode.doOnFocusLost(
-                () => seriesControllers[index].text =
+            () => seriesControllers[index].text =
                 seriesControllers[index].text.dropDecimals(),
           );
         }
@@ -486,7 +489,6 @@ class _EntryRowState extends State<EntryRow> {
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: true,
-        autocorrect: false,
         textCapitalization: TextCapitalization.sentences,
         textAlign: widget.entryTableConfig.alignFirstColumnLeft
             ? TextAlign.start
@@ -512,9 +514,9 @@ class _EntryRowState extends State<EntryRow> {
         keyboardType: widget.isHeader
             ? TextInputType.text
             : TextInputType.numberWithOptions(
-          decimal: false,
-          signed: true,
-        ),
+                decimal: false,
+                signed: true,
+              ),
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(vertical: 16.0),
           border: InputBorder.none,
@@ -524,11 +526,10 @@ class _EntryRowState extends State<EntryRow> {
           disabledBorder: InputBorder.none,
           isDense: true,
           hintText:
-          widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
+              widget.isHeader ? widget.seriesLabelHint : widget.valueLabelHint,
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: true,
-        autocorrect: false,
         textCapitalization: TextCapitalization.sentences,
         textAlign: TextAlign.center,
         controller: seriesControllers[index],

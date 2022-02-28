@@ -250,7 +250,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           ),
           textCapitalization: TextCapitalization.sentences,
           enableSuggestions: true,
-          autocorrect: false,
+          
           maxLines: null,
           textInputAction: TextInputAction.done,
           //textAlign: TextAlign.start,
@@ -288,7 +288,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           ),
           enableSuggestions: true,
           textCapitalization: TextCapitalization.sentences,
-          autocorrect: false,
+          
           maxLines: null,
           textInputAction: TextInputAction.done,
           //textAlign: TextAlign.start,
