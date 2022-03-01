@@ -391,7 +391,7 @@ class I18n {
     "personasSlideEditHint": "tap & type, swipe to delete",
     "personaNameHint": "Name",
     "personaStoryHint": "Story",
-    "settingsShareBriefingTitle": "Share",
+    "settingsShareBriefingTitle": "Share / backup",
     "settingsShareBriefingErrorMessage": "Something went wrong while sharing:",
     "settingsGeneratePdfTitle": "Generate PDF",
     "slideWordSingular": "slide",
