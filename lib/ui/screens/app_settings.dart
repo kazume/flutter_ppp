@@ -149,6 +149,7 @@ class AppSettingsScreen extends StatelessWidget {
                   if (snapshot.hasData && snapshot.data!.isNotEmpty) {
                     final list = snapshot.data!;
                     return ColumnBuilder(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       itemBuilder: (BuildContext context, int index) {
                         return LicenseEntryWidget(list[index]);
                       },
@@ -259,6 +260,7 @@ class LicenseEntryWidget extends StatelessWidget {
           ),
         ),
         ColumnBuilder(
+          crossAxisAlignment: CrossAxisAlignment.start,
           itemCount: licenseEntry.paragraphs.length,
           itemBuilder: (BuildContext context, int index) {
             return Padding(
