@@ -147,7 +147,9 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
                       height: MediaQuery.of(context).size.width +
                           cardTextHeight -
                           (cardPaddingLeft * 2) +
-                          cardOffset * 2,
+                          cardOffset * 2 +
+                          2.0, // add margin to prevent bottom of
+                      // card animation to have overlap
                       child: Stack(
                         children: _buildStackChildren(),
                       ),
