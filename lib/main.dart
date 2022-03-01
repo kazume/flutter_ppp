@@ -20,7 +20,7 @@ void main() {
   final minimumSplashDelay = Future.delayed(Duration(milliseconds: 2000));
 
   Future.wait([
-    minimumSplashDelay,
+    //minimumSplashDelay,
   ]).then(
     (results) => runApp(AppProviders(dataStore: dataStore)),
   );
