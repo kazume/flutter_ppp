@@ -72,8 +72,8 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
 
     query
       ..addColumns([maxLastEdit, countSlides])
-      ..groupBy([briefings.id])
-      ..orderBy([OrderingTerm.desc(maxLastEdit)]);
+      ..groupBy([briefings.id]);
+    // ..orderBy([OrderingTerm.desc(maxLastEdit)]);
 
     return query.watch().map((rows) {
       return rows.map((row) {
@@ -82,9 +82,10 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
         final lastEdit = row.read(maxLastEdit);
         final lastEditDateTime = (lastEdit != null)
             ? DateTime.fromMillisecondsSinceEpoch(lastEdit * 1000)
-            : null;
+            : briefing.lastEdit;
         return BriefingWithStats(briefing, lastEditDateTime, count);
-      }).toList();
+      }).toList()
+        ..sort((b, a) => a.lastEdit!.difference(b.lastEdit!).inSeconds);
     });
   }
 
