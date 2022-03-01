@@ -85,6 +85,9 @@ flutter:
     - assets/icons/checked.png
     - assets/icons/unchecked.png
     - assets/standard_content/s.json
+    - assets/standard_content/77a3b8c3-6468-4649-b2f8-e79fb377f0fc.png
+    - assets/standard_content/890e1e2b-f908-463b-b259-7c83b42e46bb.png
+    - assets/standard_content/f1f2885d-ed26-4122-b9fc-6b94cb6c3608.png
     - assets/svg/
 
   fonts:

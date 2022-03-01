@@ -4,6 +4,7 @@ import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/business_idea_slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -46,18 +47,25 @@ class Repository {
 
   Future<Slide> getSlideWithId(int id) => dataStore.getSlide(id);
 
+  /// Needs to be awaited because it might need file operations to complete
   Future<Slide> addSlideForBriefing(int id, SlideType type, String name,
       [String? content]) async {
     if ((content == null) && (await StandardContent.existsFor(type))) {
       final standardSlide = StandardContent.of(type)!;
 
-      return dataStore.createSlide(
+      final addedSlide = await dataStore.createSlide(
         id,
         name,
         type,
         content: standardSlide.content,
         data: standardSlide.data,
       );
+
+      if (addedSlide is ImagesSlide) {
+        await StandardContent.addImages(addedSlide);
+      }
+
+      return addedSlide;
     }
 
     // TODO: cleanup
@@ -152,15 +160,15 @@ class Repository {
   Future<void> moveSlide(Slide slide, int from, int to) =>
       dataStore.moveSlide(slide.briefingId, slide.id, from, to);
 
-  // possible discard (undo 'light')
-  Future<void> startEditOfSlide(Slide slide) =>
-      dataStore.startEditOfSlide(slide.id);
+  // // possible discard (undo 'light')
+  // Future<void> startEditOfSlide(Slide slide) =>
+  //     dataStore.startEditOfSlide(slide.id);
 
-  Future<void>? discardEditOfSlide(Slide slide) =>
-      dataStore.discardEditOfSlide(slide.id);
+  // Future<void>? discardEditOfSlide(Slide slide) =>
+  //     dataStore.discardEditOfSlide(slide.id);
 
-  Future<void>? commitEditOfSlide(Slide slide) =>
-      dataStore.commitEditOfSlide(slide.id);
+  // Future<void>? commitEditOfSlide(Slide slide) =>
+  //     dataStore.commitEditOfSlide(slide.id);
 
   // housekeeping
   Future<void> doDatabaseHousekeeping() async {
