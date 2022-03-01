@@ -17,6 +17,16 @@ class I18n {
 
   String get addPersonaScreenSubtitle => _getText("addPersonaScreenSubtitle");
 
+  String get appSettingsTitle => _getText("appSettingsTitle");
+
+  String get appSettingsReloadMessage => _getText("appSettingsReloadMessage");
+
+  String get appSettingsFeedbackTitle => _getText("appSettingsFeedbackTitle");
+
+  String get appSettingsCopyrightTitle => _getText("appSettingsCopyrightTitle");
+
+  String get appSettingsLicensesTitle => _getText("appSettingsLicensesTitle");
+
   String get briefing => _getText("briefing");
 
   String get briefingWordSingular => _getText("briefingWordSingular");
@@ -274,6 +284,11 @@ class I18n {
     "addSlideTitle": "Add slide",
     "addPersonaScreenTitle": "Avatar",
     "addPersonaScreenSubtitle": "tap to choose",
+    "appSettingsTitle": "INFO & LEGAL",
+    "appSettingsReloadMessage": "Reload sample briefing",
+    "appSettingsFeedbackTitle": "Any feedback goes here",
+    "appSettingsCopyrightTitle": "Copyright & imprint",
+    "appSettingsLicensesTitle": "Licenses",
     "briefing": "Briefing",
     "briefingWordSingular": "Briefing",
     "briefingWordPlural": "Briefings",

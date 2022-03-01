@@ -4,6 +4,11 @@ addFirstSlideContent,Press the \'+\' icon on the bottom left.
 addSlideTitle,Add slide
 addPersonaScreenTitle,Avatar
 addPersonaScreenSubtitle,tap to choose
+appSettingsTitle,"INFO & LEGAL"
+appSettingsReloadMessage,Reload sample briefing
+appSettingsFeedbackTitle,Any feedback goes here
+appSettingsCopyrightTitle,"Copyright & imprint"
+appSettingsLicensesTitle,Licenses
 briefing,Briefing
 briefingWordSingular,Briefing
 briefingWordPlural,Briefings

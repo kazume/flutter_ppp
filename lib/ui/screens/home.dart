@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:package_info/package_info.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/numbers_to_words.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -14,6 +13,7 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
+import 'package:ppp/ui/screens/app_settings.dart';
 import 'package:ppp/ui/screens/briefing.dart';
 import 'package:ppp/ui/styles.dart';
 import 'package:provider/provider.dart';
@@ -112,34 +112,12 @@ class _HomeScreenState extends State<HomeScreen> {
             color: ColorPalette.primaryBottomBarIconColor,
             size: kHomeScreenBottomBarIconSize,
           ),
-          onPressed: _showAbout,
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+            return AppSettingsScreen();
+          })),
         ),
       ),
     );
-  }
-
-  // TODO implement proper about screen
-  void _showAbout() async {
-    final packageInfo = await PackageInfo.fromPlatform();
-    PppConfirmationDialog(
-      title: 'App info',
-      positiveButtonText: I18n.of(context).buttonTextOk,
-      negativeButtonText: '',
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [Text('Version:'), Text(packageInfo.version)],
-          ),
-          SizedBox(height: 8.0),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [Text('Build:'), Text(packageInfo.buildNumber)],
-          )
-        ],
-      ),
-    ).show(context);
   }
 
   @override
