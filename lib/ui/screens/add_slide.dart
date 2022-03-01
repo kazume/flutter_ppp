@@ -70,8 +70,8 @@ class AddSlideScreen extends StatelessWidget {
     return SlideWidgetFactory.getSummaryWidgetFor(
       context: context,
       type: type,
-      onTap: () {
-        repo.addSlideForBriefing(
+      onTap: () async {
+        await repo.addSlideForBriefing(
           briefingId,
           type,
           SlideWidgetFactory.getDefaultNameFor(
