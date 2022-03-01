@@ -156,9 +156,11 @@ class AppSettingsScreen extends StatelessWidget {
                       itemCount: list.length,
                     );
                   } else {
-                    return Center(
-                      child: CircularProgressIndicator(
-                        color: ColorPalette.accentColor,
+                    return Text(
+                      '(loading)',
+                      style: GoogleFonts.roboto(
+                        color: ColorPalette.primaryTextColor,
+                        fontSize: robotoStandardFontSize,
                       ),
                     );
                   }
@@ -226,16 +228,29 @@ class LicenseBloc {
   ValueStream<List<LicenseEntry>> get licenses => _licenses.stream;
 
   LicenseBloc() {
-    LicenseRegistry.licenses.listen((entry) {
-      final oldList = _licenses.valueOrNull ?? <LicenseEntry>[];
-      oldList.add(entry);
-      _licenses.add(oldList);
-    });
+    _init();
+  }
+
+  Future<void> _init() async {
+    print('init');
+    compute(_generateLicenses, LicenseRegistry.licenses);
+    final list = await LicenseRegistry.licenses.toList();
+    _licenses.add(list);
   }
 
   void dispose() {
     _licenses.close();
   }
+}
+
+Future<List<LicenseEntry>> _generateLicenses(
+    Stream<LicenseEntry> stream) async {
+  LicenseRegistry.licenses.asyncMap((entry) {
+    print('entry = $entry');
+  });
+
+  //stream.toList().then((list) => print('list length = ${list.length}'));
+  return <LicenseEntry>[];
 }
 
 class LicenseEntryWidget extends StatelessWidget {
