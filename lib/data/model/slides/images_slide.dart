@@ -74,13 +74,28 @@ class ImagesSlide extends Slide {
     data!.moveTableRow(from: from, to: to);
   }
 
+  final _pendingDeletes = <String>[];
+
   void removeImageAt(int index) {
-    final file = File(_fullFilePath(data!.tableRows![index].content));
+    _pendingDeletes.add(_fullFilePath(data!.tableRows![index].content));
     data!.deleteTableRow(index);
-    file.delete().then(
-          (value) => print('$file deleted.'),
-          onError: (err) => print('couldn\'t delete $file, because $err'),
-        );
+  }
+
+  @override
+  Future<void> commit() async {
+    await performFileDeletes();
+  }
+
+  Future<void> performFileDeletes() async {
+    for (final filename in _pendingDeletes) {
+      final file = File(filename);
+      if (await file.exists()) {
+        await file.delete().then(
+              (value) => print('$file deleted.'),
+              onError: (err) => print('could not delete $file, because $err'),
+            );
+      }
+    }
   }
 
   void setDescriptionAt(int position, String description) {
@@ -91,10 +106,15 @@ class ImagesSlide extends Slide {
     final oldFilename = data!.tableRows![position].content;
     if (oldFilename != null) {
       final oldFile = File(_fullFilePath(oldFilename));
-      oldFile.delete().then(
-            (value) => print('File $oldFile deleted.'),
-            onError: (err) => print('couldn\'t delete $oldFile, because $err'),
-          );
+      oldFile.exists().then((exists) {
+        if (exists) {
+          oldFile.delete().then(
+                (value) => print('File $oldFile deleted.'),
+                onError: (err) =>
+                    print('couldn\'t delete $oldFile, because $err'),
+              );
+        }
+      });
     }
     data!.tableRows![position].content = image;
   }

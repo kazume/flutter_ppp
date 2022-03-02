@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as p show basename;
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/repository.dart';
 
 class DataFile {
@@ -46,9 +48,29 @@ class DataFile {
     if (await zipFile.exists()) {
       await zipFile.delete();
     }
+
+    final includedFiles = ['b.json', 's.json'];
+    for (final slide in allSlides) {
+      if (slide is ImagesSlide) {
+        for (final image in slide.images) {
+          if (image.imageFile != null) {
+            includedFiles.add(p.basename(image.imageFile!.path));
+          }
+        }
+      }
+    }
+
     try {
       await ZipFile.createFromDirectory(
-          sourceDir: briefingDir, zipFile: zipFile);
+          sourceDir: briefingDir,
+          zipFile: zipFile,
+          onZipping: (filePath, isDirectory, _) {
+            final include = includedFiles.contains(p.basename(filePath));
+            //print('ZIP ${include ? '++' : '--'} $filePath');
+            return include
+                ? ZipFileOperation.includeItem
+                : ZipFileOperation.skipItem;
+          });
       return zipFile;
     } catch (e) {
       print(e);

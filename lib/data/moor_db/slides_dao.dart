@@ -67,6 +67,8 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     });
   }
 
+  Future<void> wipeSlideBackups() => (delete(slideBackups)).go();
+
   Future<void> doBackup(int id, {DateTime? briefingLastEdit}) async {
     Slide slide = await get(id);
     if (briefingLastEdit != null) {
@@ -173,6 +175,11 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
         .map((r) => r.read(lastPosition))
         .getSingle();
   }
+
+  Future<List<Slide>> getImageSlidesMarkedDeleted() => (select(slides)
+        ..where((s) =>
+            s.deleted.equals(true) & s.type.equalsValue(SlideType.Images)))
+      .get();
 
   Future<bool> undoLastSlideDelete() async {
     final query = select(slideBackups)

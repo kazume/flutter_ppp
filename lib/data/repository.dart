@@ -63,6 +63,7 @@ class Repository {
 
       if (addedSlide is ImagesSlide) {
         await StandardContent.addImages(addedSlide);
+        await updateSlide(addedSlide);
       }
 
       return addedSlide;
@@ -114,7 +115,6 @@ class Repository {
       case SlideType.BusinessIdeaPlan:
         final businessIdeaSlide = dataStore.createSlide(id, name, type,
             data: SlideData.table(
-              // List.generate(x, (_) => HeaderAndContent('', null)),
               BusinessIdeaSlide.topics
                   .map((e) => HeaderAndContent(e,
                       'As long as consumers have problems, they will always search for solutions. Don\'t just start another business, solve a real problem people actually have to increase your chances of success.'))
@@ -152,7 +152,6 @@ class Repository {
 
   Future<bool> updateSlide(Slide slide) => dataStore.updateSlide(slide);
 
-  // TODO: @CS implement UNDO
   Future<bool> deleteSlideWithId(int id) => dataStore.deleteSlide(id);
   Future<bool> deleteSlide(Slide slide) => dataStore.deleteSlide(slide.id);
   Future<bool> undoLastSlideDelete() => dataStore.undoLastSlideDelete();
@@ -171,7 +170,7 @@ class Repository {
   //     dataStore.commitEditOfSlide(slide.id);
 
   // housekeeping
-  Future<void> doDatabaseHousekeeping() async {
+  Future<void> doDataHousekeeping() async {
     await dataStore.cleanUpSlideBackups();
   }
 

@@ -26,8 +26,6 @@ class ExportSlidesStack extends StatelessWidget {
   Widget build(BuildContext context) {
     final chartSlides = repository.getAllSlidesForBriefing(briefingId);
 
-    print('exportStack.build()');
-
     return FutureBuilder<List<Slide>>(
       future: chartSlides,
       builder: (context, snapshot) {
