@@ -97,8 +97,9 @@ class EditSlideScreen extends StatelessWidget {
                         I18n.of(context).editScreenSaveButtonText,
                         style: TextStyle(color: Colors.white),
                       ),
-                      onPressed: () {
-                        repository.updateSlide(slide);
+                      onPressed: () async {
+                        await slide.commit();
+                        await repository.updateSlide(slide);
                         Navigator.of(context).pop();
                       },
                     ),

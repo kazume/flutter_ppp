@@ -6,11 +6,11 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/data/moor_db/adapters.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
 
 class MoorDataStore {
-  // ignore: unused_element
   late db.Database _db;
 
   late Directory _documentsDir;
@@ -18,11 +18,7 @@ class MoorDataStore {
   final bool? enableDiscard;
 
   MoorDataStore.inMemory({bool logSql = false, this.enableDiscard}) {
-//    print('in memory DB');
     _db = db.Database(VmDatabase.memory(logStatements: logSql));
-//    _db.briefingsDao.watchAll().listen((event) {
-//      print('we have now ${event.length} briefings.');
-//    });
     getApplicationDocumentsDirectory().then((value) => _documentsDir = value);
   }
 
@@ -37,8 +33,11 @@ class MoorDataStore {
   Future<bool> changeSlideContent(int? id, String content) =>
       _db.slidesDao.changeContent(id, content);
 
-  // Briefings
-  Future<void>? cleanUpSlideBackups() => null;
+  Future<void> cleanUpSlideBackups() async {
+    await _wipeDeletedImages();
+    await _db.slidesDao.wipeSlideBackups();
+    return null;
+  }
 
   Future<void>? commitEditOfSlide(int? id) => null;
 
@@ -53,20 +52,6 @@ class MoorDataStore {
 
   Future<Slide> createSlide(int briefingId, String name, SlideType type,
       {String? content, SlideData? data}) async {
-//    SlideData data;
-//    switch (type) {
-//      case SlideType.Chart:
-//        data = SlideData.chart([], [], []);
-//        break;
-//      case SlideType.Images:
-//      case SlideType.Table:
-//        data = SlideData.table([]);
-//        break;
-//      default:
-//        data = null;
-//        break;
-//    }
-
     final insertId = await _db.slidesDao.create(
       briefingId,
       type,
@@ -78,15 +63,51 @@ class MoorDataStore {
     return slideFromDatabase(dbSlide, _documentsDir);
   }
 
-  Future<bool> deleteBriefing(int id) => _db.briefingsDao.remove(id);
+  Future<bool> _deleteBriefingDirectory(int id) async {
+    final dir = Directory(p.join(_documentsDir.path, '$id'));
+    if (await dir.exists()) {
+      try {
+        await dir.delete(recursive: true);
+        return true;
+      } on Exception {
+        return false;
+      }
+    }
+    return false;
+  }
 
-  Future<bool> deleteSlide(int id) => _db.slidesDao.remove(id);
+  Future<bool> deleteBriefing(int id) async {
+    final success = await _db.briefingsDao.remove(id);
+    if (success) {
+      await _deleteBriefingDirectory(id);
+    }
+    return success;
+  }
+
+  Future<void> _wipeDeletedImages() async {
+    final deletedImgSlides = (await _db.slidesDao.getImageSlidesMarkedDeleted())
+        .map((e) => slideFromDatabase(e, _documentsDir));
+    for (final slide in deletedImgSlides) {
+      if (slide is ImagesSlide) {
+        var numImages = slide.images.length;
+        while (numImages-- > 0) {
+          slide.removeImageAt(0);
+        }
+        await slide.commit();
+      }
+    }
+  }
+
+  Future<bool> deleteSlide(int id) async {
+    await _wipeDeletedImages();
+    return _db.slidesDao.remove(id);
+  }
+
   Future<bool> undoLastSlideDelete() => _db.slidesDao.undoLastSlideDelete();
 
   Future<void>? discardEditOfSlide(int? id) =>
       enableDiscard! ? _db.slidesDao.discardEdit(id) : null;
 
-  // Slides
   Future<List<Briefing>> getAllBriefings() async {
     final dbBriefings = await _db.briefingsDao.getAll();
     final mapped = dbBriefings
@@ -126,7 +147,6 @@ class MoorDataStore {
   Future<bool> updateSlide(Slide slide) =>
       _db.slidesDao.updateSlide(slideToDatabase(slide));
 
-  // simple commit/discard
   Stream<List<Briefing?>> watchAllBriefings() {
     final dbBriefings = _db.briefingsDao.watchAllWithStats();
     final mapped =
@@ -137,6 +157,7 @@ class MoorDataStore {
   Stream<List<Slide>> watchAllSlidesForBriefing(int? id) =>
       _db.slidesDao.watchAllForBriefing(id).map((list) =>
           list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
+
   Stream<Briefing?> watchBriefing(int? id) {
     return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
   }

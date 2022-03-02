@@ -52,8 +52,6 @@ class Slide {
         c = ChartSlide(id: id, briefingId: briefingId, name: name);
         break;
       case SlideType.Images:
-        // TODO keep image files for undo!
-        // TODO slide delete remove images from directory?
         c = ImagesSlide(
             id: id,
             briefingId: briefingId,
@@ -96,6 +94,10 @@ class Slide {
 
     return c;
   }
+
+  /// override if file system operations are needed;
+  /// should be executed before saving changes to the database
+  Future<void> commit() async {}
 }
 
 enum SlideType {

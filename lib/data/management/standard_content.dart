@@ -2,10 +2,11 @@ import 'dart:convert' show jsonDecode;
 import 'dart:io';
 
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:path/path.dart' as p show basename;
+import 'package:path/path.dart' as p show basename, dirname, join;
 
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:uuid/uuid.dart';
 
 class StandardContent {
   static List<Slide>? _slides;
@@ -39,11 +40,16 @@ class StandardContent {
   }
 
   static Future<void> addImages(ImagesSlide addedSlide) async {
-    for (final image in addedSlide.images) {
+    final uuid = Uuid();
+    for (int i = 0; i < addedSlide.images.length; i++) {
+      final image = addedSlide.images[i];
       final imgPath = image.imageFile?.path;
       if (imgPath != null) {
+        final basename = '${uuid.v4()}.png';
+        final newImg = File(p.join(p.dirname(imgPath), basename));
         final sourcePath = 'assets/standard_content/${p.basename(imgPath)}';
-        await _copyFromAssets(sourcePath, image.imageFile!);
+        await _copyFromAssets(sourcePath, newImg);
+        addedSlide.setImageAt(i, basename);
       }
     }
   }
