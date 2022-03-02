@@ -6,7 +6,7 @@ import 'package:ppp/app/app_providers.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
 
   registerGoogleFontsLicenses();
 
@@ -16,14 +16,7 @@ void main() {
     enableDiscard: true,
   );
 
-  // futures to wait for during splash
-  final minimumSplashDelay = Future.delayed(Duration(milliseconds: 2000));
-
-  Future.wait([
-    //minimumSplashDelay,
-  ]).then(
-    (results) => runApp(AppProviders(dataStore: dataStore)),
-  );
+  runApp(AppProviders(dataStore: dataStore));
 }
 
 void registerGoogleFontsLicenses() {
