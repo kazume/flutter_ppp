@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const appName = 'PPP';
+const appName = 'Pitchable';
 const kPppIconsFontFamily = 'PppIcons';
 const kHorizontalContentPadding = 32.0;
 const kVerticalSpaceBetweenNameAndContent = 28.0;
