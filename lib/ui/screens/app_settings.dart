@@ -52,9 +52,6 @@ class AppSettingsScreen extends StatelessWidget {
                     headerWidget: Text('App version'), // TODO: I18n
                     contentWidgets: [
                       Text('${snapshot.data?.version ?? ''}'),
-                      // TODO: I18n
-                      //Text('Build: ${snapshot.data?.buildNumber ?? ''}'),
-                      // TODO: I18n
                     ],
                   );
                 },
@@ -232,8 +229,8 @@ class LicenseBloc {
   }
 
   Future<void> _init() async {
-    print('init');
-    compute(_generateLicenses, LicenseRegistry.licenses);
+    // it's a hack (!) to prevent laggy screen transitions
+    await Future.delayed(Duration(milliseconds: 500));
     final list = await LicenseRegistry.licenses.toList();
     _licenses.add(list);
   }
@@ -241,16 +238,6 @@ class LicenseBloc {
   void dispose() {
     _licenses.close();
   }
-}
-
-Future<List<LicenseEntry>> _generateLicenses(
-    Stream<LicenseEntry> stream) async {
-  LicenseRegistry.licenses.asyncMap((entry) {
-    print('entry = $entry');
-  });
-
-  //stream.toList().then((list) => print('list length = ${list.length}'));
-  return <LicenseEntry>[];
 }
 
 class LicenseEntryWidget extends StatelessWidget {
