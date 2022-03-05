@@ -19,117 +19,119 @@ class EditSlideScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final repository = Provider.of<Repository>(context);
-    return ColoredSafeArea(
-      topColor: ColorPalette.primaryColor,
-      child: Scaffold(
-        backgroundColor: ColorPalette.primaryColor,
-        body: Column(
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                    left: 17.0,
-                    top: 10.0,
-                  ),
-                  child: ButtonTheme(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 4.0,
-                      horizontal: 8.0,
+    return WillPopScope(
+      onWillPop: () async => false, // force the user to use save or discard
+      child: ColoredSafeArea(
+        topColor: ColorPalette.primaryColor,
+        child: Scaffold(
+          backgroundColor: ColorPalette.primaryColor,
+          body: Column(
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: 17.0,
+                      top: 10.0,
                     ),
-                    //adds padding inside the button
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    //limits the touch area to the button area
-                    minWidth: 0,
-                    //wraps child's width
-                    height: 0,
-                    child: TextButton(
-                      style: ButtonStyle(
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(6.0),
+                    child: ButtonTheme(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 4.0,
+                        horizontal: 8.0,
+                      ),
+                      //adds padding inside the button
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      //limits the touch area to the button area
+                      minWidth: 0,
+                      //wraps child's width
+                      height: 0,
+                      child: TextButton(
+                        style: ButtonStyle(
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6.0),
+                            ),
                           ),
                         ),
-                      ),
-                      child: Text(
-                        I18n.of(context).editScreenDiscardButtonText,
-                        style: TextStyle(
-                          color: ColorPalette.primaryTextColor,
-                        ),
-                      ),
-                      onPressed: () async {
-                        // repository.discardEditOfSlide(slide);
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(
-                    right: 22.0,
-                    top: 10.0,
-                  ),
-                  child: ButtonTheme(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
-                    //adds padding inside the button
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    //limits the touch area to the button area
-                    minWidth: 0,
-                    //wraps child's width
-                    height: 0,
-                    //wraps child's height
-                    child: TextButton(
-                      style: ButtonStyle(
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(6.0),
+                        child: Text(
+                          I18n.of(context).editScreenDiscardButtonText,
+                          style: TextStyle(
+                            color: ColorPalette.primaryTextColor,
                           ),
                         ),
-                        backgroundColor: MaterialStateProperty.all(
-                          ColorPalette.editScreenFabColor,
-                        ),
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                        },
                       ),
-                      child: Text(
-                        I18n.of(context).editScreenSaveButtonText,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      onPressed: () async {
-                        await slide.commit();
-                        await repository.updateSlide(slide);
-                        Navigator.of(context).pop();
-                      },
                     ),
                   ),
-                ),
-              ],
-            ),
-            VerticalSpacer(12.0),
-            Divider(height: 5.0),
-            Expanded(
-              child: ColoredSafeArea(
-                bottomColor: Colors.white,
-                child: SlideWidgetFactory.getEditWidgetFor(
-                  slide: slide,
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      right: 22.0,
+                      top: 10.0,
+                    ),
+                    child: ButtonTheme(
+                      padding:
+                          EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                      //adds padding inside the button
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      //limits the touch area to the button area
+                      minWidth: 0,
+                      //wraps child's width
+                      height: 0,
+                      //wraps child's height
+                      child: TextButton(
+                        style: ButtonStyle(
+                          shape:
+                              MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6.0),
+                            ),
+                          ),
+                          backgroundColor: MaterialStateProperty.all(
+                            ColorPalette.editScreenFabColor,
+                          ),
+                        ),
+                        child: Text(
+                          I18n.of(context).editScreenSaveButtonText,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                        onPressed: () async {
+                          await slide.commit();
+                          await repository.updateSlide(slide);
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              VerticalSpacer(12.0),
+              Divider(height: 5.0),
+              Expanded(
+                child: ColoredSafeArea(
+                  bottomColor: Colors.white,
+                  child: SlideWidgetFactory.getEditWidgetFor(
+                    slide: slide,
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
-        bottomNavigationBar: PppBottomAppBar.colored(
-          leftIconButton: IconButton(
-            icon: Icon(Icons.info_outline),
-            onPressed: () {},
+            ],
           ),
-          content: Text(
-            SlideWidgetFactory.getEditHintFor(
-              context: context,
-              type: slide.type,
+          bottomNavigationBar: PppBottomAppBar.colored(
+            leftIconButton: IconButton(
+              icon: Icon(Icons.info_outline),
+              onPressed: () {},
             ),
-            style: GoogleFonts.roboto(fontSize: robotoStandardFontSize),
+            content: Text(
+              SlideWidgetFactory.getEditHintFor(
+                context: context,
+                type: slide.type,
+              ),
+              style: GoogleFonts.roboto(fontSize: robotoStandardFontSize),
+            ),
           ),
         ),
       ),
