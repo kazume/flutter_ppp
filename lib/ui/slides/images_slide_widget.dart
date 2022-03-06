@@ -409,13 +409,19 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       widget.imagesSlide,
     );
     if (insertFirstPickLater) {
-      widget.imagesSlide.setImageAt(0, imageFileName);
+      if (imageFileName == null) {
+        widget.imagesSlide.removeImageAt(0);
+      } else {
+        widget.imagesSlide.setImageAt(0, imageFileName);
+      }
     } else {
-      widget.imagesSlide.addImage(
-        image: imageFileName ?? 'debug',
-        description: '',
-      );
-      widget.imagesSlide.moveImage(from: insertPosition, to: 0);
+      if (imageFileName != null) {
+        widget.imagesSlide.addImage(
+          image: imageFileName,
+          description: '',
+        );
+        widget.imagesSlide.moveImage(from: insertPosition, to: 0);
+      }
     }
     setState(() {});
   }
