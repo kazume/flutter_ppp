@@ -267,7 +267,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                       await getApplicationDocumentsDirectory();
                                   final docFileName =
                                       '${dir.path}/$briefingName.pdf';
-                                  pdf.save(docFileName);
+                                  await pdf.save(docFileName);
                                   print('doc written\n$docFileName');
                                   // setState(() => _isBusy = false);
                                   await OpenFile.open(docFileName);
