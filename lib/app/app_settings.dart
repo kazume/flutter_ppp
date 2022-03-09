@@ -2,8 +2,11 @@ import 'package:csv/csv.dart';
 import 'package:csv/csv_settings_autodetection.dart';
 import 'package:flutter/material.dart' show Color;
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:ppp/data/model/slide.dart';
 
 class AppSettings {
+  List<SlideType> availableSlideTypes = [];
+
   AppSettings._();
   static final AppSettings _instance = AppSettings._();
 

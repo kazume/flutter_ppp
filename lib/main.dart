@@ -3,7 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/app/app_providers.dart';
-// import 'package:ppp/app/app_settings.dart';
+import 'package:ppp/app/app_settings.dart';
+import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
 
 void main() {
@@ -14,6 +15,9 @@ void main() {
     logSql: false,
     enableDiscard: true,
   );
+
+  AppSettings().availableSlideTypes = SlideType.values;
+
   // AppSettings()
   //     .initAppColors()
   //     .then((value) =>

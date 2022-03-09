@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/app_settings.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
@@ -31,7 +32,8 @@ class AddSlideScreen extends StatelessWidget {
   }
 
   Widget _buildCards(BuildContext context) {
-    final List<SummaryWidget> summaryWidgets = SlideType.values
+    final List<SummaryWidget> summaryWidgets = AppSettings()
+        .availableSlideTypes
         .map((slideType) => _buildCardFor(context, slideType))
         .where((element) => element is SummaryWidget)
         .toList()
