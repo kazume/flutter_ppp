@@ -106,15 +106,27 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       bottomAppBar: PppBottomAppBar.white(
+        leftIconButton: IconButton(
+          icon: Icon(
+            PppIcons.import_icon,
+            color: ColorPalette.primaryBottomBarIconColor,
+            size: kHomeScreenBottomBarIconSize,
+          ),
+          onPressed: () {}, // TODO: import briefing
+        ),
         rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,
             color: ColorPalette.primaryBottomBarIconColor,
             size: kHomeScreenBottomBarIconSize,
           ),
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-            return AppSettingsScreen();
-          })),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) {
+                return AppSettingsScreen();
+              },
+            ),
+          ),
         ),
       ),
     );
