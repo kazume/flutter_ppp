@@ -5,25 +5,25 @@ addSlideTitle,Add slide
 addPersonaScreenTitle,Avatar
 addPersonaScreenSubtitle,tap to choose
 appSettingsTitle,"INFO & LEGAL"
-appSettingsReloadMessage,Reload sample briefing
+appSettingsReloadMessage,Reload sample pitchdeck
 appSettingsFeedbackTitle,Any feedback goes here
 appSettingsCopyrightTitle,"Copyright & imprint"
 appSettingsLicensesTitle,Licenses
 briefing,Briefing
-briefingWordSingular,Briefing
-briefingWordPlural,Briefings
+briefingWordSingular,Pitchdeck
+briefingWordPlural,Pitchdecks
 briefingDeleteTitle,Delete
 briefingDeleteDialogContentText,The entire content (including all slides) will be lost.
-briefingDeleteDialogTitle,Really delete briefing?
+briefingDeleteDialogTitle,Really delete pitchdeck?
 briefingDeleteDialogPositiveButtonText,Delete
 briefingEmailTitle,E-mail
-briefingEmailSubject,Your PPP Briefing
+briefingEmailSubject,Your Pitchable Pitchdeck
 briefingEmailBody,Please find attached a copy of your work on
 briefingEmailNoMailerFound,No mailer found
 briefingLastEdit,last edit
 briefingNewNameTitle,New name
 briefingNewNameHint,My awesome name
-briefingOptionsTitle,Briefing options
+briefingOptionsTitle,Pitchdeck options
 briefingRename,Rename
 briefingRenameDialogPositiveButtonText,Rename
 briefingDialogNegativeButtonText,Cancel
@@ -86,7 +86,7 @@ imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 imagesSlideTapToCycleHint,tap to cycle through images
 importBriefingDialogTitle,Import
-importBriefingMessagePart1,Import briefing
+importBriefingMessagePart1,Import pitchdeck
 importBriefingMessagePart2,containing
 importBriefingMessagePart3,"slides?"
 importBriefingError,"Error:"
