@@ -87,6 +87,7 @@ flutter:
     - assets/standard_content/c03ad5f5-c378-49cf-97e3-7c5689181f73.png
     - assets/svg/
     - assets/i18n/i18n_table.csv
+    - assets/colors.csv
 
   fonts:
     - family: PppIcons

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/app/app_providers.dart';
+// import 'package:ppp/app/app_settings.dart';
 import 'package:ppp/data/moor_db/moor_data_store.dart';
 
 void main() {
@@ -13,8 +14,12 @@ void main() {
     logSql: false,
     enableDiscard: true,
   );
-
-  runApp(AppProviders(dataStore: dataStore));
+  // AppSettings()
+  //     .initAppColors()
+  //     .then((value) =>
+  runApp(AppProviders(dataStore: dataStore))
+      // )
+      ;
 }
 
 void registerGoogleFontsLicenses() {

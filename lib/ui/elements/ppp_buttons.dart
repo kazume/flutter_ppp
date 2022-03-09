@@ -18,13 +18,15 @@ class AvatarIconButton extends StatelessWidget {
     required this.iconData,
     required this.buttonSize,
     this.iconSize = 24.0,
-    this.backgroundColor = ColorPalette.primaryScaffoldBackgroundColor,
-    this.iconColor = ColorPalette.primaryTextColor,
+    Color? backgroundColor,
+    Color? iconColor,
     this.fitIcon = false,
     this.iconPadding = 8.0,
     this.onPressed,
     this.shape = const CircleBorder(),
-  });
+  })  : this.backgroundColor =
+            backgroundColor ?? ColorPalette.primaryScaffoldBackgroundColor,
+        this.iconColor = iconColor ?? ColorPalette.primaryTextColor;
 
   @override
   Widget build(BuildContext context) {
