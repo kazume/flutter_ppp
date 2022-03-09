@@ -177,7 +177,7 @@ packages:
     source: hosted
     version: "3.0.1"
   csv:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: csv
       url: "https://pub.dartlang.org"
@@ -232,20 +232,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.4.0"
-  equatable:
-    dependency: transitive
-    description:
-      name: equatable
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.3"
-  excel:
-    dependency: transitive
-    description:
-      name: excel
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.0-null-safety-3"
   fake_async:
     dependency: transitive
     description:
@@ -274,13 +260,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.0.0"
-  flappy_translator:
-    dependency: "direct dev"
-    description:
-      name: flappy_translator
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.0-nullsafety.2"
   flutter:
     dependency: "direct main"
     description: flutter
