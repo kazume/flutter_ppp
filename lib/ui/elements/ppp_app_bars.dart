@@ -58,8 +58,8 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 class PppBottomAppBar extends StatelessWidget {
   final Color bottomBarColor;
-  final IconButton? leftIconButton;
-  final IconButton? rightIconButton;
+  final Widget? leftIconButton;
+  final Widget? rightIconButton;
   final Widget? content;
 
   PppBottomAppBar.colored({

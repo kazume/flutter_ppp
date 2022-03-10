@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/numbers_to_words.dart';
 import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/app/preferences.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -117,17 +118,28 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           onPressed: () {}, // TODO: import briefing
         ),
-        rightIconButton: IconButton(
-          icon: Icon(
-            PppIcons.ui_help,
-            color: ColorPalette.primaryBottomBarIconColor,
-            size: kHomeScreenBottomBarIconSize,
-          ),
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) {
-                return AppSettingsScreen();
-              },
+        rightIconButton: GestureDetector(
+          onLongPress: () {
+            Preferences().setOnboardingComplete(false);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Onboarding reset'),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          },
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_help,
+              color: ColorPalette.primaryBottomBarIconColor,
+              size: kHomeScreenBottomBarIconSize,
+            ),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) {
+                  return AppSettingsScreen();
+                },
+              ),
             ),
           ),
         ),

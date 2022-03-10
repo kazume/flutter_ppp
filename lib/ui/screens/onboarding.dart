@@ -24,9 +24,80 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _positionStream = BehaviorSubject.seeded(0.0);
 
   final _pages = [
-    OnboardingContent1(),
-    OnboardingContent2(),
-    OnboardingContent3(),
+    OnboardingContent(
+      title: 'LIFE\'S A PITCH',
+      logo: SvgPicture.asset(
+        'assets/svg/pitchable_logo.svg',
+        semanticsLabel: 'Pitchable',
+        alignment: Alignment.centerLeft,
+      ),
+      content: MarkdownBody(
+        styleSheet: MarkdownStyleSheet(
+          p: GoogleFonts.roboto(
+            height: 1.5,
+            fontSize: 15.0,
+          ),
+          a: GoogleFonts.roboto(
+            color: ColorPalette.accentColor,
+            height: 1.5,
+            fontSize: 15.0,
+          ),
+        ),
+        data:
+            'In a world on the hunt for the next big thing, Pitchable let\'s you **concentrate on the only thing that matters: [your idea.]()**',
+      ),
+    ),
+    OnboardingContent(
+      title: 'UNIVERSAL BUT EASY',
+      content: MarkdownBody(
+        styleSheet: MarkdownStyleSheet(
+          p: GoogleFonts.roboto(
+            height: 1.5,
+            fontSize: 15.0,
+          ),
+          a: GoogleFonts.roboto(
+            color: ColorPalette.accentColor,
+            height: 1.5,
+            fontSize: 15.0,
+          ),
+        ),
+        data:
+            'Wether you need to convice your team or your boss, clients or investors, the bank or new team members, they all expect **a perfect, to the point Pitch Deck.**\n\n**[We help you with exactly that.]()**',
+      ),
+    ),
+    OnboardingContent(
+      title: 'QUICK START',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MarkdownBody(
+            styleSheet: MarkdownStyleSheet(
+              p: GoogleFonts.roboto(
+                height: 1.5,
+                fontSize: 15.0,
+              ),
+              a: GoogleFonts.roboto(
+                color: ColorPalette.accentColor,
+                height: 1.5,
+                fontSize: 15.0,
+              ),
+            ),
+            data: 'There\'s a lot to explore, **yet the basics are easy.**',
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Center(
+                child: Image.asset(
+                  'assets/images/onboarding.png',
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
   ];
 
   @override
@@ -110,7 +181,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _buildButtons(double position) {
     return position == _pages.length - 1
         ? Center(
-          child: ElevatedButton(
+            child: ElevatedButton(
               onPressed: _exitOnboarding,
               style: ButtonStyle(
                 elevation: MaterialStateProperty.resolveWith<double>(
@@ -127,7 +198,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
             ),
-        )
+          )
         : Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -170,7 +241,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-class OnboardingContent1 extends StatelessWidget {
+class OnboardingContent extends StatelessWidget {
+  final String title;
+  final SvgPicture? logo;
+  final Widget? content;
+
+  OnboardingContent({required this.title, this.logo, this.content});
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -182,133 +259,26 @@ class OnboardingContent1 extends StatelessWidget {
         children: [
           VerticalSpacer(60.0),
           Text(
-            'LIFE\'S A PITCH',
+            title,
             style: GoogleFonts.oswald(
               fontSize: 22,
               fontWeight: FontWeight.w300,
             ),
           ),
           Divider(color: ColorPalette.dividerColor),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: SizedBox(
-              width: MediaQuery.of(context).size.width,
-              height: 52.0,
-              child: SvgPicture.asset(
-                'assets/svg/pitchable_logo.svg',
-                semanticsLabel: 'Pitchable',
-                alignment: Alignment.centerLeft,
-              ),
-            ),
-          ),
+          VerticalSpacer(16.0),
+          logo != null
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    height: 52.0,
+                    child: logo,
+                  ),
+                )
+              : Container(),
           VerticalSpacer(14),
-          MarkdownBody(
-            styleSheet: MarkdownStyleSheet(
-              p: GoogleFonts.roboto(
-                height: 1.5,
-                fontSize: 15.0,
-              ),
-              a: GoogleFonts.roboto(
-                color: ColorPalette.accentColor,
-                height: 1.5,
-                fontSize: 15.0,
-              ),
-            ),
-            data:
-                'In a world on the hunt for the next big thing, Pitchable let\'s you **concentrate on the only thing that matters: [your idea.]()**',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class OnboardingContent2 extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: kHorizontalContentPadding,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          VerticalSpacer(60.0),
-          Text(
-            'UNIVERSAL BUT EASY',
-            style: GoogleFonts.oswald(
-              fontSize: 22,
-              fontWeight: FontWeight.w300,
-            ),
-          ),
-          Divider(color: ColorPalette.dividerColor),
-          VerticalSpacer(30),
-          MarkdownBody(
-            styleSheet: MarkdownStyleSheet(
-              p: GoogleFonts.roboto(
-                height: 1.5,
-                fontSize: 15.0,
-              ),
-              a: GoogleFonts.roboto(
-                color: ColorPalette.accentColor,
-                height: 1.5,
-                fontSize: 15.0,
-              ),
-            ),
-            data:
-                'Wether you need to convice your team or your boss, clients or investors, the bank or new team members, they all expect **a perfect, to the point Pitch Deck.**\n\n**[We help you with exactly that.]()**',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class OnboardingContent3 extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: kHorizontalContentPadding,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          VerticalSpacer(60.0),
-          Text(
-            'QUICK START',
-            style: GoogleFonts.oswald(
-              fontSize: 22,
-              fontWeight: FontWeight.w300,
-            ),
-          ),
-          Divider(color: ColorPalette.dividerColor),
-          VerticalSpacer(30),
-          MarkdownBody(
-            styleSheet: MarkdownStyleSheet(
-              p: GoogleFonts.roboto(
-                height: 1.5,
-                fontSize: 15.0,
-              ),
-              a: GoogleFonts.roboto(
-                color: ColorPalette.accentColor,
-                height: 1.5,
-                fontSize: 15.0,
-              ),
-            ),
-            data: 'There\'s a lot to explore, **yet the basics are easy.**',
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Center(
-                child: Image.asset(
-                  'assets/images/onboarding.png',
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-          ),
+          Expanded(child: content ?? Container()),
         ],
       ),
     );
