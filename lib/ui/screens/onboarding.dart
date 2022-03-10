@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ppp/app/preferences.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
 import 'package:ppp/ui/common/fading_route.dart';
@@ -164,6 +165,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _exitOnboarding() {
+    Preferences().setOnboardingComplete(true);
     Navigator.of(context).pushReplacement(FadingRoute(widget: HomeScreen()));
   }
 }

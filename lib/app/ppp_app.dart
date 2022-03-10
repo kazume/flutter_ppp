@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ppp/app/external_intent_handler.dart';
 import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/preferences.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/system_ui_overlay_specifications.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/screens/home.dart';
 import 'package:ppp/ui/screens/onboarding.dart';
 
 class PppApp extends StatefulWidget {
@@ -56,8 +58,17 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
         DefaultCupertinoLocalizations.delegate,
       ],
       supportedLocales: I18nDelegate.supportedLocals,
-      home: ExternalIntentHandler(child: OnboardingScreen()),
-      //home: ExternalIntentHandler(child: HomeScreen()),
+      home: ExternalIntentHandler(
+        child: FutureBuilder<bool>(
+          future: Preferences().getOnboardingComplete(),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              return snapshot.data == true ? HomeScreen() : OnboardingScreen();
+            }
+            return Container();
+          },
+        ),
+      ),
     );
   }
 
