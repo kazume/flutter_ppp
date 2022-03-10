@@ -42,7 +42,10 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
 
     openUrlEvents
         .receiveBroadcastStream()
-        .listen((event) => _dataFileImportBloc.processIncoming(event));
+        .listen((event) => _dataFileImportBloc.processIncoming(
+              event,
+              context: context,
+            ));
   }
 
   @override

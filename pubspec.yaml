@@ -17,6 +17,7 @@ dependencies:
 
   csv: ^5.0.1
   device_info: ^2.0.2
+  file_picker: ^4.5.0
   flutter_archive: ^4.0.1
   flutter_keyboard_visibility: ^5.0.3
   flutter_markdown: ^0.6.9

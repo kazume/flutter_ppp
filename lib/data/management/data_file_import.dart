@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_archive/flutter_archive.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
@@ -49,6 +51,13 @@ class DataFileImportEvent {
 }
 
 class DataFileImportBloc {
+  DataFileImportBloc._();
+  static DataFileImportBloc? _instance;
+  factory DataFileImportBloc() {
+    _instance ??= DataFileImportBloc._();
+    return _instance!;
+  }
+
   final _intentReceived = BehaviorSubject.seeded(false);
   ValueStream<bool> get intentReceived => _intentReceived.stream;
 
@@ -60,7 +69,7 @@ class DataFileImportBloc {
   Briefing? briefing;
   List<Slide>? _slides;
 
-  Future<void> processIncoming(String url) async {
+  Future<void> processIncoming(String url, {BuildContext? context}) async {
     if (_importStatus.value.status == DataFileImportStatus.idle) {
       _intentReceived.add(true);
     }
@@ -73,7 +82,7 @@ class DataFileImportBloc {
     try {
       zipFileUri = Uri.parse(url);
     } on FormatException catch (e) {
-      //print(e.message);
+      // print(e);
       //message = 'could not access file ${e.message}';
       _importStatus.add(DataFileImportEvent.error(e.message));
       return;
@@ -106,7 +115,9 @@ class DataFileImportBloc {
         // },
       );
     } on PlatformException catch (e) {
-      _importStatus.add(DataFileImportEvent.error(e.message ?? e.toString()));
+      String errorMessage = e.message ?? e.toString();
+      errorMessage = 'Cannot import from ${p.basename(zipFile.path)}';
+      _importStatus.add(DataFileImportEvent.error(errorMessage));
       return;
     }
 
@@ -123,7 +134,13 @@ class DataFileImportBloc {
     if (briefing != null) {
       _importStatus.add(DataFileImportEvent.infoAvailable(briefing!));
     } else {
-      _importStatus.add(DataFileImportEvent.error('Unable to parse briefing'));
+      String briefingLabel = 'briefing';
+      if (context != null) {
+        briefingLabel = I18n.of(context).briefingWordSingular;
+      }
+
+      _importStatus
+          .add(DataFileImportEvent.error('Unable to parse $briefingLabel'));
     }
   }
 

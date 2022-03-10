@@ -1,9 +1,13 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/numbers_to_words.dart';
 import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/data/management/data_file_import.dart';
 import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -106,14 +110,15 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       bottomAppBar: PppBottomAppBar.white(
-        leftIconButton: IconButton(
+        leftIconButton: /* (Platform.isAndroid) ?  */
+            IconButton(
           icon: Icon(
             PppIcons.import_icon,
             color: ColorPalette.primaryBottomBarIconColor,
             size: kHomeScreenBottomBarIconSize,
           ),
-          onPressed: () {}, // TODO: import briefing
-        ),
+          onPressed: _importBriefing,
+        ) /* : null */,
         rightIconButton: IconButton(
           icon: Icon(
             PppIcons.ui_help,
@@ -208,5 +213,21 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _importBriefing() async {
+    final pickedFile = await FilePicker.platform.pickFiles(
+      type: FileType.any,
+    );
+
+    if (pickedFile != null) {
+      // print('pickedFile => $pickedFile');
+      final file = pickedFile.files.first;
+      // print('name -> ${file.name}');
+      // print('path -> ${file.path}');
+      final uri = File(file.path!).uri.toString();
+      // print('uri ==> $uri');
+      DataFileImportBloc().processIncoming(uri, context: context);
+    }
   }
 }
