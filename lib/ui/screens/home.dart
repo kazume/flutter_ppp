@@ -107,10 +107,13 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       bottomAppBar: PppBottomAppBar.white(
         leftIconButton: IconButton(
-          icon: Icon(
-            PppIcons.import_icon,
-            color: ColorPalette.primaryBottomBarIconColor,
-            size: kHomeScreenBottomBarIconSize,
+          icon: Padding(
+            padding: const EdgeInsets.only(top: 3), // it's a hack!
+            child: Icon(
+              PppIcons.import_icon,
+              color: ColorPalette.primaryBottomBarIconColor,
+              size: 26.0,
+            ),
           ),
           onPressed: () {}, // TODO: import briefing
         ),
