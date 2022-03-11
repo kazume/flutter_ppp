@@ -189,7 +189,8 @@ class PppImportDialog {
           stream: importEvents,
           builder: (context, snapshot) {
             Widget child;
-
+            bool showImport = false;
+            print('status = ${snapshot.data?.status}');
             switch (snapshot.data?.status) {
               case DataFileImportStatus.infoAvailable:
                 final briefing = snapshot.data!.briefing!;
@@ -199,6 +200,7 @@ class PppImportDialog {
                 child = Text(
                   '$part1 \'${briefing.name}\' $part2 ${briefing.numberOfSlides} $part3',
                 );
+                showImport = true;
                 break;
               case DataFileImportStatus.error:
                 final error = snapshot.data!.errorMessage!;
@@ -248,25 +250,27 @@ class PppImportDialog {
                     Navigator.pop(context);
                   },
                 ),
-                TextButton(
-                  child: Text(
-                    I18n.of(context).buttonTextImport,
-                    style: GoogleFonts.roboto(
-                      textStyle: TextStyle(
-                        color: ColorPalette.accentColor,
-                        fontSize: robotoStandardFontSize,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  onPressed: (snapshot.data?.status !=
-                          DataFileImportStatus.infoAvailable)
-                      ? null
-                      : () async {
-                          await onImport();
-                          Navigator.pop(context);
-                        },
-                ),
+                showImport
+                    ? TextButton(
+                        child: Text(
+                          I18n.of(context).buttonTextImport,
+                          style: GoogleFonts.roboto(
+                            textStyle: TextStyle(
+                              color: ColorPalette.accentColor,
+                              fontSize: robotoStandardFontSize,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                        onPressed: (snapshot.data?.status !=
+                                DataFileImportStatus.infoAvailable)
+                            ? null
+                            : () async {
+                                await onImport();
+                                Navigator.pop(context);
+                              },
+                      )
+                    : Container(),
               ],
             );
           },
