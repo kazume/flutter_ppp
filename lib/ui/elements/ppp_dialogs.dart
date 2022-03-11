@@ -190,7 +190,6 @@ class PppImportDialog {
           builder: (context, snapshot) {
             Widget child;
             bool showImport = false;
-            print('status = ${snapshot.data?.status}');
             switch (snapshot.data?.status) {
               case DataFileImportStatus.infoAvailable:
                 final briefing = snapshot.data!.briefing!;
