@@ -120,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
               size: 26.0,
             ),
           ),
-          onPressed: () {}, // TODO: import briefing
+          onPressed: _importBriefing,
         ),
         rightIconButton: GestureDetector(
           onLongPress: () {
