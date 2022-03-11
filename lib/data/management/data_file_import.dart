@@ -198,8 +198,8 @@ class DataFileImportBloc {
     await _cleanup();
   }
 
-  void dispose() {
-    _importStatus.close();
-    _intentReceived.close();
-  }
+  // void dispose() {
+  //   _importStatus.close();
+  //   _intentReceived.close();
+  // }
 }

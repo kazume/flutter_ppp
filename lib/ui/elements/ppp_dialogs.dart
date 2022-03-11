@@ -206,6 +206,8 @@ class PppImportDialog {
                 final error = snapshot.data!.errorMessage!;
                 child = Text('${I18n.of(context).importBriefingError} $error');
                 break;
+              case DataFileImportStatus.idle:
+                return Container();
               default:
                 child = SizedBox(
                   height: 42,

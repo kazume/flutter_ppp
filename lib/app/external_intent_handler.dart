@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ppp/data/management/data_file_import.dart';
@@ -25,22 +27,11 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
   @override
   void initState() {
     super.initState();
-
     _repository = Provider.of<Repository>(context, listen: false);
 
-    _dataFileImportBloc.intentReceived.listen((trigger) {
-      if (trigger) {
-        final dialog = PppImportDialog(
-          importEvents: _dataFileImportBloc.importStatus,
-          onImport: () async =>
-              await _dataFileImportBloc.import(repository: _repository),
-          onCancel: () async => await _dataFileImportBloc.cancel(),
-        );
-        dialog.show(context);
-      }
-    });
-
-    openUrlEvents
+    _receivedStream =
+        _dataFileImportBloc.intentReceived.listen(_newEventListener);
+    _platformStream = openUrlEvents
         .receiveBroadcastStream()
         .listen((event) => _dataFileImportBloc.processIncoming(
               event,
@@ -48,9 +39,25 @@ class _ExternalIntentHandlerState extends State<ExternalIntentHandler> {
             ));
   }
 
+  StreamSubscription? _platformStream;
+  StreamSubscription? _receivedStream;
+  void _newEventListener(bool trigger) {
+    if (trigger) {
+      final dialog = PppImportDialog(
+        importEvents: _dataFileImportBloc.importStatus,
+        onImport: () async =>
+            await _dataFileImportBloc.import(repository: _repository),
+        onCancel: () async => await _dataFileImportBloc.cancel(),
+      );
+      dialog.show(context);
+    }
+  }
+
   @override
   void dispose() {
-    _dataFileImportBloc.dispose();
+    _platformStream?.cancel();
+    _receivedStream?.cancel();
+    //_dataFileImportBloc.dispose();
     super.dispose();
   }
 
