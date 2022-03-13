@@ -19,7 +19,7 @@ briefingDeleteDialogPositiveButtonText,Delete
 briefingEmailTitle,E-mail
 briefingEmailSubject,Your Pitchable Pitch Deck
 briefingEmailBody,Please find attached a copy of your work on
-briefingEmailNoMailerFound,No mailer found
+briefingEmailNoMailerFound,No mail-client found
 briefingLastEdit,last edit
 briefingNewNameTitle,New name
 briefingNewNameHint,My awesome name
