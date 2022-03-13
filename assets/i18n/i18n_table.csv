@@ -10,21 +10,21 @@ appSettingsFeedbackTitle,Any feedback goes here
 appSettingsCopyrightTitle,Copyright
 appSettingsLicensesTitle,Licenses
 briefing,Briefing
-briefingWordSingular,Pitchdeck
-briefingWordPlural,Pitchdecks
+briefingWordSingular,Pitch deck
+briefingWordPlural,Pitch decks
 briefingDeleteTitle,Delete
 briefingDeleteDialogContentText,The entire content (including all slides) will be lost.
-briefingDeleteDialogTitle,Really delete pitchdeck?
+briefingDeleteDialogTitle,Really delete pitch deck?
 briefingDeleteDialogPositiveButtonText,Delete
 briefingEmailTitle,E-mail
-briefingEmailSubject,Your Pitchable Pitchdeck
+briefingEmailSubject,Your Pitchable Pitch Deck
 briefingEmailBody,Please find attached a copy of your work on
 briefingEmailNoMailerFound,No mailer found
 briefingHelpTitle,Quick help
 briefingLastEdit,last edit
 briefingNewNameTitle,New name
 briefingNewNameHint,My awesome name
-briefingOptionsTitle,Pitchdeck options
+briefingOptionsTitle,Pitch deck options
 briefingRename,Rename
 briefingRenameDialogPositiveButtonText,Rename
 briefingDialogNegativeButtonText,Cancel
@@ -87,7 +87,7 @@ imagesSlideDefaultName,Moodboard
 imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
 imagesSlideTapToCycleHint,tap to cycle through images
 importBriefingDialogTitle,Import
-importBriefingMessagePart1,Import pitchdeck
+importBriefingMessagePart1,Import pitch deck
 importBriefingMessagePart2,containing
 importBriefingMessagePart3,"slides?"
 importBriefingError,"Error:"
