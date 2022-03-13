@@ -48,10 +48,14 @@ class AppSettingsScreen extends StatelessWidget {
               FutureBuilder<PackageInfo>(
                 future: packageInfo,
                 builder: (_, snapshot) {
+                  var version = '${snapshot.data?.version ?? ''}';
+                  if (kDebugMode) {
+                    version += '+${snapshot.data?.buildNumber ?? ''}';
+                  }
                   return HeaderContentTile(
                     headerWidget: Text('App version'), // TODO: I18n
                     contentWidgets: [
-                      Text('${snapshot.data?.version ?? ''}'),
+                      Text(version),
                     ],
                   );
                 },
@@ -60,9 +64,26 @@ class AppSettingsScreen extends StatelessWidget {
               HeaderContentTile(
                 headerWidget: Text('Idea, concept, design, development'),
                 contentWidgets: [
-                  Text('iService & WidgetWorkshop'),
+                  Text('iService - Advertising agency / Vienna'),
                   MarkdownBody(
-                    data: "[iservice.at](https://www.iservice.at)",
+                    data: "[www.iservice.at](https://www.iservice.at)",
+                    styleSheet: markdownStyleSheet,
+                    onTapLink: (text, href, title) {
+                      if (href != null) {
+                        launch(href);
+                      }
+                    },
+                  ),
+                ],
+              ),
+              VerticalSpacer(24.0),
+              HeaderContentTile(
+                headerWidget: Text(I18n.of(context).appSettingsCopyrightTitle),
+                contentWidgets: [
+                  Text('© iService - Advertising agency / Vienna, 2022'),
+                  MarkdownBody(
+                    data:
+                        "[www.iservice.at/en/impressum](https://www.iservice.at/en/impressum)",
                     styleSheet: markdownStyleSheet,
                     onTapLink: (text, href, title) {
                       if (href != null) {
@@ -75,25 +96,7 @@ class AppSettingsScreen extends StatelessWidget {
               VerticalSpacer(24.0),
               HeaderContentTile(
                 headerWidget: Text('Made with love in Flutter'),
-                contentWidgets: [
-                  Row(
-                    children: [
-                      Text('Christoph '),
-                      Icon(
-                        Icons.favorite,
-                        color: ColorPalette.primaryTextColor,
-                        size: 16.0,
-                      ),
-                      Text(' Egon '),
-                      Icon(
-                        Icons.favorite,
-                        color: ColorPalette.primaryTextColor,
-                        size: 16.0,
-                      ),
-                      Text(' Oliver'),
-                    ],
-                  )
-                ],
+                contentWidgets: [],
               ),
               VerticalSpacer(24.0),
               HeaderContentTile(
@@ -110,23 +113,6 @@ class AppSettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              VerticalSpacer(24.0),
-              HeaderContentTile(
-                headerWidget: Text(I18n.of(context).appSettingsCopyrightTitle),
-                contentWidgets: [
-                  MarkdownBody(
-                    data:
-                        "[www.iservice.at/en/impressum](https://www.iservice.at/en/impressum)",
-                    styleSheet: markdownStyleSheet,
-                    onTapLink: (text, href, title) {
-                      if (href != null) {
-                        launch(href);
-                      }
-                    },
-                  ),
-                ],
-              ),
-              //VerticalSpacer(24.0),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Row(

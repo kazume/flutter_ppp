@@ -199,6 +199,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     ),
                     Builder(
                       builder: (BuildContext ctx) {
+                        // TODO: builder required?
                         return ListTile(
                           contentPadding: EdgeInsets.all(0.0),
                           leading: Icon(
@@ -275,6 +276,14 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 },
                         );
                       },
+                    ),
+                    ListTile(
+                      contentPadding: EdgeInsets.all(0.0),
+                      leading: Icon(
+                        PppIcons.ui_help,
+                        color: Colors.black,
+                      ),
+                      title: Text(I18n.of(context).briefingHelpTitle),
                     ),
                     ListTile(
                       contentPadding: EdgeInsets.all(0.0),

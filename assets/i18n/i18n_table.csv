@@ -7,7 +7,7 @@ addPersonaScreenSubtitle,tap to choose
 appSettingsTitle,"INFO & LEGAL"
 appSettingsReloadMessage,Reload sample pitchdeck
 appSettingsFeedbackTitle,Any feedback goes here
-appSettingsCopyrightTitle,"Copyright & imprint"
+appSettingsCopyrightTitle,Copyright
 appSettingsLicensesTitle,Licenses
 briefing,Briefing
 briefingWordSingular,Pitchdeck
@@ -20,6 +20,7 @@ briefingEmailTitle,E-mail
 briefingEmailSubject,Your Pitchable Pitchdeck
 briefingEmailBody,Please find attached a copy of your work on
 briefingEmailNoMailerFound,No mailer found
+briefingHelpTitle,Quick help
 briefingLastEdit,last edit
 briefingNewNameTitle,New name
 briefingNewNameHint,My awesome name
