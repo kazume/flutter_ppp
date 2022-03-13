@@ -207,7 +207,7 @@ class PppImportDialog {
                 break;
               case null:
               case DataFileImportStatus.idle:
-                child = Container();
+                child = Text('');
                 break;
               default:
                 // TODO: make sure dialog keeps it size
