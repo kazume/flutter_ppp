@@ -105,6 +105,10 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
       ..where(briefings.id.equals(id));
 
     return query.watchSingle().map((row) {
+      // TODO: after deleting a briefing, the next line throws an exception:
+      // Unhandled Exception: Invalid argument(s): Invalid table passed to
+      // readTable: briefings. This row does not contain values for that table.
+      // Please use readTableOrNull for outer joins.
       final briefing = row.readTable(briefings);
       final count = row.read(countSlides);
       final lastEdit = row.read(maxLastEdit);
