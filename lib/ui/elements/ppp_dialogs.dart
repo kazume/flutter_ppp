@@ -235,7 +235,14 @@ class PppImportDialog {
               ),
               content: Theme(
                 data: Theme.of(context).copyWith(primaryColor: Colors.black26),
-                child: child,
+                // make sure the size of the dialog remains the same for different childs
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: MediaQuery.of(context).size.width,
+                    minHeight: 42.0,
+                  ),
+                  child: child,
+                ),
               ),
               actions: [
                 TextButton(
