@@ -44,18 +44,17 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
       content: Stack(
         children: [
           ExportSlidesStack(
-              repository: repo,
-              briefingId: widget.briefingId,
-              keysList: _pdfExportKeys,
-              onDrawFinished: () {
-                // check_this: the rebuild should be restricted to the one widget
-                // otherwise it causes endless rebuild loops if one isn't careful.
-                if (!_exportAvailable) {
-                  setState(() {
-                    _exportAvailable = true;
-                  });
-                }
-              }),
+            repository: repo,
+            briefingId: widget.briefingId,
+            keysList: _pdfExportKeys,
+            onDrawFinished: () {
+              // check_this: the rebuild should be restricted to the one widget
+              // otherwise it causes endless rebuild loops if one isn't careful.
+              if (!_exportAvailable) {
+                setState(() => _exportAvailable = true);
+              }
+            },
+          ),
           Container(
             color: Theme.of(context).dialogBackgroundColor, //.withAlpha(240),
           ),
@@ -67,18 +66,19 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   StreamBuilder<String?>(
-                      stream: repo
-                          .watchBriefing(widget.briefingId)
-                          .map((briefing) => briefing!.name),
-                      builder: (context, snapshot) {
-                        return Text(
-                          snapshot.data ?? '',
-                          style: GoogleFonts.oswald(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 30.0,
-                          ),
-                        );
-                      }),
+                    stream: repo
+                        .watchBriefing(widget.briefingId)
+                        .map((briefing) => briefing!.name),
+                    builder: (context, snapshot) {
+                      return Text(
+                        snapshot.data ?? '',
+                        style: GoogleFonts.oswald(
+                          fontWeight: FontWeight.w300,
+                          fontSize: 30.0,
+                        ),
+                      );
+                    },
+                  ),
                   VerticalSpacer(24.0),
                   DefaultTextStyle(
                     style: GoogleFonts.roboto(
@@ -113,7 +113,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                               ],
                             );
                           },
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -128,9 +128,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                     onTap: () async {
                       final currentName = await repo
                           .getBriefing(widget.briefingId)
-                          .then((briefing) {
-                        return briefing?.name ?? 'ERROR FETCHING NAME';
-                      });
+                          .then((briefing) =>
+                              briefing?.name ?? 'ERROR FETCHING NAME');
                       final newName = await PppEntryDialog(
                         title: I18n.of(context).briefingNewNameTitle,
                         currentValue: currentName,
@@ -176,13 +175,15 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                             // subject: 'Look at my thougts on ${briefing.name}',
                           );
                         } catch (e) {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                            content: Text(
-                              '${I18n.of(context).settingsShareBriefingErrorMessage} $e',
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                '${I18n.of(context).settingsShareBriefingErrorMessage} $e',
+                              ),
+                              backgroundColor: ColorPalette.accentColor,
+                              behavior: SnackBarBehavior.floating,
                             ),
-                            backgroundColor: ColorPalette.accentColor,
-                            behavior: SnackBarBehavior.floating,
-                          ));
+                          );
                         }
                       },
                     ),
@@ -245,10 +246,11 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           pixelRatio ??= 2.0;
                           PdfGenerator pdf = PdfGenerator();
                           await pdf.printBriefing(
-                              repository: repo,
-                              id: widget.briefingId,
-                              pixelRatio: pixelRatio,
-                              renderKeys: _pdfExportKeys);
+                            repository: repo,
+                            id: widget.briefingId,
+                            pixelRatio: pixelRatio,
+                            renderKeys: _pdfExportKeys,
+                          );
 
                           final briefingName =
                               (await repo.getBriefing(widget.briefingId))!.name;
