@@ -85,7 +85,7 @@ class StandardContent {
 
     for (final slide in slides) {
       Slide newSlide = await repository.addSlideForBriefing(
-          newBriefing.id, slide.type, slide.name, slide.content);
+          newBriefing.id, slide.type, slide.name, slide.content ?? '');
       newSlide.data = slide.data;
       newSlide.lastEdit = slide.lastEdit;
 

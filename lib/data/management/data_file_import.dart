@@ -168,7 +168,7 @@ class DataFileImportBloc {
 
     for (final slide in _slides!) {
       Slide newSlide = await repository.addSlideForBriefing(
-          newBriefing.id, slide.type, slide.name, slide.content);
+          newBriefing.id, slide.type, slide.name, slide.content ?? '');
       newSlide.data = slide.data;
       newSlide.lastEdit = slide.lastEdit;
 
