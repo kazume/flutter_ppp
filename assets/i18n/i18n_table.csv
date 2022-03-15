@@ -5,7 +5,7 @@ addSlideTitle,Add slide
 addPersonaScreenTitle,Avatar
 addPersonaScreenSubtitle,tap to choose
 appSettingsTitle,"INFO & LEGAL"
-appSettingsReloadMessage,Reload sample pitchdeck
+appSettingsReloadMessage,Reload sample pitch deck
 appSettingsFeedbackTitle,Any feedback goes here
 appSettingsCopyrightTitle,Copyright
 appSettingsLicensesTitle,Licenses
@@ -19,7 +19,7 @@ briefingDeleteDialogPositiveButtonText,Delete
 briefingEmailTitle,E-mail
 briefingEmailSubject,Your Pitchable Pitch Deck
 briefingEmailBody,Please find attached a copy of your work on
-briefingEmailNoMailerFound,No mailer found
+briefingEmailNoMailerFound,No mail client found
 briefingHelpTitle,Quick help
 briefingLastEdit,last edit
 briefingNewNameTitle,New name
