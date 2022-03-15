@@ -12,6 +12,7 @@ import 'package:ppp/data/model/briefing.dart';
 import 'package:ppp/data/pdf/pdf_generator.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
+import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
@@ -272,6 +273,29 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       color: Colors.black,
                     ),
                     title: Text(I18n.of(context).briefingHelpTitle),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        FadingRoute(
+                          widget: FullscreenDialogFrame(
+                            title: 'QUICK HELP',
+                            content: Padding(
+                              padding: const EdgeInsets.only(
+                                left: kHorizontalContentPadding,
+                                right: kHorizontalContentPadding,
+                                bottom: 80.0,
+                              ),
+
+                              child: Center(
+                                child: Image.asset(
+                                  'assets/images/onboarding.png',
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                   ListTile(
                     contentPadding: EdgeInsets.all(0.0),
