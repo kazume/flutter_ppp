@@ -83,9 +83,9 @@ flutter:
     - assets/icons/checked.png
     - assets/icons/unchecked.png
     - assets/standard_content/s.json
-    - assets/standard_content/858d52a4-d4cc-4140-b6a4-dfea70b8b0d3.png
-    - assets/standard_content/92084a11-2093-4512-9577-61b918723160.png
-    - assets/standard_content/c03ad5f5-c378-49cf-97e3-7c5689181f73.png
+    - assets/standard_content/25bc6cb9-ecb7-4b02-828a-4c464a66bae0.png
+    - assets/standard_content/3971ea42-1325-43c8-ba73-b11ed122f197.png
+    - assets/standard_content/f5bbc532-8b40-41ae-9457-970d048ff42e.png
     - assets/svg/
     - assets/images/
     - assets/i18n/i18n_table.csv

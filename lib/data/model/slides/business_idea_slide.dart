@@ -13,18 +13,18 @@ class BusinessIdeaSlide extends Slide {
         );
 
   static final topics = [
-    'The Problem(s) we are solving',
+    'The problems we are solving',
     'How are people dealing with this problem now?',
     'Outline of our solution',
     'Uniqueness of our solution',
     'Team & organizational structure',
-    'Target customers / Market analysis',
-    'Customer Acquisition (+channels)',
+    'Target customers / market analysis',
+    'Customer acquisition (+channels)',
     'Keys to success (+numbers)',
     'Revenue sources',
     'Financial needs & cost structure (fixed, variable)',
     'Marketing plan',
-    'Break even',
+    'Break-even',
   ];
 
   List<String> get questions =>
