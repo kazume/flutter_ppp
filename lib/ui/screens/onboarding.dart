@@ -51,7 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     ),
     OnboardingContent(
-      title: 'UNIVERSAL BUT EASY',
+      title: 'EASY BUT VERSATILE', //'UNIVERSAL BUT EASY',
       content: MarkdownBody(
         styleSheet: MarkdownStyleSheet(
           p: GoogleFonts.roboto(
@@ -65,7 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
         data:
-            'Wether you need to convice your team or your boss, clients or investors, the bank or new team members, they all expect **a perfect, to the point Pitch Deck.**\n\n**[We help you with exactly that.]()**',
+            'Whether you need to convince your team or your boss, clients or investors, the bank or new team members, they all expect **a perfect, to the point Pitch Deck.**\n\n**[We help you with exactly that.]()**',
       ),
     ),
     OnboardingContent(
