@@ -82,14 +82,12 @@ flutter:
     - assets/google_fonts/
     - assets/icons/checked.png
     - assets/icons/unchecked.png
-    - assets/standard_content/s.json
-    - assets/standard_content/25bc6cb9-ecb7-4b02-828a-4c464a66bae0.png
-    - assets/standard_content/3971ea42-1325-43c8-ba73-b11ed122f197.png
-    - assets/standard_content/f5bbc532-8b40-41ae-9457-970d048ff42e.png
+    - assets/standard_content/
     - assets/svg/
     - assets/images/
     - assets/i18n/i18n_table.csv
     - assets/colors.csv
+    - assets/sample_briefing/
 
   fonts:
     - family: PppIcons

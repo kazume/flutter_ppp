@@ -5,12 +5,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/data/management/standard_content.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/styles.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -43,6 +46,11 @@ class AppSettingsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                onTap: () async {
+                  final repo = Provider.of<Repository>(context, listen: false);
+                  await StandardContent.addSampleBriefing(repo);
+                  Navigator.of(context).pop();
+                },
               ),
               VerticalSpacer(24.0),
               FutureBuilder<PackageInfo>(

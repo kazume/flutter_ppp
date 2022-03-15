@@ -5,12 +5,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/external_intent_handler.dart';
 import 'package:ppp/app/preferences.dart';
+import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
 import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/home.dart';
+import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:rxdart/subjects.dart';
 
@@ -107,6 +109,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _controller.addListener(() {
       _positionStream.add(_controller.page ?? 0.0);
     });
+    // load sample briefing
+    StandardContent.addSampleBriefing(Provider.of(context, listen: false));
   }
 
   @override
