@@ -10,21 +10,21 @@ import 'package:ppp/ui/extensions.dart';
 class PppConfirmationDialog {
   final String title;
   final Widget? content;
-  final String negativeButtonText;
-  final String positiveButtonText;
+  final String? negativeButtonText;
+  final String? positiveButtonText;
   final VoidCallback? onNegativeButtonPressed;
   final VoidCallback? onPositiveButtonPressed;
 
   PppConfirmationDialog({
     required this.title,
-    required this.negativeButtonText,
-    required this.positiveButtonText,
+    this.negativeButtonText,
+    this.positiveButtonText,
     this.onNegativeButtonPressed,
     this.onPositiveButtonPressed,
     this.content,
   });
 
-  Future<bool> show(BuildContext context) async {
+  Future<bool?> show(BuildContext context) async {
     return await showDialog(
       context: context,
       builder: (context) {
@@ -43,9 +43,9 @@ class PppConfirmationDialog {
             child: content ?? Container(height: 0.0),
           ),
           actions: [
-            TextButton(
+            negativeButtonText != null ? TextButton(
               child: Text(
-                negativeButtonText,
+                negativeButtonText!,
                 style: GoogleFonts.roboto(
                   textStyle: TextStyle(
                     color: ColorPalette.secondaryTextColor,
@@ -56,10 +56,10 @@ class PppConfirmationDialog {
               ),
               onPressed: onNegativeButtonPressed ??
                   () => Navigator.of(context).pop(false),
-            ),
-            TextButton(
+            ) : Container(),
+            positiveButtonText != null ? TextButton(
               child: Text(
-                positiveButtonText,
+                positiveButtonText!,
                 style: GoogleFonts.roboto(
                   textStyle: TextStyle(
                     color: ColorPalette.accentColor,
@@ -70,7 +70,7 @@ class PppConfirmationDialog {
               ),
               onPressed: onPositiveButtonPressed ??
                   () => Navigator.of(context).pop(true),
-            ),
+            ) : Container(),
           ],
         );
       },

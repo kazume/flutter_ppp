@@ -217,8 +217,15 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           onTap: _isBusy
                               ? null
                               : () async {
+                                  PppConfirmationDialog(
+                                    title: I18n.of(context)
+                                        .briefingGeneratePdfTitle,
+                                    content: Text(
+                                      I18n.of(context)
+                                          .briefingGeneratePdfContent,
+                                    ),
+                                  )..show(context);
                                   double? pixelRatio;
-                                  // setState(() => _isBusy = true);
                                   if (false) {
                                     final pixelRationDialog = PppEntryDialog(
                                       title:
@@ -270,7 +277,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                       '${dir.path}/$briefingName.pdf';
                                   await pdf.save(docFileName);
                                   print('doc written\n$docFileName');
-                                  // setState(() => _isBusy = false);
+                                  await Future.delayed(Duration(seconds: 3));
                                   await OpenFile.open(docFileName);
                                   Navigator.pop(context);
                                 },
@@ -308,7 +315,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 content: Text(I18n.of(context)
                                     .briefingDeleteDialogContentText),
                               ).show(context);
-                              if (shouldBeDeleted) {
+                              if (shouldBeDeleted == true) {
                                 final isDeleted = await repo
                                     .deleteBriefing(widget.briefingId);
                                 if (isDeleted) {
@@ -323,19 +330,6 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
               ),
             ),
           ),
-          _isBusy
-              ? Positioned(
-                  child: Center(
-                    child: SizedBox(
-                      width: 40.0,
-                      height: 40.0,
-                      child: CircularProgressIndicator(
-                        color: ColorPalette.accentColor,
-                      ),
-                    ),
-                  ),
-                )
-              : Container(),
         ],
       ),
     );

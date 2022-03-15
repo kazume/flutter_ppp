@@ -26,6 +26,8 @@ briefingNewNameTitle,New name
 briefingNewNameHint,My awesome name
 briefingOptionsTitle,Pitch deck options
 briefingRename,Rename
+briefingGeneratePdfTitle,Generating PDF
+briefingGeneratePdfContent,Please wait - the PDF file will open automatically when ready!
 briefingRenameDialogPositiveButtonText,Rename
 briefingDialogNegativeButtonText,Cancel
 briefingCreateDialogPositiveButtonText,Create
