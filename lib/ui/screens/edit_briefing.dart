@@ -224,6 +224,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                       I18n.of(context)
                                           .briefingGeneratePdfContent,
                                     ),
+                                    barrierDismissible: false,
                                   )..show(context);
                                   double? pixelRatio;
                                   if (false) {

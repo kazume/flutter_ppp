@@ -14,6 +14,7 @@ class PppConfirmationDialog {
   final String? positiveButtonText;
   final VoidCallback? onNegativeButtonPressed;
   final VoidCallback? onPositiveButtonPressed;
+  final bool barrierDismissible;
 
   PppConfirmationDialog({
     required this.title,
@@ -22,11 +23,13 @@ class PppConfirmationDialog {
     this.onNegativeButtonPressed,
     this.onPositiveButtonPressed,
     this.content,
+    this.barrierDismissible = true,
   });
 
   Future<bool?> show(BuildContext context) async {
     return await showDialog(
       context: context,
+      barrierDismissible: barrierDismissible,
       builder: (context) {
         return AlertDialog(
           title: Text(
