@@ -187,6 +187,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     textStyle: TextStyle(
                       fontSize: 34.0,
                       fontWeight: FontWeight.w300,
+                      height: 1.3,
                     ),
                   ),
                 ),
