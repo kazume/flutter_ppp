@@ -56,10 +56,10 @@ class AppSettingsScreen extends StatelessWidget {
               FutureBuilder<PackageInfo>(
                 future: packageInfo,
                 builder: (_, snapshot) {
-                  var version = '${snapshot.data?.version ?? ''}';
-                  if (kDebugMode) {
-                    version += '+${snapshot.data?.buildNumber ?? ''}';
-                  }
+                  var version = '${snapshot.data?.version ?? ''}+${snapshot.data?.buildNumber ?? ''}';
+                  //if (kDebugMode) {
+                  //  version += '';
+                  //}
                   return HeaderContentTile(
                     headerWidget: Text('App version'), // TODO: I18n
                     contentWidgets: [
