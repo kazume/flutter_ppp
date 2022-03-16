@@ -12,6 +12,12 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
+const smallThreshold = 500.0;
+const mediumThreshold = 1000.0;
+const smallNumberOfCardsInRow = 2;
+const mediumNumberOfCardsInRow = 3;
+const largeNumberOfCardsInRow = 6;
+
 class AddSlideScreen extends StatelessWidget {
   final briefingId;
 
@@ -19,19 +25,24 @@ class AddSlideScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLargeScreen = MediaQuery.of(context).size.width;
+    int numberOfCardsInRow = _getNumberOfCardsInRow(
+      MediaQuery.of(context).size.width,
+    );
+    print('screen width = $isLargeScreen');
     return ColoredSafeArea(
       bottomColor: ColorPalette.primaryColor,
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
         child: Scaffold(
           appBar: PppAppBar(showLeading: true),
-          body: _buildCards(context),
+          body: _buildCards(context, numberOfCardsInRow),
         ),
       ),
     );
   }
 
-  Widget _buildCards(BuildContext context) {
+  Widget _buildCards(BuildContext context, int numberOfCardsInRow) {
     final List<SummaryWidget> summaryWidgets = AppSettings()
         .availableSlideTypes
         .map((slideType) => _buildCardFor(context, slideType))
@@ -41,7 +52,7 @@ class AddSlideScreen extends StatelessWidget {
     summaryWidgets.sort();
 
     return Column(
-      children: <Widget>[
+      children: [
         Text(
           I18n.of(context).addSlideTitle.toUpperCase(),
           style: GoogleFonts.oswald(
@@ -56,7 +67,7 @@ class AddSlideScreen extends StatelessWidget {
               vertical: 20.0,
               horizontal: 40.0,
             ),
-            crossAxisCount: 2,
+            crossAxisCount: numberOfCardsInRow,
             childAspectRatio: 0.75,
             mainAxisSpacing: 15.0,
             crossAxisSpacing: 25.0,
@@ -84,5 +95,11 @@ class AddSlideScreen extends StatelessWidget {
         Navigator.of(context).pop(true);
       },
     );
+  }
+
+  int _getNumberOfCardsInRow(double width) {
+    if (width > mediumThreshold) return largeNumberOfCardsInRow;
+    if (width > smallThreshold) return mediumNumberOfCardsInRow;
+    return smallNumberOfCardsInRow;
   }
 }
