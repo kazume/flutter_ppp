@@ -3,7 +3,7 @@ description: Projects Products Problems
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.1.6+40
+version: 0.1.7+41
 
 environment:
   sdk: '>=2.12.0 <3.0.0'
