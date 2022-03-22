@@ -70,31 +70,28 @@ class _EditSlideScreenState extends State<EditSlideScreen>
                       child: AnimatedBuilder(
                         animation: _controller,
                         builder: (context, child) {
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: ColorPalette.dismissibleBackgroundColor
-                                  .withOpacity(_controller.value),
-                              borderRadius: BorderRadius.circular(6.0),
-                            ),
-                            child: TextButton(
-                              style: ButtonStyle(
-                                shape: MaterialStateProperty.all<
-                                    RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(6.0),
-                                  ),
+                          return TextButton(
+                            style: ButtonStyle(
+                              shape: MaterialStateProperty.all<
+                                  RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6.0),
                                 ),
                               ),
-                              child: Text(
-                                I18n.of(context).editScreenDiscardButtonText,
-                                style: TextStyle(
-                                  color: ColorPalette.primaryTextColor,
-                                ),
+                              backgroundColor: MaterialStateProperty.all(
+                                ColorPalette.dismissibleBackgroundColor
+                                    .withOpacity(_controller.value),
                               ),
-                              onPressed: () async {
-                                Navigator.of(context).pop();
-                              },
                             ),
+                            child: Text(
+                              I18n.of(context).editScreenDiscardButtonText,
+                              style: TextStyle(
+                                color: ColorPalette.primaryTextColor,
+                              ),
+                            ),
+                            onPressed: () async {
+                              Navigator.of(context).pop();
+                            },
                           );
                         },
                       ),
