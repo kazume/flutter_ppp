@@ -314,7 +314,7 @@ class I18n {
     if (rows.length > 1) {
       for (var i = 1; i < rows.length; i++) {
         final row = rows[i];
-        _localizedValues[row[0]] = row[1];
+        _localizedValues[row[0]] = (row[1] as String).replaceAll('\\n', '\n');
       }
     }
     return translations;
