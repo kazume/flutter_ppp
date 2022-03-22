@@ -24,29 +24,22 @@ class EditSlideScreen extends StatefulWidget {
 class _EditSlideScreenState extends State<EditSlideScreen>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
-    duration: const Duration(milliseconds: 200),
+    duration: const Duration(milliseconds: 180),
     vsync: this,
   );
   late final Animation<double> opacityIncrease = Tween<double>(
     begin: 0.0,
     end: 1.0,
-  ).animate(
-    CurvedAnimation(
-      parent: _controller,
-      curve: Interval(
-        0.0,
-        1.0,
-        curve: Curves.easeInOutBack,
-      ),
-    ),
-  );
+  ).animate(_controller);
 
   @override
   Widget build(BuildContext context) {
     final repository = Provider.of<Repository>(context);
     return WillPopScope(
       onWillPop: () async {
-        _controller..repeatEx(times: 2)..forward();
+        _controller
+          ..repeatEx(times: 2)
+          ..forward();
         return false;
       }, // force the user to use save or discard
       child: ColoredSafeArea(
