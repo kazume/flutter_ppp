@@ -141,7 +141,6 @@ class MvpSlideWidget extends StatelessWidget {
         ? GoogleFonts.oswald(fontWeight: FontWeight.w500)
         : GoogleFonts.roboto(
             fontSize: robotoStandardFontSize,
-            // TODO: which row should be "alternate" + discuss alternate color
             color: index % 2 == 0
                 ? ColorPalette.primaryTextColor
                 : ColorPalette.alternateRowTextColor,

@@ -67,8 +67,8 @@ abstract class TableOrTimeline extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               color:
                                   style == TableStyle.timeline && index % 2 == 0
-                                      ? ColorPalette.alternateRowTextColor
-                                      : ColorPalette.primaryTextColor,
+                                      ? ColorPalette.primaryTextColor
+                                      : ColorPalette.alternateRowTextColor,
                             ),
                           ),
                         ),
@@ -77,8 +77,8 @@ abstract class TableOrTimeline extends StatelessWidget {
                           ? Dot(
                               size: 8.0,
                               color: index % 2 == 0
-                                  ? ColorPalette.alternateRowTextColor
-                                  : ColorPalette.primaryTextColor,
+                                  ? ColorPalette.primaryTextColor
+                                  : ColorPalette.alternateRowTextColor,
                             )
                           : Container(),
                       Expanded(
@@ -95,8 +95,8 @@ abstract class TableOrTimeline extends StatelessWidget {
                               fontSize: robotoStandardFontSize,
                               color:
                                   style == TableStyle.timeline && index % 2 == 0
-                                      ? ColorPalette.alternateRowTextColor
-                                      : ColorPalette.primaryTextColor,
+                                      ? ColorPalette.primaryTextColor
+                                      : ColorPalette.alternateRowTextColor,
                             ),
                           ),
                         ),
