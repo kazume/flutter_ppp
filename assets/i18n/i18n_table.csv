@@ -105,6 +105,7 @@ mvpSlideEditHint,"tap & type, swipe to delete, add with +,\n arrange with =, swi
 mvpSlideMustHaveLabel,must-have
 mvpSlideNiceToHaveLabel,nice-to-have
 mvpSlideHintText,item
+pdfNotesHeader,NOTES & COMMENTS
 personasSlideDefaultName,Personas
 personasSlideEditHint,"tap & type, swipe to delete, add with +\n tap icon to change"
 personaNameHint,Name

@@ -18,12 +18,9 @@ void main() {
 
   AppSettings().availableSlideTypes = SlideType.values;
 
-  // AppSettings()
-  //     .initAppColors()
-  //     .then((value) =>
-  runApp(AppProviders(dataStore: dataStore))
-      // )
-      ;
+  AppSettings()
+      .initAppColors()
+      .then((value) => runApp(AppProviders(dataStore: dataStore)));
 }
 
 void registerGoogleFontsLicenses() {
