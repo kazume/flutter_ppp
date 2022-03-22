@@ -67,7 +67,8 @@ class I18n {
 
   String get briefingGeneratePdfTitle => _getText("briefingGeneratePdfTitle");
 
-  String get briefingGeneratePdfContent => _getText("briefingGeneratePdfContent");
+  String get briefingGeneratePdfContent =>
+      _getText("briefingGeneratePdfContent");
 
   String get briefingRenameDialogPositiveButtonText =>
       _getText("briefingRenameDialogPositiveButtonText");
@@ -252,6 +253,8 @@ class I18n {
   String get personaNameHint => _getText("personaNameHint");
 
   String get personaStoryHint => _getText("personaStoryHint");
+
+  String get pdfNotesHeader => _getText("pdfNotesHeader");
 
   String get settingsShareBriefingTitle =>
       _getText("settingsShareBriefingTitle");

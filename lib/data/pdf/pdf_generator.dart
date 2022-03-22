@@ -17,6 +17,7 @@ import 'package:ppp/data/model/slides/personas_slide.dart';
 import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/repository.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 
@@ -50,13 +51,12 @@ class PdfGenerator {
 
   final __textBrush = PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
 
-  final __rowBrush = PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
-  final __alternateRowBrush = PdfSolidBrush(Color(0xff78645E).toPdfColor());
+  late final __rowBrush; // = PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
+  late final __alternateRowBrush; // = PdfSolidBrush(Color(0xff78645E).toPdfColor());
   final __verticalLinePen = PdfPen(Color(0xff8A8A8A).toPdfColor(), width: 0.5);
 
-  final __checklistCheckedBrush = PdfSolidBrush(Color(0xffD3C5B5).toPdfColor());
-  final __checklistUncheckedBrush =
-      PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
+  late final __checklistCheckedBrush; // = PdfSolidBrush(Color(0xffD3C5B5).toPdfColor());
+  late final __checklistUncheckedBrush; // = PdfSolidBrush(Color(0xff2E2B2C).toPdfColor());
 
   final __mvpColumnWidth = 170.0;
   final __mvpSpacer = 51.0;
@@ -92,16 +92,21 @@ class PdfGenerator {
     );
   }
 
+  String _notesCommentsText = 'pdfNotesHeader';
+
   Future<void> printBriefing({
     required int id,
     required Repository repository,
     List<GlobalKey?>? renderKeys,
     double pixelRatio = 2.0,
+    String notesCommentsText = 'NOTES & COMMENTS',
   }) async {
     final briefing = await (repository.getBriefing(id));
     if (briefing == null) {
       return null;
     }
+
+    _notesCommentsText = notesCommentsText;
 
     final briefingName = '${briefing.name.toUpperCase()}';
     final slides = await repository.getAllSlidesForBriefing(id);
@@ -349,7 +354,7 @@ class PdfGenerator {
             page!.size.width - __right - __notesAndCommentsWidth;
         // print Notes And Comments...
         page.graphics.drawString(
-          'NOTES & COMMENTS',
+          _notesCommentsText, //'NOTES & COMMENTS',
           _oswaldMedium13,
           bounds: Rect.fromLTWH(
             notesCommentsLeft,
@@ -1099,6 +1104,14 @@ class PdfGenerator {
     document.pageSettings.size = PdfPageSize.a4;
     document.pageSettings.margins.all = 0.0;
     document.pageSettings.orientation = PdfPageOrientation.landscape;
+
+    __rowBrush = PdfSolidBrush(ColorPalette.primaryTextColor.toPdfColor());
+    __alternateRowBrush =
+        PdfSolidBrush(ColorPalette.alternateRowTextColor.toPdfColor());
+
+    __checklistUncheckedBrush = __rowBrush;
+    __checklistCheckedBrush =
+        PdfSolidBrush(ColorPalette.oddBackgroundColor.toPdfColor());
   }
 
   generateTestPage() {
@@ -1226,7 +1239,11 @@ class PdfGenerator {
   }) {
     PdfBrush brush = PdfSolidBrush(
         // alternate ? PdfColor(238, 234, 228) : PdfColor(241, 240, 238));
-        !alternate ? PdfColor(237, 234, 229) : PdfColor(210, 197, 183));
+        // !alternate ? PdfColor(237, 234, 229) : PdfColor(210, 197, 183));
+        (!alternate
+                ? ColorPalette.screenBackgroundColor
+                : ColorPalette.evenBackgroundColor)
+            .toPdfColor());
 
     final radius = 40.0;
     final padding = 2.0;
