@@ -65,10 +65,9 @@ abstract class TableOrTimeline extends StatelessWidget {
                             style: GoogleFonts.roboto(
                               fontSize: robotoStandardFontSize,
                               fontWeight: FontWeight.w700,
-                              color:
-                                  style == TableStyle.timeline && index % 2 == 0
-                                      ? ColorPalette.primaryTextColor
-                                      : ColorPalette.alternateRowTextColor,
+                              color: style == TableStyle.table || index % 2 == 0
+                                  ? ColorPalette.primaryTextColor
+                                  : ColorPalette.alternateRowTextColor,
                             ),
                           ),
                         ),
@@ -76,7 +75,7 @@ abstract class TableOrTimeline extends StatelessWidget {
                       style == TableStyle.timeline
                           ? Dot(
                               size: 8.0,
-                              color: index % 2 == 0
+                              color: style == TableStyle.table || index % 2 == 0
                                   ? ColorPalette.primaryTextColor
                                   : ColorPalette.alternateRowTextColor,
                             )
@@ -93,10 +92,9 @@ abstract class TableOrTimeline extends StatelessWidget {
                             slide.tableRows[index].content!,
                             style: GoogleFonts.roboto(
                               fontSize: robotoStandardFontSize,
-                              color:
-                                  style == TableStyle.timeline && index % 2 == 0
-                                      ? ColorPalette.primaryTextColor
-                                      : ColorPalette.alternateRowTextColor,
+                              color: style == TableStyle.table || index % 2 == 0
+                                  ? ColorPalette.primaryTextColor
+                                  : ColorPalette.alternateRowTextColor,
                             ),
                           ),
                         ),
