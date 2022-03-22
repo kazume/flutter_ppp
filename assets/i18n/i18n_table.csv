@@ -86,7 +86,7 @@ funnelSlideStepsValueHint,"in %"
 funnelSlideStepMoreThan20TitleHint,Next
 imageDescriptionHint,Description
 imagesSlideDefaultName,Moodboard
-imagesSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
+imagesSlideEditHint,"tap & type, swipe to delete,\n add with +, arrange with ="
 imagesSlideTapToCycleHint,tap to cycle through images
 importBriefingDialogTitle,Import
 importBriefingMessagePart1,Import pitch deck
@@ -94,19 +94,19 @@ importBriefingMessagePart2,containing
 importBriefingMessagePart3,"slides?"
 importBriefingError,"Error:"
 journeySlideDefaultName,Customer Journey
-journeySlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
+journeySlideEditHint,"tap & type, swipe to delete,\n add with +, arrange with ="
 journeySlideDefaultQuestion,Touchpoint or trigger
 journeySlideDefaultAnswer,Remarks
 keyboardDoneButtonText,Done
 manageSlides,Manage slides
 manageSlidesHint,"drag = to reorder, swipe to delete"
 mvpSlideDefaultName,Minimum Viable Product
-mvpSlideEditHint,"tap & type, swipe to delete, add with +, arrange with =, switch with < >"
+mvpSlideEditHint,"tap & type, swipe to delete, add with +,\n arrange with =, switch with < >"
 mvpSlideMustHaveLabel,must-have
 mvpSlideNiceToHaveLabel,nice-to-have
 mvpSlideHintText,item
 personasSlideDefaultName,Personas
-personasSlideEditHint,"tap & type, swipe to delete"
+personasSlideEditHint,"tap & type, swipe to delete, add with +\n tap icon to change"
 personaNameHint,Name
 personaStoryHint,Story
 settingsShareBriefingTitle,Share / backup
@@ -121,6 +121,6 @@ swotSlideEditHint,"tap & type, swipe to delete"
 textSlideDefaultName,Text
 textSlideEditHint,tap & type
 tableSlideDefaultName,Table
-tableSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
+tableSlideEditHint,"tap & type, swipe to delete,\n add with +, arrange with ="
 timelineSlideDefaultName,Timeline
-timelideSlideEditHint,"tap & type, swipe to delete, add with +, arrange with ="
+timelideSlideEditHint,"tap & type, swipe to delete,\n add with +, arrange with ="
