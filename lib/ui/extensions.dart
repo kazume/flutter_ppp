@@ -83,3 +83,18 @@ extension PppIconUtilities on PppIcons {
     );
   }
 }
+
+extension AnimationControllerX on AnimationController {
+  void repeatEx({required int times}) {
+    var count = 0;
+    addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        if (++count <= times) {
+          reverse();
+        }
+      } else if (status == AnimationStatus.dismissed && count < times) {
+        forward();
+      }
+    });
+  }
+}
