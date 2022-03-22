@@ -251,6 +251,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                             id: widget.briefingId,
                             pixelRatio: pixelRatio,
                             renderKeys: _pdfExportKeys,
+                            notesCommentsText: I18n.of(context).pdfNotesHeader,
                           );
 
                           final briefingName =
