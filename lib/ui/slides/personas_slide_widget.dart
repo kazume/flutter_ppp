@@ -19,6 +19,7 @@ import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/screens/add_persona.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:ppp/ui/styles.dart';
+import 'package:reorderables/reorderables.dart';
 
 class PersonasSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -203,50 +204,63 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         children: [
           _buildAddIcon(),
           VerticalSpacer(8.0),
-          ColumnBuilder(
-            itemCount: _personas.length,
-            itemBuilder: (context, index) {
-              final personaVH = _personas[index];
-              return Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: kHorizontalContentPadding,
-                    ),
-                    child: Divider(
-                      color: ColorPalette.dividerColor,
-                      height: 0.0,
-                    ),
-                  ),
-                  Dismissible(
-                    key: UniqueKey(),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: kHorizontalContentPadding,
-                      ),
-                      child: EditablePersonaTile(_personas[index]),
-                    ),
-                    onDismissed: (_) {
-                      _saveExpanded(
-                        expanded: false,
-                        personaValueHolder: personaVH,
-                      );
-                      widget.personasSlide.removePersonaAt(index);
-                      _loadItems(shouldSetState: true);
-                    },
-                    //direction: DismissDirection.endToStart,
-                    background: PppDismissibleBackground(),
-              secondaryBackground: PppDismissibleBackground(
-                direction: DismissDirection.startToEnd,
-              ),
-                  ),
-                ],
-              );
+          ReorderableColumn(
+            scrollController: ScrollController(),
+            onReorder: (int oldIndex, int newIndex) {
+              widget.personasSlide.movePersona(from: oldIndex, to: newIndex);
+              setState(() => _loadItems());
             },
+            children: _buildChildren(),
           ),
         ],
       ),
     );
+  }
+
+  List<Widget> _buildChildren() {
+    final list = <Widget>[];
+    _personas.asMap().forEach((index, element) {
+      final personaVH = _personas[index];
+      list.add(
+        Column(
+          key: Key('$index'),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: Divider(
+                color: ColorPalette.dividerColor,
+                height: 0.0,
+              ),
+            ),
+            Dismissible(
+              key: UniqueKey(),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: EditablePersonaTile(_personas[index]),
+              ),
+              onDismissed: (_) {
+                _saveExpanded(
+                  expanded: false,
+                  personaValueHolder: personaVH,
+                );
+                widget.personasSlide.removePersonaAt(index);
+                _loadItems(shouldSetState: true);
+              },
+              //direction: DismissDirection.endToStart,
+              background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+    return list;
   }
 
   Widget _buildAddIcon() {
@@ -364,83 +378,99 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
     final personaVH = widget.personaValueHolder;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: ExpansionTile(
-        textColor: ColorPalette.primaryTextColor,
-        iconColor: ColorPalette.primaryTextColor,
-        initiallyExpanded: personaVH.isExpanded,
-        key: ValueKey(personaVH.id),
-        leading: AvatarIconButton(
-          iconSize: iconSize,
-          buttonSize: avatarSize,
-          iconData: PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint),
-          onPressed: () async {
-            final result = await _choosePersona(context);
-            if (result is IconData) {
-              widget.personaValueHolder.avatarCodePoint = result.codePoint;
-            }
-          },
-        ),
-        title: TextField(
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(vertical: 16.0),
-            border: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            errorBorder: InputBorder.none,
-            disabledBorder: InputBorder.none,
-            isDense: true,
-            hintText: I18n.of(context).personaNameHint,
-            hintStyle: GoogleFonts.oswald(
-              fontSize: oswaldStandardFontSize,
-              color: ColorPalette.editableHintColor,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          style: GoogleFonts.oswald(
-            fontSize: oswaldStandardFontSize,
-            fontWeight: FontWeight.w500,
-            color: ColorPalette.accentColor,
-          ),
-          maxLines: null,
-          textCapitalization: TextCapitalization.sentences,
-          textInputAction: TextInputAction.done,
-          enableSuggestions: true,
-          
-          textAlign: TextAlign.start,
-          controller: _nameController,
-          focusNode: _nameFocusNode,
-          onChanged: (newName) => widget.personaValueHolder.name = newName,
-        ),
+      child: Row(
         children: [
-          TextField(
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(vertical: 16.0),
-              border: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              errorBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
-              isDense: true,
-              hintText: I18n.of(context).personaStoryHint,
-              hintStyle: editableRobotoStyle,
+          Padding(
+            padding: const EdgeInsets.only(
+              left: 0.0,
+              right: 16.0,
             ),
-            style: editableRobotoStyle,
-            maxLines: null,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.done,
-            enableSuggestions: true,
-            
-            textAlign: TextAlign.start,
-            controller: _storyController,
-            focusNode: _storyFocusNode,
-            onChanged: (newStory) => widget.personaValueHolder.story = newStory,
+            child: Icon(
+              PppIcons.ui_reorder,
+              size: 18.0,
+            ),
+          ),
+          Expanded(
+            child: ExpansionTile(
+              textColor: ColorPalette.primaryTextColor,
+              iconColor: ColorPalette.primaryTextColor,
+              initiallyExpanded: personaVH.isExpanded,
+              key: ValueKey(personaVH.id),
+              leading: AvatarIconButton(
+                iconSize: iconSize,
+                buttonSize: avatarSize,
+                iconData:
+                    PppIconUtilities.getIconDataFor(personaVH.avatarCodePoint),
+                onPressed: () async {
+                  final result = await _choosePersona(context);
+                  if (result is IconData) {
+                    widget.personaValueHolder.avatarCodePoint = result.codePoint;
+                  }
+                },
+              ),
+              title: TextField(
+                decoration: InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+                  border: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  isDense: true,
+                  hintText: I18n.of(context).personaNameHint,
+                  hintStyle: GoogleFonts.oswald(
+                    fontSize: oswaldStandardFontSize,
+                    color: ColorPalette.editableHintColor,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                style: GoogleFonts.oswald(
+                  fontSize: oswaldStandardFontSize,
+                  fontWeight: FontWeight.w500,
+                  color: ColorPalette.accentColor,
+                ),
+                maxLines: null,
+                textCapitalization: TextCapitalization.sentences,
+                textInputAction: TextInputAction.done,
+                enableSuggestions: true,
+                textAlign: TextAlign.start,
+                controller: _nameController,
+                focusNode: _nameFocusNode,
+                onChanged: (newName) => widget.personaValueHolder.name = newName,
+              ),
+              children: [
+                TextField(
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+                    border: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    errorBorder: InputBorder.none,
+                    disabledBorder: InputBorder.none,
+                    isDense: true,
+                    hintText: I18n.of(context).personaStoryHint,
+                    hintStyle: editableRobotoStyle,
+                  ),
+                  style: editableRobotoStyle,
+                  maxLines: null,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.done,
+                  enableSuggestions: true,
+                  textAlign: TextAlign.start,
+                  controller: _storyController,
+                  focusNode: _storyFocusNode,
+                  onChanged: (newStory) =>
+                      widget.personaValueHolder.story = newStory,
+                ),
+              ],
+              // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
+              childrenPadding: EdgeInsets.only(left: avatarSize + 16.0),
+              tilePadding: EdgeInsets.all(0.0),
+              expandedAlignment: Alignment.centerLeft,
+              onExpansionChanged: (expanded) => personaVH.isExpanded = expanded,
+            ),
           ),
         ],
-        // TODO: remove + 16.0 when ExpansionTile gets a tilePadding
-        childrenPadding: EdgeInsets.only(left: avatarSize + 16.0),
-        tilePadding: EdgeInsets.all(0.0),
-        expandedAlignment: Alignment.centerLeft,
-        onExpansionChanged: (expanded) => personaVH.isExpanded = expanded,
       ),
     );
   }
