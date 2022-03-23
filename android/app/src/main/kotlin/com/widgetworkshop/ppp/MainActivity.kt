@@ -69,7 +69,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-
+        //Log.d("[cs]", "new intent")
         intent.data?.let { uri ->
             copyTemp(uri)?.let { file -> handler.passAMessage(file) }
         }
@@ -91,19 +91,23 @@ class UrlOpenEventStreamHandler() : EventChannel.StreamHandler {
     private var pendingMessage: String? = null
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+        //Log.d("cs", "onListen()")
         eventSink = events
-
+        //Log.d("cs", "pendingMessage = " + pendingMessage)
         pendingMessage?.let {
+            //Log.d("cs", "it = " + it)
             passAMessage(it)
             pendingMessage = null
         }
     }
 
     override fun onCancel(arguments: Any?) {
+        //Log.d("cs", "onCancel()")
         eventSink = null
     }
 
     fun passAMessage(message: String) {
+        //Log.d("cs", "eventSink = $eventSink, message = $message")
         if (eventSink == null) {
             pendingMessage = message
         } else {

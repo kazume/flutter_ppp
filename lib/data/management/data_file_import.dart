@@ -151,6 +151,7 @@ class DataFileImportBloc {
     await _temporaryDirectory?.delete(recursive: true);
     briefing = null;
     _slides = null;
+    _intentReceived.add(false);
     _importStatus.add(DataFileImportEvent.idle());
   }
 
