@@ -208,8 +208,11 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
                 _loadItems();
                 setState(() {});
               },
-              direction: DismissDirection.endToStart,
+              //direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
               key: UniqueKey(),
               child: EditableChecklistTile(
                 lbl,

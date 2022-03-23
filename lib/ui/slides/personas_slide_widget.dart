@@ -234,8 +234,11 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
                       widget.personasSlide.removePersonaAt(index);
                       _loadItems(shouldSetState: true);
                     },
-                    direction: DismissDirection.endToStart,
+                    //direction: DismissDirection.endToStart,
                     background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
                   ),
                 ],
               );

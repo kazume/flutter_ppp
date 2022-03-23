@@ -267,8 +267,11 @@ class _EntryTableState extends State<EntryTable> {
                 : widget.valueHints.last;
             return Dismissible(
               onDismissed: (_) => _deleteEntryRow(index),
-              direction: DismissDirection.endToStart,
+              //direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
               key: UniqueKey(),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -558,7 +561,6 @@ class _EntryRowState extends State<EntryRow> {
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: true,
-        
         textCapitalization: TextCapitalization.sentences,
         textAlign: widget.entryTableConfig.alignFirstColumnLeft
             ? TextAlign.start
@@ -600,7 +602,6 @@ class _EntryRowState extends State<EntryRow> {
           hintStyle: editableRobotoStyle.copyWith(height: 1.0),
         ),
         enableSuggestions: true,
-        
         textCapitalization: TextCapitalization.sentences,
         textAlign: TextAlign.center,
         controller: seriesControllers[index],

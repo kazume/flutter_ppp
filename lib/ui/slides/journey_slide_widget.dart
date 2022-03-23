@@ -143,8 +143,11 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
             widget.slide.tableRows.removeAt(index);
             setState(() {});
           },
-          direction: DismissDirection.endToStart,
+          //direction: DismissDirection.endToStart,
           background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
           key: UniqueKey(),
           child: Padding(
             padding: const EdgeInsets.symmetric(

@@ -221,8 +221,11 @@ class _FunnelEntryTableState extends State<FunnelEntryTable> {
                 : widget.valueHints.last;
             return Dismissible(
               onDismissed: (_) => _deleteEntryRow(index),
-              direction: DismissDirection.endToStart,
+              //direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
               key: UniqueKey(),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

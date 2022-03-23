@@ -308,8 +308,11 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       children: [
         Dismissible(
           key: UniqueKey(),
-          direction: DismissDirection.endToStart,
+          //direction: DismissDirection.endToStart,
           background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {

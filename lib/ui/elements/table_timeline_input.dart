@@ -129,8 +129,11 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
                 widget.slide!.deleteAt(index);
                 _loadItems();
               },
-              direction: DismissDirection.endToStart,
+              //direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
               key: UniqueKey(),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

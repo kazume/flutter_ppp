@@ -56,8 +56,11 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
           children: List.generate(
             snapshot.data?.length ?? 0,
             (index) => Dismissible(
-              direction: DismissDirection.endToStart,
+              //direction: DismissDirection.endToStart,
               background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
               onDismissed: (_) async {
                 bool shouldDelete = true;
                 ScaffoldMessenger.of(context).removeCurrentSnackBar();

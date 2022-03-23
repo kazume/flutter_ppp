@@ -358,8 +358,11 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
             widget.imagesSlide.removeImageAt(index);
             setState(() {});
           },
-          direction: DismissDirection.endToStart,
+          //direction: DismissDirection.endToStart,
           background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
         ),
       );
     });
