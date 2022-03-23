@@ -22,7 +22,7 @@ class PppDismissibleBackground extends StatelessWidget {
       child: Align(
         alignment: alignment,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Icon(
             Icons.delete,
             color: Colors.white,
