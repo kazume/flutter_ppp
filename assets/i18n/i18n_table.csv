@@ -107,7 +107,7 @@ mvpSlideNiceToHaveLabel,nice-to-have
 mvpSlideHintText,item
 pdfNotesHeader,NOTES & COMMENTS
 personasSlideDefaultName,Personas
-personasSlideEditHint,"tap & type, swipe to delete, add with +\ntap icon to change"
+personasSlideEditHint,"tap & type, swipe to delete, add with +\ntap icon to change, arrange with ="
 personaNameHint,Name
 personaStoryHint,Story
 settingsShareBriefingTitle,Share / backup
