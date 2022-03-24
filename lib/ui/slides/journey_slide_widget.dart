@@ -119,6 +119,7 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
             // TODO: use ReorderableListview when they fix it
             // https://github.com/flutter/flutter/issues/25789
             ReorderableColumn(
+              needsLongPressDraggable: false,
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.slide.move(from: oldIndex, to: newIndex);

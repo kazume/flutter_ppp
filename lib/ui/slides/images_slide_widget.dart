@@ -324,6 +324,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
         _buildAddIcon(),
         VerticalSpacer(8.0),
         ReorderableColumn(
+          needsLongPressDraggable: false,
           scrollController: ScrollController(),
           onReorder: (oldIndex, newIndex) {
             widget.imagesSlide.moveImage(

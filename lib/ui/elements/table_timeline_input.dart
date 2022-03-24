@@ -59,6 +59,7 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
           children: [
             _buildColumnSeparator(),
             ReorderableColumn(
+              needsLongPressDraggable: false,
               scrollController: ScrollController(),
               onReorder: (oldIndex, newIndex) {
                 widget.slide!.move(from: oldIndex, to: newIndex);
