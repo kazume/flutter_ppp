@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -226,6 +227,26 @@ class _BriefingScreenState extends State<BriefingScreen> {
   }
 
   Widget _buildNoSlidesContent() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: Container()),
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kHorizontalContentPadding,
+            ),
+            child: SvgPicture.asset('assets/svg/lady.svg'),
+          ),
+        ),
+        Expanded(child: Container()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: SvgPicture.asset('assets/svg/type_arrow.svg'),
+        ),
+        Container(height: kBottomNavigationBarHeight,),
+      ],
+    );
     return Padding(
       padding:
           const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
