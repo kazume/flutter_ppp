@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/ui/colors.dart';
-import 'package:ppp/ui/elements/bottom_bar_frame.dart';
-import 'package:provider/provider.dart';
 
 class AvatarIconButton extends StatelessWidget {
   final IconData iconData;
@@ -46,24 +44,6 @@ class AvatarIconButton extends StatelessWidget {
         ),
       ),
       shape: shape,
-    );
-  }
-}
-
-class EmptyStateIconButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.center,
-      child: GestureDetector(
-        // TODO: cleaner alternative to providing BottomBarFrame?
-        onTap: Provider.of<BottomBarFrame>(context).fabAction,
-        child: Icon(
-          Icons.help,
-          size: MediaQuery.of(context).size.width / 5,
-          color: ColorPalette.accentColor,
-        ),
-      ),
     );
   }
 }

@@ -11,10 +11,10 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/entry_table_config.dart';
 import 'package:ppp/ui/elements/funnel_entry_table.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -209,10 +209,7 @@ class FunnelSlideWidget extends StatelessWidget {
                   )
                 ],
               )
-            : SizedBox(
-                height: MediaQuery.of(context).size.height / 2,
-                child: EmptyStateIconButton(),
-              ),
+            : EmptySlideContent(),
       ],
     );
   }

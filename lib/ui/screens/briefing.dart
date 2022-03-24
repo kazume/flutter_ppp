@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/briefing.dart';
@@ -10,9 +8,8 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/fading_route.dart';
-import 'package:ppp/ui/common/spacers.dart';
-import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/bottom_bar_frame.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/slide_screen_header.dart';
 import 'package:ppp/ui/screens/add_slide.dart';
@@ -20,7 +17,6 @@ import 'package:ppp/ui/screens/edit_briefing.dart';
 import 'package:ppp/ui/screens/edit_slide.dart';
 import 'package:ppp/ui/screens/manage_slides.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
-import 'package:ppp/ui/styles.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -180,7 +176,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
             stream: _briefingBloc.slides,
             builder: (context, snapshot) {
               if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                return _buildNoSlidesContent();
+                return EmptyBriefingContent();
               }
 
               return PageView(
@@ -223,50 +219,6 @@ class _BriefingScreenState extends State<BriefingScreen> {
           },
         );
       },
-    );
-  }
-
-  Widget _buildNoSlidesContent() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: Container()),
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: kHorizontalContentPadding,
-            ),
-            child: SvgPicture.asset('assets/svg/lady.svg'),
-          ),
-        ),
-        Expanded(child: Container()),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: SvgPicture.asset('assets/svg/type_arrow.svg'),
-        ),
-        Container(height: kBottomNavigationBarHeight,),
-      ],
-    );
-    return Padding(
-      padding:
-          const EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            I18n.of(context).addFirstSlideTitle.toUpperCase(),
-            style: GoogleFonts.oswald(
-              fontSize: 22.0,
-              fontWeight: FontWeight.w300,
-            ),
-          ),
-          VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
-          Text(
-            I18n.of(context).addFirstSlideContent,
-            style: nonEditableRobotoStyle,
-          )
-        ],
-      ),
     );
   }
 }

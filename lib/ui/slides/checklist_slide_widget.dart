@@ -9,8 +9,8 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -62,10 +62,11 @@ class ChecklistSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isStateEmpty = slide.items.isEmpty &&
+        (slide.content == null || slide.content!.isEmpty);
     return NameAndContentFrame(
       slide: slide,
-      showContent: slide.items.isNotEmpty,
-      child: slide.items.isNotEmpty
+      child: !isStateEmpty
           ? ColumnBuilder(
               itemCount: slide.items.length,
               itemBuilder: (context, index) {
@@ -129,10 +130,7 @@ class ChecklistSlideWidget extends StatelessWidget {
                 );
               },
             )
-          : SizedBox(
-              height: MediaQuery.of(context).size.height / 2,
-              child: EmptyStateIconButton(),
-            ),
+          : EmptySlideContent(),
     );
   }
 }

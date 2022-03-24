@@ -7,6 +7,7 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
@@ -171,10 +172,7 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
                   ),
                 ],
               )
-            : SizedBox(
-                height: MediaQuery.of(context).size.height / 2,
-                child: EmptyStateIconButton(),
-              ),
+            : EmptySlideContent(),
       ),
     );
   }

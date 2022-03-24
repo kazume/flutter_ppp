@@ -8,8 +8,8 @@ import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -60,10 +60,11 @@ class BusinessIdeaWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isStateEmpty = (slide.data == null || _areAllAnswersEmpty());
     return NameAndContentFrame(
       showContent: false,
       slide: slide,
-      child: !_areAllAnswersEmpty()
+      child: !isStateEmpty
           ? Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: kHorizontalContentPadding,
@@ -79,10 +80,7 @@ class BusinessIdeaWidget extends StatelessWidget {
                 itemCount: slide.questions.length,
               ),
             )
-          : SizedBox(
-              height: MediaQuery.of(context).size.height / 2,
-              child: EmptyStateIconButton(),
-            ),
+          : EmptySlideContent(),
     );
   }
 

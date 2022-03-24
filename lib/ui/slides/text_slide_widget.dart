@@ -3,6 +3,7 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
@@ -48,7 +49,12 @@ class TextSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NameAndContentFrame(slide: textSlide);
+    final isStateEmpty =
+        textSlide.content == null || textSlide.content!.isEmpty;
+    return NameAndContentFrame(
+      slide: textSlide,
+      child: isStateEmpty ? EmptySlideContent() : Container(),
+    );
   }
 }
 

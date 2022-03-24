@@ -6,10 +6,10 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/entry_table_config.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -65,7 +65,6 @@ class DonutSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      showContent: slide.slices.isNotEmpty,
       spaceBetweenNameAndContent: 0.0,
       child: Padding(
         padding: const EdgeInsets.only(
@@ -82,7 +81,9 @@ class DonutSlideWidget extends StatelessWidget {
   }
 
   Widget _buildChild(BuildContext context) {
-    return slide.slices.isNotEmpty
+    final isStateEmpty = slide.slices.isEmpty &&
+        (slide.content == null || slide.content!.isEmpty);
+    return !isStateEmpty
         ? AspectRatio(
             aspectRatio: 1,
             child: SfCircularChart(
@@ -97,23 +98,6 @@ class DonutSlideWidget extends StatelessWidget {
                       ? DataLabelSettings(
                           isVisible: true,
                           labelPosition: ChartDataLabelPosition.outside,
-                          // builder: (dynamic data, dynamic point, dynamic series,
-                          //     int pointIndex, int seriesIndex) {
-                          //   final slice = data as DonutSlice;
-                          //   final name = slice.name;
-                          //   final value = slice.value;
-                          //   final chartPoint = point as ChartPoint;
-                          //   print(chartPoint.dataLabelPosition.name);
-                          //   print(chartPoint.center);
-                          //   print(chartPoint.renderPosition);
-                          //   return Text(
-                          //     '$name\n$value',
-                          //     style:
-                          //         TextStyle(fontSize: 11, color: Colors.white),
-                          //   );
-                          // },
-                          // alignment: ChartAlignment.center,
-                          // angle: 0,
                           connectorLineSettings: ConnectorLineSettings(
                             type: ConnectorType.curve,
                             width: 2.0,
@@ -146,10 +130,7 @@ class DonutSlideWidget extends StatelessWidget {
               ),
             ),
           )
-        : SizedBox(
-            height: MediaQuery.of(context).size.height / 2,
-            child: EmptyStateIconButton(),
-          );
+        : EmptySlideContent();
   }
 }
 

@@ -3,8 +3,8 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/ui/common/error_container.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/elements/table_timeline.dart';
 import 'package:ppp/ui/elements/table_timeline_input.dart';
@@ -60,10 +60,7 @@ class TimelineSlideWidget extends StatelessWidget {
       showContent: slide.tableRows.isNotEmpty,
       child: slide.tableRows.isNotEmpty
           ? Timeline(slide: slide)
-          : SizedBox(
-              height: MediaQuery.of(context).size.height / 2,
-              child: EmptyStateIconButton(),
-            ),
+          : EmptySlideContent(),
     );
   }
 }

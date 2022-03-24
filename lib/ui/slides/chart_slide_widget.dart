@@ -6,10 +6,10 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/entry_table.dart';
 import 'package:ppp/ui/elements/entry_table_config.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -58,6 +58,8 @@ class ChartSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isStateEmpty = chartSlide.numberOfSeries == 0 &&
+        (chartSlide.content == null || chartSlide.content!.isEmpty);
     return NameAndContentFrame(
       slide: chartSlide,
       child: Padding(
@@ -66,17 +68,17 @@ class ChartSlideWidget extends StatelessWidget {
           left: kHorizontalContentPadding - 10.0,
         ),
         child: (repaintBoundaryKey == null)
-            ? _buildChart(context)
+            ? _buildChart(context, isStateEmpty)
             : RepaintBoundary(
                 key: repaintBoundaryKey,
-                child: _buildChart(context),
+                child: _buildChart(context, isStateEmpty),
               ),
       ),
     );
   }
 
-  Widget _buildChart(BuildContext context) {
-    return chartSlide.numberOfSeries > 0
+  Widget _buildChart(BuildContext context, bool isStateEmpty) {
+    return !isStateEmpty
         ? SfCartesianChart(
             key: UniqueKey(),
             plotAreaBorderWidth: 0.0,
@@ -118,10 +120,7 @@ class ChartSlideWidget extends StatelessWidget {
               enable: true,
             ),
           )
-        : SizedBox(
-            height: MediaQuery.of(context).size.height / 2,
-            child: EmptyStateIconButton(),
-          );
+        : EmptySlideContent();
   }
 }
 

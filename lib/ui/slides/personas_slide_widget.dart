@@ -11,6 +11,7 @@ import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
@@ -142,10 +143,7 @@ class PersonasSlideWidget extends StatelessWidget {
               );
             },
           )
-        : SizedBox(
-            height: MediaQuery.of(context).size.height / 2,
-            child: EmptyStateIconButton(),
-          );
+        : EmptySlideContent();
   }
 }
 

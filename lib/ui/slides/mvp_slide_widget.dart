@@ -12,8 +12,8 @@ import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
+import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
-import 'package:ppp/ui/elements/ppp_buttons.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -80,10 +80,7 @@ class MvpSlideWidget extends StatelessWidget {
               ),
               child: _buildChild(context),
             )
-          : SizedBox(
-              height: MediaQuery.of(context).size.height / 2,
-              child: EmptyStateIconButton(),
-            ),
+          : EmptySlideContent(),
     );
   }
 
