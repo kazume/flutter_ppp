@@ -10,6 +10,7 @@ import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/ppp_snack_bar.dart';
 import 'package:provider/provider.dart';
+import 'package:reorderables/reorderables.dart';
 
 class ManageSlidesScreen extends StatefulWidget {
   final int briefingId;
@@ -48,7 +49,68 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
             ),
           );
         }
-        return ReorderableListView(
+        return ReorderableColumn(
+          needsLongPressDraggable: false,
+          onReorder: (oldIndex, newIndex) {
+            // TODO: not moving to the last position
+            repo.moveSlide(snapshot.data![oldIndex], oldIndex, newIndex);
+          },
+          children: List.generate(
+            snapshot.data?.length ?? 0,
+            (index) => Dismissible(
+              background: PppDismissibleBackground(),
+              secondaryBackground: PppDismissibleBackground(
+                direction: DismissDirection.startToEnd,
+              ),
+              onDismissed: (_) async {
+                ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  PppSnackBar(
+                    text: I18n.of(context).slideDeletedMessage,
+                    buttonText: I18n.of(context).buttonTextUndo,
+                    onTap: () {
+                      repo.undoLastSlideDelete();
+                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    },
+                  ),
+                );
+                repo.deleteSlide(snapshot.data![index]);
+              },
+              key: UniqueKey(),
+              //Key('$index'),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop(index);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: kHorizontalContentPadding,
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(0.0),
+                    key: Key('$index'),
+                    leading: Container(
+                      height: double.infinity,
+                      child: Icon(
+                        PppIcons.ui_reorder,
+                        color: ColorPalette.primaryTextColor,
+                        size: 18.0,
+                      ),
+                    ),
+                    title: Text(
+                      snapshot.data![index].name.toUpperCase(),
+                      style: GoogleFonts.oswald(
+                        fontSize: oswaldStandardFontSize,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        /*return ReorderableListView(
           scrollDirection: Axis.vertical,
           onReorder: (int oldIndex, int newIndex) {
             repo.moveSlide(snapshot.data![oldIndex], oldIndex, newIndex);
@@ -113,7 +175,7 @@ class _ManageSlidesScreenState extends State<ManageSlidesScreen> {
               ),
             ),
           ),
-        );
+        );*/
       },
     );
   }

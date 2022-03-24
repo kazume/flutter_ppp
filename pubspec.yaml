@@ -37,7 +37,7 @@ dependencies:
   #pdf: ^1.8.1
   provider: ^6.0.1
   #receive_sharing_intent: ^1.4.1
-  reorderables: ^0.4.1
+  reorderables: ^0.4.3
   rxdart: ^0.27.2
   share: ^2.0.4
   shared_preferences: ^2.0.8
