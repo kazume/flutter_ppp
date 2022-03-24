@@ -61,8 +61,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
           ),
           SingleChildScrollView(
             child: Padding(
-              padding:
-                  EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
+              padding: EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -71,11 +72,17 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         .watchBriefing(widget.briefingId)
                         .map((briefing) => briefing!.name),
                     builder: (context, snapshot) {
-                      return Text(
-                        snapshot.data ?? '',
-                        style: GoogleFonts.oswald(
-                          fontWeight: FontWeight.w300,
-                          fontSize: 30.0,
+                      return GestureDetector(
+                        onTap: () => _renameBriefing(repo),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Text(
+                            snapshot.data ?? '',
+                            style: GoogleFonts.oswald(
+                              fontWeight: FontWeight.w300,
+                              fontSize: 30.0,
+                            ),
+                          ),
                         ),
                       );
                     },
@@ -126,27 +133,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       color: Colors.black,
                     ),
                     title: Text(I18n.of(context).briefingRename),
-                    onTap: () async {
-                      final currentName = await repo
-                          .getBriefing(widget.briefingId)
-                          .then((briefing) =>
-                              briefing?.name ?? 'ERROR FETCHING NAME');
-                      final newName = await PppEntryDialog(
-                        title: I18n.of(context).briefingNewNameTitle,
-                        currentValue: currentName,
-                        hint:
-                            I18n.of(context).briefingNewNameHint.toUpperCase(),
-                        negativeButtonText: I18n.of(context)
-                            .briefingDialogNegativeButtonText
-                            .toUpperCase(),
-                        positiveButtonText: I18n.of(context)
-                            .briefingRenameDialogPositiveButtonText
-                            .toUpperCase(),
-                      ).show(context);
-                      if (newName != null && newName != '') {
-                        repo.renameBriefing(widget.briefingId, newName);
-                      }
-                    },
+                    onTap: () => _renameBriefing(repo),
                   ),
                   Builder(
                     builder: (ctx) => ListTile(
@@ -285,7 +272,6 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                                 right: kHorizontalContentPadding,
                                 bottom: 80.0,
                               ),
-
                               child: Center(
                                 child: Image.asset(
                                   'assets/images/onboarding.png',
@@ -334,5 +320,23 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
         ],
       ),
     );
+  }
+
+  void _renameBriefing(Repository repository) async {
+    final currentName = await repository
+        .getBriefing(widget.briefingId)
+        .then((briefing) => briefing?.name ?? 'ERROR FETCHING NAME');
+    final newName = await PppEntryDialog(
+      title: I18n.of(context).briefingNewNameTitle,
+      currentValue: currentName,
+      hint: I18n.of(context).briefingNewNameHint.toUpperCase(),
+      negativeButtonText:
+          I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
+      positiveButtonText:
+          I18n.of(context).briefingRenameDialogPositiveButtonText.toUpperCase(),
+    ).show(context);
+    if (newName != null && newName != '') {
+      repository.renameBriefing(widget.briefingId, newName);
+    }
   }
 }
