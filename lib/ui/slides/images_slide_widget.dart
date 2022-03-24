@@ -5,8 +5,10 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
+import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
@@ -15,9 +17,6 @@ import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:reorderables/reorderables.dart';
-
-import '../colors.dart';
-import '../constants.dart';
 
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
   @override
@@ -561,7 +560,6 @@ class ImageCard extends StatelessWidget {
                   topRight: Radius.circular(borderRadius),
                 ),
               ),
-              //child: Image.file(imageWithDescription.imageFile!),
             ),
             Container(
               height: cardTextHeight,
@@ -578,15 +576,32 @@ class ImageCard extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(
                     16.0,
                     0.0,
-                    16.0,
+                    8.0,
                     4.0,
                   ),
-                  child: Text(
-                    imageWithDescription.description ?? '',
-                    style: GoogleFonts.roboto(height: 1.5),
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
+                  child: Stack(
+                    children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 30.0),
+                          child: Text(
+                            imageWithDescription.description ?? '',
+                            style: GoogleFonts.roboto(height: 1.5),
+                            maxLines: 2,
+                            textAlign: TextAlign.left,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(
+                          Icons.arrow_forward_ios_sharp,
+                          color: ColorPalette.alternateRowTextColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
