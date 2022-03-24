@@ -6,14 +6,13 @@ import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/common/screen_dimensions.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:provider/provider.dart';
 
-const smallThreshold = 500.0;
-const mediumThreshold = 1000.0;
 const smallNumberOfCardsInRow = 2;
 const mediumNumberOfCardsInRow = 3;
 const largeNumberOfCardsInRow = 6;
@@ -25,11 +24,20 @@ class AddSlideScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLargeScreen = MediaQuery.of(context).size.width;
-    int numberOfCardsInRow = _getNumberOfCardsInRow(
-      MediaQuery.of(context).size.width,
-    );
-    print('screen width = $isLargeScreen');
+    int numberOfCardsInRow;
+    final screenDimWidth = ScreenDimensions.width(context);
+    switch(screenDimWidth) {
+      case ScreenDimensionWidth.SMALL:
+        numberOfCardsInRow = smallNumberOfCardsInRow;
+        break;
+      case ScreenDimensionWidth.MEDIUM:
+        numberOfCardsInRow = mediumNumberOfCardsInRow;
+        break;
+      case ScreenDimensionWidth.LARGE:
+        numberOfCardsInRow = largeNumberOfCardsInRow;
+        break;
+    }
+
     return ColoredSafeArea(
       bottomColor: ColorPalette.primaryColor,
       child: Theme(
@@ -95,11 +103,5 @@ class AddSlideScreen extends StatelessWidget {
         Navigator.of(context).pop(true);
       },
     );
-  }
-
-  int _getNumberOfCardsInRow(double width) {
-    if (width > mediumThreshold) return largeNumberOfCardsInRow;
-    if (width > smallThreshold) return mediumNumberOfCardsInRow;
-    return smallNumberOfCardsInRow;
   }
 }

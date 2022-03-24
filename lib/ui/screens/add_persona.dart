@@ -4,12 +4,15 @@ import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
+import 'package:ppp/ui/common/screen_dimensions.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 
-const numberOfColumns = 3;
+const smallNumberOfCardsInRow = 2;
+const mediumNumberOfCardsInRow = 3;
+const largeNumberOfCardsInRow = 6;
 const crossAxisPadding = 25.0;
 const iconPadding = 16.0;
 
@@ -74,13 +77,26 @@ class AddPersonaScreen extends StatelessWidget {
   }
 
   Widget _buildPersonas(BuildContext context) {
+    int numberOfCardsInRow;
+    final screenDimWidth = ScreenDimensions.width(context);
+    switch(screenDimWidth) {
+      case ScreenDimensionWidth.SMALL:
+        numberOfCardsInRow = smallNumberOfCardsInRow;
+        break;
+      case ScreenDimensionWidth.MEDIUM:
+        numberOfCardsInRow = mediumNumberOfCardsInRow;
+        break;
+      case ScreenDimensionWidth.LARGE:
+        numberOfCardsInRow = largeNumberOfCardsInRow;
+        break;
+    }
     final iconSize = (MediaQuery.of(context).size.width -
             2 * kHorizontalContentPadding -
             3 * crossAxisPadding) /
-        numberOfColumns;
+        numberOfCardsInRow;
     return Expanded(
       child: GridView.count(
-        crossAxisCount: numberOfColumns,
+        crossAxisCount: numberOfCardsInRow,
         children: personaIcons
             .map((iconData) => _buildAvatar(context, iconData, iconSize))
             .toList(),
