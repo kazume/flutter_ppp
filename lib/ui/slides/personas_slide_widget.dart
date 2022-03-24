@@ -203,7 +203,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
           _buildAddIcon(),
           VerticalSpacer(8.0),
           ReorderableColumn(
-            needsLongPressDraggable: false,
             scrollController: ScrollController(),
             onReorder: (int oldIndex, int newIndex) {
               widget.personasSlide.movePersona(from: oldIndex, to: newIndex);

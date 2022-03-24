@@ -223,7 +223,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
             _buildTitleRow(),
             _buildAddItemIcon(),
             ReorderableColumn(
-              needsLongPressDraggable: false,
               scrollController: ScrollController(),
               children: _buildItemRows(),
               onReorder: (int oldIndex, int newIndex) {
@@ -476,7 +475,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         ),
         enableSuggestions: true,
         textCapitalization: TextCapitalization.sentences,
-        
+
         textAlign: TextAlign.start,
         controller: _textController,
         focusNode: _focusNode,

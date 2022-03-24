@@ -178,7 +178,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             // TODO: use ReorderableListview when they fix it
             // https://github.com/flutter/flutter/issues/25789
             ReorderableColumn(
-              needsLongPressDraggable: false,
               scrollController: ScrollController(),
               onReorder: (int oldIndex, int newIndex) {
                 widget.checklistSlide.move(oldIndex, newIndex);

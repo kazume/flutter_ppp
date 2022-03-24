@@ -59,7 +59,6 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
           children: [
             _buildColumnSeparator(),
             ReorderableColumn(
-              needsLongPressDraggable: false,
               scrollController: ScrollController(),
               onReorder: (oldIndex, newIndex) {
                 widget.slide!.move(from: oldIndex, to: newIndex);
@@ -254,7 +253,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           ),
           textCapitalization: TextCapitalization.sentences,
           enableSuggestions: true,
-          
+
           maxLines: null,
           textInputAction: TextInputAction.done,
           //textAlign: TextAlign.start,
@@ -292,7 +291,7 @@ class _EditableTableRowState extends State<EditableTableRow> {
           ),
           enableSuggestions: true,
           textCapitalization: TextCapitalization.sentences,
-          
+
           maxLines: null,
           textInputAction: TextInputAction.done,
           //textAlign: TextAlign.start,
