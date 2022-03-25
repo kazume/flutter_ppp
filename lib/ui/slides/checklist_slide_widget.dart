@@ -163,18 +163,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding - 14.0,
-              ),
-              child: IconButton(
-                icon: Icon(
-                  PppIcons.ui_row_add,
-                  color: ColorPalette.accentColor,
-                ),
-                onPressed: () => _addItem(),
-              ),
-            ),
             // TODO: use ReorderableListview when they fix it
             // https://github.com/flutter/flutter/issues/25789
             ReorderableColumn(
@@ -186,6 +174,18 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
                 });
               },
               children: _buildTiles(),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding - 14.0,
+              ),
+              child: IconButton(
+                icon: Icon(
+                  PppIcons.ui_row_add,
+                  color: ColorPalette.accentColor,
+                ),
+                onPressed: () => _addItem(),
+              ),
             ),
           ],
         ),
@@ -252,9 +252,6 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   void _addItem() {
     setState(() {
       widget.checklistSlide.add('');
-      // we want the new one at the top :)
-      int lastIndex = widget.checklistSlide.items.length - 1;
-      widget.checklistSlide.move(lastIndex, 0);
       _loadItems();
     });
   }
