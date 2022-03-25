@@ -53,7 +53,7 @@ class TextSlideWidget extends StatelessWidget {
         textSlide.content == null || textSlide.content!.isEmpty;
     return NameAndContentFrame(
       slide: textSlide,
-      child: isStateEmpty ? EmptySlideContent() : Container(),
+      child: isStateEmpty ? EmptySlideContent() : null,
     );
   }
 }
