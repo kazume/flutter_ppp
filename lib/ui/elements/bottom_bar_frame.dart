@@ -13,6 +13,7 @@ class BottomBarFrame extends StatefulWidget {
   final PppAppBar? appBar;
   final PppBottomAppBar? bottomAppBar;
   final Color _scaffoldBackgroundColor;
+  final bool resizeToAvoidBottomInset;
 
   BottomBarFrame.briefing({
     this.appBar,
@@ -21,6 +22,7 @@ class BottomBarFrame extends StatefulWidget {
     this.fabAction,
     this.fabBackgroundColor,
     this.fabIcon,
+    this.resizeToAvoidBottomInset = true,
   }) : this._scaffoldBackgroundColor =
             ColorPalette.secondaryScaffoldBackgroundColor;
 
@@ -31,6 +33,7 @@ class BottomBarFrame extends StatefulWidget {
     this.fabBackgroundColor,
     this.appBar,
     this.bottomAppBar,
+    this.resizeToAvoidBottomInset = true,
   }) : this._scaffoldBackgroundColor =
             ColorPalette.primaryScaffoldBackgroundColor;
 
@@ -56,6 +59,7 @@ class _BottomBarFrameState extends State<BottomBarFrame> {
               stream: _bloc.isFabVisible,
               builder: (_, snapshot) {
                 return Scaffold(
+                  resizeToAvoidBottomInset: widget.resizeToAvoidBottomInset,
                   extendBody: true,
                   appBar: widget.appBar,
                   body: NotificationListener<ScrollNotification>(

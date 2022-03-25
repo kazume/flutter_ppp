@@ -37,10 +37,12 @@ class _BriefingScreenState extends State<BriefingScreen> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<bool>(
-      stream:
-          _briefingBloc.slides.map((listOfSlides) => listOfSlides.length == 0),
+      stream: _briefingBloc.slides.map(
+        (listOfSlides) => listOfSlides.length == 0,
+      ),
       builder: (context, noSlidesSnapshot) {
         final bottomBarFrame = BottomBarFrame.briefing(
+          resizeToAvoidBottomInset: noSlidesSnapshot.data != true,
           appBar: PppAppBar(
             showLeading: true,
             showClose: false,
