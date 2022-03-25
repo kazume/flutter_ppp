@@ -101,18 +101,6 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding - 14.0,
-              ),
-              child: IconButton(
-                icon: Icon(
-                  PppIcons.ui_row_add,
-                  color: ColorPalette.accentColor,
-                ),
-                onPressed: () => _addItem(),
-              ),
-            ),
             // TODO: use ReorderableListview when they fix it
             // https://github.com/flutter/flutter/issues/25789
             ReorderableColumn(
@@ -124,6 +112,18 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
                 });
               },
               children: _buildTiles(),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding - 14.0,
+              ),
+              child: IconButton(
+                icon: Icon(
+                  PppIcons.ui_row_add,
+                  color: ColorPalette.accentColor,
+                ),
+                onPressed: () => _addItem(),
+              ),
             ),
           ],
         ),
@@ -164,8 +164,6 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
 
   void _addItem() {
     widget.slide.add('', '');
-    int lastIndex = widget.slide.tableRows.length - 1;
-    widget.slide.move(from: lastIndex, to: 0);
     setState(() {});
   }
 }
