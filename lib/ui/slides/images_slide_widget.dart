@@ -397,6 +397,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
 
   void _pickImage() async {
     final insertPosition = widget.imagesSlide.images.length;
+    // TODO: do we still need this code?
     //final insertFirstPickLater = false;
     //if (insertFirstPickLater) {
     //  widget.imagesSlide.addImage(
