@@ -454,7 +454,6 @@ class _EditableImageTileState extends State<EditableImageTile> {
               padding: const EdgeInsets.only(right: 14.0),
               child: Icon(PppIcons.ui_reorder, size: 20.0),
             ),
-            // TODO: change image on click
             GestureDetector(
               onTap: () async {
                 final imageFileName = await getNameOfPickedAndProcessedImageFor(
