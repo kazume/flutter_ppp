@@ -43,6 +43,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
         final bottomBarFrame = BottomBarFrame.briefing(
           appBar: PppAppBar(
             showLeading: true,
+            showClose: false,
             actions: [
               IconButton(
                 icon: Icon(PppIcons.ui_settings),
