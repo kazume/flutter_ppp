@@ -1,6 +1,6 @@
-# PPP
+# Pitchable
 
-Projects Products Problems
+a.k.a. Projects Products Problems
 
 ## Getting Started
 
