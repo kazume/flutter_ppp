@@ -200,8 +200,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildAddIcon(),
-          VerticalSpacer(8.0),
           ReorderableColumn(
             scrollController: ScrollController(),
             onReorder: (int oldIndex, int newIndex) {
@@ -210,6 +208,8 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
             },
             children: _buildChildren(),
           ),
+          VerticalSpacer(8.0),
+          _buildAddIcon(),
         ],
       ),
     );
@@ -223,15 +223,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         Column(
           key: Key('$index'),
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding,
-              ),
-              child: Divider(
-                color: ColorPalette.dividerColor,
-                height: 0.0,
-              ),
-            ),
             Dismissible(
               key: UniqueKey(),
               child: Padding(
@@ -252,6 +243,15 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               background: PppDismissibleBackground(),
               secondaryBackground: PppDismissibleBackground(
                 direction: DismissDirection.startToEnd,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
+              ),
+              child: Divider(
+                color: ColorPalette.dividerColor,
+                height: 0.0,
               ),
             ),
           ],
@@ -282,8 +282,6 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               final newPersona = Persona.withNewId(result.codePoint, '', '');
               _saveExpanded(expanded: true, persona: newPersona);
               widget.personasSlide.addPersona(newPersona);
-              final lastIndex = widget.personasSlide.personas.length - 1;
-              widget.personasSlide.movePersona(from: lastIndex, to: 0);
               _loadItems(shouldSetState: true);
             }
           },
