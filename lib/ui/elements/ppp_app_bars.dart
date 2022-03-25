@@ -36,7 +36,7 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: false,
       title: title,
       elevation: 0.0,
-      actions: _buildActions(context),
+      actions: actions,//_buildActions(context),
     );
   }
 

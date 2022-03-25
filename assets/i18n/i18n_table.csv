@@ -4,7 +4,8 @@ addFirstSlideContent,Press the '+' icon on the bottom left.
 addSlideTitle,Add slide
 addPersonaScreenTitle,Avatar
 addPersonaScreenSubtitle,tap to choose
-appSettingsTitle,"INFO & LEGAL"
+appSettingsHelp,HELP
+appSettingsAbout,ABOUT
 appSettingsReloadMessage,Reload sample pitch deck
 appSettingsFeedbackTitle,Any feedback goes here
 appSettingsCopyrightTitle,Copyright

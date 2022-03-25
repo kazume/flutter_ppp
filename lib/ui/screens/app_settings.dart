@@ -9,6 +9,7 @@ import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
+import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
@@ -24,42 +25,81 @@ class AppSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FullscreenDialogFrame(
-      title: I18n.of(context).appSettingsTitle.toUpperCase(),
       content: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(
+                I18n.of(context).appSettingsHelp.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 26.0,
+                ),
+              ),
+              VerticalSpacer(24.0),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Row(
-                  children: [
-                    Icon(
-                      PppIcons.ui_duplicate,
-                      color: ColorPalette.accentColor,
-                    ),
-                    HorizontalSpacer(12.0),
-                    Text(
-                      I18n.of(context).appSettingsReloadMessage,
-                      style: editableRobotoStyle.copyWith(height: 1),
-                    ),
-                  ],
+                leading: Icon(
+                  PppIcons.ui_duplicate,
+                  color: Colors.black, //ColorPalette.accentColor,
                 ),
+                title: Text(I18n.of(context).appSettingsReloadMessage,
+                    style: TextStyle(fontSize: robotoStandardFontSize)),
                 onTap: () async {
                   final repo = Provider.of<Repository>(context, listen: false);
                   await StandardContent.addSampleBriefing(repo);
                   Navigator.of(context).pop();
                 },
               ),
+              ListTile(
+                contentPadding: EdgeInsets.all(0.0),
+                leading: Icon(
+                  PppIcons.ui_help,
+                  color: Colors.black,
+                ),
+                title: Text(
+                  I18n.of(context).briefingHelpTitle,
+                  style: TextStyle(fontSize: robotoStandardFontSize),
+                ),
+                onTap: () {
+                  Navigator.of(context).push(
+                    FadingRoute(
+                      widget: FullscreenDialogFrame(
+                        title: 'QUICK HELP',
+                        content: Padding(
+                          padding: const EdgeInsets.only(
+                            left: kHorizontalContentPadding,
+                            right: kHorizontalContentPadding,
+                            bottom: 80.0,
+                          ),
+                          child: Center(
+                            child: Image.asset(
+                              'assets/images/onboarding.png',
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+              VerticalSpacer(24.0),
+              Text(
+                I18n.of(context).appSettingsAbout.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 26.0,
+                ),
+              ),
               VerticalSpacer(24.0),
               FutureBuilder<PackageInfo>(
                 future: packageInfo,
                 builder: (_, snapshot) {
-                  var version = '${snapshot.data?.version ?? ''}+${snapshot.data?.buildNumber ?? ''}';
-                  //if (kDebugMode) {
-                  //  version += '';
-                  //}
+                  var version =
+                      '${snapshot.data?.version ?? ''}+${snapshot.data?.buildNumber ?? ''}';
                   return HeaderContentTile(
                     headerWidget: Text('App version'), // TODO: I18n
                     contentWidgets: [

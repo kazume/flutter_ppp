@@ -20,7 +20,9 @@ class I18n {
 
   String get addPersonaScreenSubtitle => _getText("addPersonaScreenSubtitle");
 
-  String get appSettingsTitle => _getText("appSettingsTitle");
+  String get appSettingsHelp => _getText("appSettingsHelp");
+
+  String get appSettingsAbout => _getText("appSettingsAbout");
 
   String get appSettingsReloadMessage => _getText("appSettingsReloadMessage");
 

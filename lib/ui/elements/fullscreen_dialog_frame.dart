@@ -7,13 +7,13 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 
 class FullscreenDialogFrame extends StatelessWidget {
-  final String title;
-  final String subtitle;
+  final String? title;
+  final String? subtitle;
   final Widget? content;
 
   FullscreenDialogFrame({
-    required this.title,
-    this.subtitle = '',
+    this.title,
+    this.subtitle,
     this.content,
   });
 
@@ -34,33 +34,45 @@ class FullscreenDialogFrame extends StatelessWidget {
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kHorizontalContentPadding,
-                ),
-                child: Text(
-                  title.toUpperCase(),
-                  style: GoogleFonts.oswald(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 26.0,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kHorizontalContentPadding,
-                ),
-                child: Text(
-                  subtitle.toLowerCase(),
-                  style: GoogleFonts.roboto(fontSize: 12.0),
-                ),
-              ),
-              VerticalSpacer(24.0),
+              _getTitle(),
+              _getSubtitle(),
+              VerticalSpacer(_hasTitleOrSubtitle() ? 24.0 : 0.0),
               Expanded(child: content ?? Container()),
             ],
           ),
         ),
       ),
     );
+  }
+
+  Widget _getTitle() {
+    return title != null ? Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Text(
+        title!.toUpperCase(),
+        style: GoogleFonts.oswald(
+          fontWeight: FontWeight.w500,
+          fontSize: 26.0,
+        ),
+      ),
+    ) : Container();
+  }
+
+  Widget _getSubtitle() {
+    return subtitle != null ? Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Text(
+        subtitle!.toLowerCase(),
+        style: GoogleFonts.roboto(fontSize: 12.0),
+      ),
+    ) : Container();
+  }
+
+  bool _hasTitleOrSubtitle() {
+    return title != null || subtitle != null;
   }
 }
