@@ -107,7 +107,11 @@ class _HomeScreenState extends State<HomeScreen> {
               I18n.of(context).briefingDialogNegativeButtonText.toUpperCase(),
         ).show(context);
         if (name != null) {
-          _repository.createBriefing(name.toUpperCase());
+          _repository.createBriefing(name.toUpperCase()).then(
+            (briefing) {
+              if (briefing != null) _navigateToBriefing(briefing);
+            },
+          );
         }
       },
       bottomAppBar: PppBottomAppBar.white(
@@ -165,11 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ? I18n.of(context).slideWordSingular
         : I18n.of(context).slideWordPlural;
     return GestureDetector(
-      onTap: () {
-        Navigator.of(context).push(
-          FadingRoute(widget: BriefingScreen(briefingId: briefing.id)),
-        );
-      },
+      onTap: () => _navigateToBriefing(briefing),
       child: Container(
         height: 210,
         color: backgroundColor,
@@ -244,5 +244,11 @@ class _HomeScreenState extends State<HomeScreen> {
       // print('uri ==> $uri');
       DataFileImportBloc().processIncoming(uri, context: context);
     }
+  }
+
+  void _navigateToBriefing(Briefing briefing) {
+    Navigator.of(context).push(
+      FadingRoute(widget: BriefingScreen(briefingId: briefing.id)),
+    );
   }
 }
