@@ -318,8 +318,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildAddIcon(),
-        VerticalSpacer(8.0),
         ReorderableColumn(
           scrollController: ScrollController(),
           onReorder: (oldIndex, newIndex) {
@@ -331,6 +329,8 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
           },
           children: _buildChildren(),
         ),
+        VerticalSpacer(8.0),
+        _buildAddIcon(),
       ],
     );
   }
@@ -397,32 +397,32 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
 
   void _pickImage() async {
     final insertPosition = widget.imagesSlide.images.length;
-    final insertFirstPickLater = false;
-    if (insertFirstPickLater) {
-      widget.imagesSlide.addImage(
-        image: null ?? 'debug',
-        description: '',
-      );
-      widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-    }
+    //final insertFirstPickLater = false;
+    //if (insertFirstPickLater) {
+    //  widget.imagesSlide.addImage(
+    //    image: null ?? 'debug',
+    //    description: '',
+    //  );
+    //  //widget.imagesSlide.moveImage(from: insertPosition, to: 0);
+    //}
     final imageFileName = await getNameOfPickedAndProcessedImageFor(
       widget.imagesSlide,
     );
-    if (insertFirstPickLater) {
-      if (imageFileName == null) {
-        widget.imagesSlide.removeImageAt(0);
-      } else {
-        widget.imagesSlide.setImageAt(0, imageFileName);
-      }
-    } else {
-      if (imageFileName != null) {
-        widget.imagesSlide.addImage(
-          image: imageFileName,
-          description: '',
-        );
-        widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-      }
+    //if (insertFirstPickLater) {
+    //  if (imageFileName == null) {
+    //    widget.imagesSlide.removeImageAt(0);
+    //  } else {
+    //    widget.imagesSlide.setImageAt(0, imageFileName);
+    //  }
+    //} else {
+    if (imageFileName != null) {
+      widget.imagesSlide.addImage(
+        image: imageFileName,
+        description: '',
+      );
+      //widget.imagesSlide.moveImage(from: insertPosition, to: 0);
     }
+    //}
     setState(() {});
   }
 }
@@ -465,9 +465,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                     imageFileName,
                   );
                 }
-                setState(() {
-
-                });
+                setState(() {});
               },
               child: Container(
                 height: 100.0,
