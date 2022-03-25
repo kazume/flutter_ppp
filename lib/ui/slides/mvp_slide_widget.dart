@@ -221,7 +221,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
         Column(
           children: [
             _buildTitleRow(),
-            _buildAddItemIcon(),
             ReorderableColumn(
               scrollController: ScrollController(),
               children: _buildItemRows(),
@@ -232,6 +231,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
                 });
               },
             ),
+            _buildAddItemIcon(),
           ],
         ),
       ],
@@ -379,9 +379,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   void _addItem() {
     setState(() {
       widget.mvpSlide.add('', true);
-      // we want the new one at the top :)
-      int lastIndex = widget.mvpSlide.all.length - 1;
-      widget.mvpSlide.move(from: lastIndex, to: 0);
       _loadItems();
     });
   }
