@@ -455,16 +455,32 @@ class _EditableImageTileState extends State<EditableImageTile> {
               child: Icon(PppIcons.ui_reorder, size: 20.0),
             ),
             // TODO: change image on click
-            Container(
-              height: 100.0,
-              width: 100.0,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8.0),
-                image: DecorationImage(
-                  fit: BoxFit.cover,
-                  image: Image.file(
-                    widget.imagesSlide.images[widget.index].imageFile!,
-                  ).image,
+            GestureDetector(
+              onTap: () async {
+                final imageFileName = await getNameOfPickedAndProcessedImageFor(
+                  widget.imagesSlide,
+                );
+                if (imageFileName != null) {
+                  widget.imagesSlide.setImageAt(
+                    widget.index,
+                    imageFileName,
+                  );
+                }
+                setState(() {
+
+                });
+              },
+              child: Container(
+                height: 100.0,
+                width: 100.0,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.0),
+                  image: DecorationImage(
+                    fit: BoxFit.cover,
+                    image: Image.file(
+                      widget.imagesSlide.images[widget.index].imageFile!,
+                    ).image,
+                  ),
                 ),
               ),
             ),
