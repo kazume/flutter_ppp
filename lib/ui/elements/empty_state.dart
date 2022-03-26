@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:ppp/ui/constants.dart';
@@ -5,10 +7,13 @@ import 'package:ppp/ui/constants.dart';
 class EmptySlideContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final estimatedPictureHeight = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final offset = math.max(0.0, (screenHeight / 2) - (estimatedPictureHeight / 2) - 150);
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: kHorizontalContentPadding,
-        vertical: 20.0,
+        vertical: offset,
       ),
       child: SvgPicture.asset('assets/svg/empty_slide.svg'),
     );
