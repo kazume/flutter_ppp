@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
@@ -385,7 +386,9 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                 iconSize: iconSize,
                 buttonSize: avatarSize,
                 iconColor: Colors.white,
-                onPressed: _pickImage,
+                onPressed: () {
+                  _pickImage(widget.imagesSlide).then((_) => setState(() {}));
+                },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8.0)),
                 ),
@@ -394,37 +397,27 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
           )
         : Container();
   }
+}
 
-  void _pickImage() async {
-    final insertPosition = widget.imagesSlide.images.length;
-    // TODO: do we still need this code?
-    //final insertFirstPickLater = false;
-    //if (insertFirstPickLater) {
-    //  widget.imagesSlide.addImage(
-    //    image: null ?? 'debug',
-    //    description: '',
-    //  );
-    //  //widget.imagesSlide.moveImage(from: insertPosition, to: 0);
-    //}
-    final imageFileName = await getNameOfPickedAndProcessedImageFor(
-      widget.imagesSlide,
-    );
-    //if (insertFirstPickLater) {
-    //  if (imageFileName == null) {
-    //    widget.imagesSlide.removeImageAt(0);
-    //  } else {
-    //    widget.imagesSlide.setImageAt(0, imageFileName);
-    //  }
-    //} else {
-    if (imageFileName != null) {
-      widget.imagesSlide.addImage(
+Future<void> _pickImage(ImagesSlide imagesSlide, {int? position}) async {
+  final status = await Permission.photos.request();
+  print(status);
+  // TODO: fix this
+  final imageFileName = await getNameOfPickedAndProcessedImageFor(
+    imagesSlide,
+  );
+  if (imageFileName != null) {
+    if (position == null) {
+      imagesSlide.addImage(
         image: imageFileName,
         description: '',
       );
-      //widget.imagesSlide.moveImage(from: insertPosition, to: 0);
+    } else {
+      imagesSlide.setImageAt(
+        position,
+        imageFileName,
+      );
     }
-    //}
-    setState(() {});
   }
 }
 
@@ -456,17 +449,9 @@ class _EditableImageTileState extends State<EditableImageTile> {
               child: Icon(PppIcons.ui_reorder, size: 20.0),
             ),
             GestureDetector(
-              onTap: () async {
-                final imageFileName = await getNameOfPickedAndProcessedImageFor(
-                  widget.imagesSlide,
-                );
-                if (imageFileName != null) {
-                  widget.imagesSlide.setImageAt(
-                    widget.index,
-                    imageFileName,
-                  );
-                }
-                setState(() {});
+              onTap: () {
+                _pickImage(widget.imagesSlide, position: widget.index)
+                    .then((_) => setState(() {}));
               },
               child: Container(
                 height: 100.0,
