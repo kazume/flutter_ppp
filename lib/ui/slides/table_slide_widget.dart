@@ -59,7 +59,11 @@ class TableSlideWidget extends StatelessWidget {
       slide: slide,
       showContent: false,
       child: slide.tableRows.isNotEmpty
-          ? PppTable(slide: slide)
+          ? PppTable(
+              slide: slide,
+              columnOneFlex: 1,
+              columnTwoFlex: 2,
+            )
           : EmptySlideContent(),
     );
   }

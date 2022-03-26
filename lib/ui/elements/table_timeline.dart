@@ -10,30 +10,49 @@ import 'package:ppp/ui/elements/dot.dart';
 
 enum TableStyle { table, timeline }
 
-const columnOneFlex = 2;
-const columnTwoFlex = 5;
+const defaultColumnOneFlex = 2;
+const defaultColumnTwoFlex = 5;
 
 class Timeline extends TableOrTimeline {
   final TimelineSlide slide;
 
   Timeline({required this.slide})
-      : super(slide: slide, style: TableStyle.timeline);
+      : super(
+          slide: slide,
+          style: TableStyle.timeline,
+          columnOneFlex: defaultColumnOneFlex,
+          columnTwoFlex: defaultColumnTwoFlex,
+        );
 }
 
 class PppTable extends TableOrTimeline {
   final TableSlide slide;
+  final int columnOneFlex;
+  final int columnTwoFlex;
 
-  PppTable({required this.slide})
-      : super(slide: slide, style: TableStyle.table);
+  PppTable({
+    required this.slide,
+    this.columnOneFlex = defaultColumnOneFlex,
+    this.columnTwoFlex = defaultColumnTwoFlex,
+  }) : super(
+          slide: slide,
+          style: TableStyle.table,
+          columnOneFlex: columnOneFlex,
+          columnTwoFlex: columnTwoFlex,
+        );
 }
 
 abstract class TableOrTimeline extends StatelessWidget {
   final TableSlide slide;
   final TableStyle style;
+  final int columnOneFlex;
+  final int columnTwoFlex;
 
   TableOrTimeline({
     required this.slide,
     required this.style,
+    required this.columnOneFlex,
+    required this.columnTwoFlex,
   });
 
   @override
