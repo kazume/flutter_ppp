@@ -10,7 +10,7 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/ppp_app_bars.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
 
-const smallNumberOfCardsInRow = 2;
+const smallNumberOfCardsInRow = 3;
 const mediumNumberOfCardsInRow = 3;
 const largeNumberOfCardsInRow = 6;
 const crossAxisPadding = 25.0;
@@ -39,7 +39,7 @@ class AddPersonaScreen extends StatelessWidget {
       child: Theme(
         data: Theme.of(context).copyWith(scaffoldBackgroundColor: Colors.white),
         child: Scaffold(
-          appBar: PppAppBar(),
+          appBar: PppAppBar(showLeading: true),
           body: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: kHorizontalContentPadding,

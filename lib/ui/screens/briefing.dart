@@ -45,7 +45,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
           resizeToAvoidBottomInset: noSlidesSnapshot.data != true,
           appBar: PppAppBar(
             showLeading: true,
-            showClose: false,
+            useCloseForLeading: false,
             actions: [
               IconButton(
                 icon: Icon(PppIcons.ui_settings),
