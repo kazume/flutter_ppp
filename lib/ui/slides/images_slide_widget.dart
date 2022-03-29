@@ -13,6 +13,7 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/empty_state.dart';
 import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_buttons.dart';
+import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
@@ -387,7 +388,8 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                 buttonSize: avatarSize,
                 iconColor: Colors.white,
                 onPressed: () {
-                  _pickImage(widget.imagesSlide).then((_) => setState(() {}));
+                  _pickImage(context, widget.imagesSlide)
+                      .then((_) => setState(() {}));
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8.0)),
@@ -399,25 +401,38 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   }
 }
 
-Future<void> _pickImage(ImagesSlide imagesSlide, {int? position}) async {
+Future<void> _pickImage(BuildContext context, ImagesSlide imagesSlide,
+    {int? position}) async {
   final status = await Permission.photos.request();
   print(status);
-  // TODO: fix this
-  final imageFileName = await getNameOfPickedAndProcessedImageFor(
-    imagesSlide,
-  );
-  if (imageFileName != null) {
-    if (position == null) {
-      imagesSlide.addImage(
-        image: imageFileName,
-        description: '',
-      );
-    } else {
-      imagesSlide.setImageAt(
-        position,
-        imageFileName,
-      );
+  if (status.isGranted || status.isLimited) {
+    final imageFileName = await getNameOfPickedAndProcessedImageFor(
+      imagesSlide,
+    );
+    if (imageFileName != null) {
+      if (position == null) {
+        imagesSlide.addImage(
+          image: imageFileName,
+          description: '',
+        );
+      } else {
+        imagesSlide.setImageAt(
+          position,
+          imageFileName,
+        );
+      }
     }
+  } else {
+    PppConfirmationDialog(
+      title: 'Permission needed',
+      content: Text(
+        'Pitchable needs permission to access your photos in order to add them.\nYou can change this in the settings of your device.',
+      ),
+      negativeButtonText: 'OPEN SETTINGS',
+      onNegativeButtonPressed: () => openAppSettings(),
+      positiveButtonText: 'OK',
+      onPositiveButtonPressed: () => Navigator.of(context).pop(),
+    ).show(context);
   }
 }
 
@@ -450,7 +465,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
             ),
             GestureDetector(
               onTap: () {
-                _pickImage(widget.imagesSlide, position: widget.index)
+                _pickImage(context, widget.imagesSlide, position: widget.index)
                     .then((_) => setState(() {}));
               },
               child: Container(
