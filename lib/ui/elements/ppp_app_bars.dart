@@ -8,6 +8,7 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool showLeading;
   final bool useCloseForLeading;
   final List<Widget>? actions;
+  final Color? backgroundColor;
 
   const PppAppBar({
     Key? key,
@@ -15,6 +16,7 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showLeading = false,
     this.useCloseForLeading = true,
     this.actions,
+    this.backgroundColor,
   }) : super(key: key);
 
   @override
@@ -23,6 +25,7 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      backgroundColor: backgroundColor,
       automaticallyImplyLeading: false,
       leading: showLeading
           ? Padding(

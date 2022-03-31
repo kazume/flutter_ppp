@@ -13,6 +13,7 @@ import 'package:ppp/ui/common/fading_route.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
+import 'package:ppp/ui/screens/imprint.dart';
 import 'package:ppp/ui/styles.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
@@ -25,6 +26,8 @@ class AppSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FullscreenDialogFrame(
+      backgroundColor: ColorPalette.primaryScaffoldBackgroundColor,
+      useCloseForLeading: false,
       content: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: kHorizontalContentPadding),
@@ -110,6 +113,34 @@ class AppSettingsScreen extends StatelessWidget {
               ),
               VerticalSpacer(24.0),
               HeaderContentTile(
+                headerWidget: Text(I18n.of(context).appSettingsFeedbackTitle),
+                contentWidgets: [
+                  MarkdownBody(
+                    data: "[oo@iservice.at](mailto:oo@iservice.at)",
+                    styleSheet: markdownStyleSheet,
+                    onTapLink: (text, href, title) {
+                      if (href != null) {
+                        launch(href);
+                      }
+                    },
+                  ),
+                ],
+              ),
+              VerticalSpacer(12.0),
+              GestureDetector(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12.0),
+                  child:
+                      HeaderContentTile(headerWidget: Text('Legal & imprint')),
+                ),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => ImprintScreen()),
+                  );
+                },
+              ),
+              /*VerticalSpacer(12.0),
+              HeaderContentTile(
                 headerWidget: Text('Idea, concept, design, development'),
                 contentWidgets: [
                   Text('iService - Advertising agency / Vienna'),
@@ -145,22 +176,7 @@ class AppSettingsScreen extends StatelessWidget {
               HeaderContentTile(
                 headerWidget: Text('Made with love in Flutter'),
                 contentWidgets: [],
-              ),
-              VerticalSpacer(24.0),
-              HeaderContentTile(
-                headerWidget: Text(I18n.of(context).appSettingsFeedbackTitle),
-                contentWidgets: [
-                  MarkdownBody(
-                    data: "[oo@iservice.at](mailto:oo@iservice.at)",
-                    styleSheet: markdownStyleSheet,
-                    onTapLink: (text, href, title) {
-                      if (href != null) {
-                        launch(href);
-                      }
-                    },
-                  ),
-                ],
-              ),
+              ),*/
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Row(
@@ -174,7 +190,7 @@ class AppSettingsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              StreamBuilder<List<LicenseEntry>>(
+              /*StreamBuilder<List<LicenseEntry>>(
                 stream: licenseBloc.licenses,
                 builder: (context, snapshot) {
                   if (snapshot.hasData && snapshot.data!.isNotEmpty) {
@@ -196,7 +212,7 @@ class AppSettingsScreen extends StatelessWidget {
                     );
                   }
                 },
-              ),
+              ),*/
             ],
           ),
         ),
@@ -207,11 +223,11 @@ class AppSettingsScreen extends StatelessWidget {
 
 class HeaderContentTile extends StatelessWidget {
   final Widget headerWidget;
-  final List<Widget> contentWidgets;
+  final List<Widget>? contentWidgets;
 
   HeaderContentTile({
     required this.headerWidget,
-    required this.contentWidgets,
+    this.contentWidgets,
   });
 
   @override
@@ -227,29 +243,31 @@ class HeaderContentTile extends StatelessWidget {
           ),
           child: headerWidget,
         ),
-        VerticalSpacer(4.0),
+        contentWidgets != null ? VerticalSpacer(4.0) : Container(),
         _buildContentWidget(),
       ],
     );
   }
 
   Widget _buildContentWidget() {
-    return ColumnBuilder(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      itemCount: contentWidgets.length,
-      itemBuilder: (_, index) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2.0),
-          child: DefaultTextStyle(
-            style: GoogleFonts.roboto(
-              color: ColorPalette.primaryTextColor,
-              fontSize: robotoStandardFontSize,
-            ),
-            child: contentWidgets[index],
-          ),
-        );
-      },
-    );
+    return contentWidgets != null
+        ? ColumnBuilder(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            itemCount: contentWidgets?.length ?? 0,
+            itemBuilder: (_, index) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2.0),
+                child: DefaultTextStyle(
+                  style: GoogleFonts.roboto(
+                    color: ColorPalette.primaryTextColor,
+                    fontSize: robotoStandardFontSize,
+                  ),
+                  child: contentWidgets?.elementAt(index) ?? Container(),
+                ),
+              );
+            },
+          )
+        : Container();
   }
 }
 
