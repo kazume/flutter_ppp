@@ -1,10 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
+import 'package:ppp/app/preferences.dart';
 import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
@@ -14,14 +13,13 @@ import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/screens/imprint.dart';
+import 'package:ppp/ui/screens/licenses.dart';
 import 'package:ppp/ui/styles.dart';
 import 'package:provider/provider.dart';
-import 'package:rxdart/rxdart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppSettingsScreen extends StatelessWidget {
   final packageInfo = PackageInfo.fromPlatform();
-  final licenseBloc = LicenseBloc();
 
   @override
   Widget build(BuildContext context) {
@@ -111,27 +109,49 @@ class AppSettingsScreen extends StatelessWidget {
                   );
                 },
               ),
-              VerticalSpacer(24.0),
-              HeaderContentTile(
-                headerWidget: Text(I18n.of(context).appSettingsFeedbackTitle),
-                contentWidgets: [
-                  MarkdownBody(
-                    data: "[oo@iservice.at](mailto:oo@iservice.at)",
-                    styleSheet: markdownStyleSheet,
-                    onTapLink: (text, href, title) {
-                      if (href != null) {
-                        launch(href);
-                      }
-                    },
-                  ),
-                ],
-              ),
               VerticalSpacer(12.0),
-              GestureDetector(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 12.0),
-                  child:
-                      HeaderContentTile(headerWidget: Text('Legal & imprint')),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  I18n.of(context).appSettingsFeedbackTitle,
+                  style: GoogleFonts.roboto(
+                    color: ColorPalette.primaryTextColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: robotoStandardFontSize,
+                  ),
+                ),
+                subtitle: Text(
+                  'drop us a line', // TODO: I18n
+                  style: GoogleFonts.roboto(
+                    color: ColorPalette.primaryTextColor,
+                    fontSize: robotoStandardFontSize,
+                  ),
+                ),
+                onTap: () async {
+                  final packageInfo = await Preferences().packageInfo();
+                  final appVersion = packageInfo.version;
+                  final osVersion = await Preferences().osVersion();
+                  final deviceModel = await Preferences().deviceModel();
+                  final Uri emailLaunchUri = Uri(
+                    scheme: 'mailto',
+                    path: 'oo@iservice.at,egon.zoehrer@gmail.com',
+                    query: 'subject=Pitchable feedback&body=\n\n\n'
+                        'App version: $appVersion\n'
+                        'OS version: $osVersion\n'
+                        'Device: $deviceModel',
+                  );
+                  await launch(emailLaunchUri.toString());
+                },
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  'Legal & imprint', // TODO: I18n
+                  style: GoogleFonts.roboto(
+                    color: ColorPalette.primaryTextColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: robotoStandardFontSize,
+                  ),
                 ),
                 onTap: () {
                   Navigator.of(context).push(
@@ -139,44 +159,6 @@ class AppSettingsScreen extends StatelessWidget {
                   );
                 },
               ),
-              /*VerticalSpacer(12.0),
-              HeaderContentTile(
-                headerWidget: Text('Idea, concept, design, development'),
-                contentWidgets: [
-                  Text('iService - Advertising agency / Vienna'),
-                  MarkdownBody(
-                    data: "[www.iservice.at](https://www.iservice.at)",
-                    styleSheet: markdownStyleSheet,
-                    onTapLink: (text, href, title) {
-                      if (href != null) {
-                        launch(href);
-                      }
-                    },
-                  ),
-                ],
-              ),
-              VerticalSpacer(24.0),
-              HeaderContentTile(
-                headerWidget: Text(I18n.of(context).appSettingsCopyrightTitle),
-                contentWidgets: [
-                  Text('© iService - Advertising agency / Vienna, 2022'),
-                  MarkdownBody(
-                    data:
-                        "[www.iservice.at/en/impressum](https://www.iservice.at/en/impressum)",
-                    styleSheet: markdownStyleSheet,
-                    onTapLink: (text, href, title) {
-                      if (href != null) {
-                        launch(href);
-                      }
-                    },
-                  ),
-                ],
-              ),
-              VerticalSpacer(24.0),
-              HeaderContentTile(
-                headerWidget: Text('Made with love in Flutter'),
-                contentWidgets: [],
-              ),*/
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Row(
@@ -189,30 +171,12 @@ class AppSettingsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-              /*StreamBuilder<List<LicenseEntry>>(
-                stream: licenseBloc.licenses,
-                builder: (context, snapshot) {
-                  if (snapshot.hasData && snapshot.data!.isNotEmpty) {
-                    final list = snapshot.data!;
-                    return ColumnBuilder(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      itemBuilder: (BuildContext context, int index) {
-                        return LicenseEntryWidget(list[index]);
-                      },
-                      itemCount: list.length,
-                    );
-                  } else {
-                    return Text(
-                      '(loading)',
-                      style: GoogleFonts.roboto(
-                        color: ColorPalette.primaryTextColor,
-                        fontSize: robotoStandardFontSize,
-                      ),
-                    );
-                  }
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => LicensesScreen()),
+                  );
                 },
-              ),*/
+              ),
             ],
           ),
         ),
@@ -268,68 +232,5 @@ class HeaderContentTile extends StatelessWidget {
             },
           )
         : Container();
-  }
-}
-
-class LicenseBloc {
-  final _licenses = BehaviorSubject.seeded(<LicenseEntry>[]);
-
-  ValueStream<List<LicenseEntry>> get licenses => _licenses.stream;
-
-  LicenseBloc() {
-    _init();
-  }
-
-  Future<void> _init() async {
-    // it's a hack (!) to prevent laggy screen transitions
-    await Future.delayed(Duration(milliseconds: 500));
-    final list = await LicenseRegistry.licenses.toList();
-    _licenses.add(list);
-  }
-
-  void dispose() {
-    _licenses.close();
-  }
-}
-
-class LicenseEntryWidget extends StatelessWidget {
-  final LicenseEntry licenseEntry;
-
-  LicenseEntryWidget(this.licenseEntry);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8.0),
-          child: Text(
-            licenseEntry.packages.first,
-            style: TextStyle(
-              color: ColorPalette.primaryTextColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 11.0,
-            ),
-          ),
-        ),
-        ColumnBuilder(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          itemCount: licenseEntry.paragraphs.length,
-          itemBuilder: (BuildContext context, int index) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: Text(
-                licenseEntry.paragraphs.toList()[index].text,
-                style: TextStyle(
-                  color: ColorPalette.primaryTextColor,
-                  fontSize: 11.0,
-                ),
-              ),
-            );
-          },
-        ),
-      ],
-    );
   }
 }

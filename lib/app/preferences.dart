@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:device_info/device_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _KEY_ONBOARDING_COMPLETE = 'at.iservice.preference.key.onboarding_complete';
@@ -62,5 +63,9 @@ class Preferences {
       return '${iosInfo.utsname.machine}';
     }
     return 'not iOS or Android';
+  }
+
+  Future<PackageInfo> packageInfo() {
+    return PackageInfo.fromPlatform();
   }
 }

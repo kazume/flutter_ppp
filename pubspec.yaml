@@ -89,6 +89,7 @@ flutter:
     - assets/i18n/i18n_table.csv
     - assets/colors.csv
     - assets/sample_briefing/
+    - assets/markdown/
 
   fonts:
     - family: PppIcons

@@ -32,5 +32,5 @@ final markdownStyleSheet = MarkdownStyleSheet(
     color: ColorPalette.primaryTextColor.withOpacity(0.7),
     decoration: TextDecoration.underline,
   ),
-  textAlign: WrapAlignment.center,
+  textAlign: WrapAlignment.start,
 );
