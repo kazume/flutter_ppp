@@ -1,9 +1,9 @@
 name: ppp
-description: Projects Products Problems
+description: Pitchable
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.1.8+43
+version: 0.1.8+44
 
 environment:
   sdk: '>=2.12.0 <3.0.0'
