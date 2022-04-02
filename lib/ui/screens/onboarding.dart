@@ -9,6 +9,7 @@ import 'package:ppp/data/management/standard_content.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/colored_safe_area.dart';
 import 'package:ppp/ui/common/fading_route.dart';
+import 'package:ppp/ui/common/markdown_factory.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/screens/home.dart';
@@ -28,13 +29,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final _pages = [
     OnboardingContent(
-      title: 'LIFE\'S A PITCH',
+      title: 'LIFE\'S A PITCH', // TODO: I18n
       logo: SvgPicture.asset(
         'assets/svg/pitchable_logo.svg',
         semanticsLabel: 'Pitchable',
         alignment: Alignment.centerLeft,
       ),
-      content: MarkdownBody(
+      content: MarkdownFactory.markdownBodyFromAssetFile(
+        filePath: 'assets/markdown/onboarding_1.txt',
         styleSheet: MarkdownStyleSheet(
           p: GoogleFonts.roboto(
             height: 1.5,
@@ -46,13 +48,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             fontSize: 15.0,
           ),
         ),
-        data:
-            'In a world on the hunt for the next big thing, Pitchable let\'s you **concentrate on the only thing that matters: [your idea.]()**',
       ),
     ),
     OnboardingContent(
-      title: 'EASY BUT VERSATILE', //'UNIVERSAL BUT EASY',
-      content: MarkdownBody(
+      title: 'EASY BUT VERSATILE', // TODO: I18n
+      content: MarkdownFactory.markdownBodyFromAssetFile(
+        filePath: 'assets/markdown/onboarding_2.txt',
         styleSheet: MarkdownStyleSheet(
           p: GoogleFonts.roboto(
             height: 1.5,
@@ -64,16 +65,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             fontSize: 15.0,
           ),
         ),
-        data:
-            'Whether you need to convince your team or your boss, clients or investors, the bank or new team members, they all expect **a perfect, to the point Pitch Deck.**\n\n**[We help you with exactly that.]()**',
       ),
     ),
     OnboardingContent(
-      title: 'QUICK START',
+      title: 'QUICK START', // TODO: I18n
       content: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          MarkdownBody(
+          MarkdownFactory.markdownBodyFromAssetFile(
+            filePath: 'assets/markdown/onboarding_3.txt',
             styleSheet: MarkdownStyleSheet(
               p: GoogleFonts.roboto(
                 height: 1.5,
@@ -85,7 +86,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 fontSize: 15.0,
               ),
             ),
-            data: 'There\'s a lot to explore, **yet the basics are easy.**',
           ),
           Expanded(
             child: Padding(
@@ -197,7 +197,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
               child: Text(
-                'Let\'s start!',
+                'Let\'s start!', // TODO: I18n
                 style: TextStyle(
                   color: ColorPalette.primaryColor,
                 ),

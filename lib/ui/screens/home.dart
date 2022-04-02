@@ -131,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Preferences().setOnboardingComplete(false);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Onboarding reset'),
+                content: Text('Onboarding reset'),  // TODO: I18n or kick
                 behavior: SnackBarBehavior.floating,
               ),
             );

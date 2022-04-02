@@ -20,7 +20,7 @@ class ImprintScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'LEGAL & IMPRINT',
+                'LEGAL & IMPRINT', // TODO: I18n
                 style: GoogleFonts.oswald(
                   fontWeight: FontWeight.w500,
                   fontSize: 26.0,

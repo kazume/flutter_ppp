@@ -142,7 +142,7 @@ class OliverNotImplementedNett extends StatelessWidget {
           bottom: 100.0,
         ),
         child: Text(
-          'Your version of PPP does not (yet) support this slide type!',
+          'Your version of PPP does not (yet) support this slide type!', // TODO: I18n
           style: GoogleFonts.oswald(),
           textAlign: TextAlign.center,
         ),

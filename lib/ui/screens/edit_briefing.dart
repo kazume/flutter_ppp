@@ -201,6 +201,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                             barrierDismissible: false,
                           )..show(context);
                           double? pixelRatio;
+                          // TODO: code still required?
                           if (false) {
                             final pixelRationDialog = PppEntryDialog(
                               title:
@@ -246,7 +247,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           final dir = await getApplicationDocumentsDirectory();
                           final docFileName = '${dir.path}/$briefingName.pdf';
                           await pdf.save(docFileName);
-                          print('doc written\n$docFileName');
+                          debugPrint('doc written\n$docFileName');
                           await Future.delayed(Duration(seconds: 3));
                           await OpenFile.open(docFileName);
                           Navigator.pop(context);
@@ -265,7 +266,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       Navigator.of(context).push(
                         FadingRoute(
                           widget: FullscreenDialogFrame(
-                            title: 'QUICK HELP',
+                            title: 'QUICK HELP',  // TODO: I18n
                             content: Padding(
                               padding: const EdgeInsets.only(
                                 left: kHorizontalContentPadding,

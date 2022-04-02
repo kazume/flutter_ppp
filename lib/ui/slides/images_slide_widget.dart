@@ -423,6 +423,7 @@ Future<void> _pickImage(BuildContext context, ImagesSlide imagesSlide,
       }
     }
   } else {
+    // TODO: I18n
     PppConfirmationDialog(
       title: 'Permission needed',
       content: Text(

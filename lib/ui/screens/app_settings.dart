@@ -68,7 +68,7 @@ class AppSettingsScreen extends StatelessWidget {
                   Navigator.of(context).push(
                     FadingRoute(
                       widget: FullscreenDialogFrame(
-                        title: 'QUICK HELP',
+                        title: 'QUICK HELP', // TODO: I18n
                         content: Padding(
                           padding: const EdgeInsets.only(
                             left: kHorizontalContentPadding,

@@ -23,7 +23,7 @@ class LicensesScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'THIRD-PARTY',
+                'THIRD-PARTY', // TODO: I18n
                 style: GoogleFonts.oswald(
                   fontWeight: FontWeight.w500,
                   fontSize: 26.0,
@@ -31,7 +31,7 @@ class LicensesScreen extends StatelessWidget {
               ),
               VerticalSpacer(24.0),
               Text(
-                'Made with love in Flutter',
+                'Made with love in Flutter', // TODO: I18n
                 style: GoogleFonts.roboto(
                   color: ColorPalette.primaryTextColor,
                   fontWeight: FontWeight.bold,
@@ -53,7 +53,7 @@ class LicensesScreen extends StatelessWidget {
                     );
                   } else {
                     return Text(
-                      '(loading)',
+                      '(loading)', // TODO: I18n
                       style: GoogleFonts.roboto(
                         color: ColorPalette.primaryTextColor,
                         fontSize: robotoStandardFontSize,
