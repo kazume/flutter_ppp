@@ -341,7 +341,6 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
 
   List<Widget> _buildChildren() {
     final children = <Widget>[];
-
     widget.imagesSlide.images.asMap().forEach((index, image) {
       children.add(
         Dismissible(
@@ -390,8 +389,11 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                 buttonSize: avatarSize,
                 iconColor: Colors.white,
                 onPressed: () {
-                  _pickImage(context, widget.imagesSlide)
-                      .then((_) => setState(() {}));
+                  _pickImage(
+                    context,
+                    widget.imagesSlide,
+                    setStateCallback: () => setState(() {}),
+                  ).then((_) => setState(() {}));
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8.0)),
@@ -403,27 +405,53 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   }
 }
 
-Future<void> _pickImage(BuildContext context, ImagesSlide imagesSlide,
-    {int? position}) async {
+Future<void> _pickImage(
+  BuildContext context,
+  ImagesSlide imagesSlide, {
+  int? position,
+  VoidCallback? setStateCallback,
+}) async {
   final status = await Permission.photos.request();
   print(status);
   if (status.isGranted || status.isLimited) {
+    final _updatePickedImage = (String? imageFileName, int? imgPosition) {
+      //print('_updatePickedImage($imageFileName) @pos $imgPosition');
+      if (imageFileName != null) {
+        if (imgPosition == null) {
+          imagesSlide.addImage(
+            image: imageFileName,
+            description: '',
+          );
+        } else {
+          imagesSlide.setImageAt(
+            imgPosition,
+            imageFileName,
+          );
+        }
+        setStateCallback?.call();
+      }
+    };
+
+    final callbackImagePosition = position ?? imagesSlide.images.length;
     final imageFileName = await getNameOfPickedAndProcessedImageFor(
       imagesSlide,
+      processingCompleteCallback: (s) =>
+          _updatePickedImage(s, callbackImagePosition),
     );
-    if (imageFileName != null) {
-      if (position == null) {
-        imagesSlide.addImage(
-          image: imageFileName,
-          description: '',
-        );
-      } else {
-        imagesSlide.setImageAt(
-          position,
-          imageFileName,
-        );
-      }
-    }
+    _updatePickedImage(imageFileName, position);
+    // if (imageFileName != null) {
+    //   if (position == null) {
+    //     imagesSlide.addImage(
+    //       image: imageFileName,
+    //       description: '',
+    //     );
+    //   } else {
+    //     imagesSlide.setImageAt(
+    //       position,
+    //       imageFileName,
+    //     );
+    //   }
+    // }
   } else {
     // TODO: I18n
     PppConfirmationDialog(
@@ -456,6 +484,8 @@ class _EditableImageTileState extends State<EditableImageTile> {
 
   @override
   Widget build(BuildContext context) {
+    final imgFile = widget.imagesSlide.images[widget.index].imageFile;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: SizedBox(
@@ -468,21 +498,33 @@ class _EditableImageTileState extends State<EditableImageTile> {
             ),
             GestureDetector(
               onTap: () {
-                _pickImage(context, widget.imagesSlide, position: widget.index)
-                    .then((_) => setState(() {}));
+                _pickImage(
+                  context,
+                  widget.imagesSlide,
+                  position: widget.index,
+                  setStateCallback: () => setState(() {}),
+                ).then((_) => setState(() {}));
               },
               child: Container(
                 height: 100.0,
                 width: 100.0,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8.0),
-                  image: DecorationImage(
-                    fit: BoxFit.cover,
-                    image: Image.file(
-                      widget.imagesSlide.images[widget.index].imageFile!,
-                    ).image,
-                  ),
+                  image: (imgFile != null)
+                      ? DecorationImage(
+                          fit: BoxFit.cover,
+                          image: Image.file(
+                            imgFile,
+                          ).image,
+                        )
+                      : null,
+                  border: (imgFile == null) ? Border.all() : null,
                 ),
+                child: (imgFile == null)
+                    ? Center(
+                        child: Text('...'),
+                      )
+                    : null,
               ),
             ),
             HorizontalSpacer(12.0),

@@ -7,7 +7,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:uuid/uuid.dart';
 
-Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
+Future<String?> getNameOfPickedAndProcessedImageFor(
+  ImagesSlide slide, {
+  Function(String)? processingCompleteCallback,
+}) async {
   final imagePicker = ImagePicker();
   final pickedFile = await imagePicker.pickImage(
     source: ImageSource.gallery,
@@ -26,12 +29,29 @@ Future<String?> getNameOfPickedAndProcessedImageFor(ImagesSlide slide) async {
     final picked = File(pickedFile.path);
     final processedImagePath = p.join(briefingDirectoryName, '$uuid.png');
 
-    final image = img.decodeImage(await picked.readAsBytes())!;
     final shorterSideResizedLength = 1000;
+    final processedImage = File(processedImagePath);
+    if (processingCompleteCallback != null) {
+      Future.delayed(Duration(milliseconds: 100)).then((_) => picked
+              .readAsBytes()
+              .then((bytes) => img.decodeImage(bytes))
+              .then((image) => img.copyResizeCropSquare(
+                    image!,
+                    shorterSideResizedLength,
+                  ))
+              .then(
+                  (image) => processedImage.writeAsBytes(img.encodePng(image)))
+              .then((_) {
+            picked.delete();
+            processingCompleteCallback(p.basename(processedImagePath));
+          }));
+      return '';
+    }
+
+    final image = img.decodeImage(await picked.readAsBytes())!;
     final resizedImage =
         img.copyResizeCropSquare(image, shorterSideResizedLength);
 
-    final processedImage = File(processedImagePath);
     await processedImage.writeAsBytes(img.encodePng(resizedImage));
 
     picked.delete();
@@ -59,7 +79,9 @@ class ImagesSlide extends Slide {
     }
     return data!.tableRows!
         .map((row) => ImageWithDescription(
-            (row.content != null) ? File(_fullFilePath(row.content)) : null,
+            (row.content?.isNotEmpty == true)
+                ? File(_fullFilePath(row.content))
+                : null,
             row.header))
         .toList();
   }
@@ -67,7 +89,8 @@ class ImagesSlide extends Slide {
   ImageWithDescription addImage(
       {required String image, required String description}) {
     data!.addTableRow(description, image);
-    return ImageWithDescription(File(_fullFilePath(image)), description);
+    final imgFile = (image.isNotEmpty) ? File(_fullFilePath(image)) : null;
+    return ImageWithDescription(imgFile, description);
   }
 
   void moveImage({required int from, required int to}) {
@@ -102,24 +125,31 @@ class ImagesSlide extends Slide {
     data!.tableRows![position].header = description;
   }
 
+// TODO rethink cleanup of image files after editing moodboard, especially:
+// - when to delete removed images
+// - when to delete replaced images
+// - when to delete added images after discard
+// - how to handle not yet deleted images in case of app crash / termination
+
   void setImageAt(int position, String? image) {
     final oldFilename = data!.tableRows![position].content;
     if (oldFilename != null) {
-      final oldFile = File(_fullFilePath(oldFilename));
-      oldFile.exists().then((exists) {
-        if (exists) {
-          oldFile.delete().then(
-                (value) => print('File $oldFile deleted.'),
-                onError: (err) =>
-                    print('couldn\'t delete $oldFile, because $err'),
-              );
-        }
-      });
+      _pendingDeletes.add(oldFilename);
+      // final oldFile = File(_fullFilePath(oldFilename));
+      // oldFile.exists().then((exists) {
+      //   if (exists) {
+      //     oldFile.delete().then(
+      //           (value) => print('File $oldFile deleted.'),
+      //           onError: (err) =>
+      //               print('couldn\'t delete $oldFile, because $err'),
+      //         );
+      //   }
+      // });
     }
     data!.tableRows![position].content = image;
   }
 
-  _fullFilePath(String? filename) =>
+  String _fullFilePath(String? filename) =>
       p.join(documentsDirectory.path, briefingId.toString(), filename);
 }
 
