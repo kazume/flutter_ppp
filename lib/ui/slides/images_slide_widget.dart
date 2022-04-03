@@ -275,11 +275,13 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
 
   void _loadCards() {
     _cards.clear();
-    widget.imagesSlide.images.asMap().forEach((index, image) {
+    final images = widget.imagesSlide.images;
+    images.asMap().forEach((index, image) {
       _cards.add(
         ImageCard(
           width: MediaQuery.of(context).size.width - cardPaddingLeft * 2,
           imageWithDescription: image,
+          singleCard: images.length == 1,
         ),
       );
     });
@@ -540,6 +542,7 @@ class ImageCard extends StatelessWidget {
   final ImageWithDescription imageWithDescription;
   final double borderRadius;
   final double? elevation;
+  final bool singleCard;
 
   const ImageCard({
     Key? key,
@@ -547,6 +550,7 @@ class ImageCard extends StatelessWidget {
     required this.imageWithDescription,
     this.borderRadius = 8.0,
     this.elevation,
+    this.singleCard = false,
   }) : super(key: key);
 
   @override
@@ -609,13 +613,14 @@ class ImageCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Icon(
-                          Icons.arrow_forward_ios_sharp,
-                          color: ColorPalette.alternateRowTextColor,
+                      if (!singleCard)
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Icon(
+                            Icons.arrow_forward_ios_sharp,
+                            color: ColorPalette.alternateRowTextColor,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
