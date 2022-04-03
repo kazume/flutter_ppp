@@ -1169,7 +1169,7 @@ class PdfGenerator {
     // final stat = await file.stat();
     // final fileSize = stat.size;
     // print('fileSize = $fileSize');
-    await Future.delayed(const Duration(milliseconds: 300));
+    //await Future.delayed(const Duration(milliseconds: 300));
   }
 
   Map<String, Uint8List> _fontByteCache = {};

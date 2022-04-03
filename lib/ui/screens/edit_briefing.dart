@@ -248,7 +248,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           final docFileName = '${dir.path}/$briefingName.pdf';
                           await pdf.save(docFileName);
                           debugPrint('doc written\n$docFileName');
-                          await Future.delayed(Duration(seconds: 3));
+                          //await Future.delayed(Duration(seconds: 3));
                           await OpenFile.open(docFileName);
                           Navigator.pop(context);
                         },
@@ -266,7 +266,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                       Navigator.of(context).push(
                         FadingRoute(
                           widget: FullscreenDialogFrame(
-                            title: 'QUICK HELP',  // TODO: I18n
+                            title: 'QUICK HELP', // TODO: I18n
                             content: Padding(
                               padding: const EdgeInsets.only(
                                 left: kHorizontalContentPadding,
