@@ -67,7 +67,7 @@ defaultTextSlideContentHint,The text you want to show
 donutEntryTableTopLeftLabel,Label
 donutEntryTableSeriesLabel,Value
 donutSlideXLabelHint,Label
-donutSlideValueHint,Value
+donutSlideValueHint,value
 donutSlideDefaultName,Donut
 donutSlideEditHint,"tap & type, swipe to delete, add with +"
 editScreenDiscardButtonText,Discard
