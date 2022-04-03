@@ -588,25 +588,30 @@ class PdfGenerator {
       final textBoxHeight = __imageCaptionHeight;
 
       final cellHeight = __quadraticImageSize + belowImageSpace + textBoxHeight;
-      final cellHorizSpacing = __quadraticImageSize + 38.0;
+      final cellHorizSpacing = __quadraticImageSize + 38.0 * 2.2;
       final cellVertSpacing = cellHeight + 36.0;
 
       List<PdfTemplate> cells = _getCellsFrom(
           slide, __quadraticImageSize, cellHeight, belowImageSpace * 2.0);
       if (cells.isEmpty) return;
 
+      final picsPerRow = 3;
       for (int i = 0; i < cells.length; i++) {
         final placeMe = cells[i];
-        final row = i ~/ 5;
-        final col = i % 5;
+        final row = i ~/ picsPerRow;
+        final col = i % picsPerRow;
 
-        final graphics = page!.graphics;
+        if (row % 2 == 0 && col == 0) {
+          currentPage = (currentPage == null) ? page : addPage!();
+        }
+
+        final graphics = currentPage!.graphics;
 
         graphics.drawPdfTemplate(
           placeMe,
           Offset(
             __left + col * cellHorizSpacing,
-            __top + __topContent + row * cellVertSpacing,
+            __top + __topContent + (row % 2) * cellVertSpacing,
           ),
         );
       }
@@ -614,7 +619,7 @@ class PdfGenerator {
     }
   }
 
-  final __quadraticImageSize = 105.0; // final value
+  final __quadraticImageSize = 105.0 * 1.42; // final value
   final __numTextRowsInImageCaption = 2;
   final __rrRadius = 7.0;
   final __imageCaptionSpacing = 11.0;
