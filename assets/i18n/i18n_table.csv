@@ -122,7 +122,7 @@ swotSlideDefaultName,Swot
 swotSlideEditHint,"tap & type, swipe to delete"
 textSlideDefaultName,Text
 textSlideEditHint,tap & type
-tableSlideDefaultName,Table
+tableSlideDefaultName,SWOT
 tableSlideEditHint,"tap & type, swipe to delete,\nadd with +, arrange with ="
 timelineSlideDefaultName,Timeline
 timelideSlideEditHint,"tap & type, swipe to delete,\nadd with +, arrange with ="
