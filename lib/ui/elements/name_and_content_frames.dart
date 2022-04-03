@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/data/model/slide.dart';
+import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/constants.dart';
@@ -110,7 +111,9 @@ class _EditableNameAndContentFrameState
                 child: TextField(
                   // TODO: use normal input decoration to support multi-line
                   decoration: InputDecoration.collapsed(
-                    hintText: I18n.of(context).defaultSlideContentHint,
+                    hintText: widget.slide is TextSlide
+                        ? I18n.of(context).defaultTextSlideContentHint
+                        : I18n.of(context).defaultSlideContentHint,
                     hintStyle: editableRobotoStyle,
                   ),
                   controller: _contentController,
@@ -119,7 +122,7 @@ class _EditableNameAndContentFrameState
                   keyboardType: TextInputType.multiline,
                   textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.newline,
-                  
+
                   enableSuggestions: true,
                   style: editableRobotoStyle,
                   onChanged: (newText) => widget.slide.content = newText,

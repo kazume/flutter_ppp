@@ -146,6 +146,8 @@ class I18n {
 
   String get defaultSlideContentHint => _getText("defaultSlideContentHint");
 
+  String get defaultTextSlideContentHint => _getText("defaultTextSlideContentHint");
+
   String get donutEntryTableTopLeftLabel =>
       _getText("donutEntryTableTopLeftLabel");
 
