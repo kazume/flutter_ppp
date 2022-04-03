@@ -159,7 +159,10 @@ class FunnelSlideWidget extends StatelessWidget {
                   width: double.infinity,
                   child: Text(
                     (index == 0)
-                        ? funnelValue.estimate.round().toString()
+                        ? funnelValue.estimate
+                            .round()
+                            .toString()
+                            .addThousandSeparatorSpaces()
                         : '${funnelValue.estimate.toString().toPercentage()}',
                     style: TextStyle(
                       color: Colors.white,

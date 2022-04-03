@@ -56,6 +56,28 @@ extension StringNumberUtilities on String {
     return (resultNumber / 100).roundTo(_precision).toString();
   }
 
+  String removeThousandSeparatorSpaces() {
+    return this.replaceAll(' ', '');
+  }
+
+  String addThousandSeparatorSpaces() {
+    var subStrings = <String>[];
+    var restString = this;
+    while (restString.length > 3) {
+      subStrings.add(
+        ' ${restString.substring(restString.length - 3, restString.length)}',
+      );
+      restString = restString.substring(0, restString.length - 3);
+    }
+    subStrings.add(restString);
+    subStrings = subStrings.reversed.toList();
+    var resultString = '';
+    for (var string in subStrings) {
+      resultString += string;
+    }
+    return resultString;
+  }
+
   String removePercentage() {
     return this.replaceFirst(_percentage, '').replaceAll(' ', '');
   }
