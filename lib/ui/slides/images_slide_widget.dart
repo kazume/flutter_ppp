@@ -310,21 +310,16 @@ class ImageSlideEditWidget extends StatefulWidget {
 }
 
 class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
+  final _controller = ScrollController();
+
   @override
   Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(
+    return SliverEditableNameAndContentFrame(
       slide: widget.imagesSlide,
+      controller: _controller,
       showContent: false,
-      child: _buildChild(),
-    );
-  }
-
-  _buildChild() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ReorderableColumn(
-          scrollController: ScrollController(),
+      slivers: [
+        ReorderableSliverList(
           onReorder: (oldIndex, newIndex) {
             widget.imagesSlide.moveImage(
               from: oldIndex,
@@ -332,11 +327,18 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
             );
             setState(() {});
           },
-          children: _buildChildren(),
+          delegate: ReorderableSliverChildListDelegate(
+            _buildChildren(),
+          ),
         ),
-        VerticalSpacer(8.0),
-        _buildAddIcon(),
       ],
+      sliverFillRemaining: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          VerticalSpacer(8.0),
+          _buildAddIcon(),
+        ],
+      ),
     );
   }
 
@@ -394,7 +396,15 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                     context,
                     widget.imagesSlide,
                     picSettingFinished: () => setState(() {}),
-                  ).then((_) => setState(() {}));
+                  ).then((_) {
+                    setState(() {});
+                    // TODO: scroll not working
+                    _controller.animateTo(
+                      _controller.position.maxScrollExtent,
+                      duration: Duration(milliseconds: 500),
+                      curve: Curves.fastOutSlowIn,
+                    );
+                  });
                 },
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8.0)),
@@ -416,7 +426,6 @@ Future<void> _pickImage(
   final Repository? repository = (picSettingFinished != null)
       ? Provider.of<Repository>(context, listen: false)
       : null;
-  print(status);
   if (status.isGranted || status.isLimited) {
     final _updatePickedImage =
         (String? imageFileName, int? imgPosition, bool saveEnabled) {
@@ -445,19 +454,6 @@ Future<void> _pickImage(
           _updatePickedImage(s, callbackImagePosition, true),
     );
     _updatePickedImage(imageFileName, position, false);
-    // if (imageFileName != null) {
-    //   if (position == null) {
-    //     imagesSlide.addImage(
-    //       image: imageFileName,
-    //       description: '',
-    //     );
-    //   } else {
-    //     imagesSlide.setImageAt(
-    //       position,
-    //       imageFileName,
-    //     );
-    //   }
-    // }
   } else {
     // TODO: I18n
     PppConfirmationDialog(
