@@ -174,6 +174,10 @@ class Repository {
     await dataStore.cleanUpSlideBackups();
   }
 
+  final _saveEnabled = BehaviorSubject.seeded(true);
+  ValueStream<bool> get isSaveEnabled => _saveEnabled.stream;
+  void setSaveEnabled(bool enabled) => _saveEnabled.add(enabled);
+
   // cleanup
   void dispose() {
     for (final subscription in _streamSubscriptions) {

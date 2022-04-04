@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/images_slide.dart';
+import 'package:ppp/data/repository.dart';
 import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/spacers.dart';
@@ -18,6 +18,7 @@ import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
+import 'package:provider/provider.dart';
 import 'package:reorderables/reorderables.dart';
 
 class ImagesSlideWidgetBuilder implements SlideWidgetBuilder {
@@ -392,7 +393,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                   _pickImage(
                     context,
                     widget.imagesSlide,
-                    setStateCallback: () => setState(() {}),
+                    picSettingFinished: () => setState(() {}),
                   ).then((_) => setState(() {}));
                 },
                 shape: RoundedRectangleBorder(
@@ -409,12 +410,16 @@ Future<void> _pickImage(
   BuildContext context,
   ImagesSlide imagesSlide, {
   int? position,
-  VoidCallback? setStateCallback,
+  VoidCallback? picSettingFinished,
 }) async {
   final status = await Permission.photos.request();
+  final Repository? repository = (picSettingFinished != null)
+      ? Provider.of<Repository>(context, listen: false)
+      : null;
   print(status);
   if (status.isGranted || status.isLimited) {
-    final _updatePickedImage = (String? imageFileName, int? imgPosition) {
+    final _updatePickedImage =
+        (String? imageFileName, int? imgPosition, bool saveEnabled) {
       //print('_updatePickedImage($imageFileName) @pos $imgPosition');
       if (imageFileName != null) {
         if (imgPosition == null) {
@@ -428,7 +433,8 @@ Future<void> _pickImage(
             imageFileName,
           );
         }
-        setStateCallback?.call();
+        picSettingFinished?.call();
+        repository?.setSaveEnabled(saveEnabled);
       }
     };
 
@@ -436,9 +442,9 @@ Future<void> _pickImage(
     final imageFileName = await getNameOfPickedAndProcessedImageFor(
       imagesSlide,
       processingCompleteCallback: (s) =>
-          _updatePickedImage(s, callbackImagePosition),
+          _updatePickedImage(s, callbackImagePosition, true),
     );
-    _updatePickedImage(imageFileName, position);
+    _updatePickedImage(imageFileName, position, false);
     // if (imageFileName != null) {
     //   if (position == null) {
     //     imagesSlide.addImage(
@@ -502,7 +508,7 @@ class _EditableImageTileState extends State<EditableImageTile> {
                   context,
                   widget.imagesSlide,
                   position: widget.index,
-                  setStateCallback: () => setState(() {}),
+                  picSettingFinished: () => setState(() {}),
                 ).then((_) => setState(() {}));
               },
               child: Container(

@@ -114,27 +114,34 @@ class _EditSlideScreenState extends State<EditSlideScreen>
                       //wraps child's width
                       height: 0,
                       //wraps child's height
-                      child: TextButton(
-                        style: ButtonStyle(
-                          shape:
-                              MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6.0),
+                      child: StreamBuilder<bool>(
+                        stream: repository.isSaveEnabled,
+                        builder: (context, snapshot) => TextButton(
+                          style: ButtonStyle(
+                            shape: MaterialStateProperty.all<
+                                RoundedRectangleBorder>(
+                              RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6.0),
+                              ),
+                            ),
+                            backgroundColor: MaterialStateProperty.all(
+                              (snapshot.data == true)
+                                  ? ColorPalette.editScreenFabColor
+                                  : Colors.grey,
                             ),
                           ),
-                          backgroundColor: MaterialStateProperty.all(
-                            ColorPalette.editScreenFabColor,
+                          child: Text(
+                            I18n.of(context).editScreenSaveButtonText,
+                            style: TextStyle(color: Colors.white),
                           ),
+                          onPressed: (snapshot.data == true)
+                              ? () async {
+                                  await widget.slide.commit();
+                                  await repository.updateSlide(widget.slide);
+                                  Navigator.of(context).pop();
+                                }
+                              : null,
                         ),
-                        child: Text(
-                          I18n.of(context).editScreenSaveButtonText,
-                          style: TextStyle(color: Colors.white),
-                        ),
-                        onPressed: () async {
-                          await widget.slide.commit();
-                          await repository.updateSlide(widget.slide);
-                          Navigator.of(context).pop();
-                        },
                       ),
                     ),
                   ),
