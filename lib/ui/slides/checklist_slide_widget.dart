@@ -156,39 +156,41 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(
+    return SliverEditableNameAndContentFrame(
+      showContent: false,
       slide: widget.checklistSlide,
-      child: Container(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // TODO: use ReorderableListview when they fix it
-            // https://github.com/flutter/flutter/issues/25789
-            ReorderableColumn(
-              scrollController: ScrollController(),
-              onReorder: (int oldIndex, int newIndex) {
-                widget.checklistSlide.move(oldIndex, newIndex);
-                setState(() {
-                  _loadItems();
-                });
-              },
-              children: _buildTiles(),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding - 14.0,
-              ),
-              child: IconButton(
-                icon: Icon(
-                  PppIcons.ui_row_add,
-                  color: ColorPalette.accentColor,
-                ),
-                onPressed: () => _addItem(),
-              ),
-            ),
-          ],
+      slivers: [
+        ReorderableSliverList(
+          onReorder: (int oldIndex, int newIndex) {
+            widget.checklistSlide.move(oldIndex, newIndex);
+            setState(() {
+              _loadItems();
+            });
+          },
+          delegate: ReorderableSliverChildListDelegate(
+            _buildTiles(),
+          ),
         ),
+      ],
+      sliverFillRemaining: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              kHorizontalContentPadding - 14.0,
+              0.0,
+              kHorizontalContentPadding - 14.0,
+              20.0,
+            ),
+            child: IconButton(
+              icon: Icon(
+                PppIcons.ui_row_add,
+                color: ColorPalette.accentColor,
+              ),
+              onPressed: () => _addItem(),
+            ),
+          ),
+        ],
       ),
     );
   }

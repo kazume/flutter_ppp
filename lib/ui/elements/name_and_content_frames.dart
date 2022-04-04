@@ -9,17 +9,144 @@ import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/styles.dart';
 
+class SliverEditableNameAndContentFrame extends StatefulWidget {
+  final Slide slide;
+  final List<Widget> slivers;
+  final Widget? sliverFillRemaining;
+  final bool showContent;
+
+  SliverEditableNameAndContentFrame({
+    required this.slide,
+    List<Widget>? slivers,
+    this.sliverFillRemaining,
+    this.showContent = true,
+  }) : this.slivers = slivers ?? [];
+
+  @override
+  _SliverEditableNameAndContentFrameState createState() =>
+      _SliverEditableNameAndContentFrameState();
+}
+
+class _SliverEditableNameAndContentFrameState
+    extends State<SliverEditableNameAndContentFrame> {
+  final _nameController = TextEditingController();
+  final _nameFocusNode = FocusNode();
+  final _contentController = TextEditingController();
+  final _contentFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController.text = widget.slide.name.toUpperCase();
+    _nameFocusNode.selectAllOnFocus(_nameController);
+    _contentController.text = widget.slide.content ?? '';
+    _contentFocusNode.selectAllOnFocus(_contentController);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomScrollView(
+      controller: ScrollController(),
+      shrinkWrap: true,
+      slivers: [
+        SliverList(
+          delegate: SliverChildListDelegate(
+            [
+              Column(
+                children: [
+                  VerticalSpacer(20),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kHorizontalContentPadding,
+                    ),
+                    child: TextField(
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: null,
+                      controller: _nameController,
+                      focusNode: _nameFocusNode,
+                      style: GoogleFonts.oswald(
+                        fontSize: 22.0,
+                        fontWeight: FontWeight.w300,
+                        color: ColorPalette.accentColor,
+                      ),
+                      onChanged: (newText) {
+                        widget.slide.name = newText.toUpperCase();
+                      },
+                    ),
+                  ),
+                  VerticalSpacer(kVerticalSpaceBetweenNameAndContent),
+                ],
+              ),
+            ],
+          ),
+        ),
+        ...widget.slivers,
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              widget.sliverFillRemaining ?? Container(),
+              _buildContent(),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _nameFocusNode.dispose();
+    _contentController.dispose();
+    _contentFocusNode.dispose();
+    super.dispose();
+  }
+
+  Widget _buildContent() {
+    return widget.showContent
+        ? Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: kHorizontalContentPadding,
+                ),
+                child: TextField(
+                  // TODO: use normal input decoration to support multi-line
+                  decoration: InputDecoration.collapsed(
+                    hintText: widget.slide is TextSlide
+                        ? I18n.of(context).defaultTextSlideContentHint
+                        : I18n.of(context).defaultSlideContentHint,
+                    hintStyle: editableRobotoStyle,
+                  ),
+                  controller: _contentController,
+                  focusNode: _contentFocusNode,
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.newline,
+
+                  enableSuggestions: true,
+                  style: editableRobotoStyle,
+                  onChanged: (newText) => widget.slide.content = newText,
+                ),
+              ),
+            ],
+          )
+        : Container();
+  }
+}
+
 class EditableNameAndContentFrame extends StatefulWidget {
   final Slide slide;
   final Widget? child;
   final bool showContent;
-  final bool showContentAboveChild;
 
   EditableNameAndContentFrame({
     required this.slide,
     this.child,
     this.showContent = true,
-    this.showContentAboveChild = false,
   });
 
   @override
@@ -47,33 +174,30 @@ class _EditableNameAndContentFrameState
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
-      child: Container(
-        constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
-        child: Column(
-          children: [
-            VerticalSpacer(20),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding,
-              ),
-              child: TextField(
-                textCapitalization: TextCapitalization.characters,
-                decoration: null,
-                controller: _nameController,
-                focusNode: _nameFocusNode,
-                style: GoogleFonts.oswald(
-                  fontSize: 22.0,
-                  fontWeight: FontWeight.w300,
-                  color: ColorPalette.accentColor,
-                ),
-                onChanged: (newText) {
-                  widget.slide.name = newText.toUpperCase();
-                },
-              ),
+      child: Column(
+        children: [
+          VerticalSpacer(20),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: kHorizontalContentPadding,
             ),
-            _buildChildAndContent(),
-          ],
-        ),
+            child: TextField(
+              textCapitalization: TextCapitalization.characters,
+              decoration: null,
+              controller: _nameController,
+              focusNode: _nameFocusNode,
+              style: GoogleFonts.oswald(
+                fontSize: 22.0,
+                fontWeight: FontWeight.w300,
+                color: ColorPalette.accentColor,
+              ),
+              onChanged: (newText) {
+                widget.slide.name = newText.toUpperCase();
+              },
+            ),
+          ),
+          _buildChildAndContent(),
+        ],
       ),
     );
   }
@@ -131,19 +255,12 @@ class _EditableNameAndContentFrameState
             ],
           )
         : Container();
-    return widget.showContentAboveChild
-        ? Column(
-            children: [
-              spacerAndContent,
-              spacerAndChild,
-            ],
-          )
-        : Column(
-            children: [
-              spacerAndChild,
-              spacerAndContent,
-            ],
-          );
+    return Column(
+      children: [
+        spacerAndChild,
+        spacerAndContent,
+      ],
+    );
   }
 }
 
