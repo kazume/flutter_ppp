@@ -147,6 +147,7 @@ class ChecklistSlideEditWidget extends StatefulWidget {
 
 class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   var _items = <LabeledBooleanList>[];
+  final _controller = ScrollController();
 
   @override
   void didChangeDependencies() {
@@ -157,8 +158,8 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
   @override
   Widget build(BuildContext context) {
     return SliverEditableNameAndContentFrame(
-      showContent: false,
       slide: widget.checklistSlide,
+      controller: _controller,
       slivers: [
         ReorderableSliverList(
           onReorder: (int oldIndex, int newIndex) {
@@ -256,6 +257,11 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
       widget.checklistSlide.add('');
       _loadItems();
     });
+    _controller.animateTo(
+      _controller.position.maxScrollExtent,
+      duration: Duration(milliseconds: 500),
+      curve: Curves.fastOutSlowIn,
+    );
   }
 }
 

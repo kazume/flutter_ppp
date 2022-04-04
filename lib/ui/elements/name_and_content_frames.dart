@@ -14,13 +14,16 @@ class SliverEditableNameAndContentFrame extends StatefulWidget {
   final List<Widget> slivers;
   final Widget? sliverFillRemaining;
   final bool showContent;
+  final ScrollController controller;
 
   SliverEditableNameAndContentFrame({
     required this.slide,
     List<Widget>? slivers,
     this.sliverFillRemaining,
     this.showContent = true,
-  }) : this.slivers = slivers ?? [];
+    ScrollController? controller,
+  })  : this.slivers = slivers ?? [],
+        this.controller = controller ?? ScrollController();
 
   @override
   _SliverEditableNameAndContentFrameState createState() =>
@@ -46,7 +49,7 @@ class _SliverEditableNameAndContentFrameState
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
-      controller: ScrollController(),
+      controller: widget.controller,
       shrinkWrap: true,
       slivers: [
         SliverList(
@@ -132,9 +135,10 @@ class _SliverEditableNameAndContentFrameState
                   onChanged: (newText) => widget.slide.content = newText,
                 ),
               ),
+              VerticalSpacer(kToolbarHeight),
             ],
           )
-        : Container();
+        : VerticalSpacer(kToolbarHeight);
   }
 }
 
@@ -174,30 +178,33 @@ class _EditableNameAndContentFrameState
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
-      child: Column(
-        children: [
-          VerticalSpacer(20),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: kHorizontalContentPadding,
-            ),
-            child: TextField(
-              textCapitalization: TextCapitalization.characters,
-              decoration: null,
-              controller: _nameController,
-              focusNode: _nameFocusNode,
-              style: GoogleFonts.oswald(
-                fontSize: 22.0,
-                fontWeight: FontWeight.w300,
-                color: ColorPalette.accentColor,
+      child: Container(
+        constraints: BoxConstraints(minHeight: screenHeight - kToolbarHeight),
+        child: Column(
+          children: [
+            VerticalSpacer(20),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: kHorizontalContentPadding,
               ),
-              onChanged: (newText) {
-                widget.slide.name = newText.toUpperCase();
-              },
+              child: TextField(
+                textCapitalization: TextCapitalization.characters,
+                decoration: null,
+                controller: _nameController,
+                focusNode: _nameFocusNode,
+                style: GoogleFonts.oswald(
+                  fontSize: 22.0,
+                  fontWeight: FontWeight.w300,
+                  color: ColorPalette.accentColor,
+                ),
+                onChanged: (newText) {
+                  widget.slide.name = newText.toUpperCase();
+                },
+              ),
             ),
-          ),
-          _buildChildAndContent(),
-        ],
+            _buildChildAndContent(),
+          ],
+        ),
       ),
     );
   }
