@@ -13,6 +13,9 @@ import 'package:ppp/ui/extensions.dart';
 import 'package:ppp/ui/styles.dart';
 import 'package:reorderables/reorderables.dart';
 
+const defaultColumnOneFlex = 2;
+const defaultColumnTwoFlex = 5;
+
 enum TableInputStyle { table, timeline }
 
 class PppTableInput extends TableOrTimelineInput {
@@ -55,18 +58,13 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Stack(
-          children: [
-            _buildColumnSeparator(),
-            ReorderableColumn(
-              scrollController: ScrollController(),
-              onReorder: (oldIndex, newIndex) {
-                widget.slide!.move(from: oldIndex, to: newIndex);
-                _loadItems();
-              },
-              children: _buildTiles(),
-            ),
-          ],
+        ReorderableColumn(
+          scrollController: ScrollController(),
+          onReorder: (oldIndex, newIndex) {
+            widget.slide!.move(from: oldIndex, to: newIndex);
+            _loadItems();
+          },
+          children: _buildTiles(),
         ),
         _buildAddIcon(),
       ],
@@ -85,35 +83,6 @@ class _TableOrTimelineInputState extends State<TableOrTimelineInput> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildColumnSeparator() {
-    return Positioned.fill(
-      child: Row(
-        children: [
-          // for some reason, this weird spacer is needed to center dot
-          // TODO: check this layout
-          HorizontalSpacer(51),
-          Flexible(
-            flex: 1,
-            child: Container(),
-          ),
-          Flexible(
-            flex: 2,
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  left: BorderSide(
-                    color: ColorPalette.accentColor,
-                    width: 0.8,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -228,82 +197,125 @@ class _EditableTableRowState extends State<EditableTableRow> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: [
-      Padding(
-        padding: const EdgeInsets.only(right: 14.0),
-        child: Icon(PppIcons.ui_reorder, size: 20.0),
-      ),
-      Expanded(
-        flex: 1,
-        child: TextField(
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.only(
-              top: 16.0,
-              bottom: 16.0,
-              right: 14.0,
+    return Stack(
+      children: [
+        Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 14.0),
+              child: Icon(PppIcons.ui_reorder, size: 20.0),
             ),
-            border: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            errorBorder: InputBorder.none,
-            disabledBorder: InputBorder.none,
-            isDense: true,
-            hintText: I18n.of(context).checklistSlideHintText,
-            hintStyle: editableRobotoStyle,
-          ),
-          textCapitalization: TextCapitalization.sentences,
-          enableSuggestions: true,
+            Expanded(
+              flex: defaultColumnOneFlex,
+              child: TextField(
+                decoration: InputDecoration(
+                  contentPadding: EdgeInsets.only(
+                    top: 16.0,
+                    bottom: 16.0,
+                    right: 14.0,
+                  ),
+                  border: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  isDense: true,
+                  hintText: I18n.of(context).checklistSlideHintText,
+                  hintStyle: editableRobotoStyle,
+                ),
+                textCapitalization: TextCapitalization.sentences,
+                enableSuggestions: true,
 
-          maxLines: null,
-          textInputAction: TextInputAction.done,
-          //textAlign: TextAlign.start,
-          controller: _titleController,
-          focusNode: _titleFocusNode,
-          onChanged: (text) {
-            widget.labeledStringList.label = text;
-          },
-          style: editableRobotoStyle.copyWith(fontWeight: FontWeight.w700),
-        ),
-      ),
-      widget.showDot
-          ? Dot(
-              size: widget.dotSize,
-              color: ColorPalette.accentColor,
-            )
-          : Container(),
-      Expanded(
-        flex: 2,
-        child: TextField(
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.only(
-              top: 16.0,
-              bottom: 16.0,
-              left: 14.0,
+                maxLines: null,
+                textInputAction: TextInputAction.done,
+                //textAlign: TextAlign.start,
+                controller: _titleController,
+                focusNode: _titleFocusNode,
+                onChanged: (text) {
+                  widget.labeledStringList.label = text;
+                },
+                style:
+                    editableRobotoStyle.copyWith(fontWeight: FontWeight.w700),
+              ),
             ),
-            border: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            errorBorder: InputBorder.none,
-            disabledBorder: InputBorder.none,
-            isDense: true,
-            hintText: I18n.of(context).checklistSlideHintText,
-            hintStyle: editableRobotoStyle,
-          ),
-          enableSuggestions: true,
-          textCapitalization: TextCapitalization.sentences,
+            Expanded(
+              flex: defaultColumnTwoFlex,
+              child: TextField(
+                decoration: InputDecoration(
+                  contentPadding: EdgeInsets.only(
+                    top: 16.0,
+                    bottom: 16.0,
+                    left: 14.0,
+                  ),
+                  border: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  isDense: true,
+                  hintText: I18n.of(context).checklistSlideHintText,
+                  hintStyle: editableRobotoStyle,
+                ),
+                enableSuggestions: true,
+                textCapitalization: TextCapitalization.sentences,
 
-          maxLines: null,
-          textInputAction: TextInputAction.done,
-          //textAlign: TextAlign.start,
-          controller: _contentController,
-          focusNode: _contentFocusNode,
-          onChanged: (text) {
-            widget.labeledStringList.setValueAt(0, text);
-          },
-          style: editableRobotoStyle,
+                maxLines: null,
+                textInputAction: TextInputAction.done,
+                //textAlign: TextAlign.start,
+                controller: _contentController,
+                focusNode: _contentFocusNode,
+                onChanged: (text) {
+                  widget.labeledStringList.setValueAt(0, text);
+                },
+                style: editableRobotoStyle,
+              ),
+            ),
+          ],
         ),
-      ),
-    ]);
+        Positioned.fill(
+          child: Row(
+            children: [
+              HorizontalSpacer(24.0),
+              Flexible(
+                flex: defaultColumnOneFlex,
+                child: Container(),
+              ),
+              Flexible(
+                flex: defaultColumnTwoFlex,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: widget.showDot
+                          ? Dot(
+                              size: widget.dotSize,
+                              color: ColorPalette.accentColor,
+                            )
+                          : Container(),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: (widget.dotSize ?? 8.0) / 2,
+                      ),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            left: BorderSide(
+                              color: ColorPalette.accentColor,
+                              width: 0.8,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }
 
