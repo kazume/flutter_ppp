@@ -278,16 +278,17 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: kHorizontalContentPadding - 14),
-          child: IconButton(
-            icon: Icon(
-              PppIcons.ui_row_add,
-              color: ColorPalette.accentColor,
-            ),
-            onPressed: () => _addItem(),
+        HorizontalSpacer(kHorizontalContentPadding + 18.0),
+        Expanded(child: Container()),
+        IconButton(
+          icon: Icon(
+            PppIcons.ui_row_add,
+            color: ColorPalette.accentColor,
           ),
+          onPressed: () => _addItem(),
         ),
+        Expanded(child: Container()),
+        HorizontalSpacer(kHorizontalContentPadding),
       ],
     );
   }
@@ -369,7 +370,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     _loadItems();
     Future.delayed(
       afterAddScrollDelay,
-          () => _controller.animateTo(
+      () => _controller.animateTo(
         _controller.position.maxScrollExtent,
         duration: Duration(milliseconds: 500),
         curve: Curves.fastOutSlowIn,
