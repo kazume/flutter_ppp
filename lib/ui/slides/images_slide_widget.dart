@@ -300,6 +300,8 @@ class _ImagesSlideWidgetState extends State<ImagesSlideWidget>
   }
 }
 
+const maxNumberOfImages = 12;
+
 class ImageSlideEditWidget extends StatefulWidget {
   final ImagesSlide imagesSlide;
 
@@ -376,7 +378,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
   final avatarSize = 56.0;
 
   Widget _buildAddIcon() {
-    return widget.imagesSlide.images.length < 10
+    return widget.imagesSlide.images.length < maxNumberOfImages
         ? Padding(
             padding: const EdgeInsets.only(
               left: kHorizontalContentPadding + 34,
