@@ -275,7 +275,7 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        HorizontalSpacer(kHorizontalContentPadding + 18.0),
+        HorizontalSpacer(kHorizontalContentPadding + 34.0),
         Expanded(child: Container()),
         IconButton(
           icon: Icon(
