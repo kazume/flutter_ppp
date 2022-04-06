@@ -199,6 +199,7 @@ class MvpSlideEditWidget extends StatefulWidget {
 
 class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
   final _allItems = <LabeledBooleanList>[];
+  final _controller = ScrollController();
 
   @override
   void didChangeDependencies() {
@@ -208,68 +209,68 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(
+    return SliverEditableNameAndContentFrame(
       slide: widget.mvpSlide,
-      child: _buildChild(),
-    );
-  }
-
-  Widget _buildChild() {
-    return Stack(
-      children: [
-        _buildVerticalDivider(),
-        Column(
-          children: [
-            _buildTitleRow(),
-            ReorderableColumn(
-              scrollController: ScrollController(),
-              children: _buildItemRows(),
-              onReorder: (int oldIndex, int newIndex) {
-                widget.mvpSlide.move(from: oldIndex, to: newIndex);
-                setState(() {
-                  _loadItems();
-                });
-              },
-            ),
-            _buildAddItemIcon(),
-          ],
+      controller: _controller,
+      slivers: [
+        SliverList(
+          delegate: SliverChildListDelegate([_buildTitleRow()]),
+        ),
+        ReorderableSliverList(
+          delegate: ReorderableSliverChildListDelegate(_buildItemRows()),
+          onReorder: (int oldIndex, int newIndex) {
+            widget.mvpSlide.move(from: oldIndex, to: newIndex);
+            setState(() {
+              _loadItems();
+            });
+          },
         ),
       ],
+      sliverFillRemaining: _buildAddItemIcon(),
     );
   }
 
   Widget _buildTitleRow() {
     final mustHaveTitle = I18n.of(context).mvpSlideMustHaveLabel;
     final niceToHaveTitle = I18n.of(context).mvpSlideNiceToHaveLabel;
-    return Row(
-      children: [
-        HorizontalSpacer(kHorizontalContentPadding + 18.0),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: textPadding),
-            child: Text(
-              mustHaveTitle.toUpperCase(),
-              style: GoogleFonts.oswald(
-                fontSize: oswaldStandardFontSize,
-                fontWeight: FontWeight.w500,
+    return IntrinsicHeight(
+      child: Row(
+        children: [
+          HorizontalSpacer(kHorizontalContentPadding + 18.0),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: textPadding),
+              child: Text(
+                mustHaveTitle.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontSize: oswaldStandardFontSize,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ),
-        ),
-        HorizontalSpacer(arrowSize),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: textPadding),
-            child: Text(
-              niceToHaveTitle.toUpperCase(),
-              style: GoogleFonts.oswald(
-                fontSize: oswaldStandardFontSize,
-                fontWeight: FontWeight.w500,
+          Container(
+            width: arrowSize,
+            child: VerticalDivider(
+              thickness: 0.8,
+              color: ColorPalette.accentColor,
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: textPadding),
+              child: Text(
+                niceToHaveTitle.toUpperCase(),
+                style: GoogleFonts.oswald(
+                  fontSize: oswaldStandardFontSize,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
           ),
-        ),
-      ],
+          HorizontalSpacer(kHorizontalContentPadding),
+        ],
+      ),
     );
   }
 
@@ -307,9 +308,9 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
           key: UniqueKey(),
           //direction: DismissDirection.endToStart,
           background: PppDismissibleBackground(),
-              secondaryBackground: PppDismissibleBackground(
-                direction: DismissDirection.startToEnd,
-              ),
+          secondaryBackground: PppDismissibleBackground(
+            direction: DismissDirection.startToEnd,
+          ),
           child: GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
@@ -335,22 +336,6 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
               )
             : Container(),
       ],
-    );
-  }
-
-  Widget _buildVerticalDivider() {
-    return Positioned.fill(
-      child: Row(
-        children: [
-          HorizontalSpacer(iconButtonSize),
-          Expanded(child: Container()),
-          VerticalDivider(
-            width: 1,
-            color: ColorPalette.accentColor,
-          ),
-          Expanded(child: Container()),
-        ],
-      ),
     );
   }
 
@@ -381,6 +366,12 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       widget.mvpSlide.add('', true);
       _loadItems();
     });
+    _loadItems();
+    _controller.animateTo(
+      _controller.position.maxScrollExtent,
+      duration: Duration(milliseconds: 500),
+      curve: Curves.fastOutSlowIn,
+    );
   }
 }
 
@@ -407,49 +398,67 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
   @override
   Widget build(BuildContext context) {
     final bool isMustHave = widget.item.values[0];
-    return Row(
-      children: [
-        HorizontalSpacer(kHorizontalContentPadding),
-        Padding(
-          padding: const EdgeInsets.only(
-            top: 12.0,
-            bottom: 12.0,
+    return IntrinsicHeight(
+      child: Row(
+        children: [
+          HorizontalSpacer(kHorizontalContentPadding),
+          Padding(
+            padding: const EdgeInsets.only(
+              top: 12.0,
+              bottom: 12.0,
+            ),
+            child: Icon(
+              PppIcons.ui_reorder,
+              size: 18.0,
+            ),
           ),
-          child: Icon(
-            PppIcons.ui_reorder,
-            size: 18.0,
+          Expanded(
+            child: isMustHave ? _buildTextField() : Container(),
           ),
-        ),
-        Expanded(
-          child: isMustHave ? _buildTextField() : Container(),
-        ),
-        Container(
-          // make the vertical divider disappear behind the arrows
-          color: ColorPalette.secondaryScaffoldBackgroundColor,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4.0),
-            child: !isMustHave
-                ? RotatedBox(
-                    quarterTurns: 2,
-                    child: Icon(
-                      Icons.arrow_forward_ios,
-                      size: arrowSize,
-                      color: ColorPalette.accentColor,
+          Stack(
+            children: [
+              Container(
+                //height: oswaldStandardFontSize + 24,
+                width: arrowSize,
+                child: VerticalDivider(
+                  thickness: 0.8,
+                  color: ColorPalette.accentColor,
+                ),
+              ),
+              Positioned.fill(
+                child: Align(
+                  alignment: Alignment.center,
+                  child: Container(
+                    // make the vertical divider disappear behind the arrows
+                    color: ColorPalette.secondaryScaffoldBackgroundColor,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                      child: !isMustHave
+                          ? RotatedBox(
+                              quarterTurns: 2,
+                              child: Icon(
+                                Icons.arrow_forward_ios,
+                                size: arrowSize,
+                                color: ColorPalette.accentColor,
+                              ),
+                            )
+                          : Icon(
+                              Icons.arrow_forward_ios,
+                              size: arrowSize,
+                              color: ColorPalette.accentColor,
+                            ),
                     ),
-                  )
-                : Icon(
-                    Icons.arrow_forward_ios,
-                    size: arrowSize,
-                    color: ColorPalette.accentColor,
                   ),
+                ),
+              ),
+            ],
           ),
-        ),
-        Expanded(
-          child: !isMustHave ? _buildTextField() : Container(),
-        ),
-        // TODO: get rid of - 20.0
-        HorizontalSpacer(kHorizontalContentPadding - textPadding - 20.0),
-      ],
+          Expanded(
+            child: !isMustHave ? _buildTextField() : Container(),
+          ),
+          HorizontalSpacer(kHorizontalContentPadding),
+        ],
+      ),
     );
   }
 
@@ -472,7 +481,6 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
         ),
         enableSuggestions: true,
         textCapitalization: TextCapitalization.sentences,
-
         textAlign: TextAlign.start,
         controller: _textController,
         focusNode: _focusNode,
