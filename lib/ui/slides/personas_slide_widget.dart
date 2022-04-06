@@ -8,7 +8,6 @@ import 'package:ppp/ui/colors.dart';
 import 'package:ppp/ui/common/column_builder.dart';
 import 'package:ppp/ui/common/error_container.dart';
 import 'package:ppp/ui/common/fading_route.dart';
-import 'package:ppp/ui/common/spacers.dart';
 import 'package:ppp/ui/common/value_holders.dart';
 import 'package:ppp/ui/constants.dart';
 import 'package:ppp/ui/elements/empty_state.dart';
@@ -170,23 +169,10 @@ class PersonasSlideEditWidget extends StatefulWidget {
 class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   final _personas = <PersonaValueHolder>[];
   final _expandedIds = <int>[];
+  final _controller = ScrollController();
 
   @override
   Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(
-      slide: widget.personasSlide,
-      showContent: false,
-      child: _buildChild(),
-    );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _loadItems();
-  }
-
-  Widget _buildChild() {
     return Theme(
       data: Theme.of(context).copyWith(
         // remove ripple
@@ -197,22 +183,28 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
         unselectedWidgetColor: ColorPalette.primaryTextColor,
         dividerColor: Colors.transparent,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ReorderableColumn(
-            scrollController: ScrollController(),
+      child: SliverEditableNameAndContentFrame(
+        slide: widget.personasSlide,
+        controller: _controller,
+        showContent: false,
+        slivers: [
+          ReorderableSliverList(
+            delegate: ReorderableSliverChildListDelegate(_buildChildren()),
             onReorder: (int oldIndex, int newIndex) {
               widget.personasSlide.movePersona(from: oldIndex, to: newIndex);
               setState(() => _loadItems());
             },
-            children: _buildChildren(),
           ),
-          VerticalSpacer(8.0),
-          _buildAddIcon(),
         ],
+        sliverFillRemaining: _buildAddIcon(),
       ),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadItems();
   }
 
   List<Widget> _buildChildren() {
@@ -264,9 +256,9 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
   Widget _buildAddIcon() {
     return Padding(
       padding: const EdgeInsets.only(
-        left: kHorizontalContentPadding,
+        left: kHorizontalContentPadding + 34.0,
         right: kHorizontalContentPadding,
-        bottom: 8.0,
+        top: 20.0,
       ),
       child: Align(
         alignment: Alignment.centerLeft,
@@ -400,7 +392,8 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
                 onPressed: () async {
                   final result = await _choosePersona(context);
                   if (result is IconData) {
-                    widget.personaValueHolder.avatarCodePoint = result.codePoint;
+                    widget.personaValueHolder.avatarCodePoint =
+                        result.codePoint;
                   }
                 },
               ),
@@ -432,7 +425,8 @@ class _EditablePersonaTileState extends State<EditablePersonaTile> {
                 textAlign: TextAlign.start,
                 controller: _nameController,
                 focusNode: _nameFocusNode,
-                onChanged: (newName) => widget.personaValueHolder.name = newName,
+                onChanged: (newName) =>
+                    widget.personaValueHolder.name = newName,
               ),
               children: [
                 TextField(
