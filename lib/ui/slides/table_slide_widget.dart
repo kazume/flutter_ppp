@@ -192,6 +192,11 @@ class _TableSlideEditWidgetState extends State<TableSlideEditWidget> {
   void _addEntryRow() {
     widget.tableSlide.add('', '');
     _loadItems();
+    _controller.animateTo(
+      _controller.position.maxScrollExtent,
+      duration: Duration(milliseconds: 500),
+      curve: Curves.fastOutSlowIn,
+    );
   }
 
   void _saveRows() {
