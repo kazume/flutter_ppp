@@ -398,11 +398,13 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                     picSettingFinished: () => setState(() {}),
                   ).then((_) {
                     setState(() {});
-                    // TODO: scroll not working
-                    _controller.animateTo(
-                      _controller.position.maxScrollExtent,
-                      duration: Duration(milliseconds: 500),
-                      curve: Curves.fastOutSlowIn,
+                    Future.delayed(
+                      afterAddScrollDelay,
+                          () => _controller.animateTo(
+                        _controller.position.maxScrollExtent,
+                        duration: Duration(milliseconds: 500),
+                        curve: Curves.fastOutSlowIn,
+                      ),
                     );
                   });
                 },

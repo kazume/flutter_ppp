@@ -91,41 +91,35 @@ class JourneySlideEditWidget extends StatefulWidget {
 }
 
 class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
+  final _controller = ScrollController();
+
   @override
   Widget build(BuildContext context) {
-    return EditableNameAndContentFrame(
-      showContent: false,
+    return SliverEditableNameAndContentFrame(
       slide: widget.slide,
-      child: Container(
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // TODO: use ReorderableListview when they fix it
-            // https://github.com/flutter/flutter/issues/25789
-            ReorderableColumn(
-              scrollController: ScrollController(),
-              onReorder: (int oldIndex, int newIndex) {
-                widget.slide.move(from: oldIndex, to: newIndex);
-                setState(() {
-                  //_loadItems();
-                });
-              },
-              children: _buildTiles(),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding - 14.0,
-              ),
-              child: IconButton(
-                icon: Icon(
-                  PppIcons.ui_row_add,
-                  color: ColorPalette.accentColor,
-                ),
-                onPressed: () => _addItem(),
-              ),
-            ),
-          ],
+      showContent: false,
+      controller: _controller,
+      slivers: [
+        ReorderableSliverList(
+          delegate: ReorderableSliverChildListDelegate(_buildTiles()),
+          onReorder: (int oldIndex, int newIndex) {
+            widget.slide.move(from: oldIndex, to: newIndex);
+            setState(() {
+              //_loadItems();
+            });
+          },
+        ),
+      ],
+      sliverFillRemaining: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: kHorizontalContentPadding - 14.0,
+        ),
+        child: IconButton(
+          icon: Icon(
+            PppIcons.ui_row_add,
+            color: ColorPalette.accentColor,
+          ),
+          onPressed: () => _addItem(),
         ),
       ),
     );
@@ -165,6 +159,14 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
   void _addItem() {
     widget.slide.add('', '');
     setState(() {});
+    Future.delayed(
+      afterAddScrollDelay,
+      () => _controller.animateTo(
+        _controller.position.maxScrollExtent,
+        duration: Duration(milliseconds: 500),
+        curve: Curves.fastOutSlowIn,
+      ),
+    );
   }
 }
 

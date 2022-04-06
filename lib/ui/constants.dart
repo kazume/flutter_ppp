@@ -12,3 +12,4 @@ const pppDialogShape = RoundedRectangleBorder(
 const kHomeScreenBottomBarIconSize = 30.0;
 const robotoStandardFontSize = 14.0;
 const oswaldStandardFontSize = 16.0;
+const afterAddScrollDelay = Duration(milliseconds: 100);

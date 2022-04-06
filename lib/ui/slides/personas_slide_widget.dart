@@ -275,6 +275,14 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               _saveExpanded(expanded: true, persona: newPersona);
               widget.personasSlide.addPersona(newPersona);
               _loadItems(shouldSetState: true);
+              Future.delayed(
+                afterAddScrollDelay,
+                    () => _controller.animateTo(
+                  _controller.position.maxScrollExtent,
+                  duration: Duration(milliseconds: 500),
+                  curve: Curves.fastOutSlowIn,
+                ),
+              );
             }
           },
         ),

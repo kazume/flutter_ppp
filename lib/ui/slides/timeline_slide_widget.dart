@@ -183,10 +183,13 @@ class _TimelineSlideEditWidgetState extends State<TimelineSlideEditWidget> {
   void _addEntryRow() {
     widget.timelineSlide.add('', '');
     _loadItems();
-    _controller.animateTo(
-      _controller.position.maxScrollExtent,
-      duration: Duration(milliseconds: 500),
-      curve: Curves.fastOutSlowIn,
+    Future.delayed(
+      afterAddScrollDelay,
+          () => _controller.animateTo(
+        _controller.position.maxScrollExtent,
+        duration: Duration(milliseconds: 500),
+        curve: Curves.fastOutSlowIn,
+      ),
     );
   }
 

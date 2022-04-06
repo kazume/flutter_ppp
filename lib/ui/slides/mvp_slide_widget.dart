@@ -367,10 +367,13 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
       _loadItems();
     });
     _loadItems();
-    _controller.animateTo(
-      _controller.position.maxScrollExtent,
-      duration: Duration(milliseconds: 500),
-      curve: Curves.fastOutSlowIn,
+    Future.delayed(
+      afterAddScrollDelay,
+          () => _controller.animateTo(
+        _controller.position.maxScrollExtent,
+        duration: Duration(milliseconds: 500),
+        curve: Curves.fastOutSlowIn,
+      ),
     );
   }
 }
