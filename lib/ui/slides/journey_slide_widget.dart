@@ -114,12 +114,17 @@ class _JourneySlideEditWidgetState extends State<JourneySlideEditWidget> {
         padding: const EdgeInsets.symmetric(
           horizontal: kHorizontalContentPadding - 14.0,
         ),
-        child: IconButton(
-          icon: Icon(
-            PppIcons.ui_row_add,
-            color: ColorPalette.accentColor,
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 38.0,
           ),
-          onPressed: () => _addItem(),
+          child: IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
+            ),
+            onPressed: () => _addItem(),
+          ),
         ),
       ),
     );
