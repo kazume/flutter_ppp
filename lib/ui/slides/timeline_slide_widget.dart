@@ -13,7 +13,6 @@ import 'package:ppp/ui/elements/name_and_content_frames.dart';
 import 'package:ppp/ui/elements/ppp_dismissible_background.dart';
 import 'package:ppp/ui/elements/summary_widget.dart';
 import 'package:ppp/ui/elements/table_timeline.dart';
-import 'package:ppp/ui/elements/table_timeline_input.dart';
 import 'package:ppp/ui/slides/slide_widget_factory.dart';
 import 'package:reorderables/reorderables.dart';
 
