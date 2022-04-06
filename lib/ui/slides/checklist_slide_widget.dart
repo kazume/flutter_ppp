@@ -178,7 +178,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              kHorizontalContentPadding + 18.0,
+              kHorizontalContentPadding + 20.0,
               0.0,
               kHorizontalContentPadding - 14.0,
               20.0,
@@ -222,8 +222,9 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
             ),
             index < _items.length - 1
                 ? Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: kHorizontalContentPadding,
+                    padding: const EdgeInsets.only(
+                      left: kHorizontalContentPadding + 34,
+                      right: kHorizontalContentPadding,
                     ),
                     child: Divider(
                       color: ColorPalette.dividerColor,
@@ -290,54 +291,55 @@ class _EditableChecklistTileState extends State<EditableChecklistTile> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(
-            left: kHorizontalContentPadding,
-            right: 8.0,
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
+      child: Row(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(
+              right: 16.0,
+            ),
+            child: Icon(
+              PppIcons.ui_reorder,
+              size: 18.0,
+            ),
           ),
-          child: Icon(
-            PppIcons.ui_reorder,
-            size: 18.0,
-          ),
-        ),
-        Expanded(
-          child: TextField(
-            decoration: InputDecoration(
-              contentPadding: EdgeInsets.symmetric(
-                vertical: 16.0,
-                horizontal: 8.0,
+          Expanded(
+            child: TextField(
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+                border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                isDense: true,
+                hintText: I18n.of(context).checklistSlideHintText,
+                hintStyle: editableRobotoStyle,
               ),
-              border: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              errorBorder: InputBorder.none,
-              disabledBorder: InputBorder.none,
-              isDense: true,
-              hintText: I18n.of(context).checklistSlideHintText,
-              hintStyle: editableRobotoStyle,
-            ),
-            textInputAction: TextInputAction.done,
-            enableSuggestions: true,
+              textInputAction: TextInputAction.done,
+              enableSuggestions: true,
 
-            textCapitalization: TextCapitalization.sentences,
-            maxLines: null,
-            //textAlign: TextAlign.start,
-            controller: _textController,
-            focusNode: _focusNode,
-            onChanged: (text) => widget.item.label = text,
-            style: editableRobotoStyle.copyWith(
-              color: widget.item.values[0] == true
-                  ? ColorPalette.oddBackgroundColor
-                  : ColorPalette.accentColor,
-              decoration: widget.item.values[0] == true
-                  ? TextDecoration.lineThrough
-                  : null,
+              textCapitalization: TextCapitalization.sentences,
+              maxLines: null,
+              //textAlign: TextAlign.start,
+              controller: _textController,
+              focusNode: _focusNode,
+              onChanged: (text) => widget.item.label = text,
+              style: editableRobotoStyle.copyWith(
+                color: widget.item.values[0] == true
+                    ? ColorPalette.oddBackgroundColor
+                    : ColorPalette.accentColor,
+                decoration: widget.item.values[0] == true
+                    ? TextDecoration.lineThrough
+                    : null,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
