@@ -24,7 +24,7 @@ class MoorDataStore {
 
   MoorDataStore.withFile(String fileName,
       {bool logSql = false, this.enableDiscard = false}) {
-    print('loading DB "$fileName"');
+    //print('loading DB "$fileName"');
     _db = db.Database(_openConnection(fileName, logStatements: logSql));
   }
 
@@ -171,7 +171,7 @@ class MoorDataStore {
       final dbFolder = await getApplicationDocumentsDirectory();
       _documentsDir = dbFolder; // TODO: check if this is 'ok to do'
       final file = File(p.join(dbFolder.path, fileName));
-      print('DB is at ${file.path}');
+      //print('DB is at ${file.path}');
       return VmDatabase(file, logStatements: logStatements);
     });
   }

@@ -56,7 +56,7 @@ class PppAppBar extends StatelessWidget implements PreferredSizeWidget {
       onPressed: () {
         Navigator.push(
             context, MaterialPageRoute(builder: (_) => CsDebugScreen()));
-        print('debug me');
+        //print('debug me');
       },
     );
   }

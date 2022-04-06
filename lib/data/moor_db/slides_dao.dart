@@ -71,9 +71,9 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<void> doBackup(int id, {DateTime? briefingLastEdit}) async {
     Slide slide = await get(id);
-    if (briefingLastEdit != null) {
-      print('Briefing last Edit = $briefingLastEdit');
-    }
+    //if (briefingLastEdit != null) {
+    //  print('Briefing last Edit = $briefingLastEdit');
+    //}
     var backup = SlideBackupsCompanion.insert(
       slideId: Value(slide.id),
       name: slide.name,
@@ -99,7 +99,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<void> move(
       int briefingId, int? slideId, int fromPosition, int toPosition) async {
-    print('move from $fromPosition to $toPosition');
+    //print('move from $fromPosition to $toPosition');
     final movePosition =
         (fromPosition < toPosition) ? toPosition - 1 : toPosition;
     final updateValue = (fromPosition < movePosition) ? -1 : 1;
@@ -196,7 +196,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       debugPrint(
           'funny thing.. there were obviously $updatedRows slides in deletion');
     } else {
-      print('undo should have worked');
+      //print('undo should have worked');
       debugPrint('dP: undo should have worked');
     }
 

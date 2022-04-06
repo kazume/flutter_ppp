@@ -43,8 +43,9 @@ class PdfGenBody extends StatelessWidget {
       [int startMillis = 0]) async {
     final key = _slidesPaintKeysList[index];
 
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t requesting image for Index $index');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t requesting image for Index $index',
+    //);
     RenderRepaintBoundary boundary =
         key.currentContext!.findRenderObject() as RenderRepaintBoundary;
     dart_ui.Image image = await boundary.toImage(pixelRatio: 2.0);
@@ -56,17 +57,19 @@ class PdfGenBody extends StatelessWidget {
     final imageBytes =
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t now, just put it into an object');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t now, just put it into an object',
+    //);
 
     final theBitmap = PdfBitmap(imageBytes);
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t returning it.');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t returning it.',
+    //);
     return theBitmap;
   }
 
   Future<void> _generateAndOpenPdf(BuildContext context) async {
-    print('generate and open PDF');
+    //print('generate and open PDF');
     final startMillis = DateTime.now().millisecondsSinceEpoch;
 
     var document = PdfDocument();
@@ -77,18 +80,21 @@ class PdfGenBody extends StatelessWidget {
 
     final pageSize = page.graphics.size;
     final clientSize = page.graphics.clientSize;
-    print('pageSize = $pageSize, clientSize = $clientSize');
+    //print('pageSize = $pageSize, clientSize = $clientSize');
 
     PdfPen pen = PdfPens.coral;
 
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t setup complete.');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t setup complete.',
+    //);
     final image1 = await _bitmapForPaintAtIndex(0, startMillis);
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t got image1');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t got image1',
+    //);
     final image2 = await _bitmapForPaintAtIndex(1, startMillis);
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t got image2');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t got image2',
+    //);
 
     //print('${image1.physicalDimension}');
 
@@ -139,8 +145,9 @@ class PdfGenBody extends StatelessWidget {
     await file.writeAsBytes(byteData);
 
     final filename = file.path;
-    print(
-        '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t the PDF is at $filename');
+    //print(
+    //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t the PDF is at $filename',
+    //);
     await OpenFile.open(filename);
     Navigator.pop(context);
   }
@@ -178,12 +185,13 @@ class PdfGenBody extends StatelessWidget {
                 return RepaintBoundary(
                   key: key,
                   child: Container(
-                      padding: const EdgeInsets.all(1.0),
-                      color: Colors.black,
-                      child: Container(
-                        color: Colors.white,
-                        child: ChartSlideWidget(slide as ChartSlide),
-                      )),
+                    padding: const EdgeInsets.all(1.0),
+                    color: Colors.black,
+                    child: Container(
+                      color: Colors.white,
+                      child: ChartSlideWidget(slide as ChartSlide),
+                    ),
+                  ),
                 );
               }
               if (slide.type == SlideType.Donut) {

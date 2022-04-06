@@ -149,9 +149,9 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         // final briefing = await repo.getBriefing(widget.briefingId);
                         // print('file complete - let\'s send it');
                         if (file == null) {
-                          print(
-                            'ERROR: could not generate briefing backup file.',
-                          );
+                          //print(
+                          //  'ERROR: could not generate briefing backup file.',
+                          //);
                         }
 
                         try {

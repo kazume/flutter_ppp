@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
@@ -114,7 +115,7 @@ class ImagesSlide extends Slide {
       final file = File(filename);
       if (await file.exists()) {
         await file.delete().then(
-              (value) => print('$file deleted.'),
+              (value) => debugPrint('$file deleted.'),
               onError: (err) => print('could not delete $file, because $err'),
             );
       }
