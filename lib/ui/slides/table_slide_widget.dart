@@ -102,6 +102,7 @@ class _TableSlideEditWidgetState extends State<TableSlideEditWidget> {
     return SliverEditableNameAndContentFrame(
       slide: widget.tableSlide,
       controller: _controller,
+      showContent: false,
       slivers: [
         ReorderableSliverList(
           delegate: ReorderableSliverChildListDelegate(_buildTiles()),
@@ -148,7 +149,7 @@ class _TableSlideEditWidgetState extends State<TableSlideEditWidget> {
             ),
             index < widget.tableSlide.tableRows.length - 1
                 ? Divider(
-                    indent: kHorizontalContentPadding,
+                    indent: kHorizontalContentPadding + 34.0,
                     endIndent: kHorizontalContentPadding,
                     color: ColorPalette.dividerColor,
                     height: 1,

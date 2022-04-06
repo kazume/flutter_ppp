@@ -238,8 +238,9 @@ class _PersonasSlideEditWidgetState extends State<PersonasSlideEditWidget> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: kHorizontalContentPadding,
+              padding: const EdgeInsets.only(
+                left: kHorizontalContentPadding + 34.0,
+                right: kHorizontalContentPadding
               ),
               child: Divider(
                 color: ColorPalette.dividerColor,

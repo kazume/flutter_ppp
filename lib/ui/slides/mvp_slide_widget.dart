@@ -236,16 +236,13 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
     return IntrinsicHeight(
       child: Row(
         children: [
-          HorizontalSpacer(kHorizontalContentPadding + 18.0),
+          HorizontalSpacer(kHorizontalContentPadding + 34.0),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: textPadding),
-              child: Text(
-                mustHaveTitle.toUpperCase(),
-                style: GoogleFonts.oswald(
-                  fontSize: oswaldStandardFontSize,
-                  fontWeight: FontWeight.w500,
-                ),
+            child: Text(
+              mustHaveTitle.toUpperCase(),
+              style: GoogleFonts.oswald(
+                fontSize: oswaldStandardFontSize,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),
@@ -327,8 +324,9 @@ class _MvpSlideEditWidgetState extends State<MvpSlideEditWidget> {
         ),
         index < _allItems.length - 1
             ? Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: kHorizontalContentPadding,
+                padding: const EdgeInsets.only(
+                  left: kHorizontalContentPadding + 34.0,
+                  right: kHorizontalContentPadding,
                 ),
                 child: Divider(
                   color: ColorPalette.dividerColor,
@@ -410,6 +408,7 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
             padding: const EdgeInsets.only(
               top: 12.0,
               bottom: 12.0,
+              right: 16.0,
             ),
             child: Icon(
               PppIcons.ui_reorder,
@@ -417,7 +416,12 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
             ),
           ),
           Expanded(
-            child: isMustHave ? _buildTextField() : Container(),
+            child: isMustHave ? Padding(
+              padding: const EdgeInsets.only(
+                right: textPadding,
+              ),
+              child: _buildTextField(),
+            ) : Container(),
           ),
           Stack(
             children: [
@@ -458,7 +462,12 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
             ],
           ),
           Expanded(
-            child: !isMustHave ? _buildTextField() : Container(),
+            child: !isMustHave ? Padding(
+              padding: const EdgeInsets.only(
+                left: textPadding,
+              ),
+              child: _buildTextField(),
+            ) : Container(),
           ),
           HorizontalSpacer(kHorizontalContentPadding),
         ],
@@ -467,32 +476,27 @@ class _EditableMvpTileState extends State<EditableMvpTile> {
   }
 
   Widget _buildTextField() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: textPadding,
+    return TextField(
+      decoration: InputDecoration(
+        contentPadding: EdgeInsets.symmetric(vertical: 16.0),
+        border: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        errorBorder: InputBorder.none,
+        disabledBorder: InputBorder.none,
+        isDense: true,
+        hintText: I18n.of(context).mvpSlideHintText,
+        hintStyle: editableRobotoStyle,
       ),
-      child: TextField(
-        decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 16.0),
-          border: InputBorder.none,
-          focusedBorder: InputBorder.none,
-          enabledBorder: InputBorder.none,
-          errorBorder: InputBorder.none,
-          disabledBorder: InputBorder.none,
-          isDense: true,
-          hintText: I18n.of(context).mvpSlideHintText,
-          hintStyle: editableRobotoStyle,
-        ),
-        enableSuggestions: true,
-        textCapitalization: TextCapitalization.sentences,
-        textAlign: TextAlign.start,
-        controller: _textController,
-        focusNode: _focusNode,
-        onChanged: (text) => widget.item.label = text,
-        style: editableRobotoStyle,
-        maxLines: null,
-        textInputAction: TextInputAction.done,
-      ),
+      enableSuggestions: true,
+      textCapitalization: TextCapitalization.sentences,
+      textAlign: TextAlign.start,
+      controller: _textController,
+      focusNode: _focusNode,
+      onChanged: (text) => widget.item.label = text,
+      style: editableRobotoStyle,
+      maxLines: null,
+      textInputAction: TextInputAction.done,
     );
   }
 }

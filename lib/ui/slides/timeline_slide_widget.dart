@@ -63,7 +63,7 @@ class TimelineSlideWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return NameAndContentFrame(
       slide: slide,
-      showContent: slide.tableRows.isNotEmpty,
+      showContent: false,//slide.tableRows.isNotEmpty,
       child: slide.tableRows.isNotEmpty
           ? Timeline(slide: slide)
           : EmptySlideContent(),
@@ -99,6 +99,7 @@ class _TimelineSlideEditWidgetState extends State<TimelineSlideEditWidget> {
     return SliverEditableNameAndContentFrame(
       slide: widget.timelineSlide,
       controller: _controller,
+      showContent: false,
       slivers: [
         ReorderableSliverList(
           delegate: ReorderableSliverChildListDelegate(_buildTiles()),
