@@ -398,7 +398,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
                     picSettingFinished: () => setState(() {}),
                   ).then((_) {
                     setState(() {});
-                    // TODO: not working (UI thread blocked?)
+                    // TODO: not working (UI thread blocked)
                     Future.delayed(
                       afterAddScrollDelay,
                           () => _controller.animateTo(
