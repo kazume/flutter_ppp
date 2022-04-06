@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ppp/app/i18n.dart';
+import 'package:ppp/app/ppp_icons.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/ui/colors.dart';
@@ -71,6 +72,9 @@ class TimelineSlideWidget extends StatelessWidget {
   }
 }
 
+const firstColumnFlex = 2;
+const secondColumnFlex = 5;
+
 class TimelineSlideEditWidget extends StatefulWidget {
   final TimelineSlide timelineSlide;
 
@@ -131,10 +135,13 @@ class _TimelineSlideEditWidgetState extends State<TimelineSlideEditWidget> {
                   horizontal: kHorizontalContentPadding,
                 ),
                 child: EditableTableRow(
+                  key: Key('$index'),
                   labeledStringList: lsl,
                   showDot: true,
                   dotSize: 8.0,
-                  key: Key('$index'),
+                  firstColumnFlex: firstColumnFlex,
+                  secondColumnFlex: secondColumnFlex,
+                  addIconWidth: 44,
                 ),
               ),
             ),
@@ -146,43 +153,28 @@ class _TimelineSlideEditWidgetState extends State<TimelineSlideEditWidget> {
   }
 
   Widget _buildAddIcon() {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        HorizontalSpacer(22.0),
-        Expanded(
-          child: Container(
-            height: 44,
-            child: AddIconButton(_addEntryRow),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildColumnSeparator() {
-    return Positioned.fill(
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: kHorizontalContentPadding,
+      ),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // for some reason, this weird spacer is needed to center dot
-          // TODO: check this layout
-          HorizontalSpacer(51),
+          HorizontalSpacer(34.0),
           Flexible(
-            flex: 1,
+            flex: firstColumnFlex,
             child: Container(),
           ),
-          Flexible(
-            flex: 2,
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  left: BorderSide(
-                    color: ColorPalette.accentColor,
-                    width: 0.8,
-                  ),
-                ),
-              ),
+          IconButton(
+            icon: Icon(
+              PppIcons.ui_row_add,
+              color: ColorPalette.accentColor,
             ),
+            onPressed: _addEntryRow,
+          ),
+          Expanded(
+            flex: secondColumnFlex,
+            child: Container(),
           ),
         ],
       ),
