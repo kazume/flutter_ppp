@@ -178,7 +178,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              kHorizontalContentPadding - 14.0,
+              kHorizontalContentPadding + 18.0,
               0.0,
               kHorizontalContentPadding - 14.0,
               20.0,
@@ -259,7 +259,7 @@ class _ChecklistSlideEditWidgetState extends State<ChecklistSlideEditWidget> {
     });
     Future.delayed(
       afterAddScrollDelay,
-          () => _controller.animateTo(
+      () => _controller.animateTo(
         _controller.position.maxScrollExtent,
         duration: Duration(milliseconds: 500),
         curve: Curves.fastOutSlowIn,
