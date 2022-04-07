@@ -322,6 +322,7 @@ class _ImageSlideEditWidgetState extends State<ImageSlideEditWidget> {
       showContent: false,
       slivers: [
         ReorderableSliverList(
+          key: UniqueKey(),
           onReorder: (oldIndex, newIndex) {
             widget.imagesSlide.moveImage(
               from: oldIndex,
