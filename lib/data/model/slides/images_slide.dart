@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
@@ -30,28 +30,29 @@ Future<String?> getNameOfPickedAndProcessedImageFor(
     final picked = File(pickedFile.path);
     final processedImagePath = p.join(briefingDirectoryName, '$uuid.png');
 
-    final shorterSideResizedLength = 1000;
     final processedImage = File(processedImagePath);
     if (processingCompleteCallback != null) {
-      Future.delayed(Duration(milliseconds: 100)).then((_) => picked
-              .readAsBytes()
-              .then((bytes) => img.decodeImage(bytes))
-              .then((image) => img.copyResizeCropSquare(
-                    image!,
-                    shorterSideResizedLength,
-                  ))
-              .then(
-                  (image) => processedImage.writeAsBytes(img.encodePng(image)))
-              .then((_) {
-            picked.delete();
-            processingCompleteCallback(p.basename(processedImagePath));
-          }));
+      // Future.delayed(Duration(milliseconds: 100)).then((_) => picked
+      //         .readAsBytes()
+      //         .then((bytes) => img.decodeImage(bytes))
+      //         .then((image) => img.copyResizeCropSquare(
+      //               image!,
+      //               _shorterSideResizedLength,
+      //             ))
+      //         .then(
+      //             (image) => processedImage.writeAsBytes(img.encodePng(image)))
+      //         .then((_) {
+      //       picked.delete();
+      //       processingCompleteCallback(p.basename(processedImagePath));
+      //     }));
+      compute(_processPickedImage, [pickedFile.path, processedImagePath])
+          .then((fileName) => processingCompleteCallback(fileName));
       return '';
     }
 
     final image = img.decodeImage(await picked.readAsBytes())!;
     final resizedImage =
-        img.copyResizeCropSquare(image, shorterSideResizedLength);
+        img.copyResizeCropSquare(image, _shorterSideResizedLength);
 
     await processedImage.writeAsBytes(img.encodePng(resizedImage));
 
@@ -61,6 +62,24 @@ Future<String?> getNameOfPickedAndProcessedImageFor(
   }
 
   return null;
+}
+
+final _shorterSideResizedLength = 1000;
+
+String _processPickedImage(List<String> fileNames) {
+  final input = File(fileNames[0]);
+  final bytes = input.readAsBytesSync();
+  final image = img.decodeImage(bytes);
+  if (image == null) {
+    throw 'Unable to read Image'; // TODO: error handling
+  }
+  final resizedImage =
+      img.copyResizeCropSquare(image, _shorterSideResizedLength);
+  final png = img.encodePng(resizedImage);
+  final output = File(fileNames[1]);
+  output.writeAsBytesSync(png);
+  input.delete();
+  return p.basename(output.path);
 }
 
 class ImagesSlide extends Slide {
