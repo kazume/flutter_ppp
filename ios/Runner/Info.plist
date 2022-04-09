@@ -61,7 +61,7 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>The App requires access to your photo album to be able to add pictures.</string>
+	<string>Allow access to photos to add pictures to your moodboard. A resized version of the selected photos will be stored in your pitch deck.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
