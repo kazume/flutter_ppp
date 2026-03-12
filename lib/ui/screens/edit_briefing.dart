@@ -157,8 +157,12 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         try {
                           final filePath = file!.path;
                           //print('filePath = $filePath');
+                          final box = ctx.findRenderObject() as RenderBox?;
                           await Share.shareXFiles(
                             [XFile(filePath)],
+                            sharePositionOrigin: box != null
+                                ? box.localToGlobal(Offset.zero) & box.size
+                                : Rect.zero,
                           );
                         } catch (e) {
                           ScaffoldMessenger.of(context).showSnackBar(
