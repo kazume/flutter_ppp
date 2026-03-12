@@ -4,7 +4,7 @@ import 'dart:ui' as dart_ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:open_file/open_file.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
@@ -39,8 +39,7 @@ class PdfGenBody extends StatelessWidget {
     );
   }
 
-  Future<PdfBitmap?> _bitmapForPaintAtIndex(int index,
-      [int startMillis = 0]) async {
+  Future<PdfBitmap?> _bitmapForPaintAtIndex(int index, [int startMillis = 0]) async {
     final key = _slidesPaintKeysList[index];
 
     //print(
@@ -54,8 +53,7 @@ class PdfGenBody extends StatelessWidget {
       return null;
     }
 
-    final imageBytes =
-        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
+    final imageBytes = bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 
     //print(
     //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t now, just put it into an object',
@@ -113,13 +111,12 @@ class PdfGenBody extends StatelessWidget {
     if (image1 != null && image2 != null) {
       page.graphics.drawImage(
         image2,
-        Rect.fromLTWH(0, image1.height / image1.width * 300 + 20,
-            300 * image2.width / image2.height, 300),
+        Rect.fromLTWH(
+            0, image1.height / image1.width * 300 + 20, 300 * image2.width / image2.height, 300),
       );
     }
 
-    final fontByteData =
-        await rootBundle.load('assets/google_fonts/Roboto-Thin.ttf');
+    final fontByteData = await rootBundle.load('assets/google_fonts/Roboto-Thin.ttf');
 
     final fontBytes = fontByteData.buffer.asUint8List();
 
@@ -136,7 +133,7 @@ class PdfGenBody extends StatelessWidget {
       bounds: Rect.fromLTWH(320, 40, messageSize.width, messageSize.height),
     );
 
-    var byteData = document.save();
+    var byteData = await document.save();
     document.dispose();
 
     final dir = await getApplicationDocumentsDirectory();
@@ -148,7 +145,7 @@ class PdfGenBody extends StatelessWidget {
     //print(
     //  '${DateTime.now().millisecondsSinceEpoch - startMillis} ms \t the PDF is at $filename',
     //);
-    await OpenFile.open(filename);
+    await OpenFilex.open(filename);
     Navigator.pop(context);
   }
 
@@ -160,9 +157,7 @@ class PdfGenBody extends StatelessWidget {
         .then((briefings) => briefings.first)
         .then((briefing) => repo.getAllSlidesForBriefing(briefing.id))
         .then((slidesList) => slidesList
-            .where((slide) =>
-                (slide.type == SlideType.Chart) ||
-                (slide.type == SlideType.Donut))
+            .where((slide) => (slide.type == SlideType.Chart) || (slide.type == SlideType.Donut))
             .toList());
 
     return FutureBuilder<List<Slide>>(
@@ -171,8 +166,7 @@ class PdfGenBody extends StatelessWidget {
         if (snapshot.hasData) {
           final slides = snapshot.data!;
 
-          WidgetsBinding.instance!
-              .addPostFrameCallback((Duration timeStamp) async {
+          WidgetsBinding.instance.addPostFrameCallback((Duration timeStamp) async {
             // print('futureBuilder rendered in $timeStamp');
             await _generateAndOpenPdf(context);
           });

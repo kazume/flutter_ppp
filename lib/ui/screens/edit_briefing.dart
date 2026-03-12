@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:open_file/open_file.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/app/i18n.dart';
 import 'package:ppp/app/ppp_icons.dart';
@@ -17,7 +17,7 @@ import 'package:ppp/ui/elements/fullscreen_dialog_frame.dart';
 import 'package:ppp/ui/elements/ppp_dialogs.dart';
 import 'package:ppp/ui/screens/pdf/export_slides_stack.dart';
 import 'package:provider/provider.dart';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 
 class EditBriefingScreen extends StatefulWidget {
   final int briefingId;
@@ -157,9 +157,8 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                         try {
                           final filePath = file!.path;
                           //print('filePath = $filePath');
-                          await Share.shareFiles(
-                            [filePath],
-                            // subject: 'Look at my thougts on ${briefing.name}',
+                          await Share.shareXFiles(
+                            [XFile(filePath)],
                           );
                         } catch (e) {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -248,7 +247,7 @@ class _EditBriefingScreenState extends State<EditBriefingScreen> {
                           await pdf.save(docFileName);
                           debugPrint('doc written\n$docFileName');
                           //await Future.delayed(Duration(seconds: 3));
-                          await OpenFile.open(docFileName);
+                          await OpenFilex.open(docFileName);
                           Navigator.pop(context);
                         },
                       );

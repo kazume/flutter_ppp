@@ -2,10 +2,7 @@
 
 part of 'slides_dao.dart';
 
-// **************************************************************************
-// DaoGenerator
-// **************************************************************************
-
+// ignore_for_file: type=lint
 mixin _$SlidesDaoMixin on DatabaseAccessor<Database> {
   $BriefingsTable get briefings => attachedDatabase.briefings;
   $SlidesTable get slides => attachedDatabase.slides;
@@ -13,7 +10,7 @@ mixin _$SlidesDaoMixin on DatabaseAccessor<Database> {
   Future<int> updateSlidePosition(
       int updateValue, int briefing, int lowerBound, int upperBound) {
     return customUpdate(
-      'UPDATE slides\n    SET sort_position = sort_position + :updateValue\n    WHERE briefing = :briefing AND sort_position >= :lowerBound AND sort_position <= :upperBound',
+      'UPDATE slides SET sort_position = sort_position + ?1 WHERE briefing = ?2 AND sort_position >= ?3 AND sort_position <= ?4',
       variables: [
         Variable<int>(updateValue),
         Variable<int>(briefing),

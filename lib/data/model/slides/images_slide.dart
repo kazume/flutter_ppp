@@ -20,8 +20,7 @@ Future<String?> getNameOfPickedAndProcessedImageFor(
     final documentsDirectory = await getApplicationDocumentsDirectory();
     final uuid = Uuid().v4();
 
-    final briefingDirectoryName =
-        p.join(documentsDirectory.path, slide.briefingId.toString());
+    final briefingDirectoryName = p.join(documentsDirectory.path, slide.briefingId.toString());
     final briefingDirectory = Directory(briefingDirectoryName);
     if (!await briefingDirectory.exists()) {
       await briefingDirectory.create(recursive: true);
@@ -51,8 +50,7 @@ Future<String?> getNameOfPickedAndProcessedImageFor(
     }
 
     final image = img.decodeImage(await picked.readAsBytes())!;
-    final resizedImage =
-        img.copyResizeCropSquare(image, _shorterSideResizedLength);
+    final resizedImage = img.copyResizeCropSquare(image, size: _shorterSideResizedLength);
 
     await processedImage.writeAsBytes(img.encodePng(resizedImage));
 
@@ -73,8 +71,7 @@ String _processPickedImage(List<String> fileNames) {
   if (image == null) {
     throw 'Unable to read Image'; // TODO: error handling
   }
-  final resizedImage =
-      img.copyResizeCropSquare(image, _shorterSideResizedLength);
+  final resizedImage = img.copyResizeCropSquare(image, size: _shorterSideResizedLength);
   final png = img.encodePng(resizedImage);
   final output = File(fileNames[1]);
   output.writeAsBytesSync(png);
@@ -90,8 +87,7 @@ class ImagesSlide extends Slide {
       required int briefingId,
       required String name,
       required this.documentsDirectory})
-      : super(
-            id: id, briefingId: briefingId, type: SlideType.Images, name: name);
+      : super(id: id, briefingId: briefingId, type: SlideType.Images, name: name);
 
   List<ImageWithDescription> get images {
     if (!(data?.hasTable == true)) {
@@ -99,15 +95,12 @@ class ImagesSlide extends Slide {
     }
     return data!.tableRows!
         .map((row) => ImageWithDescription(
-            (row.content?.isNotEmpty == true)
-                ? File(_fullFilePath(row.content))
-                : null,
+            (row.content?.isNotEmpty == true) ? File(_fullFilePath(row.content)) : null,
             row.header))
         .toList();
   }
 
-  ImageWithDescription addImage(
-      {required String image, required String description}) {
+  ImageWithDescription addImage({required String image, required String description}) {
     data!.addTableRow(description, image);
     final imgFile = (image.isNotEmpty) ? File(_fullFilePath(image)) : null;
     return ImageWithDescription(imgFile, description);

@@ -1,4 +1,4 @@
-import 'package:moor/moor.dart';
+import 'package:drift/drift.dart';
 import 'package:ppp/data/model/slide.dart';
 import 'package:ppp/data/moor_db/briefings_dao.dart';
 import 'package:ppp/data/moor_db/slides_dao.dart';
@@ -58,8 +58,8 @@ class SlideBackups extends Table {
   Set<Column> get primaryKey => {slideId};
 }
 
-@UseMoor(
-    include: {'queries.moor'},
+@DriftDatabase(
+    include: {'queries.drift'},
     tables: [Briefings, Slides, SlideBackups],
     daos: [BriefingsDao, SlidesDao])
 class Database extends _$Database {

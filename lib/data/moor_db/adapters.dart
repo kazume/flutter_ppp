@@ -16,7 +16,7 @@ import 'package:ppp/data/model/slides/table_slide.dart';
 import 'package:ppp/data/model/slides/text_slide.dart';
 import 'package:ppp/data/model/slides/timeline_slide.dart';
 import 'package:ppp/data/moor_db/database.dart' as db;
-import 'package:moor/moor.dart' as db show Value;
+import 'package:drift/drift.dart' as db show Value;
 
 Briefing? fromDatabase(dynamic briefing) {
   if (briefing != null) {

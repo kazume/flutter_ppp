@@ -64,8 +64,7 @@ class PdfGenerator {
   final __personaTextLeft = 66.0;
   final __personaMinHeight = 94.0;
   final __personaAvatarSize = 50.0;
-  final __personaAvatarBackgroundBrush =
-      PdfSolidBrush(Color(0xffF1F0EE).toPdfColor());
+  final __personaAvatarBackgroundBrush = PdfSolidBrush(Color(0xffF1F0EE).toPdfColor());
 
   final __symbolsSize = 16.0;
 
@@ -136,28 +135,23 @@ class PdfGenerator {
         dart_ui.Image image;
 
         if (slide.type == SlideType.Donut && false) {
-          final gk = renderKeys![i]! as GlobalKey<SfCartesianChartState>;
-          image = await gk.currentState!.toImage();
+          // final gk = renderKeys![i]! as GlobalKey<SfCartesianChartState>;
+          // image = await gk.currentState!.toImage();
         } else {
-          RenderRepaintBoundary boundary = renderKeys![i]!
-              .currentContext!
-              .findRenderObject() as RenderRepaintBoundary;
+          RenderRepaintBoundary boundary =
+              renderKeys![i]!.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
           // await Future.delayed(const Duration(milliseconds: 100));
 
-          /* dart_ui.Image  */ image =
-              await boundary.toImage(pixelRatio: pixelRatio);
+          /* dart_ui.Image  */ image = await boundary.toImage(pixelRatio: pixelRatio);
         }
         final imageBytes =
-            (await image.toByteData(format: dart_ui.ImageByteFormat.png))!
-                .buffer
-                .asUint8List();
+            (await image.toByteData(format: dart_ui.ImageByteFormat.png))!.buffer.asUint8List();
         final pdfBitmap = PdfBitmap(imageBytes);
         final bmpWidth = pdfBitmap.width;
         final bmpHeight = pdfBitmap.height;
 
-        final availableWidth =
-            page.size.width - (__left + __right + __notesAndCommentsWidth);
+        final availableWidth = page.size.width - (__left + __right + __notesAndCommentsWidth);
 
         double maxHeight = page.size.height - (__top + __topContent + __bottom);
         double maxWidth = 385.5; // as per spec?
@@ -253,38 +247,30 @@ class PdfGenerator {
 
     page.graphics.drawString(_pageHeaderBriefingName, _oswaldMedium21,
         brush: headerBrush,
-        bounds: Rect.fromLTWH(__left, __top + __topBriefingName,
-            double.infinity, double.infinity));
+        bounds: Rect.fromLTWH(__left, __top + __topBriefingName, double.infinity, double.infinity));
 
     final slideName = (_pageHeaderSlidePageCounter == 1)
         ? _pageHeaderSlideName
         : '$_pageHeaderSlideName /$_pageHeaderSlidePageCounter';
     page.graphics.drawString(slideName, _slideNameFont,
         brush: headerBrush,
-        bounds: Rect.fromLTWH(
-            __left, __top + __topSlideName, double.infinity, double.infinity));
+        bounds: Rect.fromLTWH(__left, __top + __topSlideName, double.infinity, double.infinity));
     if (_pageHeaderSlidePageCounter == 2) {
       _addDashOne?.call(headerBrush);
     }
 
-    final lastEditWidth =
-        _oswaldLight11.measureString(_pageHeaderLastEdit).width;
+    final lastEditWidth = _oswaldLight11.measureString(_pageHeaderLastEdit).width;
     page.graphics.drawString(_pageHeaderLastEdit, _oswaldLight11,
         brush: headerBrush,
-        bounds: Rect.fromLTWH(page.size.width - __right - lastEditWidth,
-            __top + __topLastEdit, double.infinity, double.infinity));
+        bounds: Rect.fromLTWH(page.size.width - __right - lastEditWidth, __top + __topLastEdit,
+            double.infinity, double.infinity));
 
     final PdfPen linePen = PdfPen(__decoLineColor.toPdfColor(), width: 0.5);
-    page.graphics.drawLine(
-        linePen,
-        Offset(__left - __decoProjection, __top + __decoTop),
-        Offset(
-            __left - __decoProjection + __decoLineLength, __top + __decoTop));
+    page.graphics.drawLine(linePen, Offset(__left - __decoProjection, __top + __decoTop),
+        Offset(__left - __decoProjection + __decoLineLength, __top + __decoTop));
 
     if (___debugBoxPen != null) {
-      page.graphics.drawLine(
-          ___debugBoxPen!,
-          Offset(0, page.size.height - __bottom),
+      page.graphics.drawLine(___debugBoxPen!, Offset(0, page.size.height - __bottom),
           Offset(page.size.width, page.size.height - __bottom));
     }
   }
@@ -311,8 +297,7 @@ class PdfGenerator {
         breakType: PdfLayoutBreakType.fitColumnsToPage,
       );
 
-      final textColHeight =
-          page!.size.height - (__top + __topContent + __bottom);
+      final textColHeight = page!.size.height - (__top + __topContent + __bottom);
 
       while (text != null && text.isNotEmpty) {
         currentPage = (currentPage == null) ? page : addPage!();
@@ -326,8 +311,7 @@ class PdfGenerator {
         dynamic layoutResult = textElement.draw(
           page: currentPage,
           format: pdfLayoutFormat,
-          bounds: Rect.fromLTWH(
-              __left, __top + __topContent, __columnWidth, textColHeight),
+          bounds: Rect.fromLTWH(__left, __top + __topContent, __columnWidth, textColHeight),
         );
         text = layoutResult?.remainder?.trim();
 
@@ -341,8 +325,8 @@ class PdfGenerator {
           layoutResult = textElement.draw(
             page: currentPage,
             format: pdfLayoutFormat,
-            bounds: Rect.fromLTWH(__left + __columnWidth + __columnSpacer,
-                __top + __topContent, __columnWidth, textColHeight),
+            bounds: Rect.fromLTWH(__left + __columnWidth + __columnSpacer, __top + __topContent,
+                __columnWidth, textColHeight),
           );
           text = layoutResult?.remainder?.trim();
         }
@@ -350,8 +334,7 @@ class PdfGenerator {
     } else {
       if (slide.content != null && slide.content!.isNotEmpty) {
         final notesCommentsHeadHeight = 42.0;
-        final notesCommentsLeft =
-            page!.size.width - __right - __notesAndCommentsWidth;
+        final notesCommentsLeft = page!.size.width - __right - __notesAndCommentsWidth;
         // print Notes And Comments...
         page.graphics.drawString(
           _notesCommentsText, //'NOTES & COMMENTS',
@@ -394,8 +377,7 @@ class PdfGenerator {
       double verticalLineIndent = __left + __cellHeaderWidth + 4.0;
       bool drawVerticalLine = true;
       bool drawHorizontalSeparator = false;
-      double columnHeight =
-          page!.size.height - (__top + __topContent + __symbolsSize + __bottom);
+      double columnHeight = page!.size.height - (__top + __topContent + __symbolsSize + __bottom);
       bool justifyColumns = false;
       double cellVerticalPadding = __cellTopBottomPad;
       double minHeight = __cellMinHeight;
@@ -448,8 +430,7 @@ class PdfGenerator {
       }
       //
 
-      List<PdfTemplate> cells =
-          _getCellsFrom(slide, columnWidth, minHeight, cellVerticalPadding);
+      List<PdfTemplate> cells = _getCellsFrom(slide, columnWidth, minHeight, cellVerticalPadding);
       if (cells.isEmpty) return;
 
       int currentColumn = 0;
@@ -461,23 +442,20 @@ class PdfGenerator {
         }
         int index = 0;
         double usedHeight = 0.0;
-        PdfTemplate? header =
-            (hasAHeader) ? _getHeaderFor(slide, columnWidth) : null;
+        PdfTemplate? header = (hasAHeader) ? _getHeaderFor(slide, columnWidth) : null;
 
         if (hasAHeader) {
           usedHeight += header!.size.height;
         }
 
-        while (index < cells.length &&
-            (usedHeight + cells[index].size.height) < columnHeight) {
+        while (index < cells.length && (usedHeight + cells[index].size.height) < columnHeight) {
           usedHeight += cells[index].size.height + columnMarginVertical;
           index += 1;
         }
         if (usedHeight > 0.0) {
           usedHeight -= columnMarginVertical;
         }
-        double justifyMarginPlus =
-            (index < 2) ? 0.0 : (columnHeight - usedHeight) / (index - 1);
+        double justifyMarginPlus = (index < 2) ? 0.0 : (columnHeight - usedHeight) / (index - 1);
 
         if (index > 0) {
           double offset = __top + __topContent;
@@ -503,9 +481,7 @@ class PdfGenerator {
 
           if (hasAHeader) {
             currentPage!.graphics.drawPdfTemplate(
-                header!,
-                Offset(__left + currentColumn * (columnWidth + columnSpacer),
-                    offset));
+                header!, Offset(__left + currentColumn * (columnWidth + columnSpacer), offset));
             offset += header.size.height;
           }
 
@@ -525,9 +501,7 @@ class PdfGenerator {
           }
 
           currentPage!.graphics.drawPdfTemplate(
-              curTemplate,
-              Offset(__left + currentColumn * (columnWidth + columnSpacer),
-                  offset));
+              curTemplate, Offset(__left + currentColumn * (columnWidth + columnSpacer), offset));
           offset += curTemplate.size.height;
 
           for (int i = 1; i < index; i += 1) {
@@ -536,13 +510,8 @@ class PdfGenerator {
             if (drawHorizontalSeparator) {
               currentPage.graphics.drawLine(
                 __verticalLinePen,
-                Offset(__left + currentColumn * (columnWidth + columnSpacer),
-                    offset),
-                Offset(
-                    __left +
-                        columnWidth +
-                        currentColumn * (columnWidth + columnSpacer),
-                    offset),
+                Offset(__left + currentColumn * (columnWidth + columnSpacer), offset),
+                Offset(__left + columnWidth + currentColumn * (columnWidth + columnSpacer), offset),
               );
             }
             offset += columnMarginVertical / 2;
@@ -563,9 +532,7 @@ class PdfGenerator {
             }
 
             currentPage.graphics.drawPdfTemplate(
-                curTemplate,
-                Offset(__left + currentColumn * (columnWidth + columnSpacer),
-                    offset));
+                curTemplate, Offset(__left + currentColumn * (columnWidth + columnSpacer), offset));
             offset += curTemplate.size.height;
           }
 
@@ -591,8 +558,8 @@ class PdfGenerator {
       final cellHorizSpacing = __quadraticImageSize + 38.0 * 2.2;
       final cellVertSpacing = cellHeight + 36.0;
 
-      List<PdfTemplate> cells = _getCellsFrom(
-          slide, __quadraticImageSize, cellHeight, belowImageSpace * 2.0);
+      List<PdfTemplate> cells =
+          _getCellsFrom(slide, __quadraticImageSize, cellHeight, belowImageSpace * 2.0);
       if (cells.isEmpty) return;
 
       final picsPerRow = 3;
@@ -640,8 +607,7 @@ class PdfGenerator {
       header.graphics!.drawString(
         'NICE-TO-HAVE',
         _oswaldMedium13,
-        bounds:
-            Rect.fromLTWH(secondColLeft, 0, maxWidth - secondColLeft, height),
+        bounds: Rect.fromLTWH(secondColLeft, 0, maxWidth - secondColLeft, height),
       );
 
       header.graphics!.drawLine(
@@ -655,14 +621,13 @@ class PdfGenerator {
     return null;
   }
 
-  List<PdfTemplate> _getCellsFrom(Slide slide, double maxWidth,
-      double minHeight, double cellVerticalPadding) {
+  List<PdfTemplate> _getCellsFrom(
+      Slide slide, double maxWidth, double minHeight, double cellVerticalPadding) {
     final cells = <PdfTemplate>[];
 
     if (slide.type == SlideType.MinimumViableProduct) {
       bool alternateRow = false;
-      final stringCenterVertical =
-          PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle);
+      final stringCenterVertical = PdfStringFormat(lineAlignment: PdfVerticalAlignment.middle);
 
       final musts = (slide as MinimumViableProductSlide).mustHaves.iterator;
       final nices = slide.niceToHaves.iterator;
@@ -674,15 +639,12 @@ class PdfGenerator {
         final must = haveMust ? musts.current : null;
         final nice = haveNice ? nices.current : null;
 
-        final mustHeight = (must != null)
-            ? _textHeight(must, _robotoRegular10!, __mvpColumnWidth)
-            : 0.0;
-        final niceHeight = (nice != null)
-            ? _textHeight(nice, _robotoRegular10!, __mvpColumnWidth)
-            : 0.0;
+        final mustHeight =
+            (must != null) ? _textHeight(must, _robotoRegular10!, __mvpColumnWidth) : 0.0;
+        final niceHeight =
+            (nice != null) ? _textHeight(nice, _robotoRegular10!, __mvpColumnWidth) : 0.0;
 
-        final height =
-            math.max(mustHeight, niceHeight) + 2 * cellVerticalPadding;
+        final height = math.max(mustHeight, niceHeight) + 2 * cellVerticalPadding;
 
         final cell = PdfTemplate(maxWidth, height);
         cells.add(cell);
@@ -700,8 +662,7 @@ class PdfGenerator {
           cell.graphics!.drawString(
             nice,
             _robotoRegular10!,
-            bounds: Rect.fromLTWH(
-                __mvpColumnWidth + __mvpSpacer, 0, __mvpColumnWidth, height),
+            bounds: Rect.fromLTWH(__mvpColumnWidth + __mvpSpacer, 0, __mvpColumnWidth, height),
             brush: brush,
             format: stringCenterVertical,
           );
@@ -715,18 +676,15 @@ class PdfGenerator {
 
     if (slide.type == SlideType.Checklist) {
       (slide as ChecklistSlide).items.forEach((checklistItem) {
-        PdfBrush brush = (checklistItem.checked)
-            ? __checklistCheckedBrush
-            : __checklistUncheckedBrush;
+        PdfBrush brush =
+            (checklistItem.checked) ? __checklistCheckedBrush : __checklistUncheckedBrush;
         int iconCodePoint = (checklistItem.checked)
             ? PppIcons.ui_checked_box.codePoint
             : PppIcons.ui_check_box.codePoint;
 
         final contentWidth = maxWidth - 2 * __symbolsSize;
-        final contentHeight =
-            _textHeight(checklistItem.name!, _icons16, contentWidth);
-        final height =
-            math.max(contentHeight + 2 * cellVerticalPadding, minHeight);
+        final contentHeight = _textHeight(checklistItem.name!, _icons16, contentWidth);
+        final height = math.max(contentHeight + 2 * cellVerticalPadding, minHeight);
 
         final cell = PdfTemplate(maxWidth, height);
         cells.add(cell);
@@ -752,17 +710,14 @@ class PdfGenerator {
       final textWidth = maxWidth - __personaTextLeft;
 
       (slide as PersonasSlide).personas.forEach((persona) {
-        final nameHeight =
-            _textHeight(persona.name, _oswaldMedium13, textWidth);
-        final storyHeight =
-            _textHeight(persona.story, _robotoRegular9, textWidth);
+        final nameHeight = _textHeight(persona.name, _oswaldMedium13, textWidth);
+        final storyHeight = _textHeight(persona.story, _robotoRegular9, textWidth);
 
         final nameStorySpace = 5.0; // as per spec
         final bottomMargin = 11.0; //7.0; // as per spec
 
-        final height = math.max(
-            nameHeight + nameStorySpace + storyHeight + bottomMargin,
-            minHeight);
+        final height =
+            math.max(nameHeight + nameStorySpace + storyHeight + bottomMargin, minHeight);
 
         final cell = PdfTemplate(maxWidth, height);
         cells.add(cell);
@@ -787,15 +742,14 @@ class PdfGenerator {
         cell.graphics!.drawString(
           persona.name,
           _oswaldMedium13,
-          bounds:
-              Rect.fromLTWH(__personaTextLeft, 0, textWidth, double.infinity),
+          bounds: Rect.fromLTWH(__personaTextLeft, 0, textWidth, double.infinity),
         );
 
         cell.graphics!.drawString(
           persona.story,
           _robotoRegular9,
-          bounds: Rect.fromLTWH(__personaTextLeft, nameHeight + nameStorySpace,
-              textWidth, double.infinity),
+          bounds: Rect.fromLTWH(
+              __personaTextLeft, nameHeight + nameStorySpace, textWidth, double.infinity),
         );
 
         cell.graphics!.drawLine(
@@ -807,8 +761,7 @@ class PdfGenerator {
     }
 
     if (slide.type == SlideType.Timeline || slide.type == SlideType.Table) {
-      final cellContentWidth =
-          maxWidth - (__cellHeaderWidth + __cellDividerWidth);
+      final cellContentWidth = maxWidth - (__cellHeaderWidth + __cellDividerWidth);
 
       bool alternateRow = false;
 
@@ -822,14 +775,11 @@ class PdfGenerator {
         final String header = tableRow.header.trim();
         final String content = tableRow.content?.trim() ?? '';
 
-        final headerHeight =
-            _textHeight(header, _robotoBold12, __cellHeaderWidth);
-        final contentHeight =
-            _textHeight(content, _robotoRegular10!, cellContentWidth);
+        final headerHeight = _textHeight(header, _robotoBold12, __cellHeaderWidth);
+        final contentHeight = _textHeight(content, _robotoRegular10!, cellContentWidth);
 
-        final cellHeight = math.max(
-            math.max(headerHeight, contentHeight) + cellVerticalPadding * 2,
-            minHeight);
+        final cellHeight =
+            math.max(math.max(headerHeight, contentHeight) + cellVerticalPadding * 2, minHeight);
         // print('cellHeight = $cellHeight');
 
         final cell = PdfTemplate(maxWidth, cellHeight);
@@ -839,14 +789,11 @@ class PdfGenerator {
         final contentLeft = (slide.type == SlideType.Timeline)
             ? (__cellHeaderWidth + __cellDividerWidth)
             : (__cellHeaderWidth + __cellDividerWidth - 10.0);
-        final contentBounds =
-            Rect.fromLTWH(contentLeft, 0.0, cellContentWidth, cellHeight);
+        final contentBounds = Rect.fromLTWH(contentLeft, 0.0, cellContentWidth, cellHeight);
 
         if (___debugBoxPen != null) {
-          cell.graphics!
-              .drawRectangle(pen: ___debugBoxPen, bounds: headerBounds);
-          cell.graphics!
-              .drawRectangle(pen: ___debugBoxPen, bounds: contentBounds);
+          cell.graphics!.drawRectangle(pen: ___debugBoxPen, bounds: headerBounds);
+          cell.graphics!.drawRectangle(pen: ___debugBoxPen, bounds: contentBounds);
         }
 
         cell.graphics!.drawString(
@@ -859,9 +806,7 @@ class PdfGenerator {
 
         if (slide.type == SlideType.Timeline) {
           cell.graphics!.drawEllipse(
-            Rect.fromCircle(
-                center: Offset(__cellHeaderWidth + 4.0, cellHeight / 2),
-                radius: 4.0),
+            Rect.fromCircle(center: Offset(__cellHeaderWidth + 4.0, cellHeight / 2), radius: 4.0),
             brush: brush,
           );
         }
@@ -991,21 +936,16 @@ class PdfGenerator {
       final roundRectPath = PdfPath()
         ..addArc(Rect.fromLTWH(0, 0, 2 * __rrRadius, 2 * __rrRadius), 270, -90)
         ..addArc(
-            Rect.fromLTWH(0, __quadraticImageSize - 2 * __rrRadius,
-                2 * __rrRadius, 2 * __rrRadius),
+            Rect.fromLTWH(0, __quadraticImageSize - 2 * __rrRadius, 2 * __rrRadius, 2 * __rrRadius),
             180,
             -90)
         ..addArc(
-            Rect.fromLTWH(
-                __quadraticImageSize - 2 * __rrRadius,
-                __quadraticImageSize - 2 * __rrRadius,
-                2 * __rrRadius,
-                2 * __rrRadius),
+            Rect.fromLTWH(__quadraticImageSize - 2 * __rrRadius,
+                __quadraticImageSize - 2 * __rrRadius, 2 * __rrRadius, 2 * __rrRadius),
             90,
             -90)
         ..addArc(
-            Rect.fromLTWH(__quadraticImageSize - 2 * __rrRadius, 0,
-                2 * __rrRadius, 2 * __rrRadius),
+            Rect.fromLTWH(__quadraticImageSize - 2 * __rrRadius, 0, 2 * __rrRadius, 2 * __rrRadius),
             0,
             -90)
         ..closeFigure();
@@ -1027,10 +967,8 @@ class PdfGenerator {
         );
         final captionHeight = __numTextRowsInImageCaption * lineHeight + 2.0;
 
-        final cell = PdfTemplate(
-            maxWidth,
-            math.max(minHeight,
-                __quadraticImageSize + __imageCaptionSpacing + captionHeight));
+        final cell = PdfTemplate(maxWidth,
+            math.max(minHeight, __quadraticImageSize + __imageCaptionSpacing + captionHeight));
 
         cells.add(cell);
         final graphics = cell.graphics!;
@@ -1040,8 +978,7 @@ class PdfGenerator {
         graphics.setClip(path: roundRectPath);
         final imgData = image.imageFile!.readAsBytesSync();
         final bitmap = PdfBitmap(imgData);
-        graphics.drawImage(bitmap,
-            Rect.fromLTWH(0, 0, __quadraticImageSize, __quadraticImageSize));
+        graphics.drawImage(bitmap, Rect.fromLTWH(0, 0, __quadraticImageSize, __quadraticImageSize));
 
         graphics.restore(graphicsState);
 
@@ -1062,20 +999,18 @@ class PdfGenerator {
           } else {
             line += 1;
 
-            if (line == (__numTextRowsInImageCaption + 1) ||
-                (word.length == evalCaption.length)) {
+            if (line == (__numTextRowsInImageCaption + 1) || (word.length == evalCaption.length)) {
               // ellipsize now!!!
 
-              while (_robotoRegular9.measureString(evalCaption + '…').width >
-                  __quadraticImageSize) {
+              while (
+                  _robotoRegular9.measureString(evalCaption + '…').width > __quadraticImageSize) {
                 evalCaption = evalCaption.substring(0, evalCaption.length - 1);
               }
               evalCaption += '…';
               break;
             } else {
-              printedCaption += ' ' +
-                  evalCaption.substring(
-                      0, evalCaption.length - word.length - 1);
+              printedCaption +=
+                  ' ' + evalCaption.substring(0, evalCaption.length - word.length - 1);
               evalCaption = word;
             }
           }
@@ -1111,12 +1046,10 @@ class PdfGenerator {
     document.pageSettings.orientation = PdfPageOrientation.landscape;
 
     __rowBrush = PdfSolidBrush(ColorPalette.primaryTextColor.toPdfColor());
-    __alternateRowBrush =
-        PdfSolidBrush(ColorPalette.alternateRowTextColor.toPdfColor());
+    __alternateRowBrush = PdfSolidBrush(ColorPalette.alternateRowTextColor.toPdfColor());
 
     __checklistUncheckedBrush = __rowBrush;
-    __checklistCheckedBrush =
-        PdfSolidBrush(ColorPalette.oddBackgroundColor.toPdfColor());
+    __checklistCheckedBrush = PdfSolidBrush(ColorPalette.oddBackgroundColor.toPdfColor());
   }
 
   generateTestPage() {
@@ -1144,8 +1077,8 @@ class PdfGenerator {
     graphics.drawString(
       'Bottom Right',
       defaultFont,
-      bounds: Rect.fromLTWH(graphics.clientSize.width - 100,
-          graphics.clientSize.height - 50, 100, 50),
+      bounds:
+          Rect.fromLTWH(graphics.clientSize.width - 100, graphics.clientSize.height - 50, 100, 50),
     );
 
     final linePen = PdfPen(PdfColor(0, 0, 0), width: 1.0);
@@ -1163,7 +1096,7 @@ class PdfGenerator {
   // static double _toCm(double px) => (px == null) ? null : px * (3.0) / 85.0;
 
   Future<void> save(String filename) async {
-    final docStream = document.save();
+    final docStream = await document.save();
 
     final _ = await File(filename).writeAsBytes(docStream, flush: true);
     // final stat = await file.stat();
@@ -1174,11 +1107,9 @@ class PdfGenerator {
 
   Map<String, Uint8List> _fontByteCache = {};
 
-  Future<Map<double, PdfTrueTypeFont>> _loadFont(String fontName,
-      [String? directory]) async {
+  Future<Map<double, PdfTrueTypeFont>> _loadFont(String fontName, [String? directory]) async {
     final fontsDirectory = directory ?? 'google_fonts';
-    final byteData =
-        await rootBundle.load('assets/$fontsDirectory/$fontName.ttf');
+    final byteData = await rootBundle.load('assets/$fontsDirectory/$fontName.ttf');
     final bytes = byteData.buffer.asUint8List();
     _fontByteCache[fontName] = bytes;
     return _fontCache[fontName] = {};
@@ -1192,8 +1123,7 @@ class PdfGenerator {
     return font;
   }
 
-  Future<PdfTrueTypeFont> _getFont(String name, double size,
-      {String? directory}) async {
+  Future<PdfTrueTypeFont> _getFont(String name, double size, {String? directory}) async {
     final font = _fontCache[name] ?? await _loadFont(name, directory);
     return font[size] ?? _initFontWithSize(name, size);
   }
@@ -1245,9 +1175,7 @@ class PdfGenerator {
     PdfBrush brush = PdfSolidBrush(
         // alternate ? PdfColor(238, 234, 228) : PdfColor(241, 240, 238));
         // !alternate ? PdfColor(237, 234, 229) : PdfColor(210, 197, 183));
-        (!alternate
-                ? ColorPalette.screenBackgroundColor
-                : ColorPalette.evenBackgroundColor)
+        (!alternate ? ColorPalette.screenBackgroundColor : ColorPalette.evenBackgroundColor)
             .toPdfColor());
 
     final radius = 40.0;
@@ -1330,6 +1258,5 @@ class PdfGenerator {
 }
 
 extension ColorTranslation on Color {
-  PdfColor toPdfColor() =>
-      PdfColor(this.red, this.green, this.blue, this.alpha);
+  PdfColor toPdfColor() => PdfColor(this.red, this.green, this.blue, this.alpha);
 }

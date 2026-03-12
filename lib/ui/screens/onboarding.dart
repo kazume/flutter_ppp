@@ -25,7 +25,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final _controller = PageController();
 
-  final _positionStream = BehaviorSubject.seeded(0.0);
+  final _positionStream = BehaviorSubject.seeded(0);
 
   final _pages = [
     OnboardingContent(
@@ -107,7 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void initState() {
     super.initState();
     _controller.addListener(() {
-      _positionStream.add(_controller.page ?? 0.0);
+      _positionStream.add(_controller.page?.round() ?? 0);
     });
     // load sample briefing
     StandardContent.addSampleBriefing(Provider.of(context, listen: false));
@@ -131,10 +131,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(
                 horizontal: kHorizontalContentPadding,
               ),
-              child: StreamBuilder<double>(
+              child: StreamBuilder<int>(
                 stream: _positionStream.stream,
                 builder: (context, snapshot) {
-                  final position = snapshot.data ?? 0.0;
+                  final position = snapshot.data ?? 0;
                   return Stack(
                     children: [
                       _buildButtons(position),
@@ -151,7 +151,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildRightButton(double position) {
+  Widget _buildRightButton(int position) {
     return position != _pages.length - 1
         ? ElevatedButton(
             onPressed: _goToNextPage,
@@ -171,7 +171,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         : Container();
   }
 
-  Widget _buildLeftButton(double position) {
+  Widget _buildLeftButton(int position) {
     return position != _pages.length - 1
         ? TextButton(
             onPressed: _exitOnboarding,
@@ -183,7 +183,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         : Container();
   }
 
-  Widget _buildButtons(double position) {
+  Widget _buildButtons(int position) {
     return position == _pages.length - 1
         ? Center(
             child: ElevatedButton(
@@ -213,7 +213,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           );
   }
 
-  Widget _buildIndicator(double position) {
+  Widget _buildIndicator(int position) {
     return position != _pages.length - 1
         ? Positioned.fill(
             child: Align(
@@ -242,8 +242,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _exitOnboarding() {
     Preferences().setOnboardingComplete(true);
-    Navigator.of(context).pushReplacement(
-        FadingRoute(widget: ExternalIntentHandler(child: HomeScreen())));
+    Navigator.of(context)
+        .pushReplacement(FadingRoute(widget: ExternalIntentHandler(child: HomeScreen())));
   }
 }
 

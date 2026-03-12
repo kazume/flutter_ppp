@@ -91,7 +91,7 @@ class ChartSlideWidget extends StatelessWidget {
               (i) {
                 final series = chartSlide.seriesSource[i];
                 return SplineSeries(
-                  animationDuration: (repaintBoundaryKey != null) ? 0 : null,
+                  animationDuration: (repaintBoundaryKey != null) ? 0 : 1500, // check
                   name: series.name,
                   dataSource: series.dataSource,
                   xValueMapper: series.xValueMapper,
@@ -141,9 +141,8 @@ class ChartSlideEditWidget extends StatelessWidget {
         slide: chartSlide,
         topLeftLabel: I18n.of(context).chartEntryTableTopLeftLabel,
         initialSeriesNames: chartSlide.seriesLabels,
-        initialValues: chartSlide.chartValues
-            .map((e) => LabeledNumberList(label: e.x, numbers: e.y))
-            .toList(),
+        initialValues:
+            chartSlide.chartValues.map((e) => LabeledNumberList(label: e.x, numbers: e.y)).toList(),
         onSetValue: (series, index, value) {
           chartSlide.setValue(
             seriesIndex: series,

@@ -17,8 +17,7 @@ class PppApp extends StatefulWidget {
 }
 
 class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
-  SystemUIOverlaySpecifications _specs =
-      SystemUIOverlaySpecifications.transparentLight().copyWith(
+  SystemUIOverlaySpecifications _specs = SystemUIOverlaySpecifications.transparentLight().copyWith(
     systemNavigationBarColor: Colors.black,
     systemNavigationBarIconBrightness: Brightness.light,
   );
@@ -33,7 +32,7 @@ class _PppAppState extends State<PppApp> with WidgetsBindingObserver {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: appName,
-      theme: ThemeData.light().copyWith(
+      theme: ThemeData.light(useMaterial3: false).copyWith(
         colorScheme: Theme.of(context).colorScheme.copyWith(
               primary: ColorPalette.primaryColor,
               secondary: ColorPalette.accentColor,

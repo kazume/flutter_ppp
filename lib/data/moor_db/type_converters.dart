@@ -1,24 +1,18 @@
 import 'dart:convert';
 
-import 'package:moor/moor.dart';
+import 'package:drift/drift.dart';
 import 'package:ppp/data/model/slide.dart';
 
 class SlideDataConverter extends TypeConverter<SlideData, String> {
   const SlideDataConverter();
 
   @override
-  SlideData? mapToDart(String? fromDb) {
-    if (fromDb == null) {
-      return null;
-    }
+  SlideData fromSql(String fromDb) {
     return SlideData.fromJson(json.decode(fromDb));
   }
 
   @override
-  String? mapToSql(SlideData? value) {
-    if (value == null) {
-      return null;
-    }
+  String toSql(SlideData value) {
     return json.encode(value.toJson());
   }
 }

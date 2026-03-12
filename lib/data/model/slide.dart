@@ -1,4 +1,4 @@
-import 'package:json_annotation/json_annotation.dart' as j;
+import 'package:json_annotation/json_annotation.dart';
 import 'package:ppp/data/model/slides/business_idea_slide.dart';
 import 'package:ppp/data/model/slides/chart_slide.dart';
 import 'package:ppp/data/model/slides/checklist_slide.dart';
@@ -14,7 +14,7 @@ import 'package:ppp/data/model/slides/timeline_slide.dart';
 
 part 'slide.g.dart';
 
-@j.JsonSerializable()
+@JsonSerializable()
 class Slide {
   int id;
   int briefingId;
@@ -118,7 +118,7 @@ enum SlideType {
   Journey, // needs more info from OO, but trivial
 }
 
-@j.JsonSerializable()
+@JsonSerializable()
 class SlideData {
   // TODO: rework accessors to set to null if empty and create lists on the fly?
 
@@ -241,7 +241,7 @@ class SlideData {
   Map<String, dynamic> toJson() => _$SlideDataToJson(this);
 }
 
-@j.JsonSerializable()
+@JsonSerializable()
 class HeaderAndContent {
   String header;
   String? content;

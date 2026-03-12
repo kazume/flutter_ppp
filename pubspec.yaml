@@ -6,7 +6,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+48
 
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
@@ -15,54 +15,49 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  csv: ^5.0.1
-  device_info: ^2.0.2
-  file_picker: ^4.5.0
-  flutter_archive: ^4.0.1
-  flutter_keyboard_visibility: ^5.0.3
-  flutter_markdown: ^0.6.9
+  csv: ^6.0.0
+  device_info_plus: ^11.0.0
+  file_picker: ^8.0.3
+  flutter_archive: ^6.0.3
+  flutter_keyboard_visibility: ^6.0.0
+  flutter_markdown: ^0.7.1
   flutter_native_splash: ^2.0.5
-  flutter_svg: ^1.0.3
-  google_fonts: ^2.1.0
-  intl: ^0.17.0
-  image: ^3.0.8
-  image_picker: ^0.8.4+2
+  flutter_svg: ^2.0.10+1
+  google_fonts: ^6.2.2
+  intl: any
+  image: ^4.1.7
+  image_picker: ^1.1.0
   json_annotation: ^4.1.0
-  moor: ^4.5.0
-  #moor_ffi: ^0.5.0
-  open_file: ^3.2.1
-  package_info_plus: ^1.4.0
+  drift: ^2.22.0
+  open_filex: ^4.5.0
+  package_info_plus: ^8.0.0
   path: ^1.8.0
   path_provider: ^2.0.9
-  permission_handler: ^9.2.0 #^8.0.0
-  #pdf: ^1.8.1
+  permission_handler: ^11.3.1
   provider: ^6.0.1
-  #receive_sharing_intent: ^1.4.1
-  reorderables: ^0.4.3
+  reorderables: ^0.6.0
   rxdart: ^0.27.2
-  share: ^2.0.4
+  share_plus: ^10.0.0
   shared_preferences: ^2.0.8
-  sqlite3_flutter_libs: ^0.5.1
-  syncfusion_flutter_core: ^19.3.44
-  syncfusion_flutter_charts: ^19.3.44+1
-  syncfusion_flutter_pdf: ^19.3.44-beta
+  sqlite3_flutter_libs: ^0.5.28
+  syncfusion_flutter_core: ^29.1.1
+  syncfusion_flutter_charts: ^29.1.1
+  syncfusion_flutter_pdf: ^29.1.1
   url_launcher: ^6.0.20
-  uuid: ^3.0.5
-  #zefyr: ^0.11.0
+  uuid: ^4.4.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.3
-  dots_indicator: ^2.1.0
+  dots_indicator: ^3.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   build_runner: ^2.1.4
-  # flappy_translator: ^2.0.0-nullsafety.2
-  json_serializable: ^5.0.2
-  moor_generator: ^4.5.1
+  json_serializable: ^6.5.4
+  drift_dev: ^2.22.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

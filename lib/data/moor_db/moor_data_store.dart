@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:moor/ffi.dart';
-import 'package:moor/moor.dart';
+import 'package:drift/native.dart';
+import 'package:drift/drift.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:ppp/data/model/briefing.dart';
@@ -18,7 +18,7 @@ class MoorDataStore {
   final bool? enableDiscard;
 
   MoorDataStore.inMemory({bool logSql = false, this.enableDiscard}) {
-    _db = db.Database(VmDatabase.memory(logStatements: logSql));
+    _db = db.Database(NativeDatabase.memory(logStatements: logSql));
     getApplicationDocumentsDirectory().then((value) => _documentsDir = value);
   }
 
@@ -30,7 +30,7 @@ class MoorDataStore {
 
   //MoorDataStore._() : enableDiscard = false;
 
-  Future<bool> changeSlideContent(int? id, String content) =>
+  Future<bool> changeSlideContent(int id, String content) =>
       _db.slidesDao.changeContent(id, content);
 
   Future<void> cleanUpSlideBackups() async {
@@ -105,7 +105,7 @@ class MoorDataStore {
 
   Future<bool> undoLastSlideDelete() => _db.slidesDao.undoLastSlideDelete();
 
-  Future<void>? discardEditOfSlide(int? id) =>
+  Future<void>? discardEditOfSlide(int id) =>
       enableDiscard! ? _db.slidesDao.discardEdit(id) : null;
 
   Future<List<Briefing>> getAllBriefings() async {
@@ -118,7 +118,7 @@ class MoorDataStore {
     return mapped;
   }
 
-  Future<List<Slide>> getAllSlidesForBriefing(int? id) async {
+  Future<List<Slide>> getAllSlidesForBriefing(int id) async {
     final dbSlides = await _db.slidesDao.getAllForBriefing(id);
     return dbSlides.map((s) => slideFromDatabase(s, _documentsDir)).toList();
   }
@@ -154,11 +154,11 @@ class MoorDataStore {
     return mapped;
   }
 
-  Stream<List<Slide>> watchAllSlidesForBriefing(int? id) =>
+  Stream<List<Slide>> watchAllSlidesForBriefing(int id) =>
       _db.slidesDao.watchAllForBriefing(id).map((list) =>
           list.map((s) => slideFromDatabase(s, _documentsDir)).toList());
 
-  Stream<Briefing?> watchBriefing(int? id) {
+  Stream<Briefing?> watchBriefing(int id) {
     return _db.briefingsDao.watchWithStats(id).map((e) => fromDatabase(e));
   }
 
@@ -172,7 +172,7 @@ class MoorDataStore {
       _documentsDir = dbFolder; // TODO: check if this is 'ok to do'
       final file = File(p.join(dbFolder.path, fileName));
       //print('DB is at ${file.path}');
-      return VmDatabase(file, logStatements: logStatements);
+      return NativeDatabase(file, logStatements: logStatements);
     });
   }
 }

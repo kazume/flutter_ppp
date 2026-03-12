@@ -2,14 +2,11 @@ import 'package:ppp/data/model/slide.dart';
 
 class ChartSlide extends Slide {
   ChartSlide({required int id, required int briefingId, required String name})
-      : super(
-            id: id, briefingId: briefingId, type: SlideType.Chart, name: name);
+      : super(id: id, briefingId: briefingId, type: SlideType.Chart, name: name);
 
-  int get numberOfXLabels =>
-      (data?.hasChart == true) ? data!.xAxisLabels!.length : 0;
+  int get numberOfXLabels => (data?.hasChart == true) ? data!.xAxisLabels!.length : 0;
 
-  int get numberOfSeries =>
-      (data?.hasChart == true) ? data!.ySeries!.length : 0;
+  int get numberOfSeries => (data?.hasChart == true) ? data!.ySeries!.length : 0;
 
   List<String> get xLabels => data?.xAxisLabels ?? [];
   void addX(String xLabel) => data!.addX(xLabel);
@@ -18,14 +15,10 @@ class ChartSlide extends Slide {
 
   List<String> get seriesLabels => data?.ySeriesNames ?? [];
   void addSeries(String name) => data!.addSeries(name);
-  void renameSeriesAt(int index, String name) =>
-      data!.renameSeries(index, name);
+  void renameSeriesAt(int index, String name) => data!.renameSeries(index, name);
   void removeSeriesAt(int index) => data!.removeSeries(index);
 
-  void setValue(
-          {required int seriesIndex,
-          required int xIndex,
-          required double value}) =>
+  void setValue({required int seriesIndex, required int xIndex, required double value}) =>
       data!.setYValue(seriesIndex, xIndex, value);
 
   double valueAt({required int x, required int series}) {
@@ -48,8 +41,7 @@ class ChartSlide extends Slide {
 
   List<ChartSeriesSourceData> get seriesSource => List.generate(
         numberOfSeries,
-        (i) => ChartSeriesSourceData(
-            data!.ySeriesNames![i], data!.ySeries![i], data!.xAxisLabels),
+        (i) => ChartSeriesSourceData(data!.ySeriesNames![i], data!.ySeries![i], data!.xAxisLabels),
       );
 }
 
@@ -60,9 +52,9 @@ class ChartSeriesSourceData {
 
   ChartSeriesSourceData(this.name, this.dataSource, this.x);
 
-  String xValueMapper(double value, int position) => x![position];
+  String xValueMapper(dynamic value, int position) => x![position];
 
-  num yValueMapper(double value, int position) => value;
+  num yValueMapper(dynamic value, int position) => value;
 }
 
 class ChartValues {

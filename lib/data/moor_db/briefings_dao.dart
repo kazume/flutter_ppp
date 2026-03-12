@@ -1,9 +1,9 @@
-import 'package:moor/moor.dart';
+import 'package:drift/drift.dart';
 import 'package:ppp/data/moor_db/database.dart';
 
 part 'briefings_dao.g.dart';
 
-@UseDao(tables: [Briefings, Slides])
+@DriftAccessor(tables: [Briefings, Slides])
 class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
   BriefingsDao(Database db) : super(db);
 
@@ -19,7 +19,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
     return into(briefings).insert(insertCompanion);
   }
 
-  Future<Briefing> get(int? id) =>
+  Future<Briefing> get(int id) =>
       (select(briefings)..where((briefing) => briefing.id.equals(id)))
           .getSingle();
 
@@ -61,7 +61,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
   // (maybe change naming: make it 'get'/'watch' and 'getWithoutStats'/...)
 
   Stream<List<BriefingWithStats>> watchAllWithStats() {
-    final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
+    final maxLastEdit = slides.lastEdit.unixepoch.max();
     final countSlides = slides.id.count();
     final query = select(briefings).join([
       leftOuterJoin(
@@ -83,14 +83,14 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
         final lastEditDateTime = (lastEdit != null)
             ? DateTime.fromMillisecondsSinceEpoch(lastEdit * 1000)
             : briefing.lastEdit;
-        return BriefingWithStats(briefing, lastEditDateTime, count);
+        return BriefingWithStats(briefing, lastEditDateTime, count ?? 0);
       }).toList()
         ..sort((b, a) => a.lastEdit!.difference(b.lastEdit!).inSeconds);
     });
   }
 
-  Stream<BriefingWithStats> watchWithStats(int? id) {
-    final maxLastEdit = slides.lastEdit.secondsSinceEpoch.max();
+  Stream<BriefingWithStats> watchWithStats(int id) {
+    final maxLastEdit = slides.lastEdit.unixepoch.max();
     final countSlides = slides.id.count();
 
     final query = select(briefings).join([
@@ -126,7 +126,7 @@ class BriefingsDao extends DatabaseAccessor<Database> with _$BriefingsDaoMixin {
           ? DateTime.fromMillisecondsSinceEpoch(lastEdit * 1000)
           : null;
 
-      return BriefingWithStats(briefing, lastEditDateTime, count);
+      return BriefingWithStats(briefing, lastEditDateTime, count ?? 0);
     });
   }
 

@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
-import 'package:moor/moor.dart';
+import 'package:drift/drift.dart';
 import 'package:ppp/data/model/slide.dart' show SlideData, SlideType;
 import 'package:ppp/data/moor_db/database.dart';
 
 part 'slides_dao.g.dart';
 
-@UseDao(tables: [], include: {'queries.moor'})
+@DriftAccessor(tables: [], include: {'queries.drift'})
 class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
   SlidesDao(Database db) : super(db);
 
-  Future<bool> changeContent(int? id, String to) async =>
+  Future<bool> changeContent(int id, String to) async =>
       1 ==
       await (update(slides)..where((slide) => slide.id.equals(id))).write(
           SlidesCompanion(content: Value(to), lastEdit: Value(DateTime.now())));
@@ -34,7 +34,7 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
     return into(slides).insert(insertCompanion);
   }
 
-  Future<void> discardEdit(int? id) async {
+  Future<void> discardEdit(int id) async {
     transaction(() async {
       final backup = await (select(slideBackups)
             ..where((s) => s.slideId.equals(id)))
@@ -71,9 +71,6 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
 
   Future<void> doBackup(int id, {DateTime? briefingLastEdit}) async {
     Slide slide = await get(id);
-    //if (briefingLastEdit != null) {
-    //  print('Briefing last Edit = $briefingLastEdit');
-    //}
     var backup = SlideBackupsCompanion.insert(
       slideId: Value(slide.id),
       name: slide.name,
@@ -85,21 +82,19 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
           : Value(briefingLastEdit),
     );
     await into(slideBackups).insert(backup, mode: InsertMode.insertOrReplace);
-    //debugPrint('slides_dao: made backup of Slide "${slide.name}"');
   }
 
-  Future<Slide> get(int? id) =>
+  Future<Slide> get(int id) =>
       (select(slides)..where((slide) => slide.id.equals(id))).getSingle();
 
-  Future<List<Slide>> getAllForBriefing(int? id) => (select(slides)
+  Future<List<Slide>> getAllForBriefing(int id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
         ..where((slide) => slide.deleted.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
       .get();
 
   Future<void> move(
-      int briefingId, int? slideId, int fromPosition, int toPosition) async {
-    //print('move from $fromPosition to $toPosition');
+      int briefingId, int slideId, int fromPosition, int toPosition) async {
     final movePosition =
         (fromPosition < toPosition) ? toPosition - 1 : toPosition;
     final updateValue = (fromPosition < movePosition) ? -1 : 1;
@@ -144,7 +139,6 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       await (update(slides)..where((slide) => slide.id.equals(id))).write(
           SlidesCompanion(name: Value(to), lastEdit: Value(DateTime.now())));
 
-  // TODO: [cs] re-ordering of slides -- check the moor api on that
   Future<void> setPosition(int id, int i) =>
       (update(slides)..where((s) => s.id.equals(id)))
           .write(SlidesCompanion(sortPosition: Value(i)));
@@ -161,13 +155,13 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
             .write(updatedSlide);
   }
 
-  Stream<List<Slide>> watchAllForBriefing(int? id) => (select(slides)
+  Stream<List<Slide>> watchAllForBriefing(int id) => (select(slides)
         ..where((slide) => slide.briefing.equals(id))
         ..where((slide) => slide.deleted.equals(false))
         ..orderBy([(s) => OrderingTerm.asc(s.sortPosition)]))
       .watch();
 
-  Future<int?> _maxSortPosition(int? briefingId) async {
+  Future<int?> _maxSortPosition(int briefingId) async {
     final lastPosition = slides.sortPosition.max();
     return (selectOnly(slides)
           ..addColumns([lastPosition])
@@ -196,7 +190,6 @@ class SlidesDao extends DatabaseAccessor<Database> with _$SlidesDaoMixin {
       debugPrint(
           'funny thing.. there were obviously $updatedRows slides in deletion');
     } else {
-      //print('undo should have worked');
       debugPrint('dP: undo should have worked');
     }
 
